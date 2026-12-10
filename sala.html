@@ -10,18 +10,25 @@
 <main>
   <section id="entry" class="sheet">
     <p class="kicker">Juega con tu clase</p>
-    <h1>La clase empieza aquí</h1>
-    <div class="entry-grid">
+    <h1 id="entry-title">La clase empieza aquí</h1>
+    <p id="entry-intro" hidden></p>
+    <div id="entry-grid" class="entry-grid">
       <form id="join-form" class="inner"><h2>Entrar con código</h2><p>Te asignaremos un apodo. No escribas tu nombre.</p>
         <label for="code">Código de la sala</label><input id="code" name="code" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="8" pattern="[A-Fa-f0-9]{8}" required>
         <button class="primary">Entrar al juego</button>
       </form>
       <section class="inner" id="host-entry"><h2>Organizar una clase</h2><p id="host-label">Inicia sesión para crear la sala y ver el avance de tu grupo.</p>
-        <a id="profile" class="button" href="./?perfil=1">Ir a Mi perfil</a>
+        <a id="profile" class="button primary" href="./?perfil=1">Ir a Mi perfil</a>
         <button id="load-host" type="button">Ya inicié sesión</button>
         <form id="host-form" hidden><label for="activity">Elige un juego</label><select name="activity" id="activity"></select><button class="primary">Crear sala</button></form>
       </section>
     </div>
+    <aside id="practice" class="inner practice" hidden>
+      <h2>Practicar por separado</h2>
+      <p>Este enlace abre el juego individual. No genera resultados en la sala.</p>
+      <a class="button" id="practice-link" href="./">Abrir el juego</a>
+      <button type="button" id="practice-copy">Copiar enlace de práctica</button>
+    </aside>
   </section>
   <section class="sheet" id="room" hidden>
     <div class="room-top"><div><p class="kicker" id="mode"></p><h1 id="title"></h1></div><button id="leave" type="button"></button></div>

@@ -11,7 +11,10 @@
   const guestKey = code => "chispas-classroom-guest:"+code;
   const params = new URLSearchParams(location.search);
   const currentCode = (params.get("sala")||"").toUpperCase();
-  const preferred = (params.get("actividad")||"").replace(/^activity-/,"");
+  const rawActivity = params.get("actividad") || "";
+  const activityKey = /^(room|sample|activity)-[a-z0-9-]{1,65}$/.test(rawActivity)?rawActivity:"";
+  const preferred = activityKey.replace(/^activity-/,"");
+  const organizer = !!activityKey && !currentCode;
   const hostParam = params.get("docente")==="1";
   const classroom = globalThis.ChispasExplora({
     act:(id,category,level,title,topic,tags,extra,tokens,questions)=>({id,category,level,title,tokens,questions}),
@@ -31,7 +34,19 @@
   }
   const playable=classroom.games.map(g=>({...g,questions:g.questions.map(makeQuestion).filter(q=>q&&q.answer>=0)})).filter(a=>a.questions.length);
   $("activity").innerHTML=classroom.groups.map(g=>`<optgroup label="${html(g.title)}">${playable.filter(a=>a.category===g.key).map(a=>`<option value="${html(a.id)}">${html(a.title)}</option>`).join("")}</optgroup>`).join("");
-  if(playable.some(a=>a.id===preferred))$("activity").value=preferred;
+  if(organizer){
+    const chosen=playable.find(a=>a.id===preferred);
+    $("entry-title").textContent="Organiza una sala para tu clase";
+    $("entry-intro").hidden=false;
+    $("entry-intro").textContent=chosen?"Juego elegido: "+chosen.title+". Desde la sala verás el código, quién entró y los resultados.":"Este juego está disponible para practicar por separado. Para crear una sala en vivo, elige uno de los juegos compatibles.";
+    $("entry-grid").classList.add("organizer-only");
+    $("join-form").hidden=true;
+    $("practice").hidden=false;
+    const practice=new URL("./",location.href);practice.searchParams.set("actividad",activityKey);
+    $("practice-link").href=practice.href;
+    if(chosen)$("activity").value=preferred;
+    else {const empty=new Option("Selecciona un juego para la sala","",true,true);empty.disabled=true;$("activity").prepend(empty);$("activity").required=true;}
+  }
   let client=null,profile=null,authPending=null,state=null,mode="",code="",token=null,timer=null,stamp="",busy=false,lastNotice="",authVersion=0;
   const errors={sign_in:"Inicia sesión como docente.",invalid:"No pudimos preparar ese juego.",not_found:"No encontramos esa sala. Revisa el código o pide uno nuevo.",room_limit:"Tienes varias salas guardadas. Borra una sala anterior antes de abrir otra.",not_joined:"Vuelve a entrar con el código de tu sala.",started:"La sala ya empezó. Pídele al docente un código nuevo.",full:"Esta sala llegó al límite de 60 jugadores.",round_changed:"El reto cambió. Estamos actualizando la pantalla.",no_players:"Espera que entre al menos un jugador."};
   function status(text){$("status").textContent=text||"";}
@@ -86,7 +101,9 @@
   function showEntry(){
     authVersion++;clearTimeout(timer);mode="";code="";token=null;state=null;stamp="";busy=false;
     $("entry").hidden=false;$("room").hidden=true;
-    history.replaceState(null,"",new URL("sala.html",location.href));
+    const entryURL=new URL("sala.html",location.href);
+    if(organizer)entryURL.searchParams.set("actividad",activityKey);
+    history.replaceState(null,"",entryURL);
     resumeLink();
   }
   async function poll(){
@@ -170,6 +187,10 @@
     const c=$("code").value.trim().toUpperCase();if(!valid(c)){status("Escribe los ocho caracteres del código.");return;}
     const btn=ev.submitter;btn.disabled=true;status("Entrando a la sala…");
     try{await join(c);}catch(e){status(message(e));}finally{btn.disabled=false;}
+  });
+  $("practice-copy").addEventListener("click",async()=>{
+    const url=$("practice-link").href;
+    try{await navigator.clipboard.writeText(url);status("Enlace de práctica copiado.");}catch{window.prompt("Copia el enlace de práctica",url);}
   });
   $("load-host").addEventListener("click",async()=>{status("Comprobando la sesión…");const ok=await auth();resumeLink();status(ok?"":"Entra a Mi perfil con tu correo o Google y vuelve a esta pestaña.");});
   $("profile").target="_blank";$("profile").rel="noopener";

@@ -837,17 +837,6 @@ html.contrast :is(.mem-card,.m-item,.chip,.sort-bin,.ws-cell,.spot-cell,.memo,.r
     <div class="actions" id="pdf-window-actions" hidden><a class="btn outline" id="pdf-window-open" target="_blank" rel="noopener">Abrir en otra pestaña</a><a class="btn primary" id="pdf-window-save">Descargar</a></div>
   </div>
 </dialog>
-<dialog id="class-share" class="fresh-dialog class-share" aria-labelledby="class-share-title" aria-describedby="class-share-name">
-  <div class="modal-head"><div><h2 id="class-share-title">Compartir con mi clase</h2><p id="class-share-name"></p></div><form method="dialog"><button class="btn outline close-round" aria-label="Cerrar compartir">×</button></form></div>
-  <div class="class-share-content">
-    <canvas id="class-share-qr" width="220" height="220" role="img" aria-label="Código QR para abrir la actividad" hidden></canvas>
-    <label for="class-share-link">Enlace de la actividad</label>
-    <input id="class-share-link" type="url" readonly autocomplete="off">
-    <p id="class-share-status" class="status" role="status"></p>
-    <a id="class-share-live" class="btn primary" href="sala.html" hidden>Crear sala en vivo</a>
-  </div>
-  <div class="modal-foot"><a class="btn outline" id="class-share-save" download="Chispas-actividad-QR.png" hidden>Descargar QR</a><button id="class-share-copy" type="button" class="btn primary">Copiar enlace</button></div>
-</dialog>
 <dialog id="brand-window" class="fresh-dialog brand-window" aria-labelledby="brand-window-title">
   <div class="modal-head"><div><h2 id="brand-window-title">Elige un ícono</h2><p>Tu elección cambia el ícono y la pestaña.</p></div><form method="dialog"><button class="btn outline close-round" aria-label="Cerrar diseños">×</button></form></div>
   <div id="brand-variants" class="brand-variants"></div>
@@ -4456,7 +4445,7 @@ function renderResume(){
   hint.textContent=(!a||starter)?"":"Siguiente: "+a.title;
 }
 function classShareButton(key,title){
-  return `<button class="btn outline small" type="button" data-class-share="${esc(key)}" aria-label="Compartir con mi clase: ${esc(title)}">Compartir con mi clase</button>`;
+  return `<a class="btn outline small" href="sala.html?actividad=${encodeURIComponent(key)}" aria-label="Compartir con mi clase: ${esc(title)}">Compartir con mi clase</a>`;
 }
 function catalogShareId(item){
   const a=item.activity;
@@ -4473,45 +4462,6 @@ function classActivity(key){
   return null;
 }
 function setupClassShare(){
-  const panel=$("class-share"), field=$("class-share-link"), status=$("class-share-status"), canvas=$("class-share-qr"), downloadButton=$("class-share-save");
-  let opener=null;
-  document.addEventListener("click",e=>{
-    const btn=e.target.closest("[data-class-share]");
-    if(!btn)return;
-    const key=btn.dataset.classShare, a=classActivity(key);
-    if(!a)return;
-    opener=btn;
-    const url=new URL("./",location.href);
-    url.searchParams.set("actividad",key);
-    $("class-share-name").textContent=a.title+" · Se puede jugar sin cuenta.";
-    const live=$("class-share-live");
-    live.hidden=!key.startsWith("activity-ca-");
-    if(!live.hidden){
-      const room=new URL("sala.html",location.href);room.searchParams.set("actividad",key);
-      live.href=room.href;
-    }
-    field.value=url.href;
-    status.textContent="";
-    canvas.hidden=true;
-    downloadButton.hidden=true;
-    try{
-      const qr=qrcode(0,"M");qr.addData(url.href,"Byte");qr.make();
-      const size=qr.getModuleCount(), factor=Math.max(1,Math.floor(220/(size+8))), width=(size+8)*factor;
-      canvas.width=canvas.height=width;
-      const cx=canvas.getContext("2d");
-      cx.fillStyle="#fff";cx.fillRect(0,0,width,width);cx.fillStyle="#15102b";
-      for(let row=0;row<size;row++)for(let col=0;col<size;col++)if(qr.isDark(row,col))cx.fillRect((col+4)*factor,(row+4)*factor,factor,factor);
-      canvas.hidden=false;downloadButton.href=canvas.toDataURL("image/png");downloadButton.hidden=false;
-    }catch{status.textContent="El enlace está listo aunque no se pudo crear el QR.";}
-    panel.showModal();
-    $("class-share-copy").focus();
-  });
-  $("class-share-copy").addEventListener("click",async()=>{
-    try {await navigator.clipboard.writeText(field.value);status.textContent="Enlace copiado.";}
-    catch {field.focus();field.select();status.textContent="Enlace seleccionado. Puedes copiarlo.";}
-  });
-  field.addEventListener("click",()=>field.select());
-  panel.addEventListener("close",()=>{downloadButton.removeAttribute("href");opener?.focus();opener=null;});
   const key=new URLSearchParams(location.search).get("actividad");
   if(key===null)return;
   const a=classActivity(key);
