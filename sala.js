@@ -6,6 +6,12 @@
   const html = t => String(t??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   const read = (key) => {try{return localStorage.getItem(key);}catch{return null;}};
   const save = (key,value) => {try{value?localStorage.setItem(key,value):localStorage.removeItem(key);}catch{}};
+  let icon="estrella";
+  try{
+    const saved=JSON.parse(read("chispitas-icon")||"null")?.id;
+    if(["estrella","libro","casita"].includes(saved))icon=saved;
+  }catch{}
+  $("room-brand-icon").src="assets/marca-chispas-"+icon+".svg";
   const valid = t => /^[0-9A-F]{8}$/.test(t||"");
   const localHost = "chispas-classroom-host";
   const guestKey = code => "chispas-classroom-guest:"+code;
@@ -107,7 +113,7 @@
     return result;
   }
   const roomURL=(c,teacher=false)=>{
-    const u=new URL("sala.html",location.href);u.searchParams.set("sala",c);
+    const u=new URL("sala.html",location.href);u.searchParams.set("sala",c);u.searchParams.set("v","panel");
     if(teacher)u.searchParams.set("docente","1");return u;
   };
   const message=e=>errors[e.message]||(e.message==="install"?"La función de salas todavía no está disponible.":"No se pudo conectar. Revisa la señal y vuelve a intentar.");
@@ -122,6 +128,7 @@
     clearTimeout(timer);timer=setTimeout(poll,2000);
   }
   function showEntry(){
+    $("project-qr").close();
     authVersion++;clearTimeout(timer);mode="";code="";token=null;state=null;stamp="";busy=false;
     $("entry").hidden=false;$("room").hidden=true;
     const entryURL=new URL("sala.html",location.href);
@@ -153,7 +160,7 @@
     const cn=$("room-qr");if(!cn)return;
     try{
       const qr=qrcode(0,"M");qr.addData(value,"Byte");qr.make();
-      const n=qr.getModuleCount(), scale=5;cn.width=cn.height=(n+8)*scale;
+      const n=qr.getModuleCount(), scale=12;cn.width=cn.height=(n+8)*scale;
       const x=cn.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,cn.width,cn.height);x.fillStyle="#251443";
       for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(qr.isDark(i,j))x.fillRect((j+4)*scale,(i+4)*scale,scale,scale);
       const saveQR=$('save-qr');if(saveQR){saveQR.href=cn.toDataURL('image/png');saveQR.hidden=false;}
@@ -183,18 +190,24 @@
     const link=roomURL(s.code).href;
     const label={lobby:"Empezar juego",playing:"Cerrar respuestas",review:s.turn+1===s.total?"Ver resultados finales":"Siguiente reto"}[s.phase];
     const summary=s.tally?.length?`<div class="box"><h3>Resultados por reto</h3>${s.tally.map(t=>`<p>Reto ${t.turn}: ${t.correct} aciertos de ${t.answers} respuestas.</p>`).join("")}</div>`:"";
-    return `<div class="grid"><div>
-      ${s.phase==="lobby"?`<section class="invite box room-question" aria-label="Invitar a la clase"><p class="kicker">Sala lista · 1 de 2</p><h2>Invita a tu clase</h2><p>Escanean el QR o abren el enlace; no necesitan cuenta.</p>
-      <div class="invite-grid"><div class="qr-frame"><canvas id="room-qr" class="qr" role="img" aria-label="QR para unirse a la sala"></canvas><a id="save-qr" class="button" download="Chispas-sala-QR.png" hidden>Descargar QR</a></div>
-      <div class="invite-controls"><label for="join-link">Enlace para estudiantes</label><input id="join-link" type="url" value="${html(link)}" readonly>
-      <div class="actions"><button class="primary" type="button" data-action="copy" data-focus="copy">Copiar enlace</button>${typeof navigator.share==="function"?'<button type="button" data-action="share" data-focus="share">Compartir</button>':""}</div>
-      <p class="code-label">O entran con el código</p><div class="code">${s.code}</div><button type="button" data-action="copy-code" data-focus="copy-code">Copiar código</button></div></div></section>`:""}
-      ${active(s)?question(s,false):""}${summary}
-      <div class="actions">${s.phase==="lobby"?"<p class=room-step>2 de 2 · Empieza cuando esté el grupo.</p>":""}${label?`<button type="button" class="primary" data-action="advance" data-focus="advance">${label}</button>`:""}
-      ${s.phase==="lobby"?"":s.phase!=="done"?'<button type="button" data-action="finish" data-focus="finish">Finalizar sala</button>':""}
-      <button class="danger" type="button" data-action="delete" data-focus="delete">Borrar sala y resultados</button></div></div>
-      <aside class="box"><h2>Participantes</h2><p>${online} en línea de ${s.players.length} registrados${active(s)?` · ${answered} ya respondieron`:""}</p>
-      ${s.players.length?`<div class="table"><table><caption class="screen-only">Resultados privados de la clase</caption><thead><tr><th>Jugador</th><th>Conexión</th><th>Respuestas</th><th>Aciertos</th></tr></thead><tbody>${s.players.map(p=>`<tr><th scope="row">${pName(p.number)}</th><td class="${p.online?"in":"out"}">${p.online?"En línea":"Ausente"}</td><td>${p.total}</td><td>${p.correct}</td></tr>`).join("")}</tbody></table></div>`:"<p>Cuando alguien entre, aparecerá aquí.</p>"}</aside></div>`;
+    const lobby=s.phase==="lobby";
+    const roster=`<aside class="box roster"><div class="panel-heading"><h2>Participantes</h2><span class="count-chip">${online} en línea</span></div>
+      <p class="quiet">${s.players.length} registrados${active(s)?` · ${answered} ya respondieron`:""}</p>
+      ${s.players.length?`<div class="table"><table><caption class="screen-only">Resultados privados de la clase</caption><thead><tr><th>Jugador</th><th>Conexión</th>${lobby?"":"<th>Respuestas</th><th>Aciertos</th>"}</tr></thead><tbody>${s.players.map(p=>`<tr><th scope="row">${pName(p.number)}</th><td class="${p.online?"in":"out"}">${p.online?"En línea":"Ausente"}</td>${lobby?"":`<td>${p.total}</td><td>${p.correct}</td>`}</tr>`).join("")}</tbody></table></div>`:"<p class=empty-roster>Al conectarse, cada estudiante aparece con su apodo.</p>"}</aside>`;
+    const invite=`<section class="invite box" aria-label="Invitar a la clase"><p class="kicker">Paso 1 · Comparte</p><h2>Invita a tu clase</h2><p>Desde el celular pueden escanear el QR o abrir el enlace. No necesitan cuenta.</p>
+      <div class="invite-grid"><div class="qr-frame"><canvas id="room-qr" class="qr" role="img" aria-label="QR para unirse a la sala"></canvas><div class="qr-tools"><button type="button" data-action="project" data-focus="project">Ampliar QR</button><a id="save-qr" class="button" download="Chispas-sala-QR.png" hidden>Descargar</a></div></div>
+      <div class="invite-controls"><p class="code-label">Código de la sala</p><div class="code">${s.code}</div><button class="quiet-button" type="button" data-action="copy-code" data-focus="copy-code">Copiar código</button>
+      <label for="join-link">Enlace para estudiantes</label><input id="join-link" type="url" value="${html(link)}" readonly>
+      <div class="actions"><button class="primary" type="button" data-action="copy" data-focus="copy">Copiar enlace</button>${typeof navigator.share==="function"?'<button type="button" data-action="share" data-focus="share">Compartir</button>':""}</div></div></div></section>`;
+    const advance=label?`<button type="button" class="primary" data-action="advance" data-focus="advance"${lobby&&!s.players.length?" disabled":""}>${label}</button>`:"";
+    const remove='<button class="danger quiet-button" type="button" data-action="delete" data-focus="delete">Borrar sala y resultados</button>';
+    if(lobby)return `<div class="host-grid">${invite}<div class="host-side">${roster}
+      <section class="box start-box"><p class="kicker">Paso 2 · Empieza</p><h2>Inicia el juego</h2><p class="quiet">${s.players.length?"Cuando esté listo el grupo, puedes empezar.":"Primero espera a que entre al menos un estudiante."}</p>${advance}</section></div>
+      <div class="room-admin">${remove}</div></div>`;
+    return `<div class="host-grid"><div class="play-panel">${active(s)?question(s,false):""}${summary}
+      <div class="actions">${advance}${s.phase!=="done"?'<button type="button" data-action="finish" data-focus="finish">Finalizar sala</button>':""}</div></div>
+      ${roster}<div class="room-admin">${remove}</div></div>`;
+
   }
   function guestView(s){
     if(s.phase==="lobby")return '<article class="box"><h2>¡Ya estás en la sala!</h2><p>El juego empieza cuando el docente dé la señal.</p></article>';
@@ -259,10 +272,22 @@
   $("profile").target="_blank";$("profile").rel="noopener";
   $("host-form").addEventListener("submit",async ev=>{ev.preventDefault();await setupRoom(chosen||playable.find(a=>a.id===$("activity").value));});
   $("leave").addEventListener("click",showEntry);
+  $("project-qr").addEventListener("close",()=>{
+    $("room-content").querySelector('[data-action="project"]')?.focus({preventScroll:true});
+  });
   $("room-content").addEventListener("click",async ev=>{
     const target=ev.target.closest("button");
     if(!target||busy||!state)return;
     const action=target.dataset.action;
+    if(action==="project"){
+      const original=$("room-qr"), canvas=$("screen-qr");
+      if(original?.hidden||!original?.width)return;
+      canvas.width=original.width;canvas.height=original.height;
+      canvas.getContext("2d").drawImage(original,0,0);
+      $("project-code").textContent=code;
+      $("project-qr").showModal();
+      return;
+    }
     if(action==="read"){
       if(!("speechSynthesis" in window))return;
       speechSynthesis.cancel();const say=new SpeechSynthesisUtterance([state.question?.hint,state.question?.prompt,...(state.question?.options||[])].filter(Boolean).join(". "));say.lang="es-CO";speechSynthesis.speak(say);return;

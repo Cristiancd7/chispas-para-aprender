@@ -10,3 +10,30 @@
 .room-step{flex-basis:100%;margin:0;color:#513976;font-size:.9rem;font-weight:700}.question-model{font-size:1.8rem;font-weight:800}
 .choice-icon{font-size:1.45em;vertical-align:middle;margin-right:.25rem}
 @media(max-width:920px){.invite-grid{grid-template-columns:1fr}}@media(max-width:680px){.invite-grid{grid-template-columns:1fr}.qr-frame .qr{width:150px;height:150px}}
+
+:root{--c-ink:#1e1440;--c-brand:#5a35b5;--c-mint:#2ec4b6;--c-muted:#564b72}
+html{background:#f9f7fd;color:var(--c-ink);font-family:"Lexend",system-ui,sans-serif}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;letter-spacing:0;font-weight:800}
+.top{display:block;padding:0;position:relative;background:var(--c-brand);border:0;color:#fff}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-11px;height:12px;background:radial-gradient(circle at 50% 0,var(--c-brand) 8px,transparent 8.5px) 0 0/22px 12px repeat-x;pointer-events:none}
+.top-wrap{width:min(1100px,100% - 2rem);margin:auto;min-height:84px;display:flex;align-items:center;justify-content:space-between;gap:.65rem}
+.brand{display:inline-flex;align-items:center;gap:12px;color:#fff}.brand img{width:56px;height:56px;display:block;object-fit:contain}
+.brand .brand-word{display:grid;line-height:.92}.brand-word b,.brand-word small{font-family:"Baloo 2",system-ui,sans-serif}.brand-word b{font-size:1.75rem;letter-spacing:-.01em;font-weight:800;color:#fff}.brand-word small{font-size:.98rem;font-weight:700;color:#60e4d8}
+.top .badge{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#45258f;border:1px solid #e0d3ff;padding:.42rem .74rem}
+.live-dot{display:inline-block;width:.54rem;height:.54rem;border-radius:50%;background:#087e72}
+.top a:focus-visible{outline-color:#fff}.primary{background:var(--c-brand);border-color:var(--c-brand)}
+.host-grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(250px,1fr);gap:1rem;align-items:start}
+.host-side{display:grid;gap:1rem}.invite{background:#f1eaff;align-self:stretch}.invite>p:not(.kicker){color:var(--c-muted)}
+.invite-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:1rem;margin-top:1rem}
+.qr-frame{width:min(100%,242px);padding:.45rem;background:#fff}.qr-frame .qr{width:100%;height:auto;max-width:226px}.qr-tools{display:flex;flex-wrap:wrap;gap:.25rem;justify-content:center}
+.qr-tools button,.qr-tools .button,.quiet-button{font-size:.81rem;padding:.38rem .55rem;min-height:42px;background:#fff}
+.invite-controls label{margin-top:.9rem}.invite-controls .code{font-size:clamp(1.28rem,2.6vw,2rem);letter-spacing:.12em;margin:.18rem 0 .42rem}.code-label{margin-top:0}.invite-controls input{min-width:0}
+.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}.panel-heading h2{margin-bottom:0}.count-chip{font-size:.82rem;font-weight:750;background:#d6f6f2;color:#075c50;border-radius:100px;padding:.31rem .63rem}
+.roster{background:#fff}.empty-roster{margin:0;padding:.7rem;background:#f4effc;color:var(--c-muted);border-radius:.6rem}.start-box{background:#f3fcfa;border-color:#badfd9}.start-box .primary{width:100%}
+.room-admin{grid-column:1/-1;border-top:1px solid #e8e0f2;padding-top:.55rem;text-align:right}.room-admin button{border-color:transparent}
+.play-panel{min-width:0}.play-panel .actions{margin-top:.6rem}
+#project-qr{border:1px solid #d5c5ef;border-radius:1.25rem;width:min(600px,100% - 1.5rem);padding:0;text-align:center;color:var(--c-ink);max-height:calc(100dvh - 1.5rem)}
+#project-qr::backdrop{background:#1e1440ce}.project-content{padding:clamp(.85rem,3vw,1.65rem)}.project-close{display:flex;justify-content:flex-end;margin:0 0 .45rem}.project-close button{margin:0}
+#screen-qr{display:block;width:min(100%,52vh,460px);height:auto;margin:.25rem auto .7rem;image-rendering:pixelated}.project-content .code{margin:.15rem 0}
+@media(max-width:940px){.host-grid{grid-template-columns:minmax(0,1fr) minmax(180px,.65fr)}.invite-grid{grid-template-columns:1fr}.qr-frame{width:min(100%,250px)}}
+@media(max-width:690px){.top-wrap{width:calc(100% - 1.3rem);min-height:73px}.brand img{width:48px;height:48px}.host-grid{grid-template-columns:1fr}.invite-grid{grid-template-columns:1fr}.qr-frame .qr{width:min(100%,226px);height:auto}.room-top h1{font-size:2rem}.room-top #leave{font-size:.8rem;min-height:40px}.room-admin{text-align:left}}

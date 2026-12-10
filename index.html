@@ -4445,7 +4445,7 @@ function renderResume(){
   hint.textContent=(!a||starter)?"":"Siguiente: "+a.title;
 }
 function classShareButton(key,title){
-  return `<a class="btn outline small" data-room-launch="${esc(key)}" href="sala.html?actividad=${encodeURIComponent(key)}&amp;v=invitacion" aria-label="Compartir con mi clase: ${esc(title)}">Compartir con mi clase</a>`;
+  return `<a class="btn outline small" data-room-launch="${esc(key)}" href="sala.html?actividad=${encodeURIComponent(key)}&amp;v=panel" aria-label="Compartir con mi clase: ${esc(title)}">Compartir con mi clase</a>`;
 }
 function catalogShareId(item){
   const a=item.activity;

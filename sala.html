@@ -3,10 +3,15 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sala en vivo · Chispas para aprender</title>
 <meta name="description" content="Juega con tu clase en una sala Chispas.">
-<link rel="stylesheet" href="sala.css?v=invitacion"><script src="assets/chispas-qr.js" defer></script><script src="colombia-activities.js" defer></script><script src="sala.js?v=invitacion" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="sala.css?v=panel"><script src="assets/chispas-qr.js" defer></script><script src="colombia-activities.js" defer></script><script src="sala.js?v=panel" defer></script>
 </head>
 <body>
-<header class="top"><a href="./" class="brand"><span aria-hidden="true">✦</span> Chispas para aprender</a><span class="badge">Sala en vivo</span></header>
+<header class="top"><div class="top-wrap">
+  <a href="./" class="brand" aria-label="Chispas para aprender, inicio"><img id="room-brand-icon" src="assets/marca-chispas-estrella.svg" alt="" width="56" height="56"><span class="brand-word"><b>Chispas</b><small>para aprender</small></span></a>
+  <span class="badge"><span class="live-dot" aria-hidden="true"></span> Sala en vivo</span>
+</div></header>
 <main>
   <section id="entry" class="sheet">
     <p class="kicker">Juega con tu clase</p>
@@ -40,6 +45,12 @@
     <div id="room-content"></div>
   </section>
   <p class="status" id="status" role="status" aria-live="polite"></p>
+  <dialog id="project-qr" aria-labelledby="project-title"><div class="project-content">
+    <form method="dialog" class="project-close"><button aria-label="Cerrar QR ampliado" autofocus>Cerrar</button></form>
+    <h2 id="project-title">Escanea para entrar</h2>
+    <canvas id="screen-qr" role="img" aria-label="QR ampliado para unirse a la sala"></canvas>
+    <p class="code-label">Código de la sala</p><p class="code" id="project-code"></p>
+  </div></dialog>
   <noscript><p>Activa JavaScript para entrar a la sala.</p></noscript>
   <footer>Los resultados del grupo solo se muestran a quien creó la sala. Los estudiantes no necesitan cuenta.</footer>
 </main>
