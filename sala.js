@@ -45,10 +45,20 @@
     if(q.kind!=="choice")return null;
     const options=[...q.options];return {...header,options,answer:options.indexOf(q.answer)};
   }
+  function hasValidatedRoomGame(raw){
+    if(!activityKey.startsWith("room-"))return true;
+    return raw?.key===activityKey&&raw.unlockChecked===true&&Number.isFinite(raw.checkedAt)&&
+      Date.now()-raw.checkedAt>=0&&Date.now()-raw.checkedAt<45*60*1000;
+  }
+  function selectedPublicGame(){
+    try{return JSON.parse(sessionStorage.getItem("chispas-public-room-game:"+activityKey)||"null");}catch{return null;}
+  }
+  const lockedRoute=organizer&&activityKey.startsWith("room-")&&!hasValidatedRoomGame(selectedPublicGame());
   function priorGame(){
     if(activityKey.startsWith("activity-ca-")||!activityKey)return null;
     try{
-      const raw=JSON.parse(sessionStorage.getItem("chispas-public-room-game:"+activityKey)||"null");
+      const raw=selectedPublicGame();
+      if(!hasValidatedRoomGame(raw))return null;
       if(raw?.key!==activityKey||typeof raw.title!=="string"||!Array.isArray(raw.questions)||!raw.questions.length||raw.questions.length>20)return null;
       const questions=raw.questions.map(makeQuestion);
       if(!questions.every(q=>q&&q.answer>=0&&q.options.length>=2&&q.options.length<=6))return null;
@@ -58,7 +68,14 @@
   const playable=classroom.games.map(g=>({...g,questions:g.questions.map(makeQuestion).filter(q=>q&&q.answer>=0)})).filter(a=>a.questions.length);
   $("activity").innerHTML=classroom.groups.map(g=>`<optgroup label="${html(g.title)}">${playable.filter(a=>a.category===g.key).map(a=>`<option value="${html(a.id)}">${html(a.title)}</option>`).join("")}</optgroup>`).join("");
   const chosen=organizer?(playable.find(a=>a.id===preferred)||priorGame()):null;
-  if(organizer){
+  if(lockedRoute){
+    $("entry-title").textContent="Este juego no se puede compartir desde aquí";
+    $("entry-intro").hidden=false;
+    $("entry-intro").textContent="Abre el juego desde Chispas. Si está bloqueado, termina el reto anterior y luego pulsa «Compartir con mi clase».";
+    $("join-form").hidden=true;$("host-entry").hidden=true;
+    const back=document.createElement("a");back.className="button primary";back.href="./#games-title";back.textContent="Volver a los juegos";
+    $("entry-grid").append(back);$("entry-grid").classList.add("organizer-only");
+  }else if(organizer){
     $("entry-title").textContent="Organiza una sala para tu clase";
     $("entry-intro").hidden=false;
     $("entry-intro").textContent=chosen?"Juego elegido: "+chosen.title+". Tu sala mostrará el QR, el enlace y quién entra.":"Este juego está disponible para practicar por separado. No se cambiará por otro sin que lo elijas.";
@@ -113,7 +130,7 @@
     return result;
   }
   const roomURL=(c,teacher=false)=>{
-    const u=new URL("sala.html",location.href);u.searchParams.set("sala",c);u.searchParams.set("v","panel");
+    const u=new URL("sala.html",location.href);u.searchParams.set("sala",c);u.searchParams.set("v","fichas");
     if(teacher)u.searchParams.set("docente","1");return u;
   };
   const message=e=>errors[e.message]||(e.message==="install"?"La función de salas todavía no está disponible.":"No se pudo conectar. Revisa la señal y vuelve a intentar.");
@@ -317,9 +334,9 @@
       update(out);notice("");
     }catch(e){if(version===authVersion)notice(message(e));}finally{if(version===authVersion)busy=false;target.disabled=false;}
   });
-  window.addEventListener("storage",event=>{if(event.key?.startsWith("sb-")&&!mode&&(!valid(currentCode)||hostParam))void begin();});
+  window.addEventListener("storage",event=>{if(event.key?.startsWith("sb-")&&!mode&&!lockedRoute&&(!valid(currentCode)||hostParam))void begin();});
   if(valid(currentCode)&&!hostParam){
     $("code").value=currentCode;
     if(read(guestKey(currentCode)))join(currentCode).catch(e=>status(message(e)));
-  }else void begin();
+  }else if(!lockedRoute)void begin();
 })();

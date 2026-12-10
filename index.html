@@ -241,6 +241,12 @@ dialog{color:var(--ink)}
 .catalog-count{font-family:var(--font-d);font-weight:800;font-size:1.15rem;margin:26px 4px 14px}
 .catalog-empty{padding:18px 22px;border-radius:var(--r-card);border:var(--bw-in) dashed var(--c2);background:var(--c2-soft);margin-bottom:16px}
 .catalog-empty p{margin:0 0 10px}
+.catalog-browse{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0;scroll-margin-top:12px}
+.activity-pagination{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.activity-pagination[hidden]{display:none}.activity-pagination.below{justify-content:center;margin:18px 0 8px}
+.activity-pagination .btn{min-height:42px;padding:5px 12px;box-shadow:none}.activity-pagination .btn[disabled]{opacity:.65}
+.activity-pagination .paging-label{font-size:.87rem;color:var(--muted);font-weight:700;min-width:86px;text-align:center}
+@media(max-width:520px){.catalog-browse{display:grid;justify-content:stretch}.activity-pagination{justify-content:space-between}.activity-pagination.below{justify-content:center}}
 .catalog-topic{margin:0;font-family:var(--font-d);font-weight:800;font-size:.86rem;color:var(--c2-deep)}
 .catalog-art{display:grid;place-items:center;min-height:128px;border-radius:calc(var(--r-card) - 8px);background:var(--activity-tint);overflow:hidden}
 .catalog-art .activity-scene{width:min(100%,290px);margin:0;mix-blend-mode:multiply}
@@ -889,14 +895,18 @@ html.contrast :is(.mem-card,.m-item,.chip,.sort-bin,.ws-cell,.spot-cell,.memo,.r
   </form>
   <section class="catalog-download" aria-labelledby="workbook-title">
     <h2 id="workbook-title">Cuaderno para imprimir</h2>
-    <p>12 fichas ilustradas y sus respuestas.</p>
+    <p>12 fichas ilustradas, sus respuestas y una hoja para recortar.</p>
     <button class="btn primary" id="workbook-download">Abrir cuaderno PDF</button>
     <p class="status" id="workbook-status" role="status"></p>
   </section>
-  <p class="catalog-count" id="activity-count" role="status"></p>
+  <div id="activity-browse" class="catalog-browse" tabindex="-1">
+    <p class="catalog-count" id="activity-count" role="status" aria-live="polite"></p>
+    <nav id="activity-pagination-top" class="activity-pagination" aria-label="Páginas de actividades" hidden></nav>
+  </div>
   <div class="catalog-empty" id="activity-empty" hidden><p id="activity-empty-label"></p><p>Prueba con «formas», «izquierda» o «vocales».</p></div>
   <div class="catalog-empty" id="activity-related" hidden><p><strong>También puedes buscar</strong></p><div class="actions" id="related-options"></div></div>
   <div class="cards" id="activity-results"></div>
+  <nav id="activity-pagination-bottom" class="activity-pagination below" aria-label="Páginas de actividades (al final)" hidden></nav>
 </section>
 <section id="profile" hidden>
   <div class="profile-hero">
@@ -1028,6 +1038,7 @@ html.contrast :is(.mem-card,.m-item,.chip,.sort-bin,.ws-cell,.spot-cell,.memo,.r
 <footer class="footer"><div class="wrap brand-footer"><div class="foot-txt">Chispas para aprender · Aprende jugando<small>Creada por Steffanny Quintero Rivera</small><small><a href="privacidad.html#privacidad">Privacidad</a> · <a href="privacidad.html#condiciones">Condiciones de uso</a></small></div><button type="button" class="btn outline" id="brand-open">Diseños del ícono</button></div></footer>
 <script src="./assets/chispas-qr.js"></script>
 <script src="chispas-sync.js"></script>
+<script src="assets/chispas-print.js?v=fichas"></script>
 <script src="colombia-activities.js"></script>
 <script>
 "use strict";
@@ -2503,16 +2514,41 @@ function matchingActivities(items,query,topic,level){
 }
 function activityCard(item){
   const a=item.activity, subject=activityTopics[item.category];
-  const status=progress.done.includes(a.id)?" · Hecha":"";
+  const locked=roomsById.has(a.id)&&!canShareClassActivity("room-"+a.id);
+  const status=locked?" · Bloqueada":progress.done.includes(a.id)?" · Hecha":"";
   const visual=a.questions.find(q=>q.visual)?.visual;
   const tokens=visual?.items || visual?.rows?.flat().filter(Boolean) || a.tokens || subject.tokens;
-  return `<article class="card catalog-card"><div class="catalog-art" style="--activity-tint:${subject.palette[0]}" aria-hidden="true">${[...new Set((a.tokens||tokens).filter(t=>artKey(t)))].slice(0,3).map(t=>wordArtMarkup(t)).join("")}</div><div class="card-body"><p class="catalog-topic">${esc(subject.label)}${item.level?" · "+levels[item.level-1]:""}${status}</p><h2>${esc(a.title)}</h2><p>${esc(a.topic)}</p></div><div class="actions"><button class="btn primary" data-catalog-action="play" data-catalog-key="${esc(item.key)}" aria-label="Jugar: ${esc(a.title)}">Jugar</button><button class="btn outline" data-catalog-action="pdf" data-catalog-key="${esc(item.key)}" aria-label="Abrir PDF: ${esc(a.title)}">Abrir PDF</button>${catalogShareId(item)?classShareButton(catalogShareId(item),a.title):""}</div></article>`;
+  return `<article class="card catalog-card"><div class="catalog-art" style="--activity-tint:${subject.palette[0]}" aria-hidden="true">${[...new Set((a.tokens||tokens).filter(t=>artKey(t)))].slice(0,3).map(t=>wordArtMarkup(t)).join("")}</div><div class="card-body"><p class="catalog-topic">${esc(subject.label)}${item.level?" · "+levels[item.level-1]:""}${status}</p><h2>${esc(a.title)}</h2><p>${esc(a.topic)}</p></div><div class="actions"><button class="btn primary" data-catalog-action="play" data-catalog-key="${esc(item.key)}" aria-label="Jugar: ${esc(a.title)}"${locked?" disabled":""}>${locked?"Bloqueada":"Jugar"}</button><button class="btn outline" data-catalog-action="pdf" data-catalog-key="${esc(item.key)}" aria-label="Abrir PDF: ${esc(a.title)}">Abrir PDF</button>${catalogShareId(item)?classShareButton(catalogShareId(item),a.title):""}</div></article>`;
 }
+const catalogPageSize=6;
+let currentCatalogPage=1,lastCatalogFilter="";
 function renderCatalog(){
-  const results=catalogMatches();
-  $("activity-results").innerHTML=results.map(activityCard).join("");
-  $("activity-count").textContent=results.length===1?"1 actividad":results.length+" actividades";
+  const filter=JSON.stringify([$("activity-search").value,$("activity-topic").value,$("activity-level").value,activeSuggestionKey]);
+  if(filter!==lastCatalogFilter){currentCatalogPage=1;lastCatalogFilter=filter;}
+  const results=catalogMatches(),total=results.length,pages=Math.max(1,Math.ceil(total/catalogPageSize));
+  currentCatalogPage=Math.max(1,Math.min(currentCatalogPage,pages));
+  const start=(currentCatalogPage-1)*catalogPageSize,end=Math.min(start+catalogPageSize,total);
+  $("activity-results").innerHTML=results.slice(start,end).map(activityCard).join("");
+  $("activity-count").textContent=total===0?"0 actividades":total===1?"1 actividad":"Mostrando "+(start+1)+"–"+end+" de "+total+" actividades";
+  for(const id of ["activity-pagination-top","activity-pagination-bottom"]){
+    const nav=$(id);nav.hidden=pages===1;
+    nav.innerHTML=pages===1?"":`<button type="button" class="btn outline" data-catalog-page="-1"${currentCatalogPage===1?" disabled":""}>Anterior</button><span class="paging-label">Página ${currentCatalogPage} de ${pages}</span><button type="button" class="btn outline" data-catalog-page="1"${currentCatalogPage===pages?" disabled":""}>Siguiente</button>`;
+  }
   renderSearchHelp(results);
+}
+for(const id of ["activity-pagination-top","activity-pagination-bottom"]){
+  $(id).addEventListener("click",event=>{
+    const b=event.target.closest("button[data-catalog-page]");
+    if(!b||b.disabled)return;
+    currentCatalogPage+=Number(b.dataset.catalogPage);
+    renderCatalog();
+    const location=$("activity-browse");
+    const next=$("activity-pagination-top").querySelector(`button[data-catalog-page="${b.dataset.catalogPage}"]:enabled`);
+    (next||location).focus({preventScroll:true});
+    if(id==="activity-pagination-bottom"||location.getBoundingClientRect().top<0){
+      location.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+    }
+  });
 }
 function openCatalog(term=""){
   if(term){
@@ -2542,8 +2578,11 @@ $("activity-results").addEventListener("click",event=>{
   if(!button)return;
   const item=activityCatalog().find(candidate=>candidate.key===button.dataset.catalogKey);
   if(!item)return;
-  if(button.dataset.catalogAction==="play")play(item.activity,"catalog",!!prefs.simple);
-  else pdf(item.activity);
+  if(button.dataset.catalogAction==="play"){
+    if(roomsById.has(item.activity.id)){
+      if(canShareClassActivity("room-"+item.activity.id))enterRoom(roomsById.get(item.activity.id));
+    }else play(item.activity,"catalog",!!prefs.simple);
+  }else pdf(item.activity);
 });
 $("workbook-download").addEventListener("click",()=>{
   previewSheets("Cuaderno de actividades","Chispas-para-aprender-cuaderno.pdf",generalWorkbook);
@@ -2635,7 +2674,7 @@ function generalLessonSheet(a,page=null,total=null){
   return canvas;
 }
 function generalWorkbook(){
-  const total=1+workbookActivities.length+Math.ceil(workbookActivities.length/6);
+  const total=1+workbookActivities.length+Math.ceil(workbookActivities.length/6)+(globalThis.ChispasPrint?1:0);
   const cover=newSheet();
   const x=sheetMargin,w=sheetWidth-2*x,ctx=cover.ctx;
   workbookHeader(ctx,"lectura",workbookTitle,"12 fichas para imprimir y jugar",1,total);
@@ -2673,6 +2712,8 @@ function generalWorkbook(){
     }
     pages.push(packSheet(canvas));
   }
+  const extra=cutoutSheet({title:"Figuras y dibujos del cuaderno",tokens:["círculo","triángulo","cuadrado"],questions:[]},{page:pages.length+1,total});
+  if(extra)pages.push(packSheet(extra));
   return pages;
 }
 function worksheet(a){
@@ -2683,8 +2724,8 @@ function worksheet(a){
     current=newSheet();pages.push(current);ctx=current.ctx;
     sheetBox(ctx,x,39,38,38,"#eee6ff");
     drawChispitas(ctx,"estrella",x+3,41,31);
-    drawWordArt(ctx,"libro",x+w-52,40,47);
-    drawWordArt(ctx,"luna",x+w-95,45,36);
+    const stamp=(a.tokens||subjectIllustrations[a.category]||[]).find(t=>artKey(t))||"libro";
+    drawActivityToken(ctx,stamp,x+w-68,34,62);
     sheetText(ctx,"CHISPAS PARA APRENDER",x+51,57,12,"bold","#5130a2");
     sheetText(ctx,a.category&&activityTopics[a.category]?"Ficha de "+activityTopics[a.category].label.toLowerCase():"Ficha de lectura",x+51,74,12);
     y=115;
@@ -2942,8 +2983,19 @@ function imagePdf(canvases){
   add(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
   return new Blob(parts,{type:"application/pdf"});
 }
+function cutoutSheet(activity,opts){
+  const create=globalThis.ChispasPrint;
+  if(!create)return null;
+  return create({newSheet,sheetBox,sheetText,sheetLines,sheetFooter,drawActivityToken,artKey,split,width:sheetWidth,margin:sheetMargin})
+    .make(activity,{fallback:subjectIllustrations[activity.category]||[],...opts});
+}
 function pdf(activity){
-  previewSheets(activity.title,filename(activity.title)+"-ficha.pdf",()=>activity.category&&!activity.rich?[generalLessonSheet(activity,1,1)]:worksheet(activity));
+  previewSheets(activity.title,filename(activity.title)+"-ficha.pdf",()=>{
+    const pages=activity.category&&!activity.rich?[generalLessonSheet(activity,null,null)]:worksheet({...activity,noFooter:true});
+    const extra=cutoutSheet(activity,{footer:false});if(extra)pages.push(extra);
+    pages.forEach((cv,i)=>sheetFooter(cv.getContext("2d"),i+1,pages.length));
+    return pages;
+  });
 }
 
 $("home").addEventListener("click",event=>{
@@ -3847,6 +3899,10 @@ function collectionBook(c){
   y+=12;printLines(ctx,"Juega primero en la pantalla y luego resuelve la ficha con lápiz y colores.",x,y,w,14,20);
   bookFooter(ctx,++n);pages.push(packSheet(cover.canvas));
   acts.forEach(a=>{worksheet({...a,noFooter:true}).forEach(cv=>{bookFooter(cv.getContext("2d"),++n);pages.push(packSheet(cv));});});
+  for(const a of [...new Set([acts[0],acts.at(-1)].filter(Boolean))]){
+    const extra=cutoutSheet(a,{footer:false});
+    if(extra){bookFooter(extra.getContext("2d"),++n);pages.push(packSheet(extra));}
+  }
   return pages;
 }
 renderCollections();
@@ -4444,8 +4500,15 @@ function renderResume(){
   hint.hidden=!a||starter;
   hint.textContent=(!a||starter)?"":"Siguiente: "+a.title;
 }
+function canShareClassActivity(key){
+  if(!key.startsWith("room-"))return true;
+  const id=key.slice(5);
+  return roomsById.has(id)&&(!!prefs.simple||isRoomOpen(id)||progress.done.includes(nearbyRoom(id,-1)));
+}
 function classShareButton(key,title){
-  return `<a class="btn outline small" data-room-launch="${esc(key)}" href="sala.html?actividad=${encodeURIComponent(key)}&amp;v=panel" aria-label="Compartir con mi clase: ${esc(title)}">Compartir con mi clase</a>`;
+  if(!canShareClassActivity(key))
+    return `<button class="btn outline small" type="button" disabled aria-label="Desbloquea para compartir: ${esc(title)}" title="Completa el juego anterior para compartir este reto.">Desbloquea para compartir</button>`;
+  return `<a class="btn outline small" data-room-launch="${esc(key)}" href="sala.html?actividad=${encodeURIComponent(key)}&amp;v=fichas" aria-label="Compartir con mi clase: ${esc(title)}">Compartir con mi clase</a>`;
 }
 function catalogShareId(item){
   const a=item.activity;
@@ -4466,14 +4529,19 @@ function setupClassShare(){
     const link=e.target.closest?.("[data-room-launch]");
     if(!link)return;
     const key=link.dataset.roomLaunch,a=classActivity(key);
-    if(!a||key.startsWith("activity-ca-"))return;
+    if(!a||!canShareClassActivity(key)){
+      e.preventDefault();
+      try{sessionStorage.removeItem("chispas-public-room-game:"+key);}catch{}
+      return;
+    }
+    if(key.startsWith("activity-ca-"))return;
     // Transfer only an official public game, not a teacher draft or profile.
     const qs=a.questions.map(q=>{
       const base={kind:q.kind,prompt:q.prompt,hint:q.hint||"",options:q.options,answer:q.answer,
         pict:!!q.pict,visual:q.visual,model:q.model,teach:q.teach};
       return base;
     });
-    try{sessionStorage.setItem("chispas-public-room-game:"+key,JSON.stringify({key,title:a.title,questions:qs}));}catch{}
+    try{sessionStorage.setItem("chispas-public-room-game:"+key,JSON.stringify({key,title:a.title,questions:qs,checkedAt:Date.now(),unlockChecked:key.startsWith("room-")}));}catch{}
   });
   const key=new URLSearchParams(location.search).get("actividad");
   if(key===null)return;
