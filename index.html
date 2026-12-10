@@ -4445,7 +4445,7 @@ function renderResume(){
   hint.textContent=(!a||starter)?"":"Siguiente: "+a.title;
 }
 function classShareButton(key,title){
-  return `<a class="btn outline small" href="sala.html?actividad=${encodeURIComponent(key)}&amp;v=directa" aria-label="Compartir con mi clase: ${esc(title)}">Compartir con mi clase</a>`;
+  return `<a class="btn outline small" data-room-launch="${esc(key)}" href="sala.html?actividad=${encodeURIComponent(key)}&amp;v=invitacion" aria-label="Compartir con mi clase: ${esc(title)}">Compartir con mi clase</a>`;
 }
 function catalogShareId(item){
   const a=item.activity;
@@ -4462,6 +4462,19 @@ function classActivity(key){
   return null;
 }
 function setupClassShare(){
+  document.addEventListener("click",e=>{
+    const link=e.target.closest?.("[data-room-launch]");
+    if(!link)return;
+    const key=link.dataset.roomLaunch,a=classActivity(key);
+    if(!a||key.startsWith("activity-ca-"))return;
+    // Transfer only an official public game, not a teacher draft or profile.
+    const qs=a.questions.map(q=>{
+      const base={kind:q.kind,prompt:q.prompt,hint:q.hint||"",options:q.options,answer:q.answer,
+        pict:!!q.pict,visual:q.visual,model:q.model,teach:q.teach};
+      return base;
+    });
+    try{sessionStorage.setItem("chispas-public-room-game:"+key,JSON.stringify({key,title:a.title,questions:qs}));}catch{}
+  });
   const key=new URLSearchParams(location.search).get("actividad");
   if(key===null)return;
   const a=classActivity(key);

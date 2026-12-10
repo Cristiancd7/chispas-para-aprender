@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sala en vivo · Chispas para aprender</title>
 <meta name="description" content="Juega con tu clase en una sala Chispas.">
-<link rel="stylesheet" href="sala.css?v=directa"><script src="assets/chispas-qr.js" defer></script><script src="colombia-activities.js" defer></script><script src="sala.js?v=directa" defer></script>
+<link rel="stylesheet" href="sala.css?v=invitacion"><script src="assets/chispas-qr.js" defer></script><script src="colombia-activities.js" defer></script><script src="sala.js?v=invitacion" defer></script>
 </head>
 <body>
 <header class="top"><a href="./" class="brand"><span aria-hidden="true">✦</span> Chispas para aprender</a><span class="badge">Sala en vivo</span></header>
@@ -20,7 +20,11 @@
       <section class="inner" id="host-entry"><h2>Organizar una clase</h2><p id="host-label">Inicia sesión para crear la sala y ver el avance de tu grupo.</p>
         <a id="profile" class="button primary" href="./?perfil=1">Ir a Mi perfil</a>
         <button id="load-host" type="button">Ya inicié sesión</button>
-        <form id="host-form" hidden><label for="activity">Elige un juego</label><select name="activity" id="activity"></select><button class="primary">Crear sala</button></form>
+        <form id="host-form" hidden>
+          <div id="game-picker"><label for="activity">Elige un juego</label><select name="activity" id="activity"></select></div>
+          <p id="selected-game" class="selection" hidden></p>
+          <button class="primary" id="prepare-room">Crear sala</button>
+        </form>
       </section>
     </div>
     <aside id="practice" class="inner practice" hidden>

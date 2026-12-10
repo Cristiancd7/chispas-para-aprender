@@ -23,31 +23,54 @@
     qr:()=>{}, duo:(...items)=>({items}),board:(...rows)=>({rows})
   });
   function makeQuestion(q){
+    if(typeof q?.prompt!=="string"||!Array.isArray(q.options)||!q.options.every(x=>typeof x==="string"))return null;
+    const model=q.teach||q.model;
+    const header={prompt:q.prompt,hint:q.hint||"",visual:q.visual||(!model?.onlyWord&&model?.word?{items:[model.word]}:null),
+      pict:!!q.pict,modelText:q.teach?.text||(model?.onlyWord||model?.text?model.word:"")};
     if(q.kind==="order"){
-      const order=q.answer.join(" → "), variants=[q.options.join(" → "),order,[...q.answer].reverse().join(" → ")];
-      const options=[...new Set(variants)];
-      if(!options.includes(order)||options.length<2)return null;
-      return {prompt:q.prompt,hint:q.hint||"",options,answer:options.indexOf(order),visual:q.visual};
+      const parts=Array.isArray(q.answer)?q.answer:typeof q.answer==="string"?q.answer.split("|").map(x=>x.trim()):[];
+      if(parts.length<2||!parts.every(x=>q.options.includes(x)))return null;
+      const correct=parts.join(" → ");
+      const options=[...new Set([q.options.join(" → "),correct,[...parts].reverse().join(" → ")])];
+      if(options.length<2)return null;
+      if(options[0]===correct)options.push(options.shift());
+      return {...header,options,answer:options.indexOf(correct)};
     }
     if(q.kind!=="choice")return null;
-    const options=[...q.options];return {prompt:q.prompt,hint:q.hint||"",options,answer:options.indexOf(q.answer),visual:q.visual};
+    const options=[...q.options];return {...header,options,answer:options.indexOf(q.answer)};
+  }
+  function priorGame(){
+    if(activityKey.startsWith("activity-ca-")||!activityKey)return null;
+    try{
+      const raw=JSON.parse(sessionStorage.getItem("chispas-public-room-game:"+activityKey)||"null");
+      if(raw?.key!==activityKey||typeof raw.title!=="string"||!Array.isArray(raw.questions)||!raw.questions.length||raw.questions.length>20)return null;
+      const questions=raw.questions.map(makeQuestion);
+      if(!questions.every(q=>q&&q.answer>=0&&q.options.length>=2&&q.options.length<=6))return null;
+      return {id:"ca-import-"+activityKey.slice(0,46),title:raw.title,questions};
+    }catch{return null;}
   }
   const playable=classroom.games.map(g=>({...g,questions:g.questions.map(makeQuestion).filter(q=>q&&q.answer>=0)})).filter(a=>a.questions.length);
   $("activity").innerHTML=classroom.groups.map(g=>`<optgroup label="${html(g.title)}">${playable.filter(a=>a.category===g.key).map(a=>`<option value="${html(a.id)}">${html(a.title)}</option>`).join("")}</optgroup>`).join("");
+  const chosen=organizer?(playable.find(a=>a.id===preferred)||priorGame()):null;
   if(organizer){
-    const chosen=playable.find(a=>a.id===preferred);
     $("entry-title").textContent="Organiza una sala para tu clase";
     $("entry-intro").hidden=false;
-    $("entry-intro").textContent=chosen?"Juego elegido: "+chosen.title+". Desde la sala verás el código, quién entró y los resultados.":"Este juego está disponible para practicar por separado. Para crear una sala en vivo, elige uno de los juegos compatibles.";
+    $("entry-intro").textContent=chosen?"Juego elegido: "+chosen.title+". Tu sala mostrará el QR, el enlace y quién entra.":"Este juego está disponible para practicar por separado. No se cambiará por otro sin que lo elijas.";
+    if(chosen){
+      $("game-picker").hidden=true;
+      $("selected-game").textContent="Juego seleccionado · "+chosen.title;
+      $("selected-game").hidden=false;
+      $("prepare-room").textContent="Preparar mi sala";
+    }
     $("entry-grid").classList.add("organizer-only");
     $("join-form").hidden=true;
     $("practice").hidden=false;
     const practice=new URL("./",location.href);practice.searchParams.set("actividad",activityKey);
     $("practice-link").href=practice.href;
-    if(chosen)$("activity").value=preferred;
-    else {const empty=new Option("Selecciona un juego para la sala","",true,true);empty.disabled=true;$("activity").prepend(empty);$("activity").required=true;}
+    if(chosen&&playable.includes(chosen))$("activity").value=preferred;
+    else if(!chosen) {const empty=new Option("Selecciona un juego para la sala","",true,true);empty.disabled=true;$("activity").prepend(empty);$("activity").required=true;}
   }
-  let client=null,profile=null,authPending=null,state=null,mode="",code="",token=null,timer=null,stamp="",busy=false,lastNotice="",authVersion=0;
+  let client=null,profile=null,authPending=null,state=null,mode="",code="",token=null,timer=null,stamp="",busy=false,lastNotice="",authVersion=0,making=false,autoAttempt=false;
   const errors={sign_in:"Inicia sesión como docente.",invalid:"No pudimos preparar ese juego.",not_found:"No encontramos esa sala. Revisa el código o pide uno nuevo.",room_limit:"Tienes varias salas guardadas. Borra una sala anterior antes de abrir otra.",not_joined:"Vuelve a entrar con el código de tu sala.",started:"La sala ya empezó. Pídele al docente un código nuevo.",full:"Esta sala llegó al límite de 60 jugadores.",round_changed:"El reto cambió. Estamos actualizando la pantalla.",no_players:"Espera que entre al menos un jugador."};
   function status(text){$("status").textContent=text||"";}
   async function auth(){
@@ -63,7 +86,7 @@
       $("host-form").hidden=!profile;
       $("profile").hidden=!!profile;
       $("load-host").hidden=!!profile;
-      $("host-label").textContent=profile?"Elige un juego, comparte el código y empieza cuando esté la clase.":"Inicia sesión en Mi perfil, luego vuelve a esta pestaña.";
+      $("host-label").textContent=profile?(chosen?"El juego ya está seleccionado.":"Elige un juego, comparte el código y empieza cuando esté la clase."):"Inicia sesión para obtener el QR y el enlace. Tu juego ya elegido se conserva.";
       return profile;
     })();
     try{return await authPending;}finally{authPending=null;}
@@ -133,6 +156,7 @@
       const n=qr.getModuleCount(), scale=5;cn.width=cn.height=(n+8)*scale;
       const x=cn.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,cn.width,cn.height);x.fillStyle="#251443";
       for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(qr.isDark(i,j))x.fillRect((j+4)*scale,(i+4)*scale,scale,scale);
+      const saveQR=$('save-qr');if(saveQR){saveQR.href=cn.toDataURL('image/png');saveQR.hidden=false;}
     }catch{cn.hidden=true;}
   }
   const marks={pera:"🍐",manzana:"🍎",uva:"🍇",taza:"☕",pelota:"⚽",libro:"📖",mochila:"🎒",casa:"🏠",luna:"🌙",sol:"☀️",flor:"🌼",nube:"☁️",mano:"✋",corazón:"💜",pez:"🐟",pato:"🦆",mariposa:"🦋",conejo:"🐇",círculo:"🟣"};
@@ -143,12 +167,14 @@
     const label=(trim.length>1?trim.map((r,i)=>"Fila "+(i+1)+": "+r.map(x=>x||"casilla vacía").join(", ")):trim.map(r=>r.join(", "))).join(". ");
     return `<div class="scene" role="img" aria-label="${html(label)}">${trim.map(r=>`<div aria-hidden="true">${r.map(x=>`<span>${marks[x]||"□"}</span>`).join("")}</div>`).join("")}</div>`;
   }
+  Object.assign(marks,{oso:"🐻",mano:"✋",avión:"✈️",elefante:"🐘",iguana:"🦎",mandarina:"🍊",jabón:"🧼",dado:"🎲",carro:"🚗",gato:"🐱",perro:"🐶",sapo:"🐸",estrella:"⭐",cuadrado:"🟦",triángulo:"🔺",izquierda:"⬅️",derecha:"➡️",arriba:"⬆️",abajo:"⬇️"});
+  const option=(q,t)=> q.pict&&Object.hasOwn(marks,t)?`<span class="choice-icon" aria-hidden="true">${marks[t]}</span> ${html(t)}`:html(t);
   const pName=n=>"Chispa "+n;
   const active=s=>s.phase==="playing"||s.phase==="review";
   function question(s,guest){
     const q=s.question;if(!q)return "";
     return `<article class="box room-question"><p class="kicker">Reto ${s.turn+1} de ${s.total}</p><h2>${html(q.prompt)}</h2>${q.hint?`<p class="hint">${html(q.hint)}</p>`:""}
-      ${scene(q.visual)}<div class="option-grid">${q.options.map((t,i)=>guest&&s.phase==="playing"&&!s.answered?`<button type="button" data-answer="${i}" data-focus="answer-${i}">${html(t)}</button>`:`<p class="pill ${s.phase==="review"&&i===q.answer?"correct":""}">${html(t)}${s.phase==="review"&&i===q.answer?" ✓":""}</p>`).join("")}</div>
+      ${q.modelText?`<p class="question-model">${html(q.modelText)}</p>`:""}${scene(q.visual)}<div class="option-grid">${q.options.map((t,i)=>guest&&s.phase==="playing"&&!s.answered?`<button type="button" data-answer="${i}" data-focus="answer-${i}">${option(q,t)}</button>`:`<p class="pill ${s.phase==="review"&&i===q.answer?"correct":""}">${option(q,t)}${s.phase==="review"&&i===q.answer?" ✓":""}</p>`).join("")}</div>
       <div class="actions"><button type="button" data-action="read" data-focus="read">Escuchar reto</button></div>${guest&&s.answered&&s.phase==="playing"?'<p><strong>Respuesta guardada.</strong> Espera al docente.</p>':""}</article>`;
   }
   function hostView(s){
@@ -158,9 +184,13 @@
     const label={lobby:"Empezar juego",playing:"Cerrar respuestas",review:s.turn+1===s.total?"Ver resultados finales":"Siguiente reto"}[s.phase];
     const summary=s.tally?.length?`<div class="box"><h3>Resultados por reto</h3>${s.tally.map(t=>`<p>Reto ${t.turn}: ${t.correct} aciertos de ${t.answers} respuestas.</p>`).join("")}</div>`:"";
     return `<div class="grid"><div>
-      ${s.phase==="lobby"?`<div class="box room-question"><h2>Invita a tu clase</h2><div class="code">${s.code}</div><canvas id="room-qr" class="qr" role="img" aria-label="QR para unirse a la sala"></canvas><button type="button" data-action="copy" data-focus="copy">Copiar enlace para la clase</button><p class="quiet">Comparte este código o QR. Los apodos se asignan automáticamente.</p></div>`:""}
+      ${s.phase==="lobby"?`<section class="invite box room-question" aria-label="Invitar a la clase"><p class="kicker">Sala lista · 1 de 2</p><h2>Invita a tu clase</h2><p>Escanean el QR o abren el enlace; no necesitan cuenta.</p>
+      <div class="invite-grid"><div class="qr-frame"><canvas id="room-qr" class="qr" role="img" aria-label="QR para unirse a la sala"></canvas><a id="save-qr" class="button" download="Chispas-sala-QR.png" hidden>Descargar QR</a></div>
+      <div class="invite-controls"><label for="join-link">Enlace para estudiantes</label><input id="join-link" type="url" value="${html(link)}" readonly>
+      <div class="actions"><button class="primary" type="button" data-action="copy" data-focus="copy">Copiar enlace</button>${typeof navigator.share==="function"?'<button type="button" data-action="share" data-focus="share">Compartir</button>':""}</div>
+      <p class="code-label">O entran con el código</p><div class="code">${s.code}</div><button type="button" data-action="copy-code" data-focus="copy-code">Copiar código</button></div></div></section>`:""}
       ${active(s)?question(s,false):""}${summary}
-      <div class="actions">${label?`<button type="button" class="primary" data-action="advance" data-focus="advance">${label}</button>`:""}
+      <div class="actions">${s.phase==="lobby"?"<p class=room-step>2 de 2 · Empieza cuando esté el grupo.</p>":""}${label?`<button type="button" class="primary" data-action="advance" data-focus="advance">${label}</button>`:""}
       ${s.phase==="lobby"?"":s.phase!=="done"?'<button type="button" data-action="finish" data-focus="finish">Finalizar sala</button>':""}
       <button class="danger" type="button" data-action="delete" data-focus="delete">Borrar sala y resultados</button></div></div>
       <aside class="box"><h2>Participantes</h2><p>${online} en línea de ${s.players.length} registrados${active(s)?` · ${answered} ya respondieron`:""}</p>
@@ -192,16 +222,42 @@
     const url=$("practice-link").href;
     try{await navigator.clipboard.writeText(url);status("Enlace de práctica copiado.");}catch{window.prompt("Copia el enlace de práctica",url);}
   });
-  $("load-host").addEventListener("click",async()=>{status("Comprobando la sesión…");const ok=await auth();resumeLink();status(ok?"":"Entra a Mi perfil con tu correo o Google y vuelve a esta pestaña.");});
+  const activeKey=(game)=>"chispas-ready-room:"+profile?.user?.id+":"+game.id;
+  async function setupRoom(game){
+    if(!game||making||mode||!profile)return;
+    const work=async()=>{
+      const keep=read(activeKey(game));
+      if(valid(keep)){
+        try{
+          const found=await call("host",{},{code:keep});
+          if(found.phase!=="done"&&found.activity===game.id){showRoom(found,"host");return;}
+        }catch(e){if(e.message!=="not_found")throw e;}
+        save(activeKey(game),null);
+      }
+      const created=await call("create",{activity:game.id,title:game.title,questions:game.questions});
+      save(activeKey(game),created.code);
+      const next=await call("host",{},{code:created.code});
+      showRoom(next,"host");
+    };
+    making=true;$("prepare-room").disabled=true;status("Preparando el QR y el enlace de tu sala…");
+    try{
+      if(navigator.locks?.request)await navigator.locks.request(activeKey(game),work);else await work();
+      notice("");status("");
+    }catch(e){status(message(e));$("prepare-room").textContent="Volver a intentar";}
+    finally{making=false;$("prepare-room").disabled=false;}
+  }
+  async function begin(){
+    const supported=await auth();
+    resumeLink();
+    if(!supported||mode)return supported;
+    if(valid(currentCode)&&hostParam){
+      try{showRoom(await call("host",{},{code:currentCode}),"host");status("");}catch(e){status(message(e));}
+    }else if(chosen&&!autoAttempt){autoAttempt=true;await setupRoom(chosen);}
+    return supported;
+  }
+  $("load-host").addEventListener("click",async()=>{status("Comprobando la sesión…");const ok=await begin();if(!ok)status("Entra a Mi perfil con tu correo o Google y vuelve a esta pestaña.");});
   $("profile").target="_blank";$("profile").rel="noopener";
-  $("host-form").addEventListener("submit",async ev=>{
-    ev.preventDefault();
-    const game=playable.find(a=>a.id===$("activity").value);if(!game)return;
-    const btn=ev.submitter;btn.disabled=true;status("Creando la sala…");
-    try{const created=await call("create",{activity:game.id,title:game.title,questions:game.questions});
-      const next=await call("host",{},{code:created.code});showRoom(next,"host");notice("");status("");
-    }catch(e){status(message(e));}finally{btn.disabled=false;}
-  });
+  $("host-form").addEventListener("submit",async ev=>{ev.preventDefault();await setupRoom(chosen||playable.find(a=>a.id===$("activity").value));});
   $("leave").addEventListener("click",showEntry);
   $("room-content").addEventListener("click",async ev=>{
     const target=ev.target.closest("button");
@@ -211,9 +267,15 @@
       if(!("speechSynthesis" in window))return;
       speechSynthesis.cancel();const say=new SpeechSynthesisUtterance([state.question?.hint,state.question?.prompt,...(state.question?.options||[])].filter(Boolean).join(". "));say.lang="es-CO";speechSynthesis.speak(say);return;
     }
-    if(action==="copy"){
+    if(action==="copy"||action==="copy-code"||action==="share"){
       const u=roomURL(code).href;
-      try{await navigator.clipboard.writeText(u);notice("Enlace copiado.");}catch{window.prompt("Copia el enlace de la sala",u);}
+      if(action==="share"){
+        try{await navigator.share({title:state.title,text:"Entra a nuestra sala de Chispas. Código: "+code,url:u});}catch(e){if(e.name!=="AbortError")notice("Puedes usar Copiar enlace.");}
+        return;
+      }
+      const value=action==="copy"?u:code;
+      try{await navigator.clipboard.writeText(value);notice(action==="copy"?"Enlace copiado.":"Código copiado.");}
+      catch{const input=$("join-link");if(action==="copy"&&input){input.focus();input.select();notice("El enlace está seleccionado. Cópialo con el teclado.");}else window.prompt("Copia el código de la sala",value);}
       return;
     }
     if(action==="delete"&&!window.confirm("¿Borrar esta sala y todos sus resultados?"))return;
@@ -230,16 +292,9 @@
       update(out);notice("");
     }catch(e){if(version===authVersion)notice(message(e));}finally{if(version===authVersion)busy=false;target.disabled=false;}
   });
-  window.addEventListener("storage",event=>{if(event.key?.startsWith("sb-")&&!mode&&(!valid(currentCode)||hostParam))auth().then(resumeLink);});
+  window.addEventListener("storage",event=>{if(event.key?.startsWith("sb-")&&!mode&&(!valid(currentCode)||hostParam))void begin();});
   if(valid(currentCode)&&!hostParam){
     $("code").value=currentCode;
     if(read(guestKey(currentCode)))join(currentCode).catch(e=>status(message(e)));
-  }else{
-    auth().then(async session=>{
-      resumeLink();
-      if(valid(currentCode)&&hostParam&&session){
-        try{showRoom(await call("host",{},{code:currentCode}),"host");}catch(e){status(message(e));}
-      }
-    });
-  }
+  }else void begin();
 })();
