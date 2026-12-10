@@ -1233,6 +1233,13 @@ function drawWordArt(ctx,word,left,top,size){
       path("M20 20H80V80H20Z","#ffffff");for(const [dx,dy] of [[34,34],[50,50],[66,66],[34,66],[66,34]])oval(dx,dy,5,5,ink);break;
     case "corazón":
       path("M50 86L17 52Q4 35 19 23Q36 12 50 31Q64 12 81 23Q96 35 83 52Z",coral);break;
+    case "pera":
+      path("M36 40Q37 26 50 26Q63 26 64 40C66 51 79 55 78 71C77 84 65 91 50 91C35 91 23 84 22 71C21 55 34 51 36 40Z","#B4DB70");
+      path("M50 26Q48 17 55 11");path("M53 23Q64 9 75 17Q70 27 53 23Z","#4EA65D");break;
+    case "mariposa":
+      path("M49 48Q37 18 20 19Q5 21 12 42Q18 57 43 62Q20 62 17 76Q20 91 41 80L50 63Z",lilac);
+      path("M51 48Q63 18 80 19Q95 21 88 42Q82 57 57 62Q80 62 83 76Q80 91 59 80L50 63Z",coral);
+      oval(50,57,5,18,ink);path("M48 40Q42 29 36 29M52 40Q58 29 64 29");break;
     case "manzana":
       oval(50,60,30,28,"#F2545B");path("M50 33Q51 22 56 15");path("M55 27Q66 14 75 22Q65 33 55 27Z",green);break;
     case "sapo":
@@ -2881,7 +2888,15 @@ function worksheet(a){
   start(true);
   if(a.intro){paragraph(a.intro);y+=12;}
   a.questions.forEach((q,index)=>{
-    reserve(152);
+    if(a.id?.startsWith("ca-")){
+      const counted=(t,size,weight)=>sheetLines(ctx,t,w,size,weight).length;
+      const promptHeight=counted(q.prompt,19,"bold")*27;
+      const hintHeight=q.hint?counted(q.hint,16,"normal")*24:0;
+      const visualHeight=q.visual?(q.visual.rows?Math.min(170,q.visual.rows.length*58):84)+12:0;
+      const optionsHeight=q.kind==="order" ? sheetLines(ctx,q.options.join("     /     "),w-6,19,"bold").length*28+42 :
+        q.pict?88:q.options.reduce((sum,t)=>sum+sheetLines(ctx,t,w-43,17,"normal").length*23+6,0);
+      reserve(62+promptHeight+hintHeight+visualHeight+optionsHeight);
+    }else reserve(152);
     ctx.strokeStyle="#e1d9ed";ctx.lineWidth=1;
     ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+w,y);ctx.stroke();
     y+=13;
@@ -3232,7 +3247,7 @@ let artWordSet=null;
 function artKey(v){
   const s=String(v??"").trim();
   if(!s||s.startsWith("~"))return "";
-  artWordSet ||= new Set(["casa","mano","luna","sol","uva","avión","oso","conejo","elefante","iguana","mochila","mandarina","jabón","pelota","libro","izquierda","derecha","arriba","abajo","círculo","cuadrado","triángulo","estrella","pato","gato","pez","flor","nube","árbol","taza","dado","corazón","manzana","sapo","mesa","perro","carro","rojo","azul","verde","amarillo","morado","naranja","rosado"]);
+  artWordSet ||= new Set(["pera","mariposa","casa","mano","luna","sol","uva","avión","oso","conejo","elefante","iguana","mochila","mandarina","jabón","pelota","libro","izquierda","derecha","arriba","abajo","círculo","cuadrado","triángulo","estrella","pato","gato","pez","flor","nube","árbol","taza","dado","corazón","manzana","sapo","mesa","perro","carro","rojo","azul","verde","amarillo","morado","naranja","rosado"]);
   const k=normalize(s);
   if(k.startsWith("sombra:")&&artWordSet.has(k.slice(7)))return k;
   return artWordSet.has(k)?k:"";
