@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sala en vivo · Chispas para aprender</title>
+<meta name="description" content="Juega con tu clase en una sala Chispas.">
+<link rel="stylesheet" href="sala.css"><script src="assets/chispas-qr.js" defer></script><script src="colombia-activities.js" defer></script><script src="sala.js" defer></script>
+</head>
+<body>
+<header class="top"><a href="./" class="brand"><span aria-hidden="true">✦</span> Chispas para aprender</a><span class="badge">Sala en vivo</span></header>
+<main>
+  <section id="entry" class="sheet">
+    <p class="kicker">Juega con tu clase</p>
+    <h1>La clase empieza aquí</h1>
+    <div class="entry-grid">
+      <form id="join-form" class="inner"><h2>Entrar con código</h2><p>Te asignaremos un apodo. No escribas tu nombre.</p>
+        <label for="code">Código de la sala</label><input id="code" name="code" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="8" pattern="[A-Fa-f0-9]{8}" required>
+        <button class="primary">Entrar al juego</button>
+      </form>
+      <section class="inner" id="host-entry"><h2>Organizar una clase</h2><p id="host-label">Inicia sesión para crear la sala y ver el avance de tu grupo.</p>
+        <a id="profile" class="button" href="./?perfil=1">Ir a Mi perfil</a>
+        <button id="load-host" type="button">Ya inicié sesión</button>
+        <form id="host-form" hidden><label for="activity">Elige un juego</label><select name="activity" id="activity"></select><button class="primary">Crear sala</button></form>
+      </section>
+    </div>
+  </section>
+  <section class="sheet" id="room" hidden>
+    <div class="room-top"><div><p class="kicker" id="mode"></p><h1 id="title"></h1></div><button id="leave" type="button"></button></div>
+    <p id="notice" role="status"></p>
+    <div id="room-content"></div>
+  </section>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+  <noscript><p>Activa JavaScript para entrar a la sala.</p></noscript>
+  <footer>Los resultados del grupo solo se muestran a quien creó la sala. Los estudiantes no necesitan cuenta.</footer>
+</main>
+</body></html>

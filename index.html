@@ -844,6 +844,7 @@ html.contrast :is(.mem-card,.m-item,.chip,.sort-bin,.ws-cell,.spot-cell,.memo,.r
     <label for="class-share-link">Enlace de la actividad</label>
     <input id="class-share-link" type="url" readonly autocomplete="off">
     <p id="class-share-status" class="status" role="status"></p>
+    <a id="class-share-live" class="btn primary" href="sala.html" hidden>Crear sala en vivo</a>
   </div>
   <div class="modal-foot"><a class="btn outline" id="class-share-save" download="Chispas-actividad-QR.png" hidden>Descargar QR</a><button id="class-share-copy" type="button" class="btn primary">Copiar enlace</button></div>
 </dialog>
@@ -879,6 +880,7 @@ html.contrast :is(.mem-card,.m-item,.chip,.sort-bin,.ws-cell,.spot-cell,.memo,.r
   <div class="section-head sh-more"><span class="sh-badge" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5Q7.5 4 12 7q4.5-3 9-1.5V19q-4.5-1.5-9 1.5Q7.5 17.5 3 19Z"/><path d="M12 7v13.5"/></svg></span><div><h2>Más juegos de lectura</h2><p class="muted">Practica a tu ritmo con estos retos.</p></div></div>
   <div class="cards" id="examples"></div>
   <div class="section-head sh-books"><span class="sh-badge" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="13" height="18" rx="2"/><path d="M8 7h5M8 11h5M20 6v14"/></svg></span><div><h2>Cuadernillos para jugar e imprimir</h2><p class="muted">Cada cuadernillo trae juegos en pantalla y fichas en PDF.</p></div></div>
+  <p class="actions"><a class="btn primary" href="sala.html">Entrar a una sala en vivo</a></p>
   <div class="cards" id="collections"></div>
   <p class="muted"><a href="referentes-colombia-aprende.html">Referentes pedagógicos de las nuevas colecciones</a></p>
   <section id="saved-section" hidden><div class="section-head sh-saved"><span class="sh-badge" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></span><div><h2 id="profile-activity-focus" tabindex="-1">Mis actividades</h2><p class="muted">Guardadas en este navegador.</p></div></div><div class="cards" id="saved"></div></section>
@@ -4482,6 +4484,12 @@ function setupClassShare(){
     const url=new URL("./",location.href);
     url.searchParams.set("actividad",key);
     $("class-share-name").textContent=a.title+" · Se puede jugar sin cuenta.";
+    const live=$("class-share-live");
+    live.hidden=!key.startsWith("activity-ca-");
+    if(!live.hidden){
+      const room=new URL("sala.html",location.href);room.searchParams.set("actividad",key);
+      live.href=room.href;
+    }
     field.value=url.href;
     status.textContent="";
     canvas.hidden=true;
