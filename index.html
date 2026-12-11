@@ -8,9 +8,9 @@
 <meta name="claude:search" content="Rediseño limpio de un juego infantil para aprender a leer, creado por Steffanny Quintero Rivera: portada con una órbita de letras y tarjetas blancas tranquilas en morado Chispas y turquesa. Incluye vocales, sílabas, lateralidad, números, avatar y taller docente.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/chispas-banners.css?v=1">
-<link rel="stylesheet" href="assets/chispita.css?v=6">
+<link rel="stylesheet" href="assets/chispita.css?v=7">
 <link rel="stylesheet" href="assets/chispas-footer.css?v=1">
-<script src="assets/chispita.js?v=6" defer></script>
+<script src="assets/chispita.js?v=7" defer></script>
 <style>
 :root{color-scheme:light;--font-d:"Baloo 2",system-ui,sans-serif;--font-b:"Lexend",system-ui,sans-serif;
 --c1:#2EC4B6;--c1-ink:#1E1440;--c1-soft:#D6F6F2;--c1-deep:#0B6B63;
@@ -1656,12 +1656,17 @@ function next() {
     session.pieces=q.kind==="order"?(q.shuffle?shuffle(q.options):q.options):q.kind==="choice"?shuffle(q.options):[];
     const inputs=isRich(q)?richMarkup(q):q.kind==="choice"?choicesMarkup(q):q.kind==="order"?`<div class="ordered" id="ordered" aria-label="Piezas en tu respuesta"></div><div class="piece-row" id="pieces"></div><div class="actions"><button class="btn primary" data-game="check" id="order-check">Revisar</button><button class="btn outline" data-game="hear-word" id="hear-word" ${session.activity.category==="secuencias"||q.slot?"hidden":""} disabled>Escuchar mi palabra</button></div>`:`<form id="answer-form" class="fields"><label>Tu respuesta<input id="written" maxlength="300" required autocomplete="off"></label><div><button class="btn primary">Comprobar</button></div></form>`;
     const spoken=(session.activity.id==="phrases"?[q.hint,q.prompt]:[q.prompt,q.hint]).filter(Boolean).join(" ");
-    $("game").innerHTML=`<div class="game-top"><button class="btn outline" data-game="exit">Salir del reto</button><span>Reto ${session.index+1} de ${session.activity.questions.length}</span></div><progress value="${session.index+1}" max="${session.activity.questions.length}" aria-label="Progreso del juego"></progress><div class="panel"><p class="kicker">${esc(session.activity.title)}</p><h1 tabindex="-1">${esc(q.prompt)}</h1>${session.activity.intro?`<p class="muted">${esc(session.activity.intro)}</p>`:""}${q.hint?`<p class="hint">${esc(q.hint)}</p>`:""}<div class="listen-row">${speaker(spoken,"Escuchar")}</div>${q.teach?teachMarkup(q.teach):q.model?modelMarkup(q.model):""}${q.visual?visualMarkup(q.visual):!q.teach&&!q.model&&!q.memorize&&!q.pict&&!isRich(q)?`<div class="solo-visual" aria-hidden="true">${wordArtMarkup(session.activity.tokens?.find(t=>artKey(t))||subjectIllustrations[session.activity.category]?.[0]||"libro")}</div>`:""}${q.big?bigMarkup(q.big):""}${memoMarkup(q)}<div id="play-area"${q.memorize?" hidden":""}>${inputs}</div><p class="heard-note small" id="sound-status" role="status"></p><p id="feedback" aria-live="polite" hidden></p><div id="after" class="actions"><button class="btn outline" id="reveal" data-game="reveal" hidden>Ver respuesta</button><button id="next" class="btn primary" data-game="next" hidden>${session.index+1===session.activity.questions.length?"Terminar actividad":"Siguiente reto"}</button></div></div>`;
+    $("game").innerHTML=`<div class="game-top"><button class="btn outline" data-game="exit">Salir del reto</button><span>Reto ${session.index+1} de ${session.activity.questions.length}</span></div><progress value="${session.index+1}" max="${session.activity.questions.length}" aria-label="Progreso del juego"></progress><div class="panel"><div class="chis-game-caption"><p class="kicker">${esc(session.activity.title)}</p><span id="chis-game-watch"></span></div><h1 tabindex="-1">${esc(q.prompt)}</h1>${session.activity.intro?`<p class="muted">${esc(session.activity.intro)}</p>`:""}${q.hint?`<p class="hint">${esc(q.hint)}</p>`:""}<div class="listen-row">${speaker(spoken,"Escuchar")}</div>${q.teach?teachMarkup(q.teach):q.model?modelMarkup(q.model):""}${q.visual?visualMarkup(q.visual):!q.teach&&!q.model&&!q.memorize&&!q.pict&&!isRich(q)?`<div class="solo-visual" aria-hidden="true">${wordArtMarkup(session.activity.tokens?.find(t=>artKey(t))||subjectIllustrations[session.activity.category]?.[0]||"libro")}</div>`:""}${q.big?bigMarkup(q.big):""}${memoMarkup(q)}<div id="play-area"${q.memorize?" hidden":""}>${inputs}</div><p class="heard-note small" id="sound-status" role="status"></p><p id="feedback" aria-live="polite" hidden></p><div id="after" class="actions"><button class="btn outline" id="reveal" data-game="reveal" hidden>Ver respuesta</button><button id="next" class="btn primary" data-game="next" hidden>${session.index+1===session.activity.questions.length?"Terminar actividad":"Siguiente reto"}</button></div></div>`;
     if(q.kind==="order")renderPieces();if(isRich(q))richMount(q);
   }
   const gameHeading=$("game").querySelector("h1");
   if(!q)window.ChisGuide?.put(gameHeading,session.activity.category==="ingles"?"en-done":"es-done",{after:true,live:true});
-  else session.chisMistakes=0;
+  else {
+    session.chisMistakes=0;
+    const showWatcher=()=>{if(gameHeading.isConnected&&!$("game").hidden)window.ChisGuide?.watch($("chis-game-watch"),$("play-area"));};
+    if(window.ChisGuide)showWatcher();
+    else if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",showWatcher,{once:true});
+  }
   gameHeading.focus({preventScroll:true});
 }
 function renderPieces() {

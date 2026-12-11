@@ -50,6 +50,20 @@
     });controls.append(close);root.append(controls);
     return root;
   }
+  function watch(host,area){
+    if(!host||!area||hidden||document.documentElement.classList.contains('calm'))return;
+    const peek=document.createElement('span');peek.className='chispita chispita-watch';peek.setAttribute('aria-hidden','true');
+    peek.innerHTML=star;
+    host.append(peek);
+    const look=event=>{
+      const tile=event.target.closest('button,input,[role="button"]');
+      if(!tile||!area.contains(tile))return;
+      const item=tile.getBoundingClientRect(), mascot=peek.getBoundingClientRect();
+      peek.dataset.look=item.left+item.width/2<mascot.left+mascot.width/2?'left':'right';
+    };
+    area.addEventListener('pointerover',look);area.addEventListener('focusin',look);
+    area.addEventListener('pointerleave',()=>{delete peek.dataset.look;});
+  }
   function returnChime(el){
     let context=null, played=false, closing=false;
     const Tone=window.AudioContext||window.webkitAudioContext;
@@ -134,6 +148,6 @@
   const ambient=()=>document.querySelectorAll('[data-chispita]').forEach(host=>{
     if(!host.closest('[hidden]'))put(host,host.dataset.chispita);
   });
-  window.ChisGuide=Object.freeze({put,ambient});
+  window.ChisGuide=Object.freeze({put,ambient,watch});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ambient,{once:true});else ambient();
 })();
