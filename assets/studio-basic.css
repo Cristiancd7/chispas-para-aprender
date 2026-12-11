@@ -1,0 +1,50 @@
+.csb{--csb-ink:#25164a;--csb-muted:#56466e;--csb-paper:#fff;--csb-soft:#f3eeff;--csb-line:#bca8e8;--csb-accent:#5c329b;--csb-teal:#d6f4ec;container-type:inline-size;max-inline-size:62rem;margin-inline:auto;padding:clamp(.85rem,3vw,2rem);background:var(--csb-paper);color:var(--csb-ink);border:1px solid var(--csb-line);border-radius:1.4rem;text-align:start;overflow-wrap:anywhere}
+.csb *{box-sizing:border-box}
+.csb .csb-top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.25rem .8rem;margin:0 0 1rem;padding:clamp(.75rem,2vw,1.25rem);background:linear-gradient(125deg,var(--csb-soft),var(--csb-teal));border-radius:1rem;color:var(--csb-ink)}
+.csb .csb-kicker{grid-column:1/-1;font-size:.74rem;font-weight:800;letter-spacing:.105em;text-transform:uppercase;margin:0;color:var(--csb-muted)}
+.csb .csb-heading{font-family:var(--font-d,system-ui);grid-column:1;line-height:1.14;margin:0;color:var(--csb-ink);font-size:clamp(1.35rem,4vw,2.4rem)}
+.csb .csb-count{font-size:.8rem;color:var(--csb-muted);font-weight:750;margin:0;font-variant-numeric:tabular-nums}
+.csb .csb-board{display:grid;gap:.72rem;justify-items:start;min-width:0}
+.csb .csb-prompt,.csb .csb-finish{font-family:var(--font-d,system-ui);font-size:clamp(1.2rem,4vw,1.7rem);line-height:1.24;margin:0;color:var(--csb-ink);font-weight:850}
+.csb .csb-hint{margin:0;color:var(--csb-muted)}
+.csb .csb-btn{min-block-size:44px;background:var(--csb-paper);color:var(--csb-accent);border:1.5px solid var(--csb-line);border-radius:.78rem;padding:.5rem .78rem;font:inherit;font-weight:750;line-height:1.3;cursor:pointer;text-align:start;max-inline-size:100%;overflow-wrap:anywhere}
+.csb .csb-btn:not(:disabled):hover{background:var(--csb-soft);border-color:var(--csb-accent)}
+.csb .csb-btn:focus-visible,.csb .csb-input:focus-visible,.csb .csb-heading:focus-visible{outline:3px solid #0b7666;outline-offset:2px}
+.csb .csb-btn:disabled{cursor:default;opacity:.58}
+.csb .csb-btn[aria-pressed=true]{background:var(--csb-accent);color:white;border-color:var(--csb-accent)}
+.csb .csb-btn[aria-pressed=true]:not(:disabled):hover,.csb .csb-btn.csb-primary,.csb .csb-btn.csb-primary:not(:disabled):hover{background:var(--csb-accent);color:white}
+.csb .csb-primary{box-shadow:0 2px 0 #35205e}
+.csb .csb-choices,.csb .csb-controls,.csb .csb-pool,.csb .csb-tray{display:flex;align-items:stretch;flex-wrap:wrap;gap:.5rem;width:100%}
+.csb .csb-tray{background:var(--csb-soft);border:1px dashed var(--csb-accent);border-radius:.7rem;min-height:3.4rem;padding:.28rem;}
+.csb .csb-empty{align-self:center;padding:.28rem .52rem;color:var(--csb-muted)}
+.csb .csb-typed{display:flex;align-items:end;gap:.5rem;flex-wrap:wrap;width:100%}
+.csb .csb-field{display:grid;gap:.25rem;font-weight:750;color:var(--csb-ink);flex:1;min-width:min(100%,14rem)}
+.csb .csb-input{font:inherit;border:1.5px solid var(--csb-line);border-radius:.6rem;color:var(--csb-ink);background:var(--csb-paper);padding:.5rem;min-block-size:44px;width:100%}
+.csb .csb-status{margin:.76rem 0 0;background:var(--csb-soft);color:var(--csb-ink);border-inline-start:4px solid var(--csb-line);padding:.45rem .68rem;border-radius:.25rem}
+.csb .csb-status[data-mood=yes]{background:#def6e8;color:#184a37;border-color:#2d7b60}
+.csb .csb-status[data-mood=no]{background:#fff2d9;color:#55390f;border-color:#aa7020}
+.csb .csb-display{position:relative;inline-size:100%;color:var(--csb-ink);margin:0}
+.csb .csb-deck-card{padding:.8rem;border-radius:1rem;margin:.4rem 0 0;background:var(--csb-soft);color:var(--csb-ink);font-weight:750;font-size:1.12rem;min-height:3.6rem;display:grid;align-items:center}
+.csb .csb-deck-card[data-side=answer]{background:var(--csb-teal)}
+.csb .csb-wheel{margin:.3rem auto .9rem;width:min(67%,10rem);aspect-ratio:1;border-radius:50%;border:.32rem solid var(--csb-accent);outline:2px solid var(--csb-ink);background:conic-gradient(#67d0bf 0 60deg,#ffd07a 60deg 120deg,#b7a0f5 120deg 180deg,#67d0bf 180deg 240deg,#ffd07a 240deg 300deg,#b7a0f5 300deg);transition:transform .74s cubic-bezier(.16,.7,.26,1)}
+.csb .csb-wheel-pointer{position:absolute;top:-.65rem;left:50%;transform:translateX(-50%);color:#3b1f6a;font-size:1.5rem}
+.csb .csb-boxes,.csb .csb-memory,.csb .csb-flip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:.52rem;width:100%}
+.csb .csb-memory{grid-template-columns:repeat(auto-fit,minmax(min(100%,6.25rem),1fr))}
+.csb .csb-box,.csb .csb-memory-tile,.csb .csb-flip{min-block-size:58px;box-shadow:inset 0 -3px 0 #32175d25;background:var(--csb-soft);text-align:center}
+.csb .csb-box[data-open=yes],.csb .csb-memory-tile[data-up=true],.csb .csb-flip[data-side=reverse]{background:var(--csb-teal)}
+.csb .csb-memory-tile[data-up=true]{opacity:1;color:var(--csb-ink)}
+.csb .csb-memory-tile[data-matched=true]{box-shadow:none;opacity:.73}
+.csb .csb-flip{display:grid;align-content:center;justify-items:center;gap:.3rem;min-height:5rem;transform-origin:center}
+.csb .csb-btn.csb-flip[data-side=reverse]{background:#cceee2;color:#234635}
+.csb .csb-flip-text{font-weight:800}
+.csb .csb-face{font-size:.7rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:inherit}
+.csb .csb-match{display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.csb .csb-stack{display:grid;align-content:start;gap:.45rem;min-width:0}
+.csb .csb-stack .csb-display{background:var(--csb-soft);border-radius:.8rem;padding:.65rem;font-weight:800}
+.csb .csb-observe-list{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.65rem}
+.csb .csb-observe-list .csb-chip{padding:.45rem .75rem;background:var(--csb-teal);border-radius:.6rem;color:var(--csb-ink);font-weight:800}
+@container(max-width:27rem){.csb .csb-top{grid-template-columns:minmax(0,1fr)}.csb .csb-count{font-size:.76rem}.csb .csb-memory{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.csb .csb-wheel{transition:none}}
+html.dark .csb{--csb-ink:#f6efff;--csb-muted:#ddcbf2;--csb-paper:#211636;--csb-soft:#3e2b64;--csb-line:#a181ca;--csb-accent:#6d42a7;--csb-teal:#175143}
+html.dark .csb .csb-btn:not([aria-pressed=true]):not(.csb-primary):not([data-side=reverse]){color:var(--csb-ink)}
+html.calm .csb .csb-wheel{transition:none}

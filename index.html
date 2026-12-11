@@ -11,6 +11,19 @@
 <link rel="stylesheet" href="assets/chispita.css?v=7">
 <link rel="stylesheet" href="assets/chispas-footer.css?v=1">
 <script src="assets/chispita.js?v=7" defer></script>
+<link rel="stylesheet" href="assets/studio.css?v=1">
+<link rel="stylesheet" href="assets/studio-basic.css?v=1">
+<link rel="stylesheet" href="assets/studio-action.css?v=1">
+<link rel="stylesheet" href="assets/studio-puzzles.css?v=1">
+<link rel="stylesheet" href="assets/studio-extras.css?v=1">
+<link rel="stylesheet" href="assets/studio-media.css?v=1">
+<script defer src="assets/studio-catalog.js?v=1"></script>
+<script defer src="assets/studio-basic.js?v=1"></script>
+<script defer src="assets/studio-action.js?v=1"></script>
+<script defer src="assets/studio-puzzles.js?v=1"></script>
+<script defer src="assets/studio-extras.js?v=1"></script>
+<script defer src="assets/studio-media.js?v=1"></script>
+<script defer src="assets/studio-editor.js?v=1"></script>
 <style>
 :root{color-scheme:light;--font-d:"Baloo 2",system-ui,sans-serif;--font-b:"Lexend",system-ui,sans-serif;
 --c1:#2EC4B6;--c1-ink:#1E1440;--c1-soft:#D6F6F2;--c1-deep:#0B6B63;
@@ -1022,7 +1035,8 @@ html.contrast :is(.mem-card,.m-item,.chip,.sort-bin,.ws-cell,.spot-cell,.memo,.r
     <li><a href="https://www.mineducacion.gov.co/portal/salaprensa/Comunicados/432276:El-Ministerio-de-Educacion-Nacional-fortalece-la-politica-de-educacion-inclusiva-y-trabaja-para-garantizar-el-derecho-a-la-educacion-de-las-personas-con-discapacidad">Ministerio de Educación de Colombia · DUA y PIAR</a></li>
   </ul>
 </details>
-  <div class="actions editor-nav" role="group" aria-label="Taller"><button class="btn primary" data-editor="form">Crear actividad</button><button class="btn outline" data-editor="import">Importar actividad</button><button class="btn outline" id="template">Descargar plantilla</button></div>
+  <div class="actions editor-nav" role="group" aria-label="Taller"><button class="btn primary" data-editor="studio">Crear con plantillas</button><button class="btn outline" data-editor="form">Editor clásico</button><button class="btn outline" data-editor="import">Importar actividad</button><button class="btn outline" id="template">Descargar plantilla</button></div>
+  <section id="chis-studio" aria-labelledby="st-heading" hidden></section>
   <div id="import" hidden>
     <p class="muted import-copy">Sube un TXT o PDF. Puedes ver un PDF escaneado y escribir su actividad aquí.</p>
     <label>Subir una actividad (TXT o PDF)<input type="file" id="upload" accept=".txt,.pdf,text/plain,application/pdf"></label>
@@ -1159,6 +1173,7 @@ let session = null;
 
 function show(view) {
   if(view==="editor"&&!mayUseWorkshop())view="profile";
+  if(view!=="editor" && !$("editor").hidden)studioApp?.leave();
   if (view!=="game") {window.clearTimeout(hoverTimer);stopSound();}
   for (const id of ["home","game","editor","avatar","catalog","profile"]) $(id).hidden = id !== view;
   for (const id of ["home","avatar","catalog","profile"]) {
@@ -1171,7 +1186,7 @@ function show(view) {
   if(view==="profile")renderProfile();
   if(view==="home"||view==="catalog")window.ChisGuide?.ambient();
   window.scrollTo(0,0);
-  if (view!=="game") { const heading = $(view).querySelector("h1"); heading.tabIndex=-1; heading.focus({preventScroll:true}); }
+  if (view!=="game") { const heading = view==="editor"&&!$("chis-studio").hidden&&$("st-heading")?$("st-heading"):$(view).querySelector("h1"); heading.tabIndex=-1; heading.focus({preventScroll:true}); }
 }
 
 function updateCards() {
@@ -1941,7 +1956,15 @@ $("avatar-clear").addEventListener("click",()=>{
   $("avatar-items").querySelector(`[data-item="${selected}"]`)?.focus();
 });
 
+let studioApp=null;
+function setupStudio(){
+  if(studioApp||!window.ChisStudioEditor)return;
+  studioApp=window.ChisStudioEditor.main($("chis-studio"),()=>({user:account.user,client:account.client}));
+}
 function editorTab(tab) {
+  if(tab==="studio"){setupStudio();void studioApp?.refresh();}
+  else studioApp?.leave();
+  $("chis-studio").hidden=tab!=="studio";
   $("form").hidden = tab!=="form";
   $("import").hidden = tab!=="import";
   document.querySelectorAll("[data-editor]").forEach(button=>{
@@ -3268,6 +3291,7 @@ function setupAccount(){
   });
   $("profile-workshop").addEventListener("click",()=>{
     if(!mayUseWorkshop()){showAccessMessage();return;}
+    editorTab("studio");
     show("editor");
   });
   $("profile-activities").addEventListener("click",()=>{
