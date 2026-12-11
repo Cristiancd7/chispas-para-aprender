@@ -31,45 +31,31 @@ html.contrast .chispita{border:2px solid currentColor}
 .chispita[data-mood="celebrate"]{border-inline-start-color:#d49a31}
 @keyframes chis-card-pop{0%{opacity:0;transform:translateY(9px)}65%{opacity:1;transform:translateY(-2px)}100%{opacity:1;transform:none}}
 
-.chispita.chispita-intro{
-  position:fixed;isolation:isolate;z-index:24;inset-inline-end:clamp(1rem,5.4vw,5rem);inset-block-end:max(2.25rem,env(safe-area-inset-bottom));
-  display:grid;grid-template-columns:minmax(0,1fr) clamp(104px,13vw,175px) 38px;align-items:end;gap:0;
-  width:min(33rem,calc(100vw - 2rem));padding:0;margin:0;border:0;background:none;color:#23143e;pointer-events:none;text-align:left;
+/* The welcome is a short scene in the hero, not a floating overlay or card. */
+.home-entrance [data-chispita="home"]{min-width:0}
+.home-entrance .chispita.chispita-intro{
+  position:relative;isolation:isolate;display:grid;grid-template-columns:clamp(65px,10vw,104px) minmax(0,1fr) 44px;
+  align-items:center;gap:.25rem .55rem;width:min(100%,28rem);min-height:72px;margin:.40rem 0 .2rem;
+  padding:0;border:0;background:none;box-shadow:none;color:#fff;text-align:left;
 }
-.chispita-intro .chis-star{grid-column:2;grid-row:1;z-index:1;width:100%;filter:drop-shadow(0 13px 16px #2c19464b)}
-.chispita-intro .chis-copy{
-  grid-column:1;grid-row:1;position:relative;justify-self:end;align-self:end;margin:0 -.38rem 1rem 0;
-  background:#fff9eb;color:#21163d;border:2px solid #462b80;border-radius:1.35rem 1.35rem .32rem 1.35rem;
-  padding:.78rem 1.02rem;box-shadow:0 5px 0 #2b174131,0 12px 28px #39256829;
-}
-.chispita-intro .chis-copy::after{content:"";position:absolute;right:-.47rem;bottom:.53rem;width:.76rem;height:.76rem;background:#fff9eb;border-block-start:2px solid #462b80;border-inline-end:2px solid #462b80;transform:rotate(45deg)}
+.chispita-intro .chis-star{grid-column:1;grid-row:1;z-index:1;width:100%;filter:drop-shadow(0 5px 3px #21143d55)}
+.chispita-intro .chis-copy{grid-column:2;grid-row:1;min-width:0;color:inherit;padding:0;background:none;border:0;box-shadow:none}
 .chispita-intro .chis-name{display:none}
-.chispita-intro .chis-say{font:800 clamp(.9rem,2vw,1.12rem)/1.25 system-ui,sans-serif}
-.chispita-intro .chis-controls{grid-column:3;grid-row:1;align-self:start;z-index:2;margin-inline-start:-6px}
-.chispita-intro .chis-action{pointer-events:auto;background:#fff9eb;color:#382363;border:1px solid #6a52a1;box-shadow:0 2px 3px #210d4a30;width:44px;height:44px;font-size:1.4rem}
+.chispita-intro .chis-say{font:800 clamp(.89rem,2.3vw,1.18rem)/1.28 system-ui,sans-serif;color:#fff;text-shadow:0 2px 4px #2a165b74;text-wrap:pretty}
+.chispita-intro .chis-controls{grid-column:3;grid-row:1;z-index:2}
+.chispita-intro .chis-action{background:#fff2;color:#fff;border:1px solid #ffffff75;font-size:1.2rem}
+.chispita-intro .chis-action:hover{background:#fff4}
+.chispita-intro .chis-action:focus-visible{outline-color:#ffd96c}
 .chispita-intro .chis-trail{
-  grid-column:2;grid-row:1;z-index:0;position:absolute;inset:13% -8% 5% 9%;
-  background:radial-gradient(ellipse,#fff2afbb 5%,#ddbbff58 45%,transparent 72%);
-  transform:scale(1.35);pointer-events:none
+  grid-column:1;grid-row:1;z-index:0;position:absolute;inset:14% -12% 12% -7%;border-radius:50%;
+  background:radial-gradient(ellipse,#fff1a971 0,#ddbbff49 40%,transparent 72%);pointer-events:none
 }
-.chispita-intro .chis-trail::before,.chispita-intro .chis-trail::after{
-  content:"";position:absolute;width:7px;height:7px;transform:rotate(45deg);border-radius:1.5px;
-  background:#f9be40;box-shadow:0 0 0 2px #fff1c489
-}
-.chispita-intro .chis-trail::before{top:22%;left:17%}
-.chispita-intro .chis-trail::after{bottom:26%;right:10%;background:#a17be5}
-.chispita-intro[data-motion="on"] .chis-star{animation:chis-flight .95s cubic-bezier(.18,.67,.34,1.12) both}
-.chispita-intro[data-motion="on"] .chis-copy{animation:chis-greet .47s cubic-bezier(.18,.69,.35,1.1) .54s both}
-.chispita-intro[data-motion="on"] .chis-trail{animation:chis-trail-in 1s .18s ease-out both}
-.chispita-intro[data-motion="on"].chispita-leaving{transform:translate(15px,-12px);transition:opacity .32s ease,transform .32s ease}
-@keyframes chis-flight{0%{opacity:.2;transform:translate(122%,38%) rotate(34deg) scale(.56)}52%{opacity:1;transform:translate(-7%,-18%) rotate(-16deg) scale(1.12)}76%{transform:translate(1%,3%) rotate(7deg) scale(.99)}100%{opacity:1;transform:none}}
-@keyframes chis-greet{0%{opacity:0;transform:translateX(8px) scale(.89)}100%{opacity:1;transform:none}}
-@keyframes chis-trail-in{0%{opacity:0;transform:translateX(40%) scale(.76)}60%{opacity:1}100%{opacity:.94;transform:scale(1.35)}}
-@media (max-width:540px){
-  .chispita.chispita-intro{inset-inline-end:.75rem;inset-block-end:max(1.35rem,calc(env(safe-area-inset-bottom) + .6rem));grid-template-columns:minmax(0,1fr) clamp(92px,28vw,121px) 36px;width:min(26rem,calc(100vw - 1.5rem))}
-  .chispita-intro .chis-copy{padding:.62rem .66rem;margin-bottom:.45rem}
-  .chispita-intro .chis-controls{margin-inline-start:-8px}
-}
-@media(prefers-reduced-motion:reduce){
-  .chispita[data-motion="on"],.chispita-intro[data-motion="on"].chispita-leaving{animation:none!important;transition:none!important;transform:none}
-}
+.chispita-intro[data-motion="on"] .chis-star{animation:chis-flight .91s cubic-bezier(.18,.67,.34,1.12) both}
+.chispita-intro[data-motion="on"] .chis-copy{animation:chis-greet .44s cubic-bezier(.18,.69,.35,1.1) .36s both}
+.chispita-intro[data-motion="on"] .chis-trail{animation:chis-trail-in .95s .10s ease-out both}
+.chispita-intro[data-motion="on"].chispita-leaving{transform:translateY(-4px);transition:opacity .19s ease,transform .19s ease}
+@keyframes chis-flight{0%{opacity:.12;transform:translate(-72%,20%) rotate(-28deg) scale(.57)}53%{opacity:1;transform:translate(7%,-13%) rotate(13deg) scale(1.09)}78%{transform:translate(-2%,1%) rotate(-5deg) scale(.98)}100%{opacity:1;transform:none}}
+@keyframes chis-greet{0%{opacity:0;transform:translateX(-5px) scale(.95)}100%{opacity:1;transform:none}}
+@keyframes chis-trail-in{0%{opacity:0;transform:translateX(-18%) scale(.65)}60%{opacity:1}100%{opacity:.86;transform:scale(1.1)}}
+@media(max-width:360px){.home-entrance .chispita.chispita-intro{grid-template-columns:59px minmax(0,1fr) 44px;gap:.36rem;min-height:62px}}
+@media(prefers-reduced-motion:reduce){.chispita[data-motion="on"],.chispita-intro[data-motion="on"].chispita-leaving{animation:none!important;transition:none!important;transform:none}}
