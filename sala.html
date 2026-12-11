@@ -5,7 +5,7 @@
 <meta name="description" content="Juega con tu clase en una sala Chispas.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="sala.css?v=guia"><script src="assets/chispas-qr.js" defer></script><script src="colombia-activities.js?v=ingles1" defer></script><script src="sala.js?v=ingles1" defer></script>
+<link rel="stylesheet" href="sala.css?v=guia"><link rel="stylesheet" href="assets/chispas-skeleton.css?v=1"><script src="assets/chispas-qr.js" defer></script><script src="colombia-activities.js?v=ingles1" defer></script><script src="sala.js?v=skeleton1" defer></script>
 </head>
 <body>
 <header class="top"><div class="top-wrap">
@@ -17,6 +17,11 @@
     <p class="kicker">Juega con tu clase</p>
     <h1 id="entry-title">La clase empieza aquí</h1>
     <p id="entry-intro" hidden></p>
+    <div id="sala-load" class="chis-skeleton sk-grid sk-room" hidden aria-hidden="true">
+      <div class="sk-card"><i class="sk-shape sk-line short"></i><i class="sk-shape sk-line"></i></div>
+      <div class="sk-card"><i class="sk-shape sk-line short"></i><i class="sk-shape sk-line"></i></div>
+    </div>
+
     <div id="entry-grid" class="entry-grid">
       <form id="join-form" class="inner"><h2>Entrar con código</h2><p>Te asignaremos un apodo. No escribas tu nombre.</p>
         <label for="code">Código de la sala</label><input id="code" name="code" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="8" pattern="[A-Fa-f0-9]{8}" required>
@@ -30,6 +35,7 @@
           <ol><li>Elige un juego compatible y prepara la sala.</li><li>Proyecta el QR o comparte el enlace con tu grupo.</li><li>Espera a que aparezcan sus apodos y empieza.</li><li>Al terminar, revisa los aciertos y decide si borras los resultados.</li></ol>
           <p><a href="piloto.html">Abrir kit de piloto docente</a></p>
         </details>
+        <div id="host-load" class="chis-skeleton sk-panel" hidden aria-hidden="true"><i class="sk-shape sk-line short"></i><i class="sk-shape sk-input"></i><i class="sk-shape sk-button"></i></div>
         <form id="host-form" hidden>
           <div id="game-picker"><label for="activity">Elige un juego</label><select name="activity" id="activity"></select></div>
           <p id="selected-game" class="selection" hidden></p>

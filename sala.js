@@ -97,8 +97,23 @@
   let client=null,profile=null,authPending=null,state=null,mode="",code="",token=null,timer=null,stamp="",busy=false,lastNotice="",authVersion=0,making=false,autoAttempt=false;
   const errors={sign_in:"Inicia sesión como docente.",invalid:"No pudimos preparar ese juego.",not_found:"No encontramos esa sala. Revisa el código o pide uno nuevo.",room_limit:"Tienes varias salas guardadas. Borra una sala anterior antes de abrir otra.",not_joined:"Vuelve a entrar con el código de tu sala.",started:"La sala ya empezó. Pídele al docente un código nuevo.",full:"Esta sala llegó al límite de 60 jugadores.",round_changed:"El reto cambió. Estamos actualizando la pantalla.",no_players:"Espera que entre al menos un jugador."};
   function status(text){$("status").textContent=text||"";}
+  function pending(skeleton,areas,waiting){
+    $(skeleton).hidden=!waiting;
+    for(const id of areas){
+      if(waiting)$(id).setAttribute("aria-busy","true");
+      else $(id).removeAttribute("aria-busy");
+    }
+  }
+  let entryJobs=0;
+  function entryPending(on){
+    entryJobs=Math.max(0,entryJobs+(on?1:-1));
+    pending("sala-load",["entry"],entryJobs>0);
+  }
   async function auth(){
     if(authPending)return authPending;
+    pending("host-load",["host-entry"],true);
+    $("load-host").disabled=true;
+    if(!profile)$("host-label").textContent="Comprobando si ya iniciaste sesión…";
     authPending=(async()=>{
       try{
         if(!client){
@@ -113,7 +128,11 @@
       $("host-label").textContent=profile?(chosen?"El juego ya está seleccionado.":"Elige un juego, comparte el código y empieza cuando esté la clase."):"Inicia sesión para obtener el QR y el enlace. Tu juego ya elegido se conserva.";
       return profile;
     })();
-    try{return await authPending;}finally{authPending=null;}
+    try{return await authPending;}finally{
+      authPending=null;
+      $("load-host").disabled=false;
+      pending("host-load",["host-entry"],false);
+    }
   }
   async function call(operation,payload={},arg={}){
     if(["create","host","move","delete"].includes(operation)){
@@ -170,10 +189,17 @@
       const link=document.createElement("a");link.className="button";link.id="resume-room";link.textContent="Volver a la última sala";link.href=roomURL(earlier,true);$("host-entry").append(link);
     }
   }
+  let joining=false;
   async function join(c){
-    const existing=read(guestKey(c)), t=existing||crypto.randomUUID();
-    const out=await call("join",{},{code:c,token:t});
-    save(guestKey(c),t);token=t;showRoom(out,"guest");status("");
+    if(joining)return;
+    joining=true;
+    const btn=$("join-form").querySelector("button[type=submit], button:not([type])");
+    btn.disabled=true;entryPending(true);status("Entrando a la sala…");
+    try{
+      const existing=read(guestKey(c)), t=existing||crypto.randomUUID();
+      const out=await call("join",{},{code:c,token:t});
+      save(guestKey(c),t);token=t;showRoom(out,"guest");status("");
+    }finally{joining=false;btn.disabled=false;entryPending(false);}
   }
   function drawQR(value){
     const cn=$("room-qr");if(!cn)return;
@@ -264,8 +290,7 @@
   $("join-form").addEventListener("submit",async ev=>{
     ev.preventDefault();
     const c=$("code").value.trim().toUpperCase();if(!valid(c)){status("Escribe los ocho caracteres del código.");return;}
-    const btn=ev.submitter;btn.disabled=true;status("Entrando a la sala…");
-    try{await join(c);}catch(e){status(message(e));}finally{btn.disabled=false;}
+    try{await join(c);}catch(e){status(message(e));}
   });
   $("practice-copy").addEventListener("click",async()=>{
     const url=$("practice-link").href;
@@ -288,19 +313,21 @@
       const next=await call("host",{},{code:created.code});
       showRoom(next,"host");
     };
-    making=true;$("prepare-room").disabled=true;status("Preparando el QR y el enlace de tu sala…");
+    making=true;$("prepare-room").disabled=true;entryPending(true);status("Preparando el QR y el enlace de tu sala…");
     try{
       if(navigator.locks?.request)await navigator.locks.request(activeKey(game),work);else await work();
       notice("");status("");
     }catch(e){status(message(e));$("prepare-room").textContent="Volver a intentar";}
-    finally{making=false;$("prepare-room").disabled=false;}
+    finally{making=false;$("prepare-room").disabled=false;entryPending(false);}
   }
   async function begin(){
     const supported=await auth();
     resumeLink();
     if(!supported||mode)return supported;
     if(valid(currentCode)&&hostParam){
+      entryPending(true);status("Preparando la sala…");
       try{showRoom(await call("host",{},{code:currentCode}),"host");status("");}catch(e){status(message(e));}
+      finally{entryPending(false);}
     }else if(chosen&&!autoAttempt){autoAttempt=true;await setupRoom(chosen);}
     return supported;
   }

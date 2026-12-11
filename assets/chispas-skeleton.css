@@ -1,0 +1,22 @@
+/* Chispas placeholders only appear while their real content is preparing. */
+.chis-skeleton[hidden],.chis-status[hidden]{display:none!important}
+.chis-skeleton{--sk-base:#e8e0f3;--sk-glint:#f8f4ff;overflow:hidden;pointer-events:none}
+.chis-skeleton .sk-shape{position:relative;overflow:hidden;display:block;background:var(--sk-base);border-radius:.6rem}
+.chis-skeleton .sk-shape::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,var(--sk-glint) 50%,transparent 80%);transform:translateX(-100%);animation:chis-loading 1.55s ease-in-out infinite}
+@keyframes chis-loading{to{transform:translateX(100%)}}
+.chis-skeleton .sk-line{height:.71rem;width:80%}
+.chis-skeleton .sk-line.short{width:44%}
+.chis-skeleton .sk-button{height:2.35rem;width:42%;border-radius:.72rem}
+.chis-skeleton .sk-card{display:grid;gap:.64rem;padding:.75rem;border:1px solid color-mix(in srgb,var(--sk-base),currentColor 9%);border-radius:1.1rem;min-width:0}
+.chis-skeleton .sk-art{height:clamp(4.2rem,12vw,7rem);margin-bottom:.22rem}
+.chis-skeleton.sk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;width:100%;grid-column:1/-1}
+.chis-skeleton.sk-panel{display:grid;gap:.62rem;padding:1rem;min-width:0}
+.chis-skeleton.sk-panel .sk-input{height:2.4rem}
+.chis-skeleton.sk-room{padding:.6rem 0 .1rem}
+.chis-skeleton.sk-room .sk-card{min-height:4.5rem}
+.chis-skeleton.sk-page{display:grid;gap:.6rem;padding:clamp(1rem,4vw,2.4rem);margin:.5rem auto;width:min(100% - 1rem,22rem);aspect-ratio:3/4;background:#fff;align-content:start;border-radius:.5rem;border:1px solid var(--sk-base)}
+.chis-skeleton.sk-page .sk-art{height:auto;aspect-ratio:2.2;margin:.46rem 0}
+.chis-status{color:inherit;font-size:.92rem}
+[data-theme="dark"] .chis-skeleton,html.dark .chis-skeleton,body.dark .chis-skeleton{--sk-base:#4e4064;--sk-glint:#6e5d84}
+@media (max-width:620px){.chis-skeleton.sk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.chis-skeleton .sk-card:nth-child(3){display:none}}
+@media (prefers-reduced-motion:reduce){.chis-skeleton .sk-shape::after{animation:none;background:none}}

@@ -8,8 +8,8 @@
 <meta name="claude:search" content="Rediseño limpio de un juego infantil para aprender a leer, creado por Steffanny Quintero Rivera: portada con una órbita de letras y tarjetas blancas tranquilas en morado Chispas y turquesa. Incluye vocales, sílabas, lateralidad, números, avatar y taller docente.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/chispas-banners.css?v=1">
-<link rel="stylesheet" href="assets/chispita.css?v=4">
-<script src="assets/chispita.js?v=4" defer></script>
+<link rel="stylesheet" href="assets/chispita.css?v=5">
+<script src="assets/chispita.js?v=5" defer></script>
 <style>
 :root{color-scheme:light;--font-d:"Baloo 2",system-ui,sans-serif;--font-b:"Lexend",system-ui,sans-serif;
 --c1:#2EC4B6;--c1-ink:#1E1440;--c1-soft:#D6F6F2;--c1-deep:#0B6B63;
@@ -796,6 +796,7 @@ html.contrast :is(.mem-card,.m-item,.chip,.sort-bin,.ws-cell,.spot-cell,.memo,.r
   #shared-activity-notice {margin:12px 0}
   .class-share .modal-foot {flex-wrap:wrap}
 </style>
+<link rel="stylesheet" href="assets/chispas-skeleton.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main-content">Ir al contenido</a>
@@ -838,6 +839,7 @@ html.contrast :is(.mem-card,.m-item,.chip,.sort-bin,.ws-cell,.spot-cell,.memo,.r
 <dialog id="pdf-window" class="fresh-dialog pdf-window" aria-labelledby="pdf-window-title">
   <div class="modal-head"><div><h2 id="pdf-window-title">Ficha PDF</h2><p id="preview-pdf-status" role="status"></p></div><form method="dialog"><button class="btn outline close-round" id="pdf-window-close" aria-label="Cerrar PDF">×</button></form></div>
   <div class="pdf-stage" id="pdf-stage">
+    <div class="chis-skeleton sk-page" id="pdf-load" hidden aria-hidden="true"><i class="sk-shape sk-line short"></i><i class="sk-shape sk-line"></i><i class="sk-shape sk-art"></i><i class="sk-shape sk-line"></i><i class="sk-shape sk-line short"></i></div>
     <img id="pdf-window-image" alt="" hidden>
     <iframe id="pdf-window-frame" title="Vista del archivo PDF" hidden></iframe>
   </div>
@@ -874,14 +876,16 @@ html.contrast :is(.mem-card,.m-item,.chip,.sort-bin,.ws-cell,.spot-cell,.memo,.r
   </aside>
   <div class="home-progress"><p id="journey-progress"></p><div class="meter" aria-hidden="true"><i id="journey-meter"></i></div><p id="balance" role="status" class="coin"></p></div>
   <div class="section-head sh-route" id="ruta-juegos"><span class="sh-badge" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h5v-5h5v-5h5V5h3"/></svg></span><div><h2 id="games-title" tabindex="-1">Dibujos, palabras y frases</h2><p class="muted"><span class="reward-line">Cada actividad nueva te da 10 Chispitas y abre la siguiente puerta.</span><span id="practice-caption" hidden>Puedes escoger cualquier puerta.</span></p></div></div>
-  <div class="cards" id="rooms"></div>
+  <p class="chis-status muted" id="home-load-status" role="status" hidden>Preparando los juegos de lectura…</p>
+  <noscript><p>Activa JavaScript para jugar. También puedes leer la <a href="ruta-lectura.html">Ruta de lectura</a>.</p></noscript>
+  <div class="cards" id="rooms"><div class="chis-skeleton sk-grid" data-chis-skeleton hidden aria-hidden="true"><div class="sk-card"><i class="sk-shape sk-art"></i><i class="sk-shape sk-line"></i><i class="sk-shape sk-line short"></i><i class="sk-shape sk-button"></i></div><div class="sk-card"><i class="sk-shape sk-art"></i><i class="sk-shape sk-line"></i><i class="sk-shape sk-line short"></i><i class="sk-shape sk-button"></i></div><div class="sk-card"><i class="sk-shape sk-art"></i><i class="sk-shape sk-line"></i><i class="sk-shape sk-line short"></i><i class="sk-shape sk-button"></i></div></div></div>
   <div class="section-head sh-vowels"><span class="sh-badge" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17.5" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor" font-family="system-ui,sans-serif">Aa</text></svg></span><div><h2>Vocales</h2><p class="muted">Mira cada letra y escucha su sonido.</p></div></div>
-  <div class="cards" id="vowel-rooms"></div>
+  <div class="cards" id="vowel-rooms"><div class="chis-skeleton sk-grid" data-chis-skeleton hidden aria-hidden="true"><div class="sk-card"><i class="sk-shape sk-art"></i><i class="sk-shape sk-line"></i><i class="sk-shape sk-line short"></i><i class="sk-shape sk-button"></i></div><div class="sk-card"><i class="sk-shape sk-art"></i><i class="sk-shape sk-line"></i><i class="sk-shape sk-line short"></i><i class="sk-shape sk-button"></i></div><div class="sk-card"><i class="sk-shape sk-art"></i><i class="sk-shape sk-line"></i><i class="sk-shape sk-line short"></i><i class="sk-shape sk-button"></i></div></div></div>
   <div class="section-head sh-more"><span class="sh-badge" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5Q7.5 4 12 7q4.5-3 9-1.5V19q-4.5-1.5-9 1.5Q7.5 17.5 3 19Z"/><path d="M12 7v13.5"/></svg></span><div><h2>Más juegos de lectura</h2><p class="muted">Practica a tu ritmo con estos retos.</p></div></div>
-  <div class="cards" id="examples"></div>
+  <div class="cards" id="examples"><div class="chis-skeleton sk-grid" data-chis-skeleton hidden aria-hidden="true"><div class="sk-card"><i class="sk-shape sk-art"></i><i class="sk-shape sk-line"></i><i class="sk-shape sk-line short"></i><i class="sk-shape sk-button"></i></div><div class="sk-card"><i class="sk-shape sk-art"></i><i class="sk-shape sk-line"></i><i class="sk-shape sk-line short"></i><i class="sk-shape sk-button"></i></div><div class="sk-card"><i class="sk-shape sk-art"></i><i class="sk-shape sk-line"></i><i class="sk-shape sk-line short"></i><i class="sk-shape sk-button"></i></div></div></div>
   <div class="section-head sh-books"><span class="sh-badge" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="13" height="18" rx="2"/><path d="M8 7h5M8 11h5M20 6v14"/></svg></span><div><h2>Cuadernillos para jugar e imprimir</h2><p class="muted">Cada cuadernillo trae juegos en pantalla y fichas en PDF.</p></div></div>
   <p class="actions"><a class="btn primary" href="sala.html">Entrar a una sala en vivo</a></p>
-  <div class="cards" id="collections"></div>
+  <div class="cards" id="collections"><div class="chis-skeleton sk-grid" data-chis-skeleton hidden aria-hidden="true"><div class="sk-card"><i class="sk-shape sk-art"></i><i class="sk-shape sk-line"></i><i class="sk-shape sk-line short"></i><i class="sk-shape sk-button"></i></div><div class="sk-card"><i class="sk-shape sk-art"></i><i class="sk-shape sk-line"></i><i class="sk-shape sk-line short"></i><i class="sk-shape sk-button"></i></div><div class="sk-card"><i class="sk-shape sk-art"></i><i class="sk-shape sk-line"></i><i class="sk-shape sk-line short"></i><i class="sk-shape sk-button"></i></div></div></div>
   <p class="muted"><a href="referentes-colombia-aprende.html">Referentes pedagógicos de las nuevas colecciones</a></p>
   <section id="saved-section" hidden><div class="section-head sh-saved"><span class="sh-badge" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></span><div><h2 id="profile-activity-focus" tabindex="-1">Mis actividades</h2><p class="muted">Guardadas en este navegador.</p></div></div><div class="cards" id="saved"></div></section>
 </section>
@@ -911,7 +915,8 @@ html.contrast :is(.mem-card,.m-item,.chip,.sort-bin,.ws-cell,.spot-cell,.memo,.r
   </div>
   <div class="catalog-empty" id="activity-empty" hidden><p id="activity-empty-label"></p><p>Prueba con «formas», «izquierda» o «vocales».</p></div>
   <div class="catalog-empty" id="activity-related" hidden><p><strong>También puedes buscar</strong></p><div class="actions" id="related-options"></div></div>
-  <div class="cards" id="activity-results"></div>
+  <p class="chis-status muted" id="catalog-load-status" role="status" hidden>Preparando las actividades…</p>
+  <div class="cards" id="activity-results"><div class="chis-skeleton sk-grid" data-chis-skeleton hidden aria-hidden="true"><div class="sk-card"><i class="sk-shape sk-art"></i><i class="sk-shape sk-line"></i><i class="sk-shape sk-line short"></i><i class="sk-shape sk-button"></i></div><div class="sk-card"><i class="sk-shape sk-art"></i><i class="sk-shape sk-line"></i><i class="sk-shape sk-line short"></i><i class="sk-shape sk-button"></i></div><div class="sk-card"><i class="sk-shape sk-art"></i><i class="sk-shape sk-line"></i><i class="sk-shape sk-line short"></i><i class="sk-shape sk-button"></i></div></div></div>
   <nav id="activity-pagination-bottom" class="activity-pagination below" aria-label="Páginas de actividades (al final)" hidden></nav>
   <aside class="chis-ad-slot" id="publicidad-actividades" data-ad-surface="actividades" aria-label="Publicidad" hidden><p class="chis-ad-label">Publicidad</p><div class="chis-ad-body"></div></aside>
 </section>
@@ -921,7 +926,9 @@ html.contrast :is(.mem-card,.m-item,.chip,.sort-bin,.ws-cell,.spot-cell,.memo,.r
     <div><h1 id="profile-heading">Mi perfil</h1><p id="profile-subtitle">Tu avatar y tus actividades en un solo lugar.</p><button type="button" class="btn outline" data-view="avatar">Cambiar mi avatar</button></div>
   </div>
 
-  <div class="profile-columns">
+  <p class="chis-status muted" id="profile-load-status" role="status" hidden>Revisando tu sesión…</p>
+  <div class="profile-columns" id="account-panels">
+    <div class="panel chis-skeleton sk-panel" id="profile-load" hidden aria-hidden="true"><i class="sk-shape sk-line short"></i><i class="sk-shape sk-line"></i><i class="sk-shape sk-input"></i><i class="sk-shape sk-button"></i></div>
     <section class="panel profile-panel" id="profile-guest" aria-labelledby="profile-login-title">
       <h2 id="profile-login-title">Inicia sesión</h2>
       <p id="auth-description" class="muted">Usa tu correo, Google o Apple.</p>
@@ -1043,6 +1050,46 @@ html.contrast :is(.mem-card,.m-item,.chip,.sort-bin,.ws-cell,.spot-cell,.memo,.r
 </section>
 </main>
 <footer class="footer"><div class="wrap brand-footer"><div class="foot-txt">Chispas para aprender · Aprende jugando<small>Creada por Steffanny Quintero Rivera</small><small><a href="privacidad.html#privacidad">Privacidad</a> · <a href="privacidad.html#condiciones">Condiciones de uso</a></small></div><button type="button" class="btn outline" id="brand-open">Diseños del ícono</button></div></footer>
+<script>
+(() => {
+  const byId=id=>document.getElementById(id);
+  const homeAreas=["rooms","vowel-rooms","examples","collections"];
+  function mark(id,busy){
+    const el=byId(id);
+    if(busy)el.setAttribute("aria-busy","true");else el.removeAttribute("aria-busy");
+    const placeholder=el.querySelector("[data-chis-skeleton]");
+    if(placeholder)placeholder.hidden=!busy;
+  }
+  homeAreas.forEach(id=>mark(id,true));
+  byId("home-load-status").hidden=false;
+  const address=new URLSearchParams(location.search),hasActivity=address.has("actividad");
+  const catalog=address.get("tema")==="ingles"&&!hasActivity;
+  const profile=address.get("perfil")==="1"&&!hasActivity&&!catalog;
+  if(catalog){
+    byId("home").hidden=true;byId("catalog").hidden=false;
+    mark("activity-results",true);byId("catalog-load-status").hidden=false;
+  }
+  if(profile){
+    byId("home").hidden=true;byId("profile").hidden=false;
+    byId("account-panels").setAttribute("aria-busy","true");
+    byId("profile-load").hidden=false;byId("profile-load-status").hidden=false;
+    byId("profile-guest").hidden=true;byId("profile-workshop").disabled=true;
+  }
+  let booted=false;
+  window.chisFinishContent=()=>{
+    booted=true;homeAreas.forEach(id=>mark(id,false));
+    byId("home-load-status").hidden=true;
+    mark("activity-results",false);byId("catalog-load-status").hidden=true;
+  };
+  window.addEventListener("load",()=>{
+    if(booted)return;
+    window.chisFinishContent();
+    byId("home").hidden=false;byId("profile").hidden=true;byId("catalog").hidden=true;
+    const note=byId("home-load-status");note.textContent="No se pudieron preparar los juegos. Vuelve a cargar la página para intentarlo.";note.hidden=false;
+    byId("profile-load").hidden=byId("profile-load-status").hidden=true;byId("account-panels").removeAttribute("aria-busy");
+  },{once:true});
+})();
+</script>
 <script src="./assets/chispas-qr.js"></script>
 <script src="chispas-sync.js"></script>
 <script src="assets/chispas-print.js?v=ingles1"></script>
@@ -1405,6 +1452,11 @@ function setupSoundOptions(){
   });
 }
 let livePdf=null,pdfJob=0;
+function pdfLoading(pending){
+  $("pdf-load").hidden=!pending;
+  if(pending)$("pdf-stage").setAttribute("aria-busy","true");
+  else $("pdf-stage").removeAttribute("aria-busy");
+}
 function drawPdfWindow(){
   if(!livePdf)return;
   const {images,page,blobUrl,title}=livePdf;
@@ -1421,6 +1473,7 @@ function drawPdfWindow(){
   $("pdf-stage").scrollTop=0;
 }
 function releasePdf(){
+  pdfLoading(false);
   if(livePdf?.blobUrl){
     const old=livePdf.blobUrl;
     window.setTimeout(()=>URL.revokeObjectURL(old),60000);
@@ -1437,9 +1490,10 @@ function openPdfDialog(title,name,makePdf){
   const token=++pdfJob;
   $("pdf-window-title").textContent=title;
   $("preview-pdf-status").textContent="Preparando la vista.";
+  pdfLoading(true);
   if(!$("pdf-window").open)$("pdf-window").showModal();
   $("pdf-window-close").focus();
-  window.setTimeout(()=>{
+  window.requestAnimationFrame(()=>window.setTimeout(()=>{
     if(token!==pdfJob||!$("pdf-window").open)return;
     try{
       const {blob,images}=makePdf();
@@ -1451,7 +1505,8 @@ function openPdfDialog(title,name,makePdf){
       $("preview-pdf-status").textContent=images.length?(images.length===1?"1 página":images.length+" páginas"):"PDF";
       drawPdfWindow();
     }catch{$("preview-pdf-status").textContent="No se pudo abrir esta ficha. Prueba otra vez.";}
-  },24);
+    finally{if(token===pdfJob)pdfLoading(false);}
+  },0));
 }
 function previewSheets(title,name,createPages){
   openPdfDialog(title,name,()=>{
@@ -1462,7 +1517,7 @@ function previewSheets(title,name,createPages){
 function setupPdfDialog(){
   $("pdf-window-prev").addEventListener("click",()=>{if(livePdf&&livePdf.page>0){livePdf.page--;drawPdfWindow();}});
   $("pdf-window-next").addEventListener("click",()=>{if(livePdf&&livePdf.page+1<livePdf.images.length){livePdf.page++;drawPdfWindow();}});
-  $("pdf-window").addEventListener("close",()=>{++pdfJob;releasePdf();});
+  $("pdf-window").addEventListener("close",()=>{if(!$("pdf-window").open){++pdfJob;releasePdf();}});
 }
 function applyBrand(){
   const selected=chispitasMarks.find(m=>m.id===localObject("chispitas-icon").id)||chispitasMarks[0];
@@ -2552,6 +2607,8 @@ function renderCatalog(){
   currentCatalogPage=Math.max(1,Math.min(currentCatalogPage,pages));
   const start=(currentCatalogPage-1)*catalogPageSize,end=Math.min(start+catalogPageSize,total);
   $("activity-results").innerHTML=results.slice(start,end).map(activityCard).join("");
+  $("activity-results").removeAttribute("aria-busy");
+  $("catalog-load-status").hidden=true;
   $("activity-count").textContent=total===0?"0 actividades":total===1?"1 actividad":"Mostrando "+(start+1)+"–"+end+" de "+total+" actividades";
   for(const id of ["activity-pagination-top","activity-pagination-bottom"]){
     const nav=$(id);nav.hidden=pages===1;
@@ -3044,7 +3101,7 @@ const accountConfig=Object.freeze({url:"https://bouatyeubhkwytexmlyq.supabase.co
 const previewKey="chispas-profile-preview-v1";
 const profileFields=["first","last","age","email"];
 const accountMessages={pending:"Revisando tu sesión…", unconfigured:"Para entrar con correo, Google o Apple hay que conectar el servicio de cuentas. Aquí puedes probar el perfil en este navegador."};
-const account={client:null,user:null,preview:false,mode:"unconfigured",epoch:0,shownKey:"",avatarChanged:false,signingOut:false};
+const account={client:null,user:null,preview:false,mode:"unconfigured",epoch:0,shownKey:"",avatarChanged:false,signingOut:false,checking:false};
 function usableAccountConfig(){
   try{
     const origin=new URL(accountConfig.url);
@@ -3086,8 +3143,12 @@ function profileAvatarLook(){
 function renderProfile(refreshFields=false){
   const available=mayUseWorkshop(), data=currentProfile();
   const name=[data.first,data.last].filter(Boolean).join(" ");
-  $("profile-guest").hidden=available;
-  $("profile-member").hidden=!available;
+  $("profile-load").hidden=$("profile-load-status").hidden=!account.checking;
+  if(account.checking)$("account-panels").setAttribute("aria-busy","true");
+  else $("account-panels").removeAttribute("aria-busy");
+  $("profile-guest").hidden=account.checking||available;
+  $("profile-member").hidden=account.checking||!available;
+  $("profile-workshop").disabled=account.checking;
   $("auth-options").hidden=account.mode!=="online";
   $("profile-preview-start").hidden=account.mode!=="unconfigured";
   $("auth-description").textContent=account.mode==="online"?"Entra por correo o elige un proveedor."
@@ -3127,6 +3188,7 @@ function clearWorkshop(){
   updateCards();
 }
 function updateAccountUser(user){
+  account.checking=false;
   const changed=(account.user?.id||null)!==(user?.id||null);
   account.user=user||null;
   if(changed){
@@ -3263,6 +3325,7 @@ function setupAccount(){
     return;
   }
   account.mode="pending";
+  account.checking=true;
   renderProfile(true);
   void connectAccount();
 }
@@ -3290,11 +3353,13 @@ async function connectAccount(){
             updateAccountUser(verified.data.user);
           }catch{if(epoch===account.epoch)updateAccountUser(null);}
         },0);
+      }else if(event==="INITIAL_SESSION"&&account.checking){
+        account.checking=false;
+        renderProfile(true);
       }
     });
-    if(new URLSearchParams(location.search).get("perfil")==="1")show("profile");
     renderProfile(true);
-  }catch{account.mode="error";renderProfile(true);}
+  }catch{account.mode="error";account.checking=false;renderProfile(true);}
 }
 /* ===== Juegos nuevos de Chispas ===== */
 Object.assign(names,{underline:"Subrayar la sílaba",reread:"Leer y marcar estrellas",draw:"Dibujar",maze:"Laberinto",paint:"Colorear",pairs:"Memoria de parejas",match:"Unir parejas",sort:"Clasificar en grupos",search:"Sopa de letras",spot:"Encuentra todos",cards:"Tarjetas de lectura",wheel:"Ruleta de ideas",trace:"Trazar caminos"});
@@ -4694,10 +4759,17 @@ updateCards();
 document.documentElement.setAttribute("data-class-share-ready","");
 renderResume();
 setupClassShare();
-if(new URLSearchParams(location.search).get("tema")==="ingles"&&!new URLSearchParams(location.search).has("actividad")&&activityTopics.ingles){$("activity-topic").value="ingles";show("catalog");}
+const initialAddress=new URLSearchParams(location.search);
+if(!initialAddress.has("actividad")){
+  if(initialAddress.get("tema")==="ingles"){
+    if(activityTopics.ingles)$("activity-topic").value="ingles";
+    show("catalog");
+  }else if(initialAddress.get("perfil")==="1")show("profile");
+}
 $("catalog-hero-art").innerHTML=["izquierda","estrella","triángulo","casa"].map(word=>wordArtMarkup(word)).join("");
 fill();
 editorTab("form");
+window.chisFinishContent?.();
 if (!new URLSearchParams(location.search).has("actividad") && /^#juego=[a-zA-Z0-9_-]{1,16000}$/.test(location.hash)) {
   try {
     const data=location.hash.slice(7).replace(/-/g,"+").replace(/_/g,"/");

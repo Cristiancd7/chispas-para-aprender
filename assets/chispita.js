@@ -4,7 +4,7 @@
   const hiddenKey='chispas-estrella-oculta';
   const readHidden=()=>{try{return sessionStorage.getItem(hiddenKey)==='1'}catch{return false}};
   let hidden=readHidden(),greetings=new WeakMap();
-  const welcomeKey='chispas-estrella-entrada-v2';
+  const welcomeKey='chispas-estrella-entrada-v3';
   let welcomed=false;try{welcomed=sessionStorage.getItem(welcomeKey)==='1'}catch{}
   const star='<svg class="chis-star" aria-hidden="true" focusable="false" viewBox="10 10 98 86"><ellipse cx="57" cy="58" rx="44" ry="14" fill="none" stroke="#8669b9" stroke-width="3" opacity=".75" transform="rotate(-22 57 58)"/><path d="M57 24L66.4 45.1L89.3 47.5L72.2 62.9L77 85.5L57 74L37 85.5L41.8 62.9L24.7 47.5L47.6 45.1Z" fill="#2EC4B6" stroke="#1E1440" stroke-width="4.5" stroke-linejoin="round"/><g class="chis-eyes" transform-origin="57px 57px"><circle cx="50" cy="57" r="3.4" fill="#1E1440"/><circle cx="64" cy="57" r="3.4" fill="#1E1440"/></g><path d="M51 65Q57 71 63 65" fill="none" stroke="#1E1440" stroke-width="3.6" stroke-linecap="round"/><g class="chis-spark"><circle cx="96" cy="44" r="5" fill="#ffc85a" stroke="#1E1440" stroke-width="2"/><path d="M28 14l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#ffc85a" stroke="#8c631e" stroke-width="1.1"/></g></svg>';
   const messages={
@@ -50,6 +50,40 @@
     });controls.append(close);root.append(controls);
     return root;
   }
+  function returnChime(el){
+    let context=null, played=false, closing=false;
+    const Tone=window.AudioContext||window.webkitAudioContext;
+    const quiet=()=>{try{return JSON.parse(localStorage.getItem('miss-steffi-apoyos-v1')||'{}')?.quiet===true}catch{return false}};
+    const close=()=>{if(!context||closing)return;closing=true;try{context.close().catch(()=>{});}catch{}};
+    function play(){
+      if(played||quiet()||!context||context.state!=='running')return;
+      played=true;el.dataset.tintineo='on';
+      try{
+        const now=context.currentTime;
+        const notes=[1174.66,1567.98,2093.0];
+        notes.forEach((pitch,i)=>{
+          const when=now+.022+i*.078,duration=.28+i*.04;
+          const oscillator=context.createOscillator(),gain=context.createGain();
+          oscillator.type='sine';oscillator.frequency.value=pitch;
+          gain.gain.setValueAtTime(.0001,when);
+          gain.gain.exponentialRampToValueAtTime(.044/(1+i*.19),when+.014);
+          gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
+          oscillator.connect(gain).connect(context.destination);oscillator.start(when);oscillator.stop(when+duration+.01);
+          oscillator.onended=()=>{oscillator.disconnect();gain.disconnect();};
+        });
+      }catch{}
+      setTimeout(close,650);
+    }
+    function trigger(interaction=false){
+      if(!Tone||played||closing||quiet()||el.hidden||!el.isConnected||document.hidden)return;
+      try{
+        context ||= new Tone();
+        if(context.state==='running')play();
+        else if(interaction)context.resume().then(play).catch(()=>{});
+      }catch{}
+    }
+    return {trigger,close};
+  }
   function put(host,key,opts={}){
     if(!host||(key==='home'&&welcomed))return;
     const prior=greetings.get(host);if(prior?.key===key&&prior.el.isConnected)return;
@@ -60,18 +94,21 @@
     if(key==='home'){
       welcomed=true;try{sessionStorage.setItem(welcomeKey,'1')}catch{}
       const listening=new AbortController();
+      const chime=returnChime(el);
+      const arrival=setTimeout(()=>chime.trigger(false),135);
       let retired=false;
       const retire=(userActed=false)=>{
         if(retired)return;
         if(!userActed&&el.contains(document.activeElement)){
           el.addEventListener('focusout',()=>setTimeout(()=>retire(),0),{once:true});return;
         }
-        retired=true;listening.abort();
+        retired=true;listening.abort();clearTimeout(arrival);
+        if(!userActed)chime.close();else setTimeout(chime.close,850);
         if(!el.isConnected||el.hidden)return;
         el.classList.add('chispita-leaving');
         setTimeout(()=>el.remove(),window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:200);
       };
-      document.addEventListener('click',()=>retire(true),{capture:true,passive:true,once:true,signal:listening.signal});
+      document.addEventListener('click',event=>{if(event.isTrusted)chime.trigger(true);retire(true);},{capture:true,passive:true,once:true,signal:listening.signal});
       setTimeout(retire,6800);
     }
   }
