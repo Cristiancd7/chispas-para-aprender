@@ -868,7 +868,7 @@ html.contrast :is(.mem-card,.m-item,.chip,.sort-bin,.ws-cell,.spot-cell,.memo,.r
     <button class="btn outline" type="button" data-view="profile">Ir a mi perfil</button>
   </aside>
   <div class="home-progress"><p id="journey-progress"></p><div class="meter" aria-hidden="true"><i id="journey-meter"></i></div><p id="balance" role="status" class="coin"></p></div>
-  <div class="section-head sh-route"><span class="sh-badge" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h5v-5h5v-5h5V5h3"/></svg></span><div><h2 id="games-title" tabindex="-1">Dibujos, palabras y frases</h2><p class="muted"><span class="reward-line">Cada actividad nueva te da 10 Stefi Coins y abre la siguiente puerta.</span><span id="practice-caption" hidden>Puedes escoger cualquier puerta.</span></p></div></div>
+  <div class="section-head sh-route"><span class="sh-badge" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h5v-5h5v-5h5V5h3"/></svg></span><div><h2 id="games-title" tabindex="-1">Dibujos, palabras y frases</h2><p class="muted"><span class="reward-line">Cada actividad nueva te da 10 Chispitas y abre la siguiente puerta.</span><span id="practice-caption" hidden>Puedes escoger cualquier puerta.</span></p></div></div>
   <div class="cards" id="rooms"></div>
   <div class="section-head sh-vowels"><span class="sh-badge" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17.5" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor" font-family="system-ui,sans-serif">Aa</text></svg></span><div><h2>Vocales</h2><p class="muted">Mira cada letra y escucha su sonido.</p></div></div>
   <div class="cards" id="vowel-rooms"></div>
@@ -971,7 +971,7 @@ html.contrast :is(.mem-card,.m-item,.chip,.sort-bin,.ws-cell,.spot-cell,.memo,.r
       <div class="avx-actions"><button type="button" class="btn outline small" data-avx="random">Aleatorio</button><button type="button" class="btn outline small" data-avx="undo">Deshacer</button><button type="button" class="btn outline small" data-avx="reset">Como estaba</button></div>
       <div class="avx-save"><button type="button" class="btn primary" id="avx-save" data-avx="save">Guardar mi avatar</button><p class="status" id="avx-status" role="status"></p></div>
       <div class="avx-outfits"><h3>Mis trajes</h3><div id="avx-outfits" class="avx-outfit-row"></div></div>
-      <p class="muted small avatar-economy">Las Stefi Coins se ganan al completar actividades.</p>
+      <p class="muted small avatar-economy">Las Chispitas se ganan al completar actividades.</p>
     </div>
   </div>
   <div hidden aria-hidden="true"><div id="avatar-model"></div><p id="avatar-preview-label"></p><div id="avatar-tabs"></div><h3 id="avatar-category"></h3><div id="avatar-items"></div><button id="avatar-apply" type="button"></button><button id="avatar-clear" type="button"></button><p id="avatar-status"></p><p id="avatar-balance"></p></div>
@@ -1489,7 +1489,7 @@ function applyPrefs(){
 }
 function renderRooms(){
   $("practice-caption").hidden=!prefs.simple;
-  $("balance").textContent=progress.coins+" Stefi Coins";
+  $("balance").textContent=progress.coins+" Chispitas";
   $("journey-progress").textContent=rooms.filter(a=>progress.done.includes(a.id)).length+" de "+rooms.length+" actividades hechas";
   function renderRoute(route){
     return route.map(id=>{
@@ -1554,7 +1554,7 @@ function next() {
     if(!session.celebrated){session.celebrated=true;playSuccess(true);}
     const earned=finishRoom(session.activity,session.practice);
     const following=session.activity.category?followingGeneral(session.activity):rooms[roomsById.get(nearbyRoom(session.activity.id,1))];
-    $("game").innerHTML=`<div class="panel"><div class="champion-mark" aria-hidden="true">★</div><h1 tabindex="-1">¡Actividad completada!</h1>${earned?`<p class="score reward-line">Ganaste 10 Stefi Coins.${following?" Puedes seguir con "+esc(following.title)+".":""}</p>`:""}<p>Terminaste los ${session.activity.questions.length} retos.</p><div class="actions">${following&&(earned||session.activity.category)?`<button class="btn primary" data-game="following">Seguir: ${esc(following.title)}</button>`:""}<button class="btn ${earned&&following?"outline":"primary"}" data-game="exit">${session.returnView==="editor"?"Volver a docentes":session.returnView==="catalog"?"Volver a actividades":"Volver a la casita"}</button><button class="btn outline" data-game="again">Volver a practicar</button></div></div>`;
+    $("game").innerHTML=`<div class="panel"><div class="champion-mark" aria-hidden="true">★</div><h1 tabindex="-1">¡Actividad completada!</h1>${earned?`<p class="score reward-line">¡Ganaste 10 Chispitas!${following?" Puedes seguir con "+esc(following.title)+".":""}</p>`:""}<p>Terminaste los ${session.activity.questions.length} retos.</p><div class="actions">${following&&(earned||session.activity.category)?`<button class="btn primary" data-game="following">Seguir: ${esc(following.title)}</button>`:""}<button class="btn ${earned&&following?"outline":"primary"}" data-game="exit">${session.returnView==="editor"?"Volver a docentes":session.returnView==="catalog"?"Volver a actividades":"Volver a la casita"}</button><button class="btn outline" data-game="again">Volver a practicar</button></div></div>`;
   } else {
     session.done=false;
     session.picked=[];
@@ -1770,12 +1770,12 @@ function drawAvatarModel(model,look){
 function avatarControls(){
   const stylesHere=styles[category];
   $("avatar-category").textContent=stylesHere.label;
-  $("avatar-balance").textContent=progress.coins+" Stefi Coins";
+  $("avatar-balance").textContent=progress.coins+" Chispitas";
   $("avatar-tabs").innerHTML=Object.entries(styles).map(([key,group])=>`<button class="btn ${category===key?"primary":"outline"}" data-category="${key}" aria-pressed="${category===key}">${group.label}</button>`).join("");
   $("avatar-items").innerHTML=stylesHere.items.map(item=>{
     const selected=(preview||avatar.equipped[category])===item.id;
     const inUse=avatar.equipped[category]===item.id;
-    const note=inUse?"En uso":avatarHas(category,item)?"Disponible":item.cost+" Stefi Coins";
+    const note=inUse?"En uso":avatarHas(category,item)?"Disponible":item.cost+" Chispitas";
     return `<button class="avatar-item ${avatarHas(category,item)?"opt-available":"opt-locked"}" data-item="${item.id}" aria-pressed="${selected}"><span class="swatch" aria-hidden="true" style="--swatch:${item.color}"></span><span>${item.name}<small>${note}</small></span></button>`;
   }).join("");
   const item=preview?avatarItem(category,preview):null;
@@ -1785,7 +1785,7 @@ function avatarControls(){
   const owned=avatarHas(category,item);
   const need=item.cost-progress.coins;
   apply.disabled=!owned&&need>0;
-  apply.textContent=owned?"Usar":need>0?"Faltan "+need+" Stefi Coins":"Canjear · "+item.cost+" Stefi Coins";
+  apply.textContent=owned?"Usar":need>0?"Faltan "+need+" Chispitas":"Canjear · "+item.cost+" Chispitas";
 }
 function buyAvatarItem(){
   if(!preview)return;
@@ -4408,7 +4408,7 @@ function avRender(){
   stage.dataset.bg=L.bg;
   $("avx-model").innerHTML=avSVG(L,{uid:"st"});
   $("avx-model").className="avx-model"+(avState.pose?" pose-"+avState.pose:"");
-  $("avx-balance").textContent=progress.coins+" Stefi Coins";
+  $("avx-balance").textContent=progress.coins+" Chispitas";
   $("avx-caption").textContent=avChanged()?"Probando cambios":"Así se ve tu avatar";
   $("avx-cats").innerHTML=AVX.cats.map(([id,label])=>`<button type="button" class="avx-cat" data-avx="cat" data-cat="${id}" aria-pressed="${avState.cat===id}"><span class="avx-cat-ico" aria-hidden="true">${avCatIcon(id)}</span>${label}</button>`).join("");
   const parts=AVX.cats.find(c=>c[0]===avState.cat)[2];
@@ -4417,7 +4417,7 @@ function avRender(){
   const part=AVX.parts[avState.part];
   $("avx-items").innerHTML=part.items.map(([id,name,price])=>{
     const owned=avOwned(avState.part,id);
-    return `<button type="button" class="avx-item" data-avx="item" data-id="${id}" aria-pressed="${L[avState.part]===id}" aria-label="${name}${price&&!owned?", "+price+" Stefi Coins":""}"><span class="avx-thumb">${avThumb(avState.part,id)}</span><span class="avx-name">${name}</span>${price?(owned?`<span class="avx-tag own">Tuyo</span>`:`<span class="avx-tag">${price}</span>`):""}</button>`;
+    return `<button type="button" class="avx-item" data-avx="item" data-id="${id}" aria-pressed="${L[avState.part]===id}" aria-label="${name}${price&&!owned?", "+price+" Chispitas":""}"><span class="avx-thumb">${avThumb(avState.part,id)}</span><span class="avx-name">${name}</span>${price?(owned?`<span class="avx-tag own">Tuyo</span>`:`<span class="avx-tag">${price}</span>`):""}</button>`;
   }).join("");
   $("avx-items").hidden=!part.items.length;
   const pal=avPaletteFor(avState.part);
@@ -4425,8 +4425,8 @@ function avRender(){
   const cost=avCost(L),save=$("avx-save");
   if(!avChanged()){save.disabled=true;save.textContent="Tu avatar está guardado";}
   else if(!cost){save.disabled=false;save.textContent="Guardar mi avatar";}
-  else if(progress.coins>=cost){save.disabled=false;save.textContent="Canjear y guardar · "+cost+" Stefi Coins";}
-  else{save.disabled=true;save.textContent="Te faltan "+(cost-progress.coins)+" Stefi Coins";}
+  else if(progress.coins>=cost){save.disabled=false;save.textContent="Canjear y guardar · "+cost+" Chispitas";}
+  else{save.disabled=true;save.textContent="Te faltan "+(cost-progress.coins)+" Chispitas";}
   $("avx-outfits").innerHTML=[0,1,2].map(i=>{const f=avatar.outfits[i];return `<div class="avx-outfit"><span class="avx-outfit-thumb">${f?avSVG(f,{view:avViews.portrait,uid:"o",noPet:true}):`<span class="avx-none">Traje ${i+1}</span>`}</span><div class="avx-outfit-btns"><button type="button" class="btn outline small" data-avx="keep" data-i="${i}">Guardar aquí</button>${f?`<button type="button" class="btn outline small" data-avx="wear" data-i="${i}">Ponérmelo</button>`:""}</div></div>`;}).join("");
 }
 function avCatIcon(id){
@@ -4441,7 +4441,7 @@ function avSave(){
   avatar.look={...L};account.avatarChanged=true;progress.avatar=avatar;
   saveLocal(progressKey,progress);renderRooms();
   avState.history=[];avRender();
-  $("avx-status").textContent=cost?"¡Canjeaste "+cost+" Stefi Coins! Tu avatar quedó guardado.":"Tu avatar quedó guardado.";
+  $("avx-status").textContent=cost?"¡Canjeaste "+cost+" Chispitas! Tu avatar quedó guardado.":"Tu avatar quedó guardado.";
   playSuccess();
 }
 function avRandom(){
