@@ -1,0 +1,32 @@
+/* Shared, optional controls for the Arcade games. */
+.arcade-controls{
+  --arcade-ink:#f5f1ff;--arcade-surface:#211d3b;--arcade-edge:#8377a9;--arcade-accent:#d3bcff;
+  width:min(75rem,calc(100% - 1.5rem));margin:.35rem auto .7rem;display:flex;flex-wrap:wrap;
+  gap:.4rem;align-items:center;justify-content:flex-end;font:700 .81rem/1.18 system-ui,sans-serif;color:var(--arcade-ink);
+}
+[data-arcade-theme="forest"] .arcade-controls{--arcade-surface:#183b31;--arcade-edge:#81ad98;--arcade-accent:#bbf0a1}
+[data-arcade-theme="fireflies"] .arcade-controls{--arcade-surface:#1b2549;--arcade-edge:#7386ba;--arcade-accent:#91ffd8}
+[data-arcade-theme="train"] .arcade-controls{--arcade-surface:#253253;--arcade-edge:#9caecf;--arcade-accent:#ffe264}
+[data-arcade-theme="detective"] .arcade-controls{--arcade-surface:#24305a;--arcade-edge:#91a2d4;--arcade-accent:#ffda79}
+[data-arcade-theme="story"] .arcade-controls{--arcade-surface:#392553;--arcade-edge:#a991c2;--arcade-accent:#ffd391}
+.arcade-controls .arcade-player-button{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:.35rem;padding:.42rem .74rem;
+  max-width:100%;border:1px solid var(--arcade-edge);border-radius:.75rem;background:var(--arcade-surface);color:var(--arcade-ink);
+  cursor:pointer;font:inherit;text-align:center;text-transform:none;letter-spacing:normal;
+}
+.arcade-controls .arcade-player-button svg{width:.95rem;height:.95rem;flex:0 0 auto}
+.arcade-controls .arcade-player-button[aria-pressed="true"]{border-color:var(--arcade-accent);color:var(--arcade-accent)}
+.arcade-controls .arcade-player-button:focus-visible{outline:3px solid var(--arcade-accent);outline-offset:3px}
+@media(hover:hover){.arcade-controls .arcade-player-button:hover:not(:disabled){filter:brightness(1.22)}}
+.arcade-controls .arcade-player-button:disabled{cursor:default;opacity:.62}
+.arcade-player-status:not(:empty){flex:1 0 100%;text-align:right}
+.arcade-player-status:empty{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* This expands the game within its tab; it also complements native fullscreen. */
+body.arcade-expanded{min-height:100vh;min-height:100dvh}
+body.arcade-expanded .arcade-controls{width:min(90rem,calc(100% - 1rem))}
+body.arcade-expanded > main,
+body.arcade-expanded .screen,
+body.arcade-expanded > .wrap,
+body.arcade-expanded header > .wrap{width:min(90rem,calc(100% - 1rem));max-width:none;margin-inline:auto}
+@media(max-width:420px){.arcade-controls{justify-content:flex-start}.arcade-player-status:not(:empty){text-align:left}.arcade-controls .arcade-player-button{padding-inline:.55rem}}
+@media(prefers-reduced-motion:reduce){.arcade-controls *,body.arcade-expanded{scroll-behavior:auto!important;transition:none!important}}

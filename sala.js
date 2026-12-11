@@ -193,7 +193,7 @@
     const label=(trim.length>1?trim.map((r,i)=>"Fila "+(i+1)+": "+r.map(x=>x||"casilla vacía").join(", ")):trim.map(r=>r.join(", "))).join(". ");
     return `<div class="scene" role="img" aria-label="${html(label)}">${trim.map(r=>`<div aria-hidden="true">${r.map(x=>`<span>${marks[x]||"□"}</span>`).join("")}</div>`).join("")}</div>`;
   }
-  Object.assign(marks,{oso:"🐻",mano:"✋",avión:"✈️",elefante:"🐘",iguana:"🦎",mandarina:"🍊",jabón:"🧼",dado:"🎲",carro:"🚗",gato:"🐱",perro:"🐶",sapo:"🐸",estrella:"⭐",cuadrado:"🟦",triángulo:"🔺",izquierda:"⬅️",derecha:"➡️",arriba:"⬆️",abajo:"⬇️"});
+  Object.assign(marks,{rojo:"🔴",azul:"🔵",verde:"🟢",amarillo:"🟡",oso:"🐻",mano:"✋",avión:"✈️",elefante:"🐘",iguana:"🦎",mandarina:"🍊",jabón:"🧼",dado:"🎲",carro:"🚗",gato:"🐱",perro:"🐶",sapo:"🐸",estrella:"⭐",cuadrado:"🟦",triángulo:"🔺",izquierda:"⬅️",derecha:"➡️",arriba:"⬆️",abajo:"⬇️"});
   const option=(q,t)=> q.pict&&Object.hasOwn(marks,t)?`<span class="choice-icon" aria-hidden="true">${marks[t]}</span> ${html(t)}`:html(t);
   const pName=n=>"Chispa "+n;
   const active=s=>s.phase==="playing"||s.phase==="review";
@@ -333,7 +333,13 @@
     }
     if(action==="read"){
       if(!("speechSynthesis" in window))return;
-      speechSynthesis.cancel();const say=new SpeechSynthesisUtterance([state.question?.hint,state.question?.prompt,...(state.question?.options||[])].filter(Boolean).join(". "));say.lang="es-CO";speechSynthesis.speak(say);return;
+      speechSynthesis.cancel();
+      const english=String(state.activity||"").startsWith("ca-english-");
+      const intro=[state.question?.hint,state.question?.prompt].filter(Boolean);
+      const options=state.question?.options||[];
+      const say=new SpeechSynthesisUtterance((english?intro:[...intro,...options]).join(". "));say.lang="es-CO";speechSynthesis.speak(say);
+      if(english&&options.length){const choices=new SpeechSynthesisUtterance(options.join(" … "));choices.lang="en-US";choices.rate=.84;speechSynthesis.speak(choices);}
+      return;
     }
     if(action==="copy"||action==="copy-code"||action==="share"){
       const u=roomURL(code).href;

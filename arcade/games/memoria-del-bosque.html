@@ -14,9 +14,19 @@ header{background:#173e32;color:white}header .wrap{min-height:65px;display:flex;
 .card:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #a64100;outline-offset:3px}.result{margin-top:1rem;padding:.75rem;border:1px solid #a0be91;border-radius:12px;background:#edf6d8}.result h3{margin:0 0 .15rem}.result p{margin:0 0 .45rem}.result[hidden]{display:none}footer{font-size:.83rem;color:var(--muted);margin:1.1rem auto 1.45rem}.illustrations{position:absolute;width:0;height:0;overflow:hidden}
 @media(max-width:370px){.wrap{width:calc(100% - 1rem)}.hero{grid-template-columns:1fr 5rem}.hero p:last-child{font-size:.87rem}.board{gap:.37rem}.card{padding:0}.card span{font-size:.56rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+header .wrap{flex-wrap:wrap;min-height:60px;padding-block:.35rem}header .header-tag{margin-inline-start:auto}header [data-arcade-controls]{flex:0 1 auto}
+@media(max-width:600px){header .header-tag{display:none}header [data-arcade-controls]{margin-inline-start:auto}}
+@media(max-width:470px){header [data-arcade-controls]{margin-inline-start:0;flex-basis:100%}header .wrap{gap:.15rem}}
+.arcade-expanded .hero{margin:.6rem 0 .75rem;padding:clamp(.65rem,3vw,1.15rem)}
+.arcade-expanded .hero h1{font-size:clamp(1.8rem,6vw,3.2rem)}
+.arcade-expanded .hero-art{max-height:100px}
+.arcade-expanded .board{max-width:min(36rem,max(19rem,84dvh))}
+@media(max-height:580px){.arcade-expanded .hero-art{max-height:65px}.arcade-expanded .hero p:last-child{font-size:.85rem}.arcade-expanded .board{max-width:min(25rem,max(16rem,65dvh))}}
 </style>
+<link rel="stylesheet" href="../arcade-player.css?v=1">
+<script src="../arcade-player.js?v=1" defer></script>
 </head>
-<body>
+<body data-arcade-theme="forest">
 <svg class="illustrations" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <symbol id="leafmark" viewBox="0 0 72 72"><path fill="#e5f0a6" d="M58 13c-18 1-37 5-43 22-5 14 7 24 19 22 15-3 25-18 24-44Z"/><path d="M18 60c8-13 18-24 31-34m-18 19-1-11m9 3 11 1" stroke="#285b41" stroke-width="3" stroke-linecap="round" fill="none"/></symbol>
   <symbol id="fox" viewBox="0 0 72 72"><path fill="#ef854a" d="M13 13 31 23q5-2 10 0l18-10 1 25q0 18-24 26Q12 56 12 38Z"/><path fill="#803e36" d="m18 20 9 6-10 8zm36 0-9 6 10 8z"/><path fill="#fff4d8" d="M14 41q15-3 22 12 7-15 22-12-4 13-22 23-18-10-22-23Z"/><path stroke="#28342b" stroke-width="3" stroke-linecap="round" d="M24 39h5m14 0h5"/><circle fill="#28342b" cx="36" cy="53" r="3.3"/></symbol>
@@ -28,7 +38,7 @@ header{background:#173e32;color:white}header .wrap{min-height:65px;display:flex;
   <symbol id="acorn" viewBox="0 0 72 72"><path fill="#ce834d" d="M17 35h38c0 15-8 26-19 30-11-4-19-15-19-30Z"/><path fill="#84523b" d="M13 36c0-16 12-21 23-21s23 5 23 21c-9 6-37 6-46 0ZM34 17c-2-8 5-12 11-11l1 5c-6 0-7 3-7 6Z"/><path d="m23 26 8 8m2-12 11 11m0-11 7 7" stroke="#bf8a60" stroke-width="2.5" stroke-linecap="round"/></symbol>
   <symbol id="hedgehog" viewBox="0 0 72 72"><path fill="#765244" d="M10 51 5 43l6-3-1-10 9 2 4-10 8 5 9-8 4 8 8-1 1 9 9 2-6 9 4 6-10 9H20Z"/><path fill="#f0c998" d="M31 58q-3-11 7-17c6-4 10 0 15 5l11 4c-5 11-20 11-33 8Z"/><circle cx="49" cy="49" r="2.5" fill="#342a25"/><circle cx="63" cy="50" r="2.8" fill="#342a25"/><path d="m17 42 4-2m3 8 4-3m-1-11 4-2" stroke="#c09073" stroke-width="2.5" stroke-linecap="round"/></symbol>
 </svg>
-<header><div class="wrap"><a href="../">← Arcade Chispas</a><span class="header-tag">JUEGO DE MEMORIA</span></div></header>
+<header><div class="wrap"><a href="../">← Arcade Chispas</a><span class="header-tag">JUEGO DE MEMORIA</span><div data-arcade-controls></div></div></header>
 <main class="wrap">
 <section class="hero" aria-labelledby="title"><div><p class="eyebrow">Expedición de parejas</p><h1 id="title">Memoria del bosque</h1><p>Voltea dos cartas. Si son iguales, ¡encontraste una pareja!</p></div>
 <svg class="hero-art" viewBox="0 0 185 144" aria-hidden="true"><path fill="#fff0ab" d="M140 15a20 20 0 1 0 1 0"/><path fill="#a4cc98" d="M5 103Q51 56 96 91q51-26 83 11v31H5Z"/><path fill="#71a67a" d="M4 115q59-26 107-8 39-11 69 6v19H4Z"/><use href="#pine" x="3" y="18" width="77" height="88"/><use href="#pine" x="115" y="37" width="68" height="75"/><use href="#fox" x="55" y="36" width="80" height="80"/><use href="#mushroom" x="21" y="91" width="44" height="44"/><use href="#flower" x="138" y="98" width="35" height="35"/><path fill="none" stroke="#f5f0c9" stroke-width="3" stroke-linecap="round" d="M69 125h16m17-8h15"/></svg></section>
@@ -60,12 +70,12 @@ $("level-title").textContent="Nivel "+(current+1)+" de "+levels.length+" · "+le
 deck.forEach((_,i)=>{const btn=document.createElement("button");btn.type="button";btn.addEventListener("click",()=>flip(i));board.append(btn);paint(i)});
 status.textContent="Elige la primera carta.";updateCounts();if(focus)board.children[0].focus()}
 function flip(i){if(busy||deck[i].found||i===first)return;
-if(first<0){first=i;paint(i);status.textContent=deck[i].face[1]+". Busca su pareja.";return}
+if(first<0){window.ChisArcade?.effect("flip");first=i;paint(i);status.textContent=deck[i].face[1]+". Busca su pareja.";return}
 second=i;tries++;updateCounts();paint(i);
 if(deck[first].face===deck[i].face){const j=first;deck[j].found=deck[i].found=true;first=second=-1;matched++;paint(j);paint(i);updateCounts();
-if(matched===levels[current].pairs){status.textContent="¡Encontraste todas las parejas!";const finale=current===levels.length-1;$("result-title").textContent=finale?"¡Bosque explorado!":"¡Nivel completado!";$("result-copy").textContent="Encontraste "+matched+" parejas en "+tries+(tries===1?" intento.":" intentos.");next.textContent=finale?"Volver a jugar":"Siguiente nivel";result.hidden=false;next.focus()}
-else status.textContent="¡Pareja de "+deck[i].face[1].toLowerCase()+" encontrada! Elige otra carta.";
-}else{busy=true;status.textContent="Son diferentes. Recuerda dónde estaban.";hideTimer=setTimeout(()=>{const a=first,b=second;first=second=-1;busy=false;paint(a);paint(b);status.textContent="Elige otras dos cartas."},950)}}
+if(matched===levels[current].pairs){window.ChisArcade?.effect("win");status.textContent="¡Encontraste todas las parejas!";const finale=current===levels.length-1;$("result-title").textContent=finale?"¡Bosque explorado!":"¡Nivel completado!";$("result-copy").textContent="Encontraste "+matched+" parejas en "+tries+(tries===1?" intento.":" intentos.");next.textContent=finale?"Volver a jugar":"Siguiente nivel";result.hidden=false;next.focus()}
+else{window.ChisArcade?.effect("correct");status.textContent="¡Pareja de "+deck[i].face[1].toLowerCase()+" encontrada! Elige otra carta."}
+}else{window.ChisArcade?.effect("wrong");busy=true;status.textContent="Son diferentes. Recuerda dónde estaban.";hideTimer=setTimeout(()=>{const a=first,b=second;first=second=-1;busy=false;paint(a);paint(b);status.textContent="Elige otras dos cartas."},950)}}
 $("restart").addEventListener("click",()=>start(true));
 next.addEventListener("click",()=>{current=(current+1)%levels.length;start(true)});
 board.addEventListener("keydown",event=>{const i=Array.from(board.children).indexOf(event.target);if(i<0)return;const nav={ArrowRight:1,ArrowLeft:-1,ArrowDown:4,ArrowUp:-4};if(!Object.prototype.hasOwnProperty.call(nav,event.key))return;event.preventDefault();const j=Math.max(0,Math.min(deck.length-1,i+nav[event.key]));board.children[j].focus()});

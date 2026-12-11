@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arcade Chispas · Chispas para aprender</title>
-<meta name="description" content="Tres videojuegos ilustrados para practicar inglés, observar detalles y recordar secuencias. Incluyen ideas para seguir jugando en casa o en clase.">
+<meta name="description" content="Cinco videojuegos ilustrados para practicar lectura, inglés y memoria. Incluyen ideas para seguir jugando en casa o en clase.">
 <link rel="icon" href="../assets/marca-chispas-estrella.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="arcade.css?v=3">
-<link rel="stylesheet" href="../assets/chispas-banners.css?v=1">
+<link rel="stylesheet" href="arcade.css?v=4">
+<script src="arcade-catalog.js?v=1" defer></script>
 </head>
 <body>
 <header class="top"><div class="wrap bar">
@@ -21,12 +21,17 @@
   <section class="intro" aria-labelledby="arcade-title">
     <p class="eyebrow">✦ Zona de videojuegos</p>
     <h1 id="arcade-title">Arcade <span>Chispas</span></h1>
-    <p>Viaja en tren, busca parejas en el bosque o sigue el ritmo de las luciérnagas. Tú eliges la aventura.</p>
+    <p>Resuelve pistas, sigue un ritmo o arma una historia. Juega en español o en inglés, sin publicidad.</p>
   </section>
   <section aria-labelledby="games-title" class="shelf">
-    <div class="section-head"><h2 id="games-title">Elige tu juego</h2><span>3 juegos disponibles</span></div>
+    <div class="section-head"><h2 id="games-title">Elige tu juego</h2><span id="arcade-count" role="status">5 juegos disponibles</span></div>
+    <div class="language-tabs" role="group" aria-label="Idioma de los juegos" hidden>
+      <button type="button" data-arcade-lang="all" aria-pressed="true">Todos</button>
+      <button type="button" data-arcade-lang="es" aria-pressed="false">En español</button>
+      <button type="button" data-arcade-lang="en" aria-pressed="false">En inglés</button>
+    </div>
     <div class="grid">
-      <article class="game">
+      <article class="game" data-language="en">
         <div class="art">
           <svg viewBox="0 0 330 176" aria-hidden="true" focusable="false">
           <defs><pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0v26" fill="none" stroke="#a693ff" opacity=".22"/></pattern></defs>
@@ -55,7 +60,7 @@
           </details>
         </div>
       </article>
-      <article class="game forest">
+      <article class="game forest" data-language="es">
         <div class="art">
           <svg viewBox="0 0 330 176" aria-hidden="true" focusable="false">
             <path fill="#123d35" d="M0 0h330v176H0z"/>
@@ -81,7 +86,7 @@
           </details>
         </div>
       </article>
-      <article class="game rhythm">
+      <article class="game rhythm" data-language="es">
         <div class="art">
           <svg viewBox="0 0 330 176" aria-hidden="true" focusable="false">
             <defs><radialGradient id="night-glow"><stop stop-color="#4e477a"/><stop offset="1" stop-color="#151b3b"/></radialGradient></defs>
@@ -108,13 +113,52 @@
           </details>
         </div>
       </article>
+      <article class="game detective" data-language="es">
+        <div class="art">
+          <svg viewBox="0 0 330 176" aria-hidden="true" focusable="false">
+            <path fill="#492450" d="M0 0h330v176H0z"/>
+            <path fill="#663766" d="M0 144Q89 72 160 122T330 89v87H0Z"/>
+            <path fill="#89507a" d="M0 157q79-38 137-17t193-16v52H0z"/>
+            <g transform="rotate(-11 144 96)"><rect x="86" y="29" width="115" height="125" rx="14" fill="#f5d1a0"/><path d="M104 120h58m-58 10h34" stroke="#c47f8d" stroke-width="4" stroke-linecap="round"/></g>
+            <circle cx="176" cy="76" r="38" fill="#e0f2db" stroke="#211a40" stroke-width="9"/>
+            <path d="M204 104l39 38" stroke="#211a40" stroke-width="16" stroke-linecap="round"/>
+            <path d="M205 104l37 37" stroke="#fac96c" stroke-width="9" stroke-linecap="round"/>
+            <path d="M163 64a15 15 0 1 0 23 17 16 16 0 0 1-23-17Z" fill="#7e50b0"/>
+            <path d="M66 52h14m-7-7v14m184-15h12m-6-6v12m23 67h12m-6-6v12" stroke="#ffdc8d" stroke-width="3" stroke-linecap="round"/>
+          </svg><span>PISTAS ILUSTRADAS</span>
+        </div>
+        <div class="game-body"><div class="tags"><span>Lectura</span><span>Español</span></div>
+          <h3>Detectives de palabras</h3><p>Observa la pista y elige la palabra que resuelve el misterio.</p>
+          <p class="skill"><strong>Practica:</strong> Reconocer palabras completas con ayuda de dibujos y pistas.</p>
+          <a class="play" href="games/detectives-de-palabras.html" aria-label="Jugar Detectives de palabras">▶ Jugar <span aria-hidden="true">↗</span></a>
+          <details class="transfer"><summary>En casa o en clase</summary><p>Elige un objeto del salón y escribe su nombre en una tarjeta. Luego intercambia una pista con alguien.</p></details>
+        </div>
+      </article>
+      <article class="game story" data-language="en">
+        <div class="art">
+          <svg viewBox="0 0 330 176" aria-hidden="true" focusable="false">
+            <path fill="#225365" d="M0 0h330v176H0z"/>
+            <path fill="#367c79" d="M0 113q54-66 113-7 45 31 88-1 62-42 129-30v101H0z"/>
+            <circle cx="275" cy="45" r="19" fill="#ffe096"/>
+            <g transform="rotate(-12 89 94)"><rect x="58" y="57" width="62" height="73" rx="9" fill="#eefeec"/><path d="M74 108h28" stroke="#549879" stroke-width="3"/><ellipse cx="87" cy="92" rx="10" ry="7" fill="#b3704f"/></g>
+            <g><rect x="134" y="58" width="62" height="73" rx="9" fill="#e8faf0"/><path d="M147 108h36" stroke="#549879" stroke-width="3"/><path d="M165 106V85m0 11c-18-12-20-1 0 3m0-10c17-11 14 2 0 4" stroke="#3c805c" stroke-width="3" fill="#9dd994"/></g>
+            <g transform="rotate(12 242 94)"><rect x="211" y="57" width="62" height="73" rx="9" fill="#ffedc6"/><path d="M224 108h36m-18-2V81" stroke="#79656b" stroke-width="3"/><circle cx="242" cy="78" r="10" fill="#f8a55f"/><circle cx="242" cy="78" r="4" fill="#86665c"/></g>
+            <path d="M119 150h90m-9-6 9 6-9 6" stroke="#def1bb" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </svg><span>ORDENA LA HISTORIA</span>
+        </div>
+        <div class="game-body"><div class="tags"><span>Historias</span><span>Inglés</span></div>
+          <h3 lang="en">Story Steps</h3><p>Ordena las escenas y lee pequeñas historias en inglés, con apoyo en español.</p>
+          <p class="skill"><strong>Practica:</strong> Entender qué pasó primero, después y al final.</p>
+          <a class="play" href="games/story-steps.html" aria-label="Jugar Story Steps">▶ Jugar <span aria-hidden="true">↗</span></a>
+          <details class="transfer"><summary>En casa o en clase</summary><p>Cuenta cómo preparaste una merienda. Usa las pistas <span lang="en">first, then, last</span> para contarla en orden.</p></details>
+        </div>
+      </article>
     </div>
   </section>
   <aside class="read-path" aria-labelledby="read-path-title">
     <div><h2 id="read-path-title">¿Quieres practicar lectura?</h2><p>Empieza con una palabra conocida y avanza a frases cortas.</p></div>
-    <a href="../ruta-lectura.html">Ver ruta de lectura <span aria-hidden="true">→</span></a>
+    <div class="read-actions"><a href="../ruta-lectura.html">Ver ruta de lectura <span aria-hidden="true">→</span></a><a href="../?tema=ingles">Actividades en inglés <span aria-hidden="true">→</span></a></div>
   </aside>
-  <aside class="chis-ad-slot" id="publicidad-arcade" data-ad-surface="arcade" aria-label="Publicidad" hidden><p class="chis-ad-label">Publicidad</p><div class="chis-ad-body"></div></aside>
 </main>
 <footer class="wrap">Arcade Chispas · No necesitas una cuenta para jugar.</footer>
 </body>

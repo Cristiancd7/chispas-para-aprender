@@ -4,7 +4,8 @@ globalThis.ChispasExplora=({act,qc,qo,qr,duo,board})=>({
     {key:"comprension",label:"Escucha y cuenta",title:"Historias del barrio",caption:"Escucha, entiende y ordena relatos cortos",tokens:["libro","mochila","luna"],aliases:"cuento oral escucha comprensión secuencia narración lectura"},
     {key:"matematicas-vivas",label:"Matemáticas cotidianas",title:"La tienda de Chispas",caption:"Cuenta, compara, junta y quita con dibujos",tokens:["manzana","pera","taza"],aliases:"sumar restar cantidad mercado contar comparar igual colecciones"},
     {key:"naturaleza",label:"Naturaleza",title:"Pequeños exploradores",caption:"Observa plantas, animales y el cielo",tokens:["flor","pez","nube"],aliases:"ciencias plantas jardín animales clima agua medio ambiente"},
-    {key:"convivencia",label:"Emociones y convivencia",title:"Jugar en equipo",caption:"Nombra lo que sientes y practica cómo ayudar",tokens:["corazón","mano","pelota"],aliases:"emociones alegría tristeza enfado miedo calma turnos compañerismo empatía"}
+    {key:"convivencia",label:"Emociones y convivencia",title:"Jugar en equipo",caption:"Nombra lo que sientes y practica cómo ayudar",tokens:["corazón","mano","pelota"],aliases:"emociones alegría tristeza enfado miedo calma turnos compañerismo empatía"},
+    {key:"ingles",label:"Inglés",title:"First English words",caption:"Descubre colores, animales, acciones y frases cortas",tokens:["gato","pelota","libro"],aliases:"ingles english colores colors animales animals acciones actions frases sentences vocabulario bilingüe palabras"}
   ],
   games:[
     act("ca-mochila","comprension",1,"La mochila de Sara","Escucha y encuentra detalles","mochila aula cuento transición","Coloca tres objetos sobre la mesa y cuenta una historia donde aparezca uno de ellos.",["mochila","libro","taza"],[
@@ -94,6 +95,28 @@ globalThis.ChispasExplora=(engine)=>{
       qc("Dos grupos quieren usar la cancha. ¿Qué solución les da tiempo a ambos?",["Usarla por turnos","Que nunca juegue el otro grupo","Esconder el balón"],"Usarla por turnos"),
       qc("Alguien no entiende la regla. ¿Qué puede hacer el grupo?",["Explicarla con un ejemplo","Dejarlo fuera","Jugar más rápido"],"Explicarla con un ejemplo"),
       qc("Al final quedan materiales en el piso. ¿Qué harían como equipo?",["Recogerlos entre todos","Dejarlos tirados","Pedir que recoja quien llegó último"],"Recogerlos entre todos")])
+  );
+  pack.games.push(
+    act("ca-english-colors","ingles",1,"Colors: pinta con palabras","Reconoce colores por su nombre en inglés","colores colors red blue green yellow vocabulario inglés","Haz cuatro tarjetas con los colores del juego. Dibuja un objeto de cada color y escribe su palabra en inglés.",["sol","manzana","pelota"],[
+      qc("Mira la muestra roja. ¿Cómo se dice «rojo» en inglés?",["red","blue","green"],"red",{visual:duo("rojo")}),
+      qc("Mira la muestra azul. ¿Cómo se dice «azul» en inglés?",["green","blue","yellow"],"blue",{visual:duo("azul")}),
+      qc("Mira la muestra verde. ¿Cómo se dice «verde» en inglés?",["blue","yellow","green"],"green",{visual:duo("verde")}),
+      qc("Mira la muestra amarilla. ¿Cómo se dice «amarillo» en inglés?",["yellow","red","blue"],"yellow",{visual:duo("amarillo")})]),
+    act("ca-english-animals","ingles",1,"Animals: ¿quién se asoma?","Asocia cuatro animales con su nombre en inglés","animales animals cat dog fish duck mascota vocabulario inglés","Dibuja un animal del juego. Escribe su nombre en inglés y prueba a encontrarlo entre cuatro tarjetas.",["gato","perro","pato"],[
+      qc("¿Cómo se dice «gato» en inglés?",["dog","cat","fish"],"cat",{visual:duo("gato")}),
+      qc("¿Cómo se dice «perro» en inglés?",["duck","fish","dog"],"dog",{visual:duo("perro")}),
+      qc("¿Cómo se dice «pez» en inglés?",["fish","cat","duck"],"fish",{visual:duo("pez")}),
+      qc("¿Cómo se dice «pato» en inglés?",["dog","duck","cat"],"duck",{visual:duo("pato")})]),
+    act("ca-english-actions","ingles",2,"Actions: haz el movimiento","Relaciona lo que puedes hacer con palabras en inglés","acciones actions run jump swim clap movimiento vocabulario inglés","Haz los cuatro movimientos del juego sin hablar. Después, elige la tarjeta en inglés que va con cada uno.",["pelota","conejo","pez"],[
+      qc("¿Cómo se dice «correr» en inglés?",["jump","clap","run"],"run",{visual:duo("pelota")}),
+      qc("¿Cómo se dice «saltar» en inglés?",["jump","swim","run"],"jump",{visual:duo("conejo")}),
+      qc("¿Cómo se dice «nadar» en inglés?",["clap","swim","jump"],"swim",{visual:duo("pez")}),
+      qc("¿Cómo se dice «aplaudir» en inglés?",["run","swim","clap"],"clap",{visual:duo("mano")})]),
+    act("ca-english-sentences","ingles",3,"My first sentences","Combina palabras conocidas en frases cortas","frases sentences i see a red ball i can swim gato inglés","Escoge una frase del juego, copia sus palabras en tarjetas y ordénalas debajo de tu dibujo.",["libro","gato","pelota"],[
+      qc("¿Qué frase dice «Veo un gato»?",["I see a dog.","I see a cat.","I see a fish."],"I see a cat.",{visual:duo("gato")}),
+      qc("¿Qué frase dice «Puedo nadar»?",["I can swim.","I can run.","I can clap."],"I can swim.",{visual:duo("pez")}),
+      qc("¿Qué frase dice «Veo una pelota roja»?",["I see a blue ball.","I see a green ball.","I see a red ball."],"I see a red ball.",{visual:duo("pelota","rojo")}),
+      qc("¿Qué frase dice «Puedo saltar»?",["I can clap.","I can jump.","I can run."],"I can jump.",{visual:duo("conejo")})])
   );
   // Every new challenge has a scene or a contextual illustration for screen and print.
   for(const game of pack.games){

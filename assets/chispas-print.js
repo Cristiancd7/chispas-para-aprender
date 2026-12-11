@@ -10,6 +10,10 @@ globalThis.ChispasPrint=(({newSheet,sheetBox,sheetText,sheetLines,sheetFooter,dr
     if(pict)return {type:'choice',prompt:compact(pict.prompt),hint:compact(pict.hint),piece:pict.options.map(v=>({icon:represent(v)})),shown:pict.visual?.items?.length&&pict.visual.items.every(represent)?pict.visual.items.slice(0,6).map(represent):modelArt(pict)?[modelArt(pict)]:[],slots:['Mi respuesta']};
     const count=qs.find(q=>q.kind==='choice'&&q.visual?.items?.length&&q.visual.items.length<=10&&q.visual.items.every(represent)&&!q.visual.unknown&&q.options?.length>=2&&q.options.length<=4&&q.options.every(x=>/^\d{1,2}$/.test(x))&&q.options.includes(q.answer));
     if(count)return {type:'choice',prompt:compact(count.prompt),hint:compact(count.hint),shown:count.visual.items.slice(0,10).map(represent),piece:count.options.map(text=>({text,number:true})),slots:['Mi respuesta']};
+    if(a.category==='ingles'){
+      const q=qs.find(z=>z.kind==='choice'&&z.visual?.items?.length&&z.visual.items.every(represent)&&z.options?.length===3&&z.options.includes(z.answer));
+      if(q)return {type:'choice',prompt:compact(q.prompt),hint:'',shown:q.visual.items.map(represent),piece:q.options.map(text=>({text})),slots:['En inglés']};
+    }
     const order=qs.find(q=>q.kind==='order'&&q.options?.length>=2&&q.options.length<=4&&q.options.every(t=>compact(t).length>0&&compact(t).length<=52)&&split(q.answer).length===q.options.length&&split(q.answer).every(x=>q.options.includes(x)));
     if(order)return {type:'order',prompt:compact(order.prompt),hint:compact(order.hint),shown:modelArt(order)?[modelArt(order)]:[],piece:order.options.map(text=>({text})),slots:order.options.map((_,i)=>'Paso '+(i+1))};
     const images=distinct([...(a.tokens||[]),...fallback,...qs.flatMap(q=>[q.model?.word,q.teach?.word,...(q.visual?.items||[]),...(q.visual?.rows?.flat()||[])])].map(represent));

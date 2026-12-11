@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Story Steps · Arcade Chispas</title>
+<link rel="stylesheet" href="../arcade-player.css?v=1">
+<script src="../arcade-player.js?v=1" defer></script>
+<style>
+:root{color-scheme:light;--story-ink:#2d1e49;--story-sub:#574a68;--story-bg:#f7f2fd;--story-line:#d7c5ea;--story-deep:#443074;--story-a:#6039a4;--story-white:#fff;--story-soft:#f3eafa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--story-bg);color:var(--story-ink);font:1rem/1.45 system-ui,sans-serif}
+.story-wrap{width:min(65rem,100% - 1.8rem);margin:auto}
+.story-top{background:var(--story-deep);color:#fff;padding:.65rem 0 .85rem;border-bottom:5px solid #f7cf71}
+.story-top .story-wrap{display:flex;justify-content:space-between;gap:.5rem 1rem;align-items:center;flex-wrap:wrap}
+.story-top a{display:inline-flex;align-items:center;min-height:44px;font-weight:750;color:#fff;text-decoration:none}
+.story-top a:hover{text-decoration:underline}.story-top a:focus-visible{outline-color:#ffe186}
+main.story-wrap{margin-block:1rem 2rem}
+.story-stage{padding:clamp(.8rem,3.2vw,1.65rem);background:var(--story-white);border:1px solid var(--story-line);border-radius:1.3rem;box-shadow:0 .38rem 0 #eadcf6}
+.story-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:.65rem;flex-wrap:wrap}
+.story-kicker{margin:0;color:#553490;font-size:.78rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+.story-heading h1{font-size:clamp(2rem,8vw,3.6rem);letter-spacing:-.045em;line-height:1.02;margin:.25rem 0}
+.story-intro{color:var(--story-sub);max-width:54ch;margin:.55rem 0 .9rem}
+.story-part{border:1px solid #e3d2f2;border-radius:999px;background:#f6ebff;padding:.42rem .66rem;font-size:.82rem;font-weight:800}
+.story-seq-head{display:flex;justify-content:space-between;gap:.45rem;align-items:center;margin:.75rem 0 .4rem;flex-wrap:wrap}
+.story-seq-head h2{margin:0;font-size:clamp(1.18rem,4vw,1.55rem);line-height:1.16}
+.story-btn,.story-answer,.story-choice{font:inherit;cursor:pointer;text-align:center}
+.story-btn{min-height:44px;border:1px solid #b59bde;border-radius:.65rem;background:#fff;color:#3f266b;font-weight:750;padding:.47rem .7rem}
+.story-btn:hover:not(:disabled){background:#eee2ff}.story-btn.primary{background:var(--story-a);border-color:var(--story-a);color:#fff}
+.story-btn.primary:hover:not(:disabled){background:#502d8b}
+.story-btn:disabled{opacity:.58;cursor:not-allowed}
+.story-btn:focus-visible,.story-choice:focus-visible{outline:3px solid #077d70;outline-offset:3px}
+.story-steps,.story-choices{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin:.45rem 0 .65rem}
+.story-steps li{display:flex;gap:.36rem;align-items:flex-start;min-height:3.15rem;padding:.45rem .52rem;border:1px dashed #c9aedf;border-radius:.6rem;background:#fbf7ff;font-size:.83rem;min-width:0}
+.story-steps li.is-filled{background:#e6f7f0;border:1px solid #92ceba;color:#145245}
+.story-step-num{flex:0 0 1.2rem;height:1.2rem;display:grid;place-items:center;border-radius:.6rem;background:#e8d8f8;color:#482c70;font-size:.69rem;font-weight:850}
+.story-step-text{min-width:0;overflow-wrap:anywhere}.story-step-text strong{display:block;font-size:.75rem}
+.story-choice{display:grid;align-content:start;gap:.45rem;width:100%;height:100%;padding:.47rem;border:1px solid #cbb2e0;border-radius:.84rem;color:var(--story-ink);background:#fff;box-shadow:0 .2rem 0 #efe2f9;text-align:left}
+.story-choice:hover:not([aria-disabled="true"]){border-color:#8151b9;background:#fcf6ff}
+.story-choice[aria-disabled="true"]{cursor:default;background:#ebf7f3;box-shadow:none}
+.story-choice svg{display:block;width:100%;height:auto;border-radius:.55rem}
+.story-choice span.story-text{padding:.1rem .25rem .28rem}
+.story-choice strong{display:block;font-size:clamp(.83rem,2.4vw,1.08rem);line-height:1.22}
+.story-choice small{color:var(--story-sub);line-height:1.24;display:block;margin-top:.18rem;font-size:.81rem}
+.story-choice small[hidden]{display:none}
+.story-actions{display:flex;gap:.44rem;flex-wrap:wrap;margin:.6rem 0}
+.story-status{font-weight:750;color:#354760;margin:.58rem 0 0;min-height:1.55rem}.story-status::before{content:""}.story-status[data-kind=ok]{color:#12624b}.story-status[data-kind=bad]{color:#a12145}
+.story-complete{background:#e8f8f1;border-color:#9ad0bc}
+.story-complete[hidden],#story-board[hidden],.story-btn[hidden]{display:none}
+.story-complete h2{font-size:clamp(1.8rem,6vw,2.8rem);margin:.35rem 0}
+@media(max-width:520px){.story-choices{grid-template-columns:1fr}.story-choice{display:grid;grid-template-columns:minmax(80px,39%) minmax(0,1fr);align-items:center;padding:.31rem}.story-choice svg{max-height:102px}.story-steps{gap:.27rem}.story-steps li{padding:.35rem .27rem;font-size:.75rem}.story-stage{border-radius:.9rem}.story-actions .story-btn{flex:1 1 auto}}
+@media(forced-colors:active){.story-choice,.story-btn,.story-step-num{border:2px solid ButtonText}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--story-ink:#f5eeff;--story-sub:#dfd3f2;--story-bg:#211834;--story-line:#7e65a0;--story-deep:#322250;--story-white:#302345}.story-stage{box-shadow:none}.story-intro,.story-choice small{color:#decef1}.story-kicker{color:#e4c8ff}.story-part{color:#3c215f}.story-choice{background:#35274c;box-shadow:none}.story-choice:hover:not([aria-disabled="true"]){background:#493365}.story-choice[aria-disabled="true"]{background:#254d43}.story-steps li{color:#33214b}.story-steps li.is-filled{color:#154d42}.story-status{color:#eee0fb}.story-status[data-kind=ok]{color:#a9f2d9}.story-status[data-kind=bad]{color:#ffadc6}.story-complete{background:#214a3f}}
+</style>
+</head>
+<body data-arcade-theme="story">
+<header class="story-top"><div class="story-wrap"><a href="../">← Arcade Chispas</a><div data-arcade-controls></div></div></header>
+<main class="story-wrap">
+<section class="story-stage" id="story-board" aria-labelledby="story-title">
+ <div class="story-heading"><div><p class="story-kicker">Inglés · Secuencia de acciones</p><h1 id="story-title" lang="en">Story Steps</h1></div><span class="story-part" id="story-round"></span></div>
+ <p class="story-intro">Elige las tres escenas en orden: qué pasa <strong>primero</strong>, qué pasa <strong>después</strong> y qué pasa <strong>al final</strong>. Mira los dibujos y lee las frases en inglés.</p>
+ <div class="story-seq-head"><h2 id="story-name" tabindex="-1"></h2><button type="button" id="story-es" class="story-btn" aria-pressed="false">Mostrar español</button></div>
+ <ol class="story-steps" id="story-slots" role="list" aria-label="Tu secuencia"></ol>
+ <ul class="story-choices" id="story-options" role="list" aria-label="Escenas para ordenar"></ul>
+ <div class="story-actions">
+ <button type="button" id="story-undo" class="story-btn" disabled>Quitar la última</button>
+ <button type="button" id="story-check" class="story-btn primary" disabled>Comprobar orden</button>
+ <button type="button" id="story-next" class="story-btn primary" hidden>Siguiente historia</button>
+ </div>
+ <p id="story-status" class="story-status" role="status" aria-atomic="true"></p>
+ <noscript><p>Activa JavaScript para jugar.</p></noscript>
+</section>
+<section class="story-stage story-complete" id="story-complete" hidden><p class="story-kicker">Secuencias en inglés</p><h2 id="story-complete-title" tabindex="-1">¡Completaste las historias!</h2><p>Usaste las imágenes y las frases para descubrir qué pasa primero y qué pasa al final.</p><button type="button" id="story-restart" class="story-btn primary">Jugar otra vez</button></section>
+</main>
+<script>
+(() => {
+"use strict";
+const $=id=>document.getElementById(id);
+const rounds=[
+ {title:"A little seed",es:"Una semillita",colors:["#fff0b6","#cef3e8","#e5dcfa"],cards:[
+  ["Plant a seed.","Siembra una semilla.","plant"],["Water the seed.","Riega la semilla.","water"],["The seed grows.","La semilla crece.","grow"]]},
+ {title:"Apple snack",es:"Merienda de manzana",colors:["#d7ecfb","#ffedbc","#ecdefa"],cards:[
+  ["Wash the apple.","Lava la manzana.","wash"],["Take a bite.","Dale un mordisco.","bite"],["Put the core in the bin.","Pon el centro en la compostera.","compost"]]},
+ {title:"Ready for school",es:"Todo listo para la escuela",colors:["#ffedc7","#e8ddfc","#def2ed"],cards:[
+  ["Put the book in the bag.","Mete el libro en la mochila.","book"],["Close the school bag.","Cierra la mochila.","zip"],["Carry it to school.","Llévala a la escuela.","school"]]},
+ {title:"The paper boat",es:"El barco de papel",colors:["#f8e2ec","#daeaf9","#d5f3f0"],cards:[
+  ["Fold the paper.","Dobla el papel.","fold"],["Put the boat on the water.","Pon el barco en el agua.","launch"],["Watch it float away.","Mira cómo flota y se aleja.","float"]]}
+];
+const outline="#2e2455";
+const water='<path fill="#8ed5e9" d="M0 100q16-8 32 0t32 0 32 0 32 0 32 0 32 0 32 0v50H0Z"/><path d="M0 118q16-8 32 0t32 0 32 0 32 0 32 0 32 0 32 0m-224 17q16-8 32 0t32 0 32 0 32 0 32 0 32 0 32 0" fill="none" stroke="#ebffff" stroke-width="3"/>';
+const earth='<path d="M0 112q39-13 75-4 28 7 54 2t95 0v40H0Z" fill="#b17b59"/><path d="M20 128h18m44-2h14m40 14h29m33-16h13" stroke="#895838" stroke-width="4" stroke-linecap="round"/>';
+const apple='<path d="M104 65q-26-15-34 11c-4 16 6 39 18 41q10 1 17-4 8 5 17 4c12-2 21-25 17-41q-8-25-34-11Z" fill="#ef665c" stroke="#853849" stroke-width="3"/><path d="M105 64q3-14 12-19" fill="none" stroke="#623d49" stroke-width="4" stroke-linecap="round"/><path d="M109 56q-14-19-30-11 7 13 30 11" fill="#72ab57" stroke="#46723f" stroke-width="2"/>';
+const bagOpen='<path d="M76 71q-8 0-8 13v33q0 12 12 12h58q14 0 14-12V84q0-13-12-13Z" fill="#7c64c7" stroke="#483580" stroke-width="4"/><path d="M78 80q30-8 63 0v16H78Z" fill="#443075"/><path d="M83 110q0-8 9-8h35q9 0 9 8v10H83Z" fill="#f6c56b" stroke="#483580" stroke-width="3"/>';
+const bagClosed='<path d="M100 70V61q0-9 10-9h6q10 0 10 9v9" fill="none" stroke="#4f3b8e" stroke-width="5"/><path d="M73 80q0-17 19-17h41q17 0 17 17v45H73Z" fill="#967ce0" stroke="#4f3b8e" stroke-width="4"/><path d="M75 88h72m-27 0v10" stroke="#4f3b8e" stroke-width="4" stroke-linecap="round"/><path d="M86 112q0-8 9-8h33q9 0 9 8v6H86Z" fill="#f8d479" stroke="#4f3b8e" stroke-width="3"/>';
+const paperBoat='<path d="M52 94h112l-18 20H72Z" fill="#f7d178" stroke="#64468a" stroke-width="3"/><path d="M84 94l25-34 25 34Z" fill="#fef5df" stroke="#64468a" stroke-width="3"/><path d="M109 60v34" stroke="#b68bd0" stroke-width="2"/>';
+const art={
+ plant:earth+'<path d="M103 12h22l-4 44 15 13-14 22-19-8 3-14-7-13Z" fill="#a28be1" stroke="#55417d" stroke-width="3"/><path d="M113 101q7-13 13-1-3 10-13 1" fill="#f6cb64" stroke="#805932" stroke-width="3" transform="rotate(-20 118 101)"/><path d="M86 113q32 12 66 0" stroke="#6f4932" stroke-width="4" fill="none" stroke-linecap="round"/>',
+ water:earth+'<path d="M53 48q-25-14-29 9-3 16 25 22" stroke="#3a6490" stroke-width="5" fill="none"/><path d="M48 39h64l-8 50H54Z" fill="#67b5de" stroke="#3a6490" stroke-width="4"/><path d="M108 65l34 17 20-8 5 8-26 14-36-13Z" fill="#67b5de" stroke="#3a6490" stroke-width="3"/><path d="M163 91l-10 12m23-10-8 13m20-10-7 12" fill="none" stroke="#2985b4" stroke-width="3.5" stroke-linecap="round"/><path d="M140 112q23 5 49-2" stroke="#6f4932" stroke-width="4" fill="none" stroke-linecap="round"/>',
+ grow:earth+'<circle cx="166" cy="41" r="18" fill="#f5c867"/><path d="M111 112q-6-27 6-61" stroke="#478058" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M115 78Q76 78 77 56q27-5 38 22m1-10q12-27 37-21-1 22-37 22" fill="#82bd57" stroke="#4d8655" stroke-width="3"/><path d="M74 113q36-8 76 0" stroke="#734e35" stroke-width="3" fill="none"/>',
+ wash:'<path d="M36 33h93q14 0 14 15v11h-18V48H36Z" fill="#648ea6" stroke="#41647e" stroke-width="3"/><path d="M128 63l-6 17m14-17-6 22m13-19-7 16" stroke="#4696c3" stroke-width="3" stroke-linecap="round"/>'+apple+'<path d="M37 115h147q-8 19-37 23H75q-29-4-38-23" fill="#a0d8e9" stroke="#547f99" stroke-width="3"/><path d="M61 118h100" stroke="#e8feff" stroke-width="3"/>',
+ bite:apple+'<path d="M145 62q-13 0-14 10-13-2-14 9 0 8 11 12 14-3 17-14Z" fill="#ffedbc"/><path d="M140 71l13-16m-10 26 20-7m-16 17 14 6" stroke="#a45240" stroke-width="3" stroke-linecap="round"/>',
+ compost:'<path d="M87 62q-14-11-22 8 12 4 13 11t-10 12q8 17 19 13 7 4 16-10-12-5-12-12 0-9 14-13-5-13-18-9Z" fill="#fff1ce" stroke="#8b514f" stroke-width="3"/><path d="M74 70q17-7 26 2m-25 25q12 6 25-2" fill="none" stroke="#dd5e57" stroke-width="4"/><path d="M86 64v-8" stroke="#724449" stroke-width="3" /><path d="M113 108h67l-7 33h-50Z" fill="#7ab783" stroke="#366447" stroke-width="3"/><path d="M107 104h78v8h-78" fill="#56906f" stroke="#366447" stroke-width="3"/><path d="M129 122q20-11 29 4-10 13-29-4Z" fill="#e5f5bf"/>',
+ book:bagOpen+'<path d="M98 19l35 14-15 39-35-14Z" fill="#fbce71" stroke="#855447" stroke-width="3"/><path d="M99 23L86 58l31 12" stroke="#9c6848" stroke-width="2" fill="none"/><path d="M152 37v32m-7-9 7 9 7-9" stroke="#7051ab" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+ zip:bagClosed+'<path d="M82 42h77m-9-8 9 8-9 8" stroke="#7458a9" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+ school:'<path d="M9 126h206" stroke="#77a791" stroke-width="5" stroke-linecap="round"/><path d="M132 76l36-28 36 28v49h-72Z" fill="#ffcf79" stroke="#74537c" stroke-width="3"/><path d="M156 125V95q0-6 6-6h13q6 0 6 6v30m-30-53h9m18 0h10" stroke="#74537c" stroke-width="3" fill="none"/><g transform="translate(4 24) scale(.79)">'+bagClosed+'</g><path d="M98 57h24m-7-6 7 6-7 6" stroke="#5b568d" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+ fold:'<path d="M57 33h101v83H57Z" fill="#fffcf0" stroke="#7f5f94" stroke-width="3"/><path d="M57 33l101 83H57Z" fill="#e1bce7" stroke="#7f5f94" stroke-width="3"/><path d="M60 38l95 75" stroke="#9671a7" stroke-width="2" stroke-dasharray="6 4"/><path d="M180 47q-8 24-26 22m8-7-8 7 10 5" fill="none" stroke="#875291" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+ launch:water+'<g transform="translate(3 -12)">'+paperBoat+'</g><path d="M92 20v34m-8-8 8 8 8-8m47-23v34m-7-8 7 8 7-8" stroke="#63548a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+ float:water+'<path d="M0 82q31-12 63 0 31 13 68 1 45-16 93-3" fill="none" stroke="#b2e4e0" stroke-width="3"/><g transform="translate(90 42) scale(.56)">'+paperBoat+'</g><path d="M24 99h42m-27-10h35m-19 23h24" stroke="#f3ffff" stroke-width="3" stroke-linecap="round"/>'
+};
+const labels=["Primero","Después","Al final"];
+const orders=[[1,2,0],[2,0,1],[1,0,2],[2,1,0]];
+const say=(text,kind="")=>{const e=$("story-status");e.textContent=text;e.dataset.kind=kind;};
+const effect=name=>window.ChisArcade?.effect(name);
+let round=0, picks=[], openSpanish=false,checked=false;
+function illustration(key,color){
+ return `<svg viewBox="0 0 224 150" aria-hidden="true" focusable="false"><rect width="224" height="150" rx="10" fill="${color}"/><path d="M23 28h12m-6-6v12m171 8h10m-5-5v10" stroke="${outline}" opacity=".24" stroke-width="2.5" stroke-linecap="round"/>${art[key]}</svg>`;
+}
+function updateSlots(){
+ const now=rounds[round];
+ $("story-slots").innerHTML=labels.map((label,i)=>`<li class="${picks[i]===undefined?"":"is-filled"}"><span class="story-step-num" aria-hidden="true">${i+1}</span><span class="story-step-text"><strong>${label}</strong>${picks[i]===undefined?"":`<span lang="en">${now.cards[picks[i]][0]}</span>`}</span></li>`).join("");
+ for(const b of $("story-options").querySelectorAll("button")){
+  const picked=picks.includes(Number(b.dataset.card));
+  b.setAttribute("aria-disabled",String(picked||checked));b.tabIndex=picked||checked?-1:0;
+ }
+ $("story-undo").disabled=!picks.length||checked;
+ $("story-check").disabled=picks.length!==3||checked;
+}
+function setSpanish(){
+ $("story-es").setAttribute("aria-pressed",String(openSpanish));
+ $("story-es").textContent=openSpanish?"Ocultar español":"Mostrar español";
+ for(const hint of $("story-options").querySelectorAll("small"))hint.hidden=!openSpanish;
+ const now=rounds[round];
+ $("story-name").innerHTML=`<span lang="en">${now.title}</span>${openSpanish?` · <span>${now.es}</span>`:""}`;
+}
+function render(){
+ const now=rounds[round];
+ $("story-round").textContent=`Historia ${round+1} de ${rounds.length}`;
+ $("story-options").innerHTML=orders[round].map(i=>{
+  const [en,es,key]=now.cards[i];
+  return `<li><button class="story-choice" type="button" data-card="${i}">${illustration(key,now.colors[i])}<span class="story-text"><strong lang="en">${en}</strong><small hidden>${es}</small></span></button></li>`;
+ }).join("");
+ $("story-next").hidden=true;$("story-check").hidden=false;picks=[];checked=false;
+ say("");setSpanish();updateSlots();
+}
+$("story-options").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-card]");
+ if(!b||b.getAttribute("aria-disabled")==="true"||picks.length>=3||checked)return;
+ picks.push(Number(b.dataset.card));effect("flip");updateSlots();
+ const next=$("story-options").querySelector('[aria-disabled="false"]');
+ if(picks.length===3)$("story-check").focus();else next?.focus({preventScroll:true});
+ say(picks.length===3?"Ya tienes tres escenas. Comprueba el orden.":`Elegiste la escena para «${labels[picks.length-1]}».`);
+});
+$("story-undo").addEventListener("click",()=>{
+ if(!picks.length||checked)return;
+ const i=picks.pop();effect("flip");updateSlots();say("Quitaste la última escena.");
+ $("story-options").querySelector(`[data-card="${i}"]`).focus();
+});
+$("story-check").addEventListener("click",()=>{
+ if(picks.length!==3||checked)return;
+ if(picks.some((value,i)=>value!==i)){
+  effect("wrong");say("Ese orden no cuenta la historia. Quita la última escena y vuelve a probar.","bad");$("story-undo").focus();return;
+ }
+ effect("correct");checked=true;updateSlots();
+ say("¡Correcto! Ordenaste las tres escenas.","ok");
+ $("story-check").hidden=true;
+ const next=$("story-next");next.textContent=round===rounds.length-1?"Terminar":"Siguiente historia";next.hidden=false;next.focus();
+});
+$("story-next").addEventListener("click",()=>{
+ if(!checked)return;
+ if(round===rounds.length-1){
+  effect("win");$("story-board").hidden=true;$("story-complete").hidden=false;$("story-complete-title").focus();return;
+ }
+ round++;render();$("story-name").focus();
+});
+$("story-restart").addEventListener("click",()=>{
+ round=0;$("story-complete").hidden=true;$("story-board").hidden=false;render();$("story-name").focus();
+});
+$("story-es").addEventListener("click",()=>{openSpanish=!openSpanish;setSpanish();});
+render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#261747">
+<title>Detectives de palabras · Chispas Arcade</title>
+<link rel="stylesheet" href="../arcade-player.css?v=1">
+<script defer src="../arcade-player.js?v=1"></script>
+<style>
+:root{--night:#261747;--violet:#40277a;--ink:#281d3c;--muted:#5c506e;--paper:#fffdf7;--wash:#f5edfc;--mint:#c4f3e5;--green:#085e4c;--yellow:#ffd774;--line:#dcd0e9}
+*{box-sizing:border-box}[hidden]{display:none!important}html{background:#f6f0fc;color:var(--ink);font:1rem/1.5 system-ui,sans-serif}body{margin:0}button,a{font:inherit}a{color:var(--violet)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #057564;outline-offset:4px}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.05;letter-spacing:-.043em}.wrap{width:min(64rem,100% - 2rem);margin-inline:auto}.skip{position:absolute;z-index:5;top:.5rem;left:1rem;background:#fff;padding:.7rem;transform:translateY(-160%)}.skip:focus{transform:none}.top{background:var(--night);color:#fff;border-bottom:3px solid var(--yellow)}.head{min-height:4.2rem;padding:.48rem 0;display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap}.head a{font-weight:820;color:#fff;display:inline-flex;align-items:center;min-height:44px;text-decoration:none}.head a:focus-visible{outline-color:#fff}.head a:hover{text-decoration:underline;text-underline-offset:.23rem}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:1rem;align-items:center;margin:1.25rem auto 1.05rem;background:var(--night);color:#fff;position:relative;overflow:hidden;border-radius:1.55rem;padding:clamp(1.2rem,4vw,2.4rem);box-shadow:0 12px 24px #2617471d}.hero:after{content:"";position:absolute;right:-3.1rem;top:-3rem;width:17rem;height:17rem;border:1px dashed #bba6f9;border-radius:50%;pointer-events:none}.hero>*{z-index:1}.tag{width:max-content;max-width:100%;display:inline-block;color:#261747;background:var(--yellow);border-radius:100px;padding:.27rem .62rem;font-size:.73rem;font-weight:850;letter-spacing:.09em;text-transform:uppercase}h1{font-size:clamp(2rem,5.1vw,3.9rem);font-weight:925;margin:.55rem 0 .65rem}.hero p{color:#f3ecfe;max-width:34rem}.hero-art{height:8rem;width:100%}
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:1.35rem;overflow:hidden;box-shadow:0 10px 25px #2617470c}.evidence{background:var(--paper);border-right:1px solid var(--line);padding:clamp(1rem,2.8vw,1.65rem);min-width:0}.eyebrow{font-size:.76rem;letter-spacing:.09em;font-weight:870;text-transform:uppercase;color:var(--violet)}.stage{display:inline-flex;max-width:100%;background:var(--mint);color:var(--green);border-radius:100px;padding:.24rem .55rem;font-size:.77rem;font-weight:850;margin-bottom:.6rem}.clue{margin:.42rem 0 .58rem;font-size:clamp(1.3rem,3.4vw,2rem);line-height:1.15}.art-frame{position:relative;display:grid;place-items:center;background:var(--wash);border:1px solid var(--line);border-radius:1.05rem; min-height:137px;margin:.55rem 0 .7rem;overflow:hidden}.art-frame:after{content:"";position:absolute;inset:.4rem;border:1px dashed #a892c4;border-radius:.8rem;pointer-events:none}.clue-art{width:min(190px,76%);height:120px;position:relative;z-index:1}.evidence button{margin-top:.3rem}.choice-pane{padding:clamp(1rem,2.8vw,1.65rem);min-width:0}.count{display:flex;gap:.5rem;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:.12rem 0 .70rem}.meter{display:flex;gap:.22rem;flex:1 1 9rem;max-width:15rem}.meter span{min-width:0;flex:1;height:.4rem;border-radius:1rem;background:#e9dff4}.meter .done{background:#087d68}.meter .here{background:#6e43bb}.choice-help{color:var(--muted);font-size:.93rem;margin:.55rem 0}.choices{display:grid;gap:.45rem;margin:.25rem 0 .6rem}.choice{width:100%;display:flex;gap:.55rem;align-items:center;text-align:left;padding:.53rem .66rem;border-radius:.76rem;background:#fff;color:var(--ink);border:1.6px solid #c9b8de;min-height:50px;cursor:pointer;transition:background-color .14s,transform .14s;font-size:clamp(1.08rem,2vw,1.32rem);font-weight:800}.choice:hover{background:#f1e8fc;transform:translateY(-1px)}.key{flex:none;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;font-size:.74rem;background:var(--wash);color:var(--violet);font-weight:850}.choice[data-answer="yes"]{background:var(--mint);color:var(--green);border-color:#168b71;cursor:default}.choice[data-answer="retry"]{background:#fff1d1;border-color:#8b641a}.choice[aria-disabled="true"]:not([data-answer="yes"]){opacity:.65;transform:none;cursor:default}.msg{min-height:1.6rem;font-size:.95rem;font-weight:760;color:var(--violet)}.button{min-height:44px;padding:.55rem .75rem;display:inline-flex;align-items:center;gap:.4rem;border-radius:.7rem;background:var(--violet);color:#fff;border:1px solid transparent;font-weight:810;cursor:pointer;text-decoration:none}.button:hover{background:var(--night)}.button.quiet{background:#fff;color:var(--violet);border-color:#baa9d4}.button.quiet:hover{background:var(--wash)}.board-footer{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;border-top:1px solid var(--line);padding:.7rem clamp(1rem,3vw,1.65rem);grid-column:1/-1;color:var(--muted);font-size:.88rem}.board-footer .button{font-size:.85rem}.complete{background:var(--mint);border:1px solid #adddcf;border-radius:1.3rem;padding:clamp(1rem,4vw,2.6rem);margin-bottom:1rem;color:var(--green)}.complete h2{font-size:clamp(1.9rem,5vw,3rem);margin:.45rem 0}.complete p{margin:.55rem 0 .95rem}.complete .button{margin:.15rem .35rem .12rem 0}.page-foot{padding:1.25rem 0;color:var(--muted);font-size:.85rem}.arcade-expanded .hero{display:none}.arcade-expanded .board{margin-top:1rem}
+@media(max-width:680px){.wrap{width:calc(100% - 1.25rem)}.hero{grid-template-columns:1fr auto;gap:.45rem;padding:1rem;margin:.75rem auto}.hero-art{width:4.3rem;height:4.7rem}.hero:after{display:none}.board{grid-template-columns:1fr}.evidence{border-right:0;border-bottom:1px solid var(--line)}.evidence,.choice-pane{padding:.9rem}.art-frame{min-height:100px}.clue-art{height:94px}.choice-pane .button:not([hidden]){margin-top:.18rem}}@media(max-width:350px){.hero-art{display:none}.hero{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.choice{transition:none}.choice:hover{transform:none}}
+</style>
+</head>
+<body data-arcade-theme="detective">
+<a class="skip" href="#caso">Saltar al caso</a>
+<header class="top"><div class="wrap head">
+<a href="../"><span aria-hidden="true">←&nbsp;</span> Volver al Arcade</a>
+<div data-arcade-controls></div>
+</div></header>
+<main class="wrap" id="caso">
+<section class="hero" aria-labelledby="titulo">
+<div><span class="tag">Lectura · Palabras completas</span><h1 id="titulo">Detectives de palabras</h1><p>En cada caso hay una palabra escondida. Mira la pista, lee y encuentra la que encaja.</p></div>
+<svg class="hero-art" viewBox="0 0 220 145" aria-hidden="true"><path d="M28 113C52 139 171 96 189 40" fill="none" stroke="#a892e6" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round"/><path d="m38 31 4 11 11 4-11 4-4 11-4-11-11-4 11-4Z" fill="#ffd774"/><path d="m177 95 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#c4f3e5"/><g stroke="#211439" stroke-width="4" stroke-linecap="round"><path d="m126 86 43 38" stroke="#ffd774" stroke-width="15"/><circle cx="98" cy="64" r="40" fill="#ffd774"/><circle cx="98" cy="64" r="30" fill="#c4f3e5"/><path d="M84 61h28m-28 9h21" stroke="#513787" stroke-width="4"/></g><circle cx="191" cy="31" r="4" fill="#c4f3e5"/></svg>
+</section>
+<section class="board" id="board" aria-label="Caso de lectura">
+<div class="evidence">
+<span class="stage" id="stage"></span>
+<p class="eyebrow">La pista</p>
+<h2 class="clue" id="clue" tabindex="-1"></h2>
+<div class="art-frame" id="art-frame"></div>
+<button class="button quiet" type="button" id="reveal" aria-expanded="false" aria-controls="art-frame" hidden>Mostrar dibujo de apoyo</button>
+</div>
+<div class="choice-pane">
+<div class="count"><span class="eyebrow" id="count"></span><div class="meter" id="meter" aria-hidden="true"></div></div>
+<h2 class="clue" id="options-label">Elige la palabra</h2>
+<p class="choice-help">Toca una opción. En teclado también puedes usar 1, 2 o 3.</p>
+<div id="choices" class="choices" role="group" aria-labelledby="options-label"></div>
+<p class="msg" id="feedback" role="status" aria-live="polite"></p>
+<button class="button" type="button" id="next" hidden>Siguiente caso <span aria-hidden="true">→</span></button>
+</div>
+<div class="board-footer"><span>Sin cronómetro. Si no encaja, puedes probar otra.</span><button class="button quiet" id="restart" type="button">Empezar de nuevo</button></div>
+</section>
+<section class="complete" id="complete" aria-labelledby="completed-title" hidden>
+<span class="tag">Expediente completo</span><h2 id="completed-title" tabindex="-1">¡Caso resuelto!</h2>
+<p>Encontraste las palabras de los nueve casos. Puedes volver a jugar con pistas diferentes.</p>
+<button class="button" type="button" id="again">Jugar otra vez</button><a class="button quiet" href="../">Volver al Arcade</a>
+</section>
+<footer class="page-foot">Chispas para aprender · No necesitas cuenta para jugar.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const artwork={
+ luna:['Una media luna con dos estrellas.', '<path fill="#ffd36d" d="M114 20a38 38 0 1 0 28 61 42 42 0 0 1-28-61Z"/><path fill="#fff" d="m161 25 4 11 11 4-11 4-4 11-4-11-11-4 11-4ZM58 24l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/>'],
+ sol:['Un círculo amarillo rodeado de rayos.', '<circle cx="110" cy="60" r="27" fill="#ffd36d"/><path d="M110 13v13m0 68v13M63 60h13m68 0h13M77 27l10 10m46 46 10 10M143 27l-10 10M87 83 77 93" fill="none"/>'],
+ gato:['Un animal de orejas puntiagudas que maúlla.', '<path d="M71 73 71 29l26 16h26l26-16v44c0 19-17 31-39 31S71 92 71 73Z" fill="#f3bd96"/><path d="M59 67l24 7m-24 9 25-3m77-13-24 7m24 9-25-3m-44-18h2m32 0h2m-24 16h9l-4 6z" fill="none"/>'],
+ pato:['Un ave amarilla de pico chato que nada.', '<path d="M36 87c16-2 23-11 34-20 14 3 24 6 37 0-6-16 1-36 22-39 18-2 29 9 30 26l21 11-21 8c-4 23-25 31-66 31H62c-15 0-24-6-26-17Z" fill="#ffd36d"/><path d="M159 54l21 11-21 8h-10" fill="#ff9e62"/><path d="M136 51h2M69 87c16 5 29 4 41-2" fill="none"/>'],
+ casa:['Una vivienda con techo triangular y puerta.', '<path d="M69 55h82v48H69z" fill="#c4f3e5"/><path d="m57 57 53-38 53 38z" fill="#ae97e3"/><path d="M101 74h18v29h-18z" fill="#ffd36d"/><path d="M78 67h13v13H78zm51 0h13v13h-13z" fill="#fff"/>'],
+ flor:['Un tallo verde con cinco pétalos y un centro redondo.', '<path d="M110 104V59m0 33c10-15 23-20 34-18-5 13-17 20-34 18Zm0 3C97 79 85 75 76 77c5 11 15 17 34 18Z" fill="#8ddebd"/><path d="M110 33c-8-23 24-26 23-5 18-8 29 15 8 23 14 16-5 31-18 17-6 22-29 21-31 0-16 7-29-14-11-25-9-16 14-24 29-10Z" fill="#ef9fbd"/><circle cx="111" cy="49" r="11" fill="#ffd36d"/>'],
+ libro:['Varias páginas unidas, abiertas por el centro.', '<path d="M49 32c25-10 46-3 61 8 15-11 36-18 61-8v57c-20-7-44-4-61 7-18-11-41-14-61-7V32Z" fill="#fff"/><path d="M110 40v56M62 50c12-3 24-1 34 4m-34 9c12-3 24-1 34 4m28-13c10-5 22-7 34-4m-34 17c10-5 22-7 34-4" fill="none"/>'],
+ mesa:['Un mueble con una superficie plana y patas.', '<path d="M57 48h106v15H57zm10 15h11v41H67zm75 0h11v41h-11z" fill="#e9ae7f"/><path d="M61 47l13-19h79l13 19z" fill="#ffd7ab"/>'],
+ taza:['Un recipiente pequeño con asa para beber.', '<path d="M141 49h15c24 0 22 28 5 34h-17" fill="none" stroke-width="8"/><path d="M67 43h77v24c0 22-10 33-38 33S67 89 67 67V43Z" fill="#c4f3e5"/><path d="M59 104h94M83 60h44" fill="none"/>'],
+ pez:['Un animal con cola triangular y aletas que nada bajo el agua.', '<path d="M56 61c20-32 63-33 87-9l29-19v55l-29-18c-24 24-67 23-87-9Z" fill="#f2a780"/><path d="M112 42l-3-19-21 14m23 40-3 16-24-13" fill="#ffd36d"/><path d="M77 59h2m69-4v10" fill="none"/>'],
+ llave:['Una pieza metálica con dientes que abre una cerradura.', '<path d="M86 29a22 22 0 1 0 16 37l30 29 9-9-7-7 8-8-8-7-7 7-17-16A22 22 0 0 0 86 29Z" fill="#ffd36d"/><circle cx="86" cy="51" r="7" fill="#fff"/>'],
+ paraguas:['Una cubierta con mango curvo que protege de la lluvia.', '<path d="M110 17v73c0 23 23 23 23 8" fill="none" stroke-width="4"/><path d="M45 68c7-27 31-45 65-45s58 18 65 45c-13-9-25-9-38 0-10-9-23-9-27 0-8-9-20-9-30 0-12-9-25-9-35 0Z" fill="#b5a0ed"/><path d="m55 90-5 8m108-6-5 8m16-17-5 8" fill="none"/>']
+};
+const visualA=[
+ ['luna','sol','casa'],['sol','luna','pez'],['gato','casa','pato'],['pato','gato','sol'],
+ ['flor','libro','luna'],['pez','gato','flor'],['casa','taza','pato']
+];
+const visualB=[
+ ['gato','pato','dato'],['casa','cama','capa'],['taza','tiza','tapa'],['mesa','misa','masa'],
+ ['luna','lana','loma'],['libro','libre','lirio'],['pez','pan','pie']
+];
+const contexts=[
+ ['llave','puerta','mesa','Ana abre la puerta con la …'],
+ ['libro','silla','taza','Tomás pasa la página del …'],
+ ['taza','mesa','llave','Bebo agua en una …'],
+ ['paraguas','lápiz','libro','Está lloviendo. Lina abre su …'],
+ ['flor','pez','mesa','En el jardín, Leo huele una …'],
+ ['luna','sol','flor','Es de noche. En el cielo brilla la …']
+];
+function shuffle(a) {
+ const b=[...a];
+ for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}
+ return b;
+}
+let rounds=[],number=0,solved=false,wrong=new Set(),lastOrder='';
+const stages=['1 · Dibujo y palabra','2 · Palabras parecidas','3 · Palabra en una frase'];
+const effect=(kind)=>{try{window.ChisArcade?.effect(kind);}catch{}};
+function begin(focus=false){
+ let order='';
+ for(let tryCount=0;tryCount<4;tryCount++){
+  const first=shuffle(visualA).slice(0,3), firstWords=new Set(first.map(a=>a[0]));
+  const second=shuffle(visualB.filter(a=>!firstWords.has(a[0]))).slice(0,3);
+  rounds=[...first,...second,...shuffle(contexts).slice(0,3)];
+  order=rounds.map(a=>a[0]).join('|'); if(order!==lastOrder)break;
+ }
+ lastOrder=order;number=0;
+ $('board').hidden=false;$('complete').hidden=true;show(focus);
+}
+function show(focus){
+ solved=false;wrong=new Set();
+ const [target,similar,other,sentence]=rounds[number];
+ $('stage').textContent=stages[Math.floor(number/3)];
+ $('clue').textContent=sentence||'¿Qué palabra nombra el dibujo?';
+ $('count').textContent='Caso '+(number+1)+' de '+rounds.length;
+ $('meter').replaceChildren(...rounds.map((_,i)=>{const s=document.createElement('span');s.className=i<number?'done':i===number?'here':'';return s;}));
+ const art=artwork[target];
+ $('art-frame').innerHTML='<svg class="clue-art" viewBox="0 0 220 120" role="img" aria-label="'+art[0]+'" xmlns="http://www.w3.org/2000/svg"><g stroke="#282044" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">'+art[1]+'</g></svg>';
+ $('art-frame').hidden=Boolean(sentence);
+ $('reveal').hidden=!sentence;$('reveal').setAttribute('aria-expanded','false');$('reveal').textContent='Mostrar dibujo de apoyo';
+ $('feedback').textContent='';
+ $('next').hidden=true;
+ $('next').firstChild.nodeValue=number===rounds.length-1?'Ver cómo terminó ':'Siguiente caso ';
+ $('choices').replaceChildren(...shuffle([target,similar,other]).map((word,i)=>{
+  const b=document.createElement('button');b.type='button';b.className='choice';b.dataset.word=word;
+  b.setAttribute('aria-keyshortcuts',String(i+1));
+  const n=document.createElement('span');n.className='key';n.setAttribute('aria-hidden','true');n.textContent=i+1;
+  b.append(n,document.createTextNode(word));
+  b.addEventListener('click',()=>choose(b));return b;
+ }));
+ if(focus)$('clue').focus();
+}
+function choose(b){
+ if(solved||!b)return;
+ const word=b.dataset.word;
+ if(word!==rounds[number][0]){
+  if(!wrong.has(word)){wrong.add(word);effect('wrong');}
+  b.dataset.answer='retry';
+  $('feedback').textContent='«'+word+'» no encaja. Revisa la pista y prueba otra palabra.';
+  return;
+ }
+ solved=true;b.dataset.answer='yes';b.append(document.createTextNode(' ✓'));
+ [...$('choices').children].forEach(item=>item.setAttribute('aria-disabled','true'));
+ $('feedback').textContent='¡Encontraste la palabra! Es «'+word+'».';
+ effect('correct');$('next').hidden=false;$('next').focus();
+}
+$('reveal').addEventListener('click',()=>{
+ const show=$('art-frame').hidden;
+ $('art-frame').hidden=!show;
+ $('reveal').setAttribute('aria-expanded',String(show));
+ $('reveal').textContent=show?'Ocultar dibujo de apoyo':'Mostrar dibujo de apoyo';
+});
+$('next').addEventListener('click',()=>{
+ if(!solved)return;
+ if(++number===rounds.length){
+  $('board').hidden=true;$('complete').hidden=false;$('completed-title').focus();effect('win');return;
+ }
+ show(true);
+});
+$('restart').addEventListener('click',()=>begin(true));
+$('again').addEventListener('click',()=>begin(true));
+document.addEventListener('keydown',e=>{
+ if(solved||$('board').hidden||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.repeat||e.defaultPrevented||document.querySelector('dialog[open]')||e.target.closest('input,textarea,select,[contenteditable]'))return;
+ if(/^[1-3]$/.test(e.key)){e.preventDefault();choose($('choices').children[Number(e.key)-1]);}
+});
+begin();
+</script>
+</body>
+</html>

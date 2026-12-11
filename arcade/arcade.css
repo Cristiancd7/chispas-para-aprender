@@ -45,3 +45,12 @@ footer.wrap{margin-top:2rem;margin-bottom:1.4rem;color:#5e4e79;font-size:.83rem}
 .read-path p{margin:0;color:#514076;font-size:.86rem}
 .read-path a{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;color:#4d2c84;font-size:.88rem;font-weight:750;text-underline-offset:4px}
 @media(prefers-color-scheme:dark){.game p.skill,.transfer,.read-path p{color:#e3d7f8}.transfer{border-color:#564279}.read-path{background:#302245;border-color:#67528b}.read-path a{color:#e6d7ff}}
+.language-tabs[hidden],.game[hidden]{display:none!important}
+.language-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}
+.language-tabs button{border:1px solid #8669b8;border-radius:999px;padding:.34rem .8rem;min-height:44px;background:var(--white);color:var(--deep);font:600 .85rem Lexend,system-ui,sans-serif;cursor:pointer}
+.language-tabs button[aria-pressed=true]{background:var(--purple);color:#fff;border-color:transparent}
+.language-tabs button:focus-visible{outline:3px solid #b36b0b;outline-offset:3px}
+.detective .art span{background:#45234c;color:#fff0b6;border-color:#e6a7c8}
+.story .art span{background:#194751;color:#e3f9cd;border-color:#8fd8af}
+
+.read-actions{display:flex;gap:.65rem;flex-wrap:wrap}

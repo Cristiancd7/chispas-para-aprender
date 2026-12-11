@@ -62,7 +62,7 @@ const save=()=>{try{localStorage.setItem('verbexpress-v1',JSON.stringify(S))}cat
 let sound=true,ac=null,vEn=null;
 const pickV=()=>{try{const vs=speechSynthesis.getVoices();vEn=vs.find(v=>/^en[-_]US/i.test(v.lang)&&/google|samantha|aria|jenny/i.test(v.name))||vs.find(v=>/^en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}catch(e){}};
 try{pickV();speechSynthesis.onvoiceschanged=pickV}catch(e){}
-function say(t,queue){if(!sound)return;try{if(!queue)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/✕/g,'X').replace(/\b[A-Z]{2,}\b/g,m=>m.toLowerCase()));u.lang='en-US';if(vEn)u.voice=vEn;u.rate=.82;speechSynthesis.speak(u)}catch(e){}}
+function say(t,queue){if(!sound)return;try{if(!queue)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/✕/g,'X').replace(/\b[A-Z]{2,}\b/g,m=>m.toLowerCase()));u.lang='en-US';if(vEn)u.voice=vEn;u.rate=.82;try{window.ChisArcade?.duck(Math.min(8000,500+t.length*85))}catch(_){};speechSynthesis.speak(u)}catch(e){}}
 function tone(f,d,t0,type){if(!sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.type=type||'square';o.frequency.value=f;const t=ac.currentTime+(t0||0);g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
 const blip=()=>tone(660,.06),ding=()=>{tone(988,.08);tone(1319,.12,.08)},boo=()=>{tone(196,.12,0,'sawtooth');tone(147,.2,.12,'sawtooth')};
 const yay=()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.12,i*.09));
@@ -184,7 +184,7 @@ function Build(n){
 scr.addEventListener('click',e=>{const a=e.target.closest('[data-a]'),p=e.target.closest('[data-pick]');
  if(p&&cur&&cur.pick)cur.pick(+p.dataset.pick);else if(a)act(a.dataset.a)});
 const KM={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',Enter:'ok',' ':'ok',Backspace:'back',Escape:'start',l:'listen',L:'listen',h:'hint',H:'hint',c:'colors',C:'colors',e:'lang',E:'lang'};
-addEventListener('keydown',e=>{const a=KM[e.key];if(!a||e.target.closest('.adult,.bar,.arcade-back')||((e.key==='Enter'||e.key===' ')&&e.target.closest('.cta')))return;e.preventDefault();if(!e.repeat||/left|right|up|down/.test(a))act(a)});
+addEventListener('keydown',e=>{const a=KM[e.key];if(!a||e.defaultPrevented||(e.key==='Escape'&&document.documentElement.classList.contains('arcade-expanded'))||e.target.closest('.adult,.bar,.arcade-back,[data-arcade-controls]')||((e.key==='Enter'||e.key===' ')&&e.target.closest('.cta')))return;e.preventDefault();if(!e.repeat||/left|right|up|down/.test(a))act(a)});
 const BM={0:'ok',1:'back',2:'hint',3:'listen',8:'colors',9:'start',12:'up',13:'down',14:'left',15:'right'};
 const prev={};let axT=0;
 function poll(t){let any=false;const gps=navigator.getGamepads?navigator.getGamepads():[];
@@ -200,7 +200,6 @@ addEventListener('gamepadconnected',()=>ding());
 const lang=()=>{document.body.classList.toggle('noes',!S.es);$('#lang').textContent='ESPAÑOL: '+(S.es?'SÍ':'NO')};lang();
 $('#lang').onclick=()=>{S.es=!S.es;save();lang()};
 $('#snd').onclick=()=>{sound=!sound;$('#snd').textContent='SOUND: '+(sound?'ON':'OFF');if(!sound)try{speechSynthesis.cancel()}catch(e){}};
-$('#fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():scr.requestFullscreen().catch(()=>{})}catch(e){}};
 addEventListener('resize',()=>{if(cur&&cur.cols&&(innerWidth<=560?3:4)!==cur.cols)cur.draw()});
 show(Title);
 }

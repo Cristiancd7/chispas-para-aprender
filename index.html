@@ -1041,8 +1041,8 @@ html.contrast :is(.mem-card,.m-item,.chip,.sort-bin,.ws-cell,.spot-cell,.memo,.r
 <footer class="footer"><div class="wrap brand-footer"><div class="foot-txt">Chispas para aprender · Aprende jugando<small>Creada por Steffanny Quintero Rivera</small><small><a href="privacidad.html#privacidad">Privacidad</a> · <a href="privacidad.html#condiciones">Condiciones de uso</a></small></div><button type="button" class="btn outline" id="brand-open">Diseños del ícono</button></div></footer>
 <script src="./assets/chispas-qr.js"></script>
 <script src="chispas-sync.js"></script>
-<script src="assets/chispas-print.js?v=fichas"></script>
-<script src="colombia-activities.js"></script>
+<script src="assets/chispas-print.js?v=ingles1"></script>
+<script src="colombia-activities.js?v=ingles1"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -1336,13 +1336,22 @@ function voiceStatus(){
   const voice=femaleColombian(window.speechSynthesis?.getVoices()||[]);
   $("voice-status").textContent=$("voice-mode").value==="offline"?"Voz femenina en español sin conexión.":voice?"Voz colombiana disponible: "+voice.name+".":"Este navegador no ofrece una voz femenina colombiana. Se usará la voz en español disponible.";
 }
-function speak(text){
+function speak(text,language="es-CO"){
   const content=soundText(text);
   if(!content)return;
   stopSound();
   const status=$("sound-status");
   if(status)status.textContent="";
   const synth=window.speechSynthesis, voices=synth?.getVoices()||[];
+  if(language==="en-US"){
+    if(!synth||!window.SpeechSynthesisUtterance){if(status)status.textContent="No hay lectura de inglés en este navegador.";return;}
+    const line=new SpeechSynthesisUtterance(content);
+    const voice=voices.find(v=>v.localService&&/^en[-_]US$/i.test(v.lang))||voices.find(v=>v.localService&&/^en/i.test(v.lang));
+    if(voice)line.voice=voice;
+    line.lang=voice?.lang||"en-US";line.rate=.84;
+    line.onerror=e=>{if(status&&!["interrupted","canceled"].includes(e.error))status.textContent="No hay una voz en inglés disponible.";};
+    synth.speak(line);return;
+  }
   const useColombia=(prefs.voiceMode||voiceDefaults.mode)==="colombia";
   const voice=useColombia?femaleColombian(voices):null;
   const slow=(prefs.voiceRate||voiceDefaults.rate)==="slow";
@@ -1477,8 +1486,8 @@ function setupBrand(){
   ctx.fillStyle="#ffd768";ctx.fill(spark);ctx.stroke(spark);
   document.documentElement.style.setProperty("--chispitas-cursor",`url(${canvas.toDataURL("image/png")}) 3 3`);
 }
-function speaker(text,label,css="btn outline small"){
-  return `<button type="button" class="${css}" data-hear="${esc(text)}">${esc(label)}</button>`;
+function speaker(text,label,css="btn outline small",language="es-CO"){
+  return `<button type="button" class="${css}" data-hear="${esc(text)}" data-hear-lang="${language==="en-US"?"en-US":"es-CO"}">${esc(label)}</button>`;
 }
 function applyPrefs(){
   for(const key of ["large","contrast","spacing","calm","simple","dark"])document.documentElement.classList.toggle(key,!!prefs[key]);
@@ -1542,7 +1551,7 @@ function modelMarkup(model){
   return `<div class="lesson-teach"><div class="model-pair">${model.onlyWord?"":picture(model.word)}${model.text||model.onlyWord?`<strong>${word}</strong>`:`<strong data-picture-label ${prefs.text?"":"hidden"}>${word}</strong>`}</div>${speaker(model.word,"Escuchar ejemplo")}</div>`;
 }
 function choicesMarkup(q){
-  return `<div class="answers">${session.pieces.map((value,i)=>`<div class="answer-wrap"><button class="answer ${q.pict?"pict-answer":""}" data-game="choice" data-i="${i}" data-say="${esc(value)}" ${q.pict?`aria-label="${esc(value)}"`:""}>${q.pict?`${wordArtMarkup(value)}<span class="option-word" data-picture-label ${prefs.text?"":"hidden"}>${esc(value)}</span>`:esc(value)}</button>${speaker(value,"Escuchar opción "+(i+1),"btn outline small hear-answer")}</div>`).join("")}</div>`;
+  return `<div class="answers">${session.pieces.map((value,i)=>`<div class="answer-wrap"><button class="answer ${q.pict?"pict-answer":""}" data-game="choice" data-i="${i}" data-say="${esc(value)}" data-say-lang="${session.activity.category==="ingles"?"en-US":"es-CO"}" ${session.activity.category==="ingles"?'lang="en"':""} ${q.pict?`aria-label="${esc(value)}"`:""}>${q.pict?`${wordArtMarkup(value)}<span class="option-word" data-picture-label ${prefs.text?"":"hidden"}>${esc(value)}</span>`:esc(value)}</button>${speaker(value,"Escuchar opción "+(i+1),"btn outline small hear-answer",session.activity.category==="ingles"?"en-US":"es-CO")}</div>`).join("")}</div>`;
 }
 function play(activity, returnView="home", practice=false) {
   session = {activity,returnView,practice,index:0,score:0};
@@ -1669,7 +1678,7 @@ function scheduleVoice(element){
     const value=element.dataset.say;
     if(lastAudition.value===value && Date.now()-lastAudition.time<700)return;
     lastAudition={value,time:Date.now()};
-    speak(value);
+    speak(value,element.dataset.sayLang);
   },240);
 }
 $("game").addEventListener("pointerover",event=>{
@@ -1682,7 +1691,7 @@ $("game").addEventListener("pointerout",event=>{
 });
 $("game").addEventListener("focusin",event=>{if(event.target.dataset.say)scheduleVoice(event.target);});
 $("game").addEventListener("focusout",()=>window.clearTimeout(hoverTimer));
-document.addEventListener("click",event=>{const button=event.target.closest("[data-hear]");if(button)speak(button.dataset.hear);});
+document.addEventListener("click",event=>{const button=event.target.closest("[data-hear]");if(button)speak(button.dataset.hear,button.dataset.hearLang);});
 $("open-support").addEventListener("click",()=>{$("support").showModal();$("support").querySelector("input").focus();});
 $("support").addEventListener("change",event=>{
   const key=event.target.dataset.pref;
@@ -4672,6 +4681,7 @@ updateCards();
 document.documentElement.setAttribute("data-class-share-ready","");
 renderResume();
 setupClassShare();
+if(new URLSearchParams(location.search).get("tema")==="ingles"&&!new URLSearchParams(location.search).has("actividad")&&activityTopics.ingles){$("activity-topic").value="ingles";show("catalog");}
 $("catalog-hero-art").innerHTML=["izquierda","estrella","triángulo","casa"].map(word=>wordArtMarkup(word)).join("");
 fill();
 editorTab("form");

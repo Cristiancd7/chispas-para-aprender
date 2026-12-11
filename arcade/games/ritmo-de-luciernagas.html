@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="theme-color" content="#0a1024">
 <meta name="description" content="Mira el patrón de las luciérnagas y repítelo a tu ritmo. Una aventura de memoria y secuencias en Arcade Chispas.">
 <title>Ritmo de luciérnagas · Arcade Chispas</title>
@@ -21,9 +21,17 @@
 @media(max-width:730px){.layout{grid-template-columns:1fr}.aside{grid-row:2}}
 @media(max-width:340px){.wrap{width:calc(100% - 1rem)}.pads{gap:.5rem}.pad{min-height:100px}.nav{gap:.4rem}.back,.audio{font-size:.78rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+nav.nav{flex-wrap:wrap;padding-block:.35rem}nav.nav [data-arcade-controls]{margin-inline-start:auto}
+@media(max-width:510px){nav.nav [data-arcade-controls]{margin-inline-start:0;flex-basis:100%}nav.nav{min-height:auto;gap:.35rem}}
+.arcade-expanded .hero{min-height:0;padding:clamp(.65rem,3vw,1.35rem)}
+.arcade-expanded .hero h1{font-size:clamp(1.8rem,6vw,3.2rem)}
+.arcade-expanded .layout{margin:.65rem 0 1.15rem}
+@media(max-height:580px){.arcade-expanded .pad{min-height:70px}.arcade-expanded .pad svg{width:2.6rem}.arcade-expanded .pulse-status{min-height:1.5rem;margin:.35rem 0}}
 </style>
+<link rel="stylesheet" href="../arcade-player.css?v=1">
+<script src="../arcade-player.js?v=1" defer></script>
 </head>
-<body>
+<body data-arcade-theme="fireflies" data-arcade-own-effects>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute">
 <defs>
   <symbol id="bug" viewBox="0 0 64 64">
@@ -39,6 +47,7 @@
 <nav class="nav" aria-label="Arcade y ajustes">
   <a class="back" href="../">← Arcade Chispas</a>
   <button class="audio" id="audio" type="button" aria-pressed="false">Sonido: apagado</button>
+  <div data-arcade-controls></div>
 </nav>
 <header class="hero">
 <svg class="sky" viewBox="0 0 850 250" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
@@ -119,6 +128,7 @@
     clearLights();
     const moveFocus=document.activeElement===action||document.activeElement===replay;
     setPhase('show');
+    window.ChisArcade?.pauseMusic(true);
     status.textContent='Mira el patrón…';
     patternText.textContent='Mostrando las luces…';
     await wait(420);
@@ -132,12 +142,14 @@
     }
     if(token!==generation)return;
     setPhase('input');
+    window.ChisArcade?.pauseMusic(false);
     status.textContent='¡Tu turno! 0 de '+pattern.length+'.';
     patternText.textContent=pattern.map(i=>names[i]).join(' → ');
     if(moveFocus&&document.activeElement===document.body)buttons[0].focus({preventScroll:true});
   }
   function guess(id){
     if(phase!=='input')return;
+    if(sound)window.ChisArcade?.duck(300);
     flash(id);
     const serial=feedbackSerial;
     setTimeout(()=>{if(serial===feedbackSerial)clearLights();},245);
