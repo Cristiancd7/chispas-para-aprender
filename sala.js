@@ -212,15 +212,16 @@
     }catch{cn.hidden=true;}
   }
   const marks={pera:"🍐",manzana:"🍎",uva:"🍇",taza:"☕",pelota:"⚽",libro:"📖",mochila:"🎒",casa:"🏠",luna:"🌙",sol:"☀️",flor:"🌼",nube:"☁️",mano:"✋",corazón:"💜",pez:"🐟",pato:"🦆",mariposa:"🦋",conejo:"🐇",círculo:"🟣"};
+  const markFor=x=>window.ChisContextArt?.svg(x)||(Object.hasOwn(marks,x)?marks[x]:(x?html(x):"□"));
   function scene(v){
     const rows=v?.rows||[v?.items||[]];
-    if(!Array.isArray(rows)||!rows.some(r=>Array.isArray(r)&&r.some(x=>Object.hasOwn(marks,x))))return "";
+    if(!Array.isArray(rows)||!rows.some(r=>Array.isArray(r)&&r.some(Boolean)))return "";
     const trim=rows.slice(0,3).map(r=>Array.isArray(r)?r.slice(0,7):[]);
     const label=(trim.length>1?trim.map((r,i)=>"Fila "+(i+1)+": "+r.map(x=>x||"casilla vacía").join(", ")):trim.map(r=>r.join(", "))).join(". ");
-    return `<div class="scene" role="img" aria-label="${html(label)}">${trim.map(r=>`<div aria-hidden="true">${r.map(x=>`<span>${marks[x]||"□"}</span>`).join("")}</div>`).join("")}</div>`;
+    return `<div class="scene" role="img" aria-label="${html(label)}">${trim.map(r=>`<div aria-hidden="true">${r.map(x=>`<span>${markFor(x)}</span>`).join("")}</div>`).join("")}</div>`;
   }
   Object.assign(marks,{rojo:"🔴",azul:"🔵",verde:"🟢",amarillo:"🟡",oso:"🐻",mano:"✋",avión:"✈️",elefante:"🐘",iguana:"🦎",mandarina:"🍊",jabón:"🧼",dado:"🎲",carro:"🚗",gato:"🐱",perro:"🐶",sapo:"🐸",estrella:"⭐",cuadrado:"🟦",triángulo:"🔺",izquierda:"⬅️",derecha:"➡️",arriba:"⬆️",abajo:"⬇️"});
-  const option=(q,t)=> q.pict&&Object.hasOwn(marks,t)?`<span class="choice-icon" aria-hidden="true">${marks[t]}</span> ${html(t)}`:html(t);
+  const option=(q,t)=> q.pict&&(Object.hasOwn(marks,t)||window.ChisContextArt?.has(t))?`<span class="choice-icon" aria-hidden="true">${markFor(t)}</span> ${html(t)}`:html(t);
   const pName=n=>"Chispa "+n;
   const active=s=>s.phase==="playing"||s.phase==="review";
   function question(s,guest){

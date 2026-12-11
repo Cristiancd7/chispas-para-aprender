@@ -106,7 +106,7 @@ function main(root,getSession){
    if(st.order==="alpha")list=list.sort((a,b)=>a.title.localeCompare(b.title,"es"));
    $("#st-count").textContent=list.length+" "+(list.length===1?"plantilla":"plantillas");
    root.querySelectorAll("[data-tier]").forEach(el=>{const on=el.dataset.tier===st.tier;el.classList.toggle("st-btn-main",on);el.setAttribute("aria-pressed",String(on));});
-   const card=t=>'<article class="st-card" data-group="'+t.group+'"><div class="st-art" aria-hidden="true"><span>'+esc(t.glyph)+'</span></div><div class="st-card-copy"><p class="st-tag">'+esc(groups[t.group])+'</p><h4>'+esc(t.title)+'</h4><p>'+esc(t.description)+'</p></div><div class="st-card-actions">'+btn("choose","Crear",true,'data-template="'+t.id+'" aria-label="Crear: '+esc(t.title)+'"')+btn("example","Ver ejemplo",false,'data-template="'+t.id+'" aria-label="Ver ejemplo: '+esc(t.title)+'"')+'</div></article>';
+   const card=t=>'<article class="st-card" data-group="'+t.group+'"><div class="st-art st-art-illustrated" aria-hidden="true">'+(window.ChisStudioArt?.render(t.id)||'<span>'+esc(t.glyph)+'</span>')+'</div><div class="st-card-copy"><p class="st-tag">'+esc(groups[t.group])+'</p><h4>'+esc(t.title)+'</h4><p>'+esc(t.description)+'</p></div><div class="st-card-actions">'+btn("choose","Crear",true,'data-template="'+t.id+'" aria-label="Crear: '+esc(t.title)+'"')+btn("example","Ver ejemplo",false,'data-template="'+t.id+'" aria-label="Ver ejemplo: '+esc(t.title)+'"')+'</div></article>';
    $("#st-list").innerHTML=list.length?[0,1].map(i=>{
      const g=list.filter(x=>x.tier===i);const shown=g.slice(0,st.visible[i]);return g.length?'<section class="st-section"><h3>'+ (i?"Avanzadas":"Básicas") +'</h3><div class="st-grid">'+shown.map(card).join("")+"</div>"+(shown.length<g.length?'<div class="st-pager">'+btn("more","Ver más "+(i?"avanzadas":"básicas"),false,'data-more="'+i+'"')+'<small>'+shown.length+' de '+g.length+'</small></div>':"")+"</section>":"";
    }).join(""):'<p class="st-callout">No encontramos plantillas con esa búsqueda. Prueba otra palabra o quita los filtros.</p>';
@@ -347,7 +347,7 @@ function main(root,getSession){
  });
  root.addEventListener("submit",e=>{e.preventDefault();const b=root.querySelector('[data-act="preview"]');if(b&&!b.disabled)b.click();});
  go("pick");showPlan();
- return {refresh,leave(){dispose?.();dispose=null;if(st.step==="play")go(st.gameBack);}};
+ return {refresh,validate,leave(){dispose?.();dispose=null;if(st.step==="play")go(st.gameBack);}};
 }
-window.ChisStudioEditor=Object.freeze({main,validate,math});
+window.ChisStudioEditor=Object.freeze({main,math});
 })();

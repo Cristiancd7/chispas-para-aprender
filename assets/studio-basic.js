@@ -7,6 +7,19 @@ const unique=xs=>[...new Map(xs.filter(x=>norm(x)).map(x=>[norm(x),String(x)])).
 const mix=xs=>{const copy=Array.from(xs);for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}return copy;};
 const elt=(tag,cls,txt)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;};
 const button=(txt,fn,cls='')=>{const el=elt('button','csb-btn'+(cls?' '+cls:''),txt);el.type='button';el.addEventListener('click',fn);return el;};
+// Only known, exact visual vocabulary. No arbitrary drawing for an unknown term.
+const illustrated=new Set(['agua','luna','sol','nube','flor','mariposa','abeja','pato','perro','gato','oso','casa','pelota','pera','piña','uva','manzana','zanahoria','rojo','verde','azul','amarillo']);
+const withIllustration=(el,label)=>{
+  el.textContent=label;
+  const key=norm(label);
+  if(illustrated.has(key)&&typeof window.artKey==='function'&&window.artKey(key)===key&&typeof window.wordArtUrl==='function'){
+    try{
+      const img=elt('img','csb-word-art');img.src=window.wordArtUrl(key);img.alt='';img.width=65;img.height=65;
+      el.prepend(img);
+    }catch{/* A missing illustration leaves only the literal label. */}
+  }
+  return el;
+};
 const usable=item=>item&&typeof item==='object'&&(norm(item.prompt)||norm(item.answer));
 const options=item=>Array.isArray(item?.options)?item.options.map(String).filter(s=>norm(s)).slice(0,18):[];
 const letterPieces=s=>Array.from(String(s??'').normalize('NFC')).filter(x=>!/\s/.test(x));
@@ -115,7 +128,7 @@ function mount(host,{type,items,onComplete=()=>{}}={}){
      const panel=elt('div','csb-boxes'),finishBtn=button('Terminar',complete,'csb-primary');finishBtn.disabled=true;
      const readout=elt('p','csb-display');readout.setAttribute('aria-live','polite');board.append(panel,readout,finishBtn);
      data.forEach((q,i)=>{
-       const x=button('Caja '+(i+1),()=>{revealed.add(i);x.dataset.open='yes';x.textContent='Caja '+(i+1)+' · abierta';readout.textContent=[q.prompt,q.answer].filter(Boolean).join(' — ');finishBtn.disabled=revealed.size<data.length;progress();},'csb-box');panel.append(x);
+       const x=button('Caja '+(i+1),()=>{revealed.add(i);x.dataset.open='yes';x.textContent='Caja '+(i+1)+' · abierta';const content=[q.prompt,q.answer].filter(Boolean).join(' — ');withIllustration(readout,q.answer||q.prompt);if(content!==(q.answer||q.prompt))readout.append(document.createTextNode(' · '+q.prompt));finishBtn.disabled=revealed.size<data.length;progress();},'csb-box');panel.append(x);
      });progress();return;
    }
    if(isWheel){
@@ -128,7 +141,7 @@ function mount(host,{type,items,onComplete=()=>{}}={}){
    if(isFlash){
      flip=button('Voltear tarjeta',()=>{
        const idx=order[Math.max(0,pos-1)],q=data[idx],on=announcement.dataset.side==='answer';
-       if(!on){revealed.add(idx);progress();}announcement.textContent=on?q.prompt:(q.answer||q.prompt);announcement.dataset.side=on?'front':'answer';
+       if(!on){revealed.add(idx);progress();}withIllustration(announcement,on?q.prompt:(q.answer||q.prompt));announcement.dataset.side=on?'front':'answer';
        if(pos===order.length&&revealed.has(idx)){nextBtn.disabled=false;nextBtn.textContent='Terminar';}
        else nextBtn.disabled=!revealed.has(idx);
      });controls.append(flip);
@@ -138,7 +151,7 @@ function mount(host,{type,items,onComplete=()=>{}}={}){
      if(pos>=order.length){if(revealed.size===data.length)complete();return;}
      const idx=order[pos++],q=data[idx];
      if(isWheel){const wheel=display.querySelector('.csb-wheel');wheel.style.transform='rotate('+(pos*355+idx*33)+'deg)';}
-     announcement.dataset.side='front';announcement.textContent=isFlash?q.prompt:[q.prompt,q.answer].filter(Boolean).join(' — ');
+     announcement.dataset.side='front';withIllustration(announcement,isFlash?q.prompt:(q.answer||q.prompt));if(!isFlash&&q.prompt&&q.answer)announcement.append(document.createTextNode(' · '+q.prompt));
      if(!isFlash)revealed.add(idx);
      nextBtn.disabled=isFlash;
      nextBtn.textContent=pos===order.length&&!isFlash?'Terminar':isWheel?'Girar de nuevo':isFlash?'Siguiente tarjeta':'Sacar otra carta';
@@ -156,7 +169,7 @@ function mount(host,{type,items,onComplete=()=>{}}={}){
      tiles.forEach((tile,i)=>{
        const b=button('✦',()=>{
          if(open.length>=2)return;
-         b.textContent=tile.t;b.dataset.up='true';b.setAttribute('aria-label',tile.t);b.disabled=true;open.push({tile,b,i});
+         withIllustration(b,tile.t);b.dataset.up='true';b.setAttribute('aria-label',tile.t);b.disabled=true;open.push({tile,b,i});
          if(open.length!==2){grid.querySelector('button:not([disabled])')?.focus({preventScroll:true});return;}
          const [a,z]=open;
          if(a.tile.i===z.tile.i){
@@ -200,12 +213,12 @@ function mount(host,{type,items,onComplete=()=>{}}={}){
    const extras=unique(data.flatMap(q=>q.options)).filter(s=>!seen.some(x=>norm(x)===norm(s))).slice(0,seen.length+4);
    if(!seen.length){hint('Agrega los elementos que se deben recordar.');return;}
    title('Mira y memoriza');hint('Tómate el tiempo que necesites. Luego esconde la lista.');
-   const tokens=elt('ul','csb-observe-list');seen.forEach(x=>tokens.append(elt('li','csb-chip',x)));board.append(tokens);
+   const tokens=elt('ul','csb-observe-list');seen.forEach(x=>tokens.append(withIllustration(elt('li','csb-chip'),x)));board.append(tokens);
    board.append(button('Ya los memoricé',()=>{
      clear();title('¿Cuáles viste?');hint('Marca los elementos que estaban en la lista.');
      const pool=elt('div','csb-choices'),picked=new Set();board.append(pool);
      (mix([...seen,...extras])).forEach(x=>{
-       const b=button(x,()=>{if(!picked.delete(x))picked.add(x);b.setAttribute('aria-pressed',String(picked.has(x)));},'csb-chip');b.setAttribute('aria-pressed','false');pool.append(b);
+       const b=button(x,()=>{if(!picked.delete(x))picked.add(x);b.setAttribute('aria-pressed',String(picked.has(x)));},'csb-chip');b.setAttribute('aria-pressed','false');pool.append(withIllustration(b,x));
      });
      board.append(button('Comprobar',()=>{
        const wrong=Array.from(picked).filter(x=>!seen.includes(x)).length;

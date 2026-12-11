@@ -33,13 +33,13 @@ globalThis.ChispasExplora=({act,qc,qo,qr,duo,board})=>({
       qc("Hay 2 peras y llegan 3 más. ¿Cuántas hay ahora?",["4","5","6"],"5",{visual:board(["pera","pera",""],["pera","pera","pera"]),hint:"Cuenta las dos filas juntas."}),
       qc("Hay 3 tazas. ¿Cuántas faltan para tener 5?",["1","2","3"],"2",{visual:duo("taza","taza","taza"),hint:"Cuenta hacia adelante: tres, cuatro, cinco."})]),
     act("ca-jardin","naturaleza",1,"Una semilla en el jardín","Reconoce lo que necesita una planta","semilla agua luz jardín ser vivo","Con una persona adulta, siembra un fríjol y dibuja lo que cambia cada día.",["flor","sol","nube"],[
-      qc("La tierra está muy seca. ¿Qué le ponemos a la planta?",["Agua","Una piedra","Un juguete"],"Agua"),
+      qc("La tierra está muy seca. ¿Qué le ponemos a la planta?",["Agua","Una piedra","Un juguete"],"Agua",{visual:duo("semilla","agua")}),
       qc("¿De dónde recibe luz la planta del jardín?",["De la mochila","Del sol","Del zapato"],"Del sol",{visual:duo("sol","flor")}),
       qo("Ordena lo que hace Ana para sembrar.",["Cubre la semilla con tierra","Riega un poco","Pone la semilla en un huequito"],["Pone la semilla en un huequito","Cubre la semilla con tierra","Riega un poco"])]),
     act("ca-cielo","naturaleza",2,"Mira por la ventana","Observa y describe el clima","cielo viento nube lluvia clima tiempo","Haz un dibujo del cielo hoy y otro mañana. Cuenta qué cambió.",["nube","sol","casa"],[
-      qc("Caen gotas del cielo. ¿Qué pasa?",["Llueve","Amanece","Hay neblina"],"Llueve"),
-      qc("Las hojas se mueven y no las toca nadie. ¿Qué puede moverlas?",["El viento","Una sombra","Una piedra"],"El viento"),
-      qc("De día está claro y casi no hay nubes. ¿Qué puedes ver en el cielo sin mirarlo directamente?",["El sol","Una mesa","Una estrella de papel"],"El sol")]),
+      qc("Caen gotas del cielo. ¿Qué pasa?",["Llueve","Amanece","Hay neblina"],"Llueve",{visual:duo("lluvia")}),
+      qc("Las hojas se mueven y no las toca nadie. ¿Qué puede moverlas?",["El viento","Una sombra","Una piedra"],"El viento",{visual:duo("viento")}),
+      qc("¿Qué ilumina el cielo durante el día?",["El sol","Una mesa","Una estrella de papel"],"El sol",{hint:"El Sol ilumina nuestro entorno. Nunca lo mires directamente."})]),
     act("ca-animales","naturaleza",3,"¿Cómo se mueve?","Agrupa animales del entorno","animales medio ambiente nado alas movimiento","Elige un animal y muestra con el cuerpo cómo se desplaza.",["pez","conejo","pato"],[
       qc("¿Qué parte usa el pez para impulsarse en el agua?",["La cola","Las orejas","Las patas"],"La cola",{visual:duo("pez")}),
       qc("¿Cuál de estos animales suele moverse a saltos en tierra?",["pez","conejo","gato"],"conejo",{pict:true}),
@@ -79,10 +79,11 @@ globalThis.ChispasExplora=(engine)=>{
       qc("Hay 4 manzanas arriba y 1 abajo. ¿Cuántas hay en total?",["4","5","6"],"5",{visual:board(["manzana","manzana","manzana","manzana"],["manzana","","",""])}),
       qc("Hay 3 peras arriba y 2 abajo. ¿Cuántas hay en total?",["3","4","5"],"5",{visual:board(["pera","pera","pera"],["pera","pera",""])}),
       qc("Para juntar 6 frutas tienes 2 en una cesta. ¿Cuántas van en la otra?",["3","4","5"],"4",{visual:duo("pera","pera")})]),
-    act("ca-agua","naturaleza",2,"¿Dónde fue el agua?","Anticipa cambios del agua","clima naturaleza agua evaporación hielo cuidado","Con una persona adulta, deja un cubo de hielo en un plato y dibuja qué queda después.",["sol","nube","taza"],[
-      qc("Hay un hielo en el plato. Con el calor, ¿en qué se convierte?",["En agua líquida","En arena","En una piedra"],"En agua líquida"),
-      qc("Un charco recibe sol varias horas. ¿Qué puede pasar?",["Se hace más pequeño","Se convierte en una flor","Se vuelve una piedra"],"Se hace más pequeño"),
-      qc("Mientras te enjabonas las manos, ¿cómo puedes cuidar el agua?",["Cerrar la llave","Abrir más la llave","Dejar correr el agua"],"Cerrar la llave")]),
+    act("ca-agua","naturaleza",2,"¿Dónde fue el agua?","Anticipa cambios del agua","clima naturaleza agua evaporación hielo cuidado","Con una persona adulta, deja un cubo de hielo en un plato y dibuja qué queda después.",["agua","hielo","charco"],[
+      qc("Hay un cubo de hielo en el plato. Con el calor, ¿en qué se convierte?",["En agua líquida","En arena","En una piedra"],"En agua líquida",{visual:duo("hielo")}),
+      qc("Un charco recibe sol varias horas. ¿Qué puede pasar?",["Se hace más pequeño","Se convierte en una flor","Se vuelve una piedra"],"Se hace más pequeño",{visual:duo("charco")}),
+      qc("Mientras te enjabonas las manos, ¿cómo puedes cuidar el agua?",["Cerrar la llave","Abrir más la llave","Dejar correr el agua"],"Cerrar la llave",{visual:duo("llave de agua","jabón")}),
+      qc("¿Cuál de estos dibujos muestra agua líquida?",["agua","hielo","llave de agua"],"agua",{pict:true})]),
     act("ca-pistas","naturaleza",3,"Pistas del parque","Usa pistas para explicar lo que observas","observar naturaleza hoja ave flor pistas","Con una persona adulta, mira un árbol del barrio y dibuja dos detalles sin arrancarlos.",["flor","pato","nube"],[
       qc("Ves flores y tallos creciendo junto al camino. ¿Qué estás mirando?",["Plantas","Sombras","Juguetes"],"Plantas"),
       qc("Ves plumas, pico y alas. ¿A qué animal corresponden estas pistas?",["A un ave","A un pez","A un conejo"],"A un ave"),
@@ -107,22 +108,20 @@ globalThis.ChispasExplora=(engine)=>{
       qc("¿Cómo se dice «perro» en inglés?",["duck","fish","dog"],"dog",{visual:duo("perro")}),
       qc("¿Cómo se dice «pez» en inglés?",["fish","cat","duck"],"fish",{visual:duo("pez")}),
       qc("¿Cómo se dice «pato» en inglés?",["dog","duck","cat"],"duck",{visual:duo("pato")})]),
-    act("ca-english-actions","ingles",2,"Actions: haz el movimiento","Relaciona lo que puedes hacer con palabras en inglés","acciones actions run jump swim clap movimiento vocabulario inglés","Haz los cuatro movimientos del juego sin hablar. Después, elige la tarjeta en inglés que va con cada uno.",["pelota","conejo","pez"],[
-      qc("¿Cómo se dice «correr» en inglés?",["jump","clap","run"],"run",{visual:duo("pelota")}),
-      qc("¿Cómo se dice «saltar» en inglés?",["jump","swim","run"],"jump",{visual:duo("conejo")}),
-      qc("¿Cómo se dice «nadar» en inglés?",["clap","swim","jump"],"swim",{visual:duo("pez")}),
-      qc("¿Cómo se dice «aplaudir» en inglés?",["run","swim","clap"],"clap",{visual:duo("mano")})]),
+    act("ca-english-actions","ingles",2,"Actions: haz el movimiento","Relaciona lo que puedes hacer con palabras en inglés","acciones actions run jump swim clap movimiento vocabulario inglés","Haz los cuatro movimientos del juego sin hablar. Después, elige la tarjeta en inglés que va con cada uno.",["correr","saltar","nadar"],[
+      qc("¿Cómo se dice «correr» en inglés?",["jump","clap","run"],"run",{visual:duo("correr")}),
+      qc("¿Cómo se dice «saltar» en inglés?",["jump","swim","run"],"jump",{visual:duo("saltar")}),
+      qc("¿Cómo se dice «nadar» en inglés?",["clap","swim","jump"],"swim",{visual:duo("nadar")}),
+      qc("¿Cómo se dice «aplaudir» en inglés?",["run","swim","clap"],"clap",{visual:duo("aplaudir")})]),
     act("ca-english-sentences","ingles",3,"My first sentences","Combina palabras conocidas en frases cortas","frases sentences i see a red ball i can swim gato inglés","Escoge una frase del juego, copia sus palabras en tarjetas y ordénalas debajo de tu dibujo.",["libro","gato","pelota"],[
       qc("¿Qué frase dice «Veo un gato»?",["I see a dog.","I see a cat.","I see a fish."],"I see a cat.",{visual:duo("gato")}),
-      qc("¿Qué frase dice «Puedo nadar»?",["I can swim.","I can run.","I can clap."],"I can swim.",{visual:duo("pez")}),
-      qc("¿Qué frase dice «Veo una pelota roja»?",["I see a blue ball.","I see a green ball.","I see a red ball."],"I see a red ball.",{visual:duo("pelota","rojo")}),
-      qc("¿Qué frase dice «Puedo saltar»?",["I can clap.","I can jump.","I can run."],"I can jump.",{visual:duo("conejo")})])
+      qc("¿Qué frase dice «Puedo nadar»?",["I can swim.","I can run.","I can clap."],"I can swim.",{visual:duo("nadar")}),
+      qc("¿Qué frase dice «Veo una pelota roja»?",["I see a blue ball.","I see a green ball.","I see a red ball."],"I see a red ball.",{visual:duo("pelota roja")}),
+      qc("¿Qué frase dice «Puedo saltar»?",["I can clap.","I can jump.","I can run."],"I can jump.",{visual:duo("saltar")})])
   );
-  // Every new challenge has a scene or a contextual illustration for screen and print.
+  // The scene is editorial content, not decoration selected from a category.
   for(const game of pack.games){
-    game.questions=game.questions.map((q,i)=>({...q,
-      ...(q.visual?{}:{visual:duo(game.tokens[i%game.tokens.length])}),
-      ...(q.kind==="order"?{slot:"Toca las acciones en el orden en que ocurrieron."}:{})}));
+    game.questions=game.questions.map(q=>q.kind==="order"?{...q,slot:"Toca las acciones en el orden en que ocurrieron."}:q);
   }
   pack.games.sort((a,b)=>a.level-b.level);
   return pack;
