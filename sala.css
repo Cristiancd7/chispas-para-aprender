@@ -37,3 +37,20 @@ h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;letter-spacing:0;font-weight
 #screen-qr{display:block;width:min(100%,52vh,460px);height:auto;margin:.25rem auto .7rem;image-rendering:pixelated}.project-content .code{margin:.15rem 0}
 @media(max-width:940px){.host-grid{grid-template-columns:minmax(0,1fr) minmax(180px,.65fr)}.invite-grid{grid-template-columns:1fr}.qr-frame{width:min(100%,250px)}}
 @media(max-width:690px){.top-wrap{width:calc(100% - 1.3rem);min-height:73px}.brand img{width:48px;height:48px}.host-grid{grid-template-columns:1fr}.invite-grid{grid-template-columns:1fr}.qr-frame .qr{width:min(100%,226px);height:auto}.room-top h1{font-size:2rem}.room-top #leave{font-size:.8rem;min-height:40px}.room-admin{text-align:left}}
+
+.host-help,.room-privacy{font-size:.86rem;color:#4b376a;background:#fff;border:1px solid #ddccef;border-radius:.72rem;margin-top:1rem;padding:.48rem .7rem}
+.host-help summary,.room-privacy summary{cursor:pointer;font-weight:750;min-height:35px;line-height:35px}
+.host-help ol{padding-left:1.4rem;margin:.4rem 0 .6rem}.host-help li+li{margin-top:.25rem}
+.room-privacy{margin-top:1.1rem}.room-privacy p{margin:.3rem 0 .6rem}.room-privacy a{color:#4b258c}
+.host-guide{padding:.8rem .9rem;margin:.85rem 0 1rem;border:1px solid #e5d9f7;border-radius:1rem;background:#faf7ff}
+.host-guide ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem;padding:0;margin:.5rem 0 0;list-style:none}
+.host-guide li{display:flex;gap:.42rem;align-items:flex-start;min-width:0;padding:.5rem;border:1px solid transparent;border-radius:.62rem;color:#4b3b67}
+.host-guide li.guide-current{border-color:#c6a8f9;background:#efe5ff;color:#2d1753}
+.host-guide li.guide-done{background:#edfaf7;color:#174f47}
+.guide-number{display:grid;place-items:center;flex:0 0 1.35rem;height:1.35rem;border-radius:50%;background:#e9dcfb;color:#412375;font-weight:800;font-size:.73rem}
+.guide-current .guide-number{color:#fff;background:#5a35b5}.guide-done .guide-number{background:#bdeee4;color:#165349}
+.host-guide strong{display:block;font-size:.83rem;line-height:1.3}
+.host-guide li div>span{display:block;margin-top:.1rem;font-size:.72rem;line-height:1.4}
+.final-summary{margin-bottom:.75rem;background:#edf9f6;border-color:#c4e9df}
+@media(max-width:800px){.host-guide ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){.host-guide{padding:.65rem}.host-guide li{padding:.3rem;gap:.3rem}}

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#0a1024">
+<meta name="description" content="Mira el patrón de las luciérnagas y repítelo a tu ritmo. Una aventura de memoria y secuencias en Arcade Chispas.">
+<title>Ritmo de luciérnagas · Arcade Chispas</title>
+<style>
+:root{color-scheme:dark;--paper:#f5f7ff;--muted:#bbc6ed;--night:#0a1024;--edge:#475385;--mint:#72ffd1;--pink:#ff8ed7;--yellow:#ffe272;--blue:#8fcaff}
+*,*::before,*::after{box-sizing:border-box}body{margin:0;font:1rem/1.55 system-ui,sans-serif;color:var(--paper);background:radial-gradient(ellipse at 50% 0,#23224d 0,transparent 65%),var(--night)}button,a{font:inherit}a{color:var(--paper);text-underline-offset:4px}button{cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:4px}button[hidden],p[hidden]{display:none!important}
+.wrap{width:min(100% - 2rem,62rem);margin:auto}.nav{min-height:70px;display:flex;justify-content:space-between;align-items:center;gap:.65rem}.back,.audio{display:flex;align-items:center;gap:.32rem;min-height:44px;border-radius:100px;border:1px solid var(--edge);background:#1a2346;padding:.3rem .75rem;text-decoration:none;color:var(--paper);font-weight:700;font-size:.85rem}.audio[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}.audio{white-space:nowrap}
+.hero{isolation:isolate;position:relative;overflow:hidden;min-height:11rem;padding:clamp(1.15rem,4vw,2.5rem);border:1px solid var(--edge);border-radius:24px;background:linear-gradient(105deg,#101633,#242855 65%,#212251)}.sky{position:absolute;inset:auto 0 0;width:100%;height:100%;z-index:-1;opacity:.65}.badge{margin:0;color:var(--mint);font-size:.76rem;letter-spacing:.15em;text-transform:uppercase;font-weight:800}.hero h1{font-size:clamp(2.15rem,7.5vw,4.5rem);letter-spacing:-.055em;font-weight:900;line-height:1.04;margin:.15em 0 .11em;max-width:15ch;text-wrap:balance}.hero p:last-child{font-size:clamp(.94rem,2vw,1.13rem);margin:.55rem 0 0;max-width:35ch;text-wrap:pretty}
+.layout{margin:1rem 0 2.2rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(14rem,.45fr);gap:1rem;align-items:start}.console,.aside{background:#151d3b;border:1px solid var(--edge);border-radius:22px;padding:clamp(.85rem,2.6vw,1.35rem)}.hud{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.55rem;align-items:center}.level{margin:0;font-size:1.32rem;font-weight:850;line-height:1.1}.tag{background:#232f59;color:#e6edff;padding:.2rem .65rem;border-radius:99px;white-space:nowrap;font-size:.83rem}.pulse-status{min-height:3.15rem;display:flex;align-items:center;margin:.65rem 0;font-size:1.05rem;font-weight:750;color:var(--mint)}
+.pads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.pad{--glow:var(--mint);display:grid;justify-items:center;grid-template-rows:auto auto;align-items:center;gap:.05rem;position:relative;min-height:107px;padding:.45rem .18rem .5rem;min-width:0;border-radius:15px;border:2px solid color-mix(in srgb,var(--glow) 63%,#26335c);background:radial-gradient(ellipse at 50% 15%,color-mix(in srgb,var(--glow) 15%,#1b254e),#141d39 80%);color:var(--paper);font-size:.91rem;font-weight:750;box-shadow:0 3px 0 #080e22;text-align:center}
+.pad:nth-child(2){--glow:var(--pink)}.pad:nth-child(3){--glow:var(--yellow)}.pad:nth-child(4){--glow:var(--blue)}
+.pad svg{width:clamp(2.6rem,8vw,4rem);height:auto;color:var(--glow)}.pad[aria-disabled=true]{cursor:default}.pad[data-lit=true]{background:var(--glow);color:#101531;border-color:#fff;box-shadow:0 0 0 3px #fff,0 0 24px var(--glow)}.pad[data-lit=true] svg{color:#23234d}.pad[data-lit=true] .lantern{fill:#fff}
+.shortcut{display:inline-grid;place-items:center;min-width:1.3em;height:1.3em;border:1px solid currentColor;border-radius:5px;color:inherit;font-size:.71em;opacity:.87;margin-inline-start:.23em}
+.controls{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:1rem}.primary,.secondary{min-height:44px;padding:.45rem .8rem;border-radius:11px;border:1px solid transparent;font-weight:800}.primary{background:var(--mint);color:#101531}.secondary{background:#27345f;color:#f5f7ff;border-color:#53639a}.secondary:disabled{opacity:.55;cursor:default}.aside h2{margin:0 0 .35rem;font-size:1.18rem}.aside p{margin:.35rem 0;color:var(--muted);font-size:.9rem}.aside details{margin-top:.85rem}.aside summary{cursor:pointer;color:var(--paper);font-weight:800}.text-pattern{overflow-wrap:anywhere;min-height:1.4em}.pattern-record{margin-top:.55rem!important;color:var(--paper)!important}
+@media(max-width:730px){.layout{grid-template-columns:1fr}.aside{grid-row:2}}
+@media(max-width:340px){.wrap{width:calc(100% - 1rem)}.pads{gap:.5rem}.pad{min-height:100px}.nav{gap:.4rem}.back,.audio{font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<defs>
+  <symbol id="bug" viewBox="0 0 64 64">
+    <path d="M27 32C7 11 3 27 9 39c3 6 12 5 19 1m9-8C57 11 61 27 55 39c-3 6-12 5-19 1" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    <path class="lantern" d="M20 38c0-10 5-16 12-16s12 6 12 16c0 11-6 16-12 16S20 49 20 38Z" fill="currentColor"/>
+    <circle cx="32" cy="26" r="11" fill="#131a38" stroke="currentColor" stroke-width="2.5"/>
+    <path d="M27 17l-4-6m14 6 4-6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="28" cy="25" r="1.4" fill="white"/><circle cx="36" cy="25" r="1.4" fill="white"/><path d="M30 29q2 2 4 0" stroke="white" fill="none" stroke-linecap="round"/>
+  </symbol>
+</defs>
+</svg>
+<div class="wrap">
+<nav class="nav" aria-label="Arcade y ajustes">
+  <a class="back" href="../">← Arcade Chispas</a>
+  <button class="audio" id="audio" type="button" aria-pressed="false">Sonido: apagado</button>
+</nav>
+<header class="hero">
+<svg class="sky" viewBox="0 0 850 250" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
+<path d="M460 250c61-55 95-76 160-59 66 17 95-62 230-53v112H460Z" fill="#383478"/>
+<path d="M392 250c48-20 98-43 143-34 99 19 173-56 315-38v72Z" fill="#1f3762"/>
+<circle cx="741" cy="82" r="37" fill="#bccbff"/><circle cx="754" cy="72" r="36" fill="#242855"/>
+<g fill="#7dffcb"><circle cx="660" cy="129" r="6"/><circle cx="781" cy="163" r="4"/><circle cx="588" cy="109" r="5"/></g>
+<g fill="#fbb1e6"><circle cx="808" cy="63" r="4"/><circle cx="680" cy="65" r="3"/><circle cx="525" cy="146" r="4"/></g>
+<g fill="#ffe272"><path d="M718 147v14m-7-7h14m24-121v11m-5-5h10m78 67v12m-6-6h12" stroke="#ffe272" stroke-width="2" stroke-linecap="round"/></g>
+<path d="M650 250q-5-22-18-32m18 32q5-22 17-28m58 28q-2-19-20-31m20 31q5-30 22-44m37 44q1-15 18-29m-18 29q-8-28-25-31" fill="none" stroke="#6383be" stroke-width="3" stroke-linecap="round"/>
+</svg>
+<p class="badge">Arcade · Música y memoria</p>
+<h1>Ritmo de luciérnagas</h1>
+<p>Mira cómo se encienden. Después toca las mismas luciérnagas en el mismo orden.</p>
+</header>
+<main class="layout">
+<section class="console" aria-labelledby="level">
+  <div class="hud"><h2 class="level" id="level">Ronda 1 de 6</h2><span class="tag" id="notes">2 luces</span></div>
+  <p id="status" class="pulse-status" role="status" aria-live="polite" aria-atomic="true">¿Listo para encender la noche?</p>
+  <div class="pads" aria-label="Luciérnagas para tocar">
+  <button class="pad" type="button" data-id="0" aria-keyshortcuts="1" aria-disabled="true"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#bug"/><path d="M32 36q-7-5-7 2t7 7q7-2 7-7t-7-2Z" fill="#19264a"/></svg><span>Hoja <kbd class="shortcut" aria-hidden="true">1</kbd></span></button>
+  <button class="pad" type="button" data-id="1" aria-keyshortcuts="2" aria-disabled="true"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#bug"/><path d="M31 36a3 3 0 1 0-4 4 3 3 0 1 0 4 4 3 3 0 1 0 5-2 3 3 0 1 0-1-6 3 3 0 1 0-4 0Z" fill="#19264a"/></svg><span>Flor <kbd class="shortcut" aria-hidden="true">2</kbd></span></button>
+  <button class="pad" type="button" data-id="2" aria-keyshortcuts="3" aria-disabled="true"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#bug"/><path d="m32 34 2.4 5 5.6.8-4 4 .9 5.6-4.9-2.7-4.9 2.7.9-5.6-4-4 5.6-.8Z" fill="#19264a"/></svg><span>Estrella <kbd class="shortcut" aria-hidden="true">3</kbd></span></button>
+  <button class="pad" type="button" data-id="3" aria-keyshortcuts="4" aria-disabled="true"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#bug"/><path d="M32 34c2 4 6 7 6 10a6 6 0 1 1-12 0c0-3 4-6 6-10Z" fill="#19264a"/></svg><span>Gota <kbd class="shortcut" aria-hidden="true">4</kbd></span></button>
+  </div>
+  <div class="controls">
+    <button class="primary" id="action" type="button">Empezar</button>
+    <button class="secondary" id="replay" type="button" hidden>Ver patrón otra vez</button>
+  </div>
+  <noscript><p>Activa JavaScript para jugar.</p></noscript>
+</section>
+<aside class="aside" aria-labelledby="help-title">
+  <h2 id="help-title">Juega a tu ritmo</h2>
+  <p>Primero mira. Cuando leas «Tu turno», toca las figuras o usa las teclas del 1 al 4. No hay tiempo límite.</p>
+  <p>En cada ronda aparece una luz más. Puedes volver a ver el patrón si lo necesitas.</p>
+  <details id="text-help">
+    <summary>Apoyo de lectura</summary>
+    <p>El patrón también aparece por escrito al terminar de mostrarse.</p>
+    <p class="pattern-record" id="pattern-text" aria-live="polite" aria-atomic="true">Empieza para ver el patrón.</p>
+  </details>
+</aside>
+</main>
+</div>
+<script>
+(() => {
+  'use strict';
+  const names=['Hoja','Flor','Estrella','Gota'],freq=[329.63,440,523.25,659.25];
+  const buttons=[...document.querySelectorAll('.pad')];
+  const get=id=>document.getElementById(id);
+  const status=get('status'),level=get('level'),notes=get('notes'),action=get('action'),replay=get('replay'),audio=get('audio'),patternText=get('pattern-text');
+  const rounds=6;
+  let phase='idle',round=1,pattern=[],index=0,generation=0,context=null,sound=false;
+  let feedbackSerial=0;
+  function setPhase(next) {
+    phase=next;
+    for(const button of buttons) button.setAttribute('aria-disabled',String(phase!=='input'));
+    replay.hidden=!(phase==='input'||phase==='retry');
+    action.hidden=phase==='input'||phase==='show';
+  }
+  function beep(i) {
+    if(!sound||!context||context.state!=='running')return;
+    try{
+      const osc=context.createOscillator(),gain=context.createGain(),now=context.currentTime;
+      osc.type='sine';osc.frequency.value=freq[i];
+      gain.gain.setValueAtTime(.001,now);gain.gain.exponentialRampToValueAtTime(.15,now+.035);gain.gain.exponentialRampToValueAtTime(.001,now+.24);
+      osc.connect(gain);gain.connect(context.destination);osc.start(now);osc.stop(now+.26);
+      osc.onended=()=>{osc.disconnect();gain.disconnect();};
+    }catch{}
+  }
+  function clearLights(){feedbackSerial++;buttons.forEach(b=>b.removeAttribute('data-lit'));}
+  function flash(i){clearLights();buttons[i].dataset.lit='true';beep(i);}
+  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+  function newNote(){return Math.floor(Math.random()*names.length);}
+  function syncHeader(){level.textContent='Ronda '+round+' de '+rounds;notes.textContent=pattern.length+' luces';}
+  async function displayPattern() {
+    const token=++generation;
+    index=0;
+    clearLights();
+    const moveFocus=document.activeElement===action||document.activeElement===replay;
+    setPhase('show');
+    status.textContent='Mira el patrón…';
+    patternText.textContent='Mostrando las luces…';
+    await wait(420);
+    for(let i=0;i<pattern.length;i++){
+      if(token!==generation)return;
+      flash(pattern[i]);
+      await wait(460);
+      if(token!==generation)return;
+      clearLights();
+      await wait(145);
+    }
+    if(token!==generation)return;
+    setPhase('input');
+    status.textContent='¡Tu turno! 0 de '+pattern.length+'.';
+    patternText.textContent=pattern.map(i=>names[i]).join(' → ');
+    if(moveFocus&&document.activeElement===document.body)buttons[0].focus({preventScroll:true});
+  }
+  function guess(id){
+    if(phase!=='input')return;
+    flash(id);
+    const serial=feedbackSerial;
+    setTimeout(()=>{if(serial===feedbackSerial)clearLights();},245);
+    if(pattern[index]!==id){
+      setPhase('retry');
+      action.textContent='Intentar de nuevo';
+      status.textContent='Casi. Vamos a mirar el mismo patrón otra vez.';
+      return;
+    }
+    index++;
+    if(index<pattern.length){status.textContent='¡Bien! '+index+' de '+pattern.length+'.';return;}
+    if(round===rounds){
+      setPhase('win');
+      action.textContent='Jugar otra vez';
+      status.textContent='¡Encendiste las seis rondas!';
+      return;
+    }
+    setPhase('next');
+    action.textContent='Siguiente ronda';
+    status.textContent='¡Patrón completo! La próxima ronda tiene una luz más.';
+  }
+  function begin(){
+    if(phase==='idle'||phase==='win'){
+      round=1;
+      pattern=[newNote(),newNote()];
+    }else if(phase==='next'){
+      round++;
+      pattern.push(newNote());
+    }else if(phase!=='retry')return;
+    syncHeader();
+    displayPattern();
+  }
+  action.addEventListener('click',begin);
+  replay.addEventListener('click',()=>{if(phase==='input'||phase==='retry')displayPattern();});
+  buttons.forEach((button,id)=>button.addEventListener('click',()=>guess(id)));
+  document.addEventListener('keydown',event=>{
+    if(event.repeat||event.altKey||event.ctrlKey||event.metaKey||!['1','2','3','4'].includes(event.key)||phase!=='input')return;
+    event.preventDefault();
+    guess(Number(event.key)-1);
+  });
+  audio.addEventListener('click',async()=>{
+    if(sound){sound=false;audio.setAttribute('aria-pressed','false');audio.textContent='Sonido: apagado';return;}
+    try{
+      const Audio=window.AudioContext||window.webkitAudioContext;
+      if(!Audio)throw Error('Audio unavailable');
+      context ||= new Audio();
+      await context.resume();
+      sound=context.state==='running';
+      audio.setAttribute('aria-pressed',String(sound));
+      audio.textContent=sound?'Sonido: encendido':'Sonido no disponible';
+    }catch{audio.textContent='Sonido no disponible';}
+  });
+})();
+</script>
+</body>
+</html>

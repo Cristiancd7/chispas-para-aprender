@@ -5,7 +5,7 @@
 <meta name="description" content="Juega con tu clase en una sala Chispas.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="sala.css?v=fichas"><script src="assets/chispas-qr.js" defer></script><script src="colombia-activities.js" defer></script><script src="sala.js?v=fichas" defer></script>
+<link rel="stylesheet" href="sala.css?v=guia"><script src="assets/chispas-qr.js" defer></script><script src="colombia-activities.js" defer></script><script src="sala.js?v=guia" defer></script>
 </head>
 <body>
 <header class="top"><div class="top-wrap">
@@ -25,6 +25,10 @@
       <section class="inner" id="host-entry"><h2>Organizar una clase</h2><p id="host-label">Inicia sesión para crear la sala y ver el avance de tu grupo.</p>
         <a id="profile" class="button primary" href="./?perfil=1">Ir a Mi perfil</a>
         <button id="load-host" type="button">Ya inicié sesión</button>
+        <details class="host-help">
+          <summary>¿Es tu primera clase?</summary>
+          <ol><li>Elige un juego compatible y prepara la sala.</li><li>Proyecta el QR o comparte el enlace con tu grupo.</li><li>Espera a que aparezcan sus apodos y empieza.</li><li>Al terminar, revisa los aciertos y decide si borras los resultados.</li></ol>
+        </details>
         <form id="host-form" hidden>
           <div id="game-picker"><label for="activity">Elige un juego</label><select name="activity" id="activity"></select></div>
           <p id="selected-game" class="selection" hidden></p>
@@ -47,7 +51,7 @@
   <p class="status" id="status" role="status" aria-live="polite"></p>
   <dialog id="project-qr" aria-labelledby="project-title"><div class="project-content">
     <form method="dialog" class="project-close"><button aria-label="Cerrar QR ampliado" autofocus>Cerrar</button></form>
-    <h2 id="project-title">Escanea para entrar</h2>
+    <h2 id="project-title">Escanea para entrar</h2><p>Entra sin cuenta. Chispas te asigna un apodo.</p>
     <canvas id="screen-qr" role="img" aria-label="QR ampliado para unirse a la sala"></canvas>
     <p class="code-label">Código de la sala</p><p class="code" id="project-code"></p>
   </div></dialog>

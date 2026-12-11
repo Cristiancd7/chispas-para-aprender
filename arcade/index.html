@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="arcade.css?v=1">
+<link rel="stylesheet" href="arcade.css?v=2">
 </head>
 <body>
 <header class="top"><div class="wrap bar">
@@ -20,10 +20,10 @@
   <section class="intro" aria-labelledby="arcade-title">
     <p class="eyebrow">✦ Zona de videojuegos</p>
     <h1 id="arcade-title">Arcade <span>Chispas</span></h1>
-    <p>Un tren, un reto, una partida. Entra a jugar y aprende a tu ritmo.</p>
+    <p>Viaja en tren, busca parejas en el bosque o sigue el ritmo de las luciérnagas. Tú eliges la aventura.</p>
   </section>
   <section aria-labelledby="games-title" class="shelf">
-    <div class="section-head"><h2 id="games-title">Elige tu juego</h2><span>1 juego disponible</span></div>
+    <div class="section-head"><h2 id="games-title">Elige tu juego</h2><span>3 juegos disponibles</span></div>
     <div class="grid">
       <article class="game">
         <div class="art">
@@ -48,6 +48,51 @@
           <p>Sube al tren de Pip. Escucha verbos en inglés y ordena las palabras para que los vagones vuelvan a moverse.</p>
           <p class="controls">Con subtítulos en español. Juega con pantalla táctil, ratón o teclado.</p>
           <a class="play" href="games/verb-express.html" aria-label="Jugar Verb Express">▶ Jugar <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="game forest">
+        <div class="art">
+          <svg viewBox="0 0 330 176" aria-hidden="true" focusable="false">
+            <path fill="#123d35" d="M0 0h330v176H0z"/>
+            <circle fill="#f8dda0" cx="244" cy="60" r="42"/>
+            <path fill="#216052" d="M0 116Q79 46 145 118Q253 64 330 111v65H0Z"/>
+            <path fill="#173f37" d="M0 144q100-26 166-3 69-23 164-11v46H0z"/>
+            <path fill="#d5edb2" d="M52 43c-18-9-21-21-22-31 16 5 25 16 22 31Zm7 3c5-13 20-19 29-17-5 13-16 19-29 17Zm224 92c12-16 23-20 37-17-10 13-23 18-37 17Z"/>
+            <g transform="translate(93 99) rotate(-13)"><rect x="-31" y="-40" width="62" height="80" rx="11" fill="#efbb7e"/><rect x="-24" y="-33" width="48" height="66" rx="7" fill="#fff2cd"/><path d="M0 13C-22 3-10-17 0-20c10 3 22 23 0 33Z" fill="#338068"/><path d="M0 24V-5" stroke="#145142" stroke-width="3"/></g>
+            <g transform="translate(195 96) rotate(12)"><rect x="-35" y="-43" width="70" height="86" rx="13" fill="#83c99a"/><rect x="-28" y="-36" width="56" height="72" rx="8" fill="#e4f7ce"/><path d="M0 12C-23 3-12-19 0-22c12 3 23 25 0 34Z" fill="#338068"/><path d="M0 25V-6" stroke="#145142" stroke-width="3"/></g>
+            <path fill="#fff3b7" d="M130 47h5v5h5v5h-5v5h-5v-5h-5v-5h5zm128 42h4v4h4v4h-4v4h-4v-4h-4v-4h4z"/>
+          </svg>
+          <span>PAREJAS ILUSTRADAS</span>
+        </div>
+        <div class="game-body">
+          <div class="tags"><span>Memoria</span><span>Observación</span></div>
+          <h3>Memoria del bosque</h3>
+          <p>Voltea las cartas y encuentra las parejas escondidas entre hojas, animales y otros tesoros del bosque.</p>
+          <p class="controls">Mira, recuerda y vuelve a intentarlo a tu ritmo.</p>
+          <a class="play" href="games/memoria-del-bosque.html" aria-label="Jugar Memoria del bosque">▶ Jugar <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="game rhythm">
+        <div class="art">
+          <svg viewBox="0 0 330 176" aria-hidden="true" focusable="false">
+            <defs><radialGradient id="night-glow"><stop stop-color="#4e477a"/><stop offset="1" stop-color="#151b3b"/></radialGradient></defs>
+            <path fill="url(#night-glow)" d="M0 0h330v176H0z"/>
+            <path fill="#263c53" d="M0 135q55-30 106-14 53 20 88-3 62-19 136 10v48H0z"/>
+            <path d="M21 105q44 25 88-4t82-17 109-26" fill="none" stroke="#75e6ca" stroke-width="2" stroke-dasharray="2 7" opacity=".75"/>
+            <g fill="#dae7ff"><circle cx="39" cy="33" r="2"/><circle cx="64" cy="50" r="2"/><circle cx="155" cy="35" r="2"/><circle cx="236" cy="36" r="2"/><circle cx="299" cy="76" r="3"/></g>
+            <g transform="translate(100 100)" fill="#b9f593"><circle r="31" opacity=".15"/><circle r="22" opacity=".25"/><path d="M0 12C-24 8-22-14-5-9l5 7 5-7c17-5 19 17-5 21Z"/><circle cy="8" r="7" fill="#fff38a"/></g>
+            <g transform="translate(192 92)" fill="#b7ebff"><circle r="35" opacity=".14"/><circle r="25" opacity=".24"/><path d="M0 12C-24 8-22-14-5-9l5 7 5-7c17-5 19 17-5 21Z"/><circle cy="8" r="7" fill="#fff38a"/></g>
+            <g transform="translate(250 65)" fill="#f3afea"><circle r="24" opacity=".15"/><path d="M0 9C-19 5-17-10-4-6l4 5 4-5c13-4 15 11-4 15Z"/><circle cy="6" r="5" fill="#fff38a"/></g>
+            <path d="M53 147v-26m0 12-9-12m258 26v-18m0 8 10-12m-34 25v-12" fill="none" stroke="#77c5a6" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <span>SIGUE EL PATRÓN</span>
+        </div>
+        <div class="game-body">
+          <div class="tags"><span>Secuencias</span><span>Ritmo</span></div>
+          <h3>Ritmo de luciérnagas</h3>
+          <p>Observa qué luces se encienden y repite la secuencia. Cada ronda suma un nuevo paso.</p>
+          <p class="controls">Puedes seguir las luces con o sin sonido.</p>
+          <a class="play" href="games/ritmo-de-luciernagas.html" aria-label="Jugar Ritmo de luciérnagas">▶ Jugar <span aria-hidden="true">↗</span></a>
         </div>
       </article>
     </div>

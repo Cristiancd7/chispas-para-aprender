@@ -93,6 +93,7 @@
     if(chosen&&playable.includes(chosen))$("activity").value=preferred;
     else if(!chosen) {const empty=new Option("Selecciona un juego para la sala","",true,true);empty.disabled=true;$("activity").prepend(empty);$("activity").required=true;}
   }
+  let inviteShared=false;
   let client=null,profile=null,authPending=null,state=null,mode="",code="",token=null,timer=null,stamp="",busy=false,lastNotice="",authVersion=0,making=false,autoAttempt=false;
   const errors={sign_in:"Inicia sesión como docente.",invalid:"No pudimos preparar ese juego.",not_found:"No encontramos esa sala. Revisa el código o pide uno nuevo.",room_limit:"Tienes varias salas guardadas. Borra una sala anterior antes de abrir otra.",not_joined:"Vuelve a entrar con el código de tu sala.",started:"La sala ya empezó. Pídele al docente un código nuevo.",full:"Esta sala llegó al límite de 60 jugadores.",round_changed:"El reto cambió. Estamos actualizando la pantalla.",no_players:"Espera que entre al menos un jugador."};
   function status(text){$("status").textContent=text||"";}
@@ -135,6 +136,7 @@
   };
   const message=e=>errors[e.message]||(e.message==="install"?"La función de salas todavía no está disponible.":"No se pudo conectar. Revisa la señal y vuelve a intentar.");
   function showRoom(next,role){
+    inviteShared=false;
     mode=role;state=next;code=next.code;stamp="";
     $("entry").hidden=true;$("room").hidden=false;
     $("leave").textContent=mode==="host"?"Volver a inicio":"Salir de la sala";
@@ -201,6 +203,17 @@
       ${q.modelText?`<p class="question-model">${html(q.modelText)}</p>`:""}${scene(q.visual)}<div class="option-grid">${q.options.map((t,i)=>guest&&s.phase==="playing"&&!s.answered?`<button type="button" data-answer="${i}" data-focus="answer-${i}">${option(q,t)}</button>`:`<p class="pill ${s.phase==="review"&&i===q.answer?"correct":""}">${option(q,t)}${s.phase==="review"&&i===q.answer?" ✓":""}</p>`).join("")}</div>
       <div class="actions"><button type="button" data-action="read" data-focus="read">Escuchar reto</button></div>${guest&&s.answered&&s.phase==="playing"?'<p><strong>Respuesta guardada.</strong> Espera al docente.</p>':""}</article>`;
   }
+  function hostGuide(s,online){
+    const step=s.phase==="done"?3:s.phase!=="lobby"||online>0?2:inviteShared||s.players.length?1:0;
+    const steps=[
+      ["Proyecta el QR","Escanea o comparte el enlace."],
+      ["Espera al grupo",online?online+(online===1?" persona en línea.":" personas en línea."):"Los apodos aparecen al conectarse."],
+      ["Empieza",s.phase==="review"?"Revisa y pasa al siguiente reto.":s.phase==="playing"?"Recibe las respuestas.":"Cuando esté el grupo, pulsa Empezar."],
+      ["Revisa resultados",s.phase==="done"?"Consulta aciertos del grupo y por apodo.":"Ve los aciertos al cerrar el juego."]
+    ];
+    return `<section class="host-guide" aria-labelledby="host-guide-title"><p class="kicker" id="host-guide-title">Guía del docente</p>
+      <ol>${steps.map(([title,detail],i)=>`<li class="${i===step?"guide-current":i<step?"guide-done":""}"${i===step?' aria-current="step"':""}><span class="guide-number" aria-hidden="true">${i<step?"✓":i+1}</span><div><strong>${title}</strong><span>${detail}</span></div></li>`).join("")}</ol></section>`;
+  }
   function hostView(s){
     const online=s.players.filter(p=>p.online).length;
     const answered=s.players.filter(p=>p.answered).length;
@@ -208,20 +221,22 @@
     const label={lobby:"Empezar juego",playing:"Cerrar respuestas",review:s.turn+1===s.total?"Ver resultados finales":"Siguiente reto"}[s.phase];
     const summary=s.tally?.length?`<div class="box"><h3>Resultados por reto</h3>${s.tally.map(t=>`<p>Reto ${t.turn}: ${t.correct} aciertos de ${t.answers} respuestas.</p>`).join("")}</div>`:"";
     const lobby=s.phase==="lobby";
+    const guide=hostGuide(s,online);
     const roster=`<aside class="box roster"><div class="panel-heading"><h2>Participantes</h2><span class="count-chip">${online} en línea</span></div>
       <p class="quiet">${s.players.length} registrados${active(s)?` · ${answered} ya respondieron`:""}</p>
       ${s.players.length?`<div class="table"><table><caption class="screen-only">Resultados privados de la clase</caption><thead><tr><th>Jugador</th><th>Conexión</th>${lobby?"":"<th>Respuestas</th><th>Aciertos</th>"}</tr></thead><tbody>${s.players.map(p=>`<tr><th scope="row">${pName(p.number)}</th><td class="${p.online?"in":"out"}">${p.online?"En línea":"Ausente"}</td>${lobby?"":`<td>${p.total}</td><td>${p.correct}</td>`}</tr>`).join("")}</tbody></table></div>`:"<p class=empty-roster>Al conectarse, cada estudiante aparece con su apodo.</p>"}</aside>`;
-    const invite=`<section class="invite box" aria-label="Invitar a la clase"><p class="kicker">Paso 1 · Comparte</p><h2>Invita a tu clase</h2><p>Desde el celular pueden escanear el QR o abrir el enlace. No necesitan cuenta.</p>
+    const invite=`<section class="invite box" aria-label="Invitar a la clase"><p class="kicker">Invitación</p><h2>Invita a tu clase</h2><p>Desde el celular pueden escanear el QR o abrir el enlace. No necesitan cuenta.</p>
       <div class="invite-grid"><div class="qr-frame"><canvas id="room-qr" class="qr" role="img" aria-label="QR para unirse a la sala"></canvas><div class="qr-tools"><button type="button" data-action="project" data-focus="project">Ampliar QR</button><a id="save-qr" class="button" download="Chispas-sala-QR.png" hidden>Descargar</a></div></div>
       <div class="invite-controls"><p class="code-label">Código de la sala</p><div class="code">${s.code}</div><button class="quiet-button" type="button" data-action="copy-code" data-focus="copy-code">Copiar código</button>
       <label for="join-link">Enlace para estudiantes</label><input id="join-link" type="url" value="${html(link)}" readonly>
-      <div class="actions"><button class="primary" type="button" data-action="copy" data-focus="copy">Copiar enlace</button>${typeof navigator.share==="function"?'<button type="button" data-action="share" data-focus="share">Compartir</button>':""}</div></div></div></section>`;
+      <div class="actions"><button class="primary" type="button" data-action="copy" data-focus="copy">Copiar enlace</button>${typeof navigator.share==="function"?'<button type="button" data-action="share" data-focus="share">Compartir</button>':""}</div></div></div><details class="room-privacy"><summary data-focus="privacy">Privacidad de la sala</summary><p>Chispas asigna apodos; no pide nombres. Solo quien creó la sala ve las respuestas y los aciertos del grupo. <strong>Finalizar</strong> cierra el juego, no borra los resultados. Usa <strong>Borrar sala y resultados</strong> para eliminarlos. <a href="privacidad.html#salas-en-vivo" target="_blank" rel="noopener">Ver privacidad</a>.</p></details></section>`;
     const advance=label?`<button type="button" class="primary" data-action="advance" data-focus="advance"${lobby&&!s.players.length?" disabled":""}>${label}</button>`:"";
     const remove='<button class="danger quiet-button" type="button" data-action="delete" data-focus="delete">Borrar sala y resultados</button>';
-    if(lobby)return `<div class="host-grid">${invite}<div class="host-side">${roster}
-      <section class="box start-box"><p class="kicker">Paso 2 · Empieza</p><h2>Inicia el juego</h2><p class="quiet">${s.players.length?"Cuando esté listo el grupo, puedes empezar.":"Primero espera a que entre al menos un estudiante."}</p>${advance}</section></div>
+    if(lobby)return `${guide}<div class="host-grid">${invite}<div class="host-side">${roster}
+      <section class="box start-box"><p class="kicker">Inicio del juego</p><h2>Inicia el juego</h2><p class="quiet">${s.players.length?"Comprueba qué apodos están en línea antes de empezar.":"Primero espera a que entre al menos un estudiante."}</p>${advance}</section></div>
       <div class="room-admin">${remove}</div></div>`;
-    return `<div class="host-grid"><div class="play-panel">${active(s)?question(s,false):""}${summary}
+    return `${guide}<div class="host-grid"><div class="play-panel">${active(s)?question(s,false):""}
+      ${s.phase==="done"?'<section class="box final-summary"><p class="kicker">Clase terminada</p><h2>Resultados finales</h2><p>Consulta los aciertos por reto y por apodo. Finalizar no borra los resultados.</p></section>':""}${summary}
       <div class="actions">${advance}${s.phase!=="done"?'<button type="button" data-action="finish" data-focus="finish">Finalizar sala</button>':""}</div></div>
       ${roster}<div class="room-admin">${remove}</div></div>`;
 
@@ -236,10 +251,14 @@
     const snapshot=JSON.stringify(s);
     if(stamp===snapshot)return;
     const focused=document.activeElement?.dataset.focus;
+    const expandedPrivacy=$("room-content").querySelector(".room-privacy")?.open;
     stamp=snapshot;
     $("mode").textContent=mode==="host"?"Panel del docente · "+s.code:pName(s.number)+" · Sala "+s.code;
     $("room-content").innerHTML=mode==="host"?hostView(s):guestView(s);
-    if(mode==="host"&&s.phase==="lobby")drawQR(roomURL(s.code).href);
+    if(mode==="host"&&s.phase==="lobby"){
+      drawQR(roomURL(s.code).href);
+      if(expandedPrivacy)$("room-content").querySelector(".room-privacy").open=true;
+    }
     if(focused)$("room-content").querySelector(`[data-focus="${CSS.escape(focused)}"]`)?.focus({preventScroll:true});
   }
   $("join-form").addEventListener("submit",async ev=>{
@@ -296,6 +315,12 @@
     const target=ev.target.closest("button");
     if(!target||busy||!state)return;
     const action=target.dataset.action;
+    const markShared=()=>{
+      if(!inviteShared&&mode==="host"&&state.phase==="lobby"){
+        inviteShared=true;
+        $("room-content").querySelector(".host-guide").outerHTML=hostGuide(state,state.players.filter(p=>p.online).length);
+      }
+    };
     if(action==="project"){
       const original=$("room-qr"), canvas=$("screen-qr");
       if(original?.hidden||!original?.width)return;
@@ -303,6 +328,7 @@
       canvas.getContext("2d").drawImage(original,0,0);
       $("project-code").textContent=code;
       $("project-qr").showModal();
+      markShared();
       return;
     }
     if(action==="read"){
@@ -312,16 +338,16 @@
     if(action==="copy"||action==="copy-code"||action==="share"){
       const u=roomURL(code).href;
       if(action==="share"){
-        try{await navigator.share({title:state.title,text:"Entra a nuestra sala de Chispas. Código: "+code,url:u});}catch(e){if(e.name!=="AbortError")notice("Puedes usar Copiar enlace.");}
+        try{await navigator.share({title:state.title,text:"Entra a nuestra sala de Chispas. Código: "+code,url:u});markShared();}catch(e){if(e.name!=="AbortError")notice("Puedes usar Copiar enlace.");}
         return;
       }
       const value=action==="copy"?u:code;
-      try{await navigator.clipboard.writeText(value);notice(action==="copy"?"Enlace copiado.":"Código copiado.");}
+      try{await navigator.clipboard.writeText(value);markShared();notice(action==="copy"?"Enlace copiado.":"Código copiado.");}
       catch{const input=$("join-link");if(action==="copy"&&input){input.focus();input.select();notice("El enlace está seleccionado. Cópialo con el teclado.");}else window.prompt("Copia el código de la sala",value);}
       return;
     }
     if(action==="delete"&&!window.confirm("¿Borrar esta sala y todos sus resultados?"))return;
-    if(action==="finish"&&!window.confirm("¿Finalizar la sala ahora?"))return;
+    if(action==="finish"&&!window.confirm("¿Finalizar la sala ahora? Finalizar cierra el juego. No borra los resultados."))return;
     const guest=target.dataset.answer!==undefined;
     if(!guest&&!["advance","finish","delete"].includes(action))return;
     busy=true;target.disabled=true;
