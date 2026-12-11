@@ -814,6 +814,8 @@ html.contrast :is(.mem-card,.m-item,.chip,.sort-bin,.ws-cell,.spot-cell,.memo,.r
 </style>
 <link rel="stylesheet" href="assets/chispas-skeleton.css?v=1">
 <link rel="stylesheet" href="assets/chispas-layout.css?v=1">
+<link rel="stylesheet" href="assets/chispas-polish.css?v=1">
+<script src="assets/chispas-polish.js?v=1" defer></script>
 </head>
 <body>
 <a class="skip" href="#main-content">Ir al contenido</a>
@@ -2663,7 +2665,7 @@ function activityCard(item){
   const tokens=visual?.items || visual?.rows?.flat().filter(Boolean) || a.tokens || subject.tokens;
   return `<article class="card catalog-card"><div class="catalog-art" style="--activity-tint:${subject.palette[0]}" aria-hidden="true">${[...new Set((a.tokens||tokens).filter(t=>artKey(t)))].slice(0,3).map(t=>wordArtMarkup(t)).join("")}</div><div class="card-body"><p class="catalog-topic">${esc(subject.label)}${item.level?" · "+levels[item.level-1]:""}${status}</p><h2>${esc(a.title)}</h2><p>${esc(a.topic)}</p></div><div class="actions"><button class="btn primary" data-catalog-action="play" data-catalog-key="${esc(item.key)}" aria-label="Jugar: ${esc(a.title)}"${locked?" disabled":""}>${locked?"Bloqueada":"Jugar"}</button><button class="btn outline" data-catalog-action="pdf" data-catalog-key="${esc(item.key)}" aria-label="Abrir PDF: ${esc(a.title)}">Abrir PDF</button>${catalogShareId(item)?classShareButton(catalogShareId(item),a.title):""}</div></article>`;
 }
-const catalogPageSize=6;
+const catalogPageSize=12;
 let currentCatalogPage=1,lastCatalogFilter="";
 function renderCatalog(){
   const filter=JSON.stringify([$("activity-search").value,$("activity-topic").value,$("activity-level").value,activeSuggestionKey]);
