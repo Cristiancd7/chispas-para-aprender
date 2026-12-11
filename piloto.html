@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Piloto docente · Chispas para aprender</title>
 <meta name="description" content="Guía docente para ensayar la sala y observar el paso de palabras a frases en una clase de primera infancia.">
 <style>
@@ -14,6 +14,7 @@ section.sheet{scroll-margin:.5rem;padding:clamp(1rem,3vw,1.65rem);border:1px sol
 fieldset{min-width:0;margin:0;border:1px solid var(--line);border-radius:.8rem;padding:.7rem .9rem .85rem}legend{font-weight:800;padding:0 .3rem}label.value{display:block;font-weight:650;margin:.35rem 0 .6rem}input[type=number]{display:block;width:100%;max-width:14rem;padding:.45rem .6rem;margin-top:.25rem;min-height:44px;border:1px solid #ad96d2;border-radius:.54rem;color:var(--ink);background:#fff;font:inherit}input[aria-invalid=true]{border:2px solid #a42c50}.actions{display:flex;gap:.5rem;flex-wrap:wrap;margin:.7rem 0}.output:not(:empty){padding:.8rem;border:1px solid #c9b9e4;background:#f5efff;border-radius:.7rem}.output p:last-child{margin-bottom:0}.output .error{color:#892144;font-weight:700}.metrics{margin:.55rem 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}.metrics div{background:#fff;border:1px solid var(--line);border-radius:.55rem;padding:.56rem .6rem}.metrics dt{font-size:.8rem;color:var(--muted);font-weight:700}.metrics dd{margin:0;font-size:1.34rem;font-weight:850}.privacy{font-size:.9rem;color:var(--muted)}
 @media(max-width:640px){.lesson,.forms,.numbers{grid-template-columns:1fr}header{padding-bottom:1.55rem}.jump a{flex:1 1 auto}.metrics{grid-template-columns:1fr}.metrics div{display:flex;justify-content:space-between;align-items:center;gap:.65rem}.metrics dd{font-size:1.12rem}}@media(forced-colors:active){.button,button,.jump a{border:2px solid ButtonText}}
 </style>
+<link rel="stylesheet" href="assets/chispas-layout.css?v=1">
 </head>
 <body>
 <header><div class="wrap">

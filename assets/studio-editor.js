@@ -47,12 +47,12 @@ function main(root,getSession){
  const btn=(action,label,main=false,attrs="")=>'<button type="button" class="st-btn'+(main?' st-btn-main':'')+'" data-act="'+action+'" '+attrs+'>'+esc(label)+'</button>';
  root.innerHTML='<section class="st-hero"><div><p class="st-over">Chispas · Taller docente</p><h2 id="st-heading">Estudio de actividades</h2><p>Elige cómo van a jugar, escribe tus retos y pruébalos antes de guardarlos.</p></div><div class="st-plan" id="st-plan" role="status"></div></section>'+
  '<ol class="st-steps" aria-label="Pasos para crear una actividad"><li data-step="pick"><span>1</span> Plantilla</li><li data-step="edit"><span>2</span> Contenido</li><li data-step="play"><span>3</span> Probar</li></ol>'+
- '<div id="st-pick"><div id="st-owned" class="st-section" hidden></div><div class="st-tools">'+
+ '<div id="st-pick"><div id="st-owned" class="st-section" hidden></div><div class="st-layout"><aside class="st-side" aria-label="Filtros de plantillas"><h3 class="st-sidehead">Busca a tu manera</h3><p class="st-hint st-sidecopy">Filtra por tema o nivel.</p><div class="st-tool-inputs">'+
  '<label>Busca una plantilla<input id="st-search" type="search" autocomplete="off" placeholder="Ej. memoria, dictado, palabras"></label>'+
  '<label>Familia<select id="st-group"><option value="all">Todas las familias</option>'+Object.entries(groups).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join("")+'</select></label>'+
  '<label>Orden<select id="st-order"><option value="recommended">Recomendadas</option><option value="alpha">A – Z</option></select></label></div>'+
- '<div class="st-actions" role="group" aria-label="Nivel"><button type="button" class="st-btn" data-tier="all">Todas</button><button type="button" class="st-btn" data-tier="0">Básicas</button><button type="button" class="st-btn" data-tier="1">Avanzadas</button></div>'+
- '<p id="st-count" class="st-hint" role="status"></p><div id="st-list"></div></div>'+
+ '<div class="st-sorters st-filter-group" role="group" aria-label="Nivel"><button type="button" class="st-btn" data-tier="all">Todas</button><button type="button" class="st-btn" data-tier="0">Básicas</button><button type="button" class="st-btn" data-tier="1">Avanzadas</button></div>'+
+ '</aside><section class="st-cardmain" aria-labelledby="st-catalog-title"><header><h3 id="st-catalog-title">Elige una plantilla</h3><p id="st-count" class="st-hint" role="status"></p></header><div id="st-list"></div></section></div></div>'+
  '<section id="st-edit" class="st-section st-author" hidden></section>'+
  '<section id="st-play" class="st-section st-player" hidden><div class="st-actions">'+btn("return","Volver")+'</div><h3 id="st-game-title" tabindex="-1"></h3><div id="st-game"></div><p id="st-game-outcome" class="st-status" role="status"></p></section>'+
  '<p id="st-status" class="st-status" role="status"></p>';

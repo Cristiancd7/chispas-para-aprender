@@ -23,7 +23,7 @@
 <script defer src="assets/studio-puzzles.js?v=1"></script>
 <script defer src="assets/studio-extras.js?v=1"></script>
 <script defer src="assets/studio-media.js?v=1"></script>
-<script defer src="assets/studio-editor.js?v=1"></script>
+<script defer src="assets/studio-editor.js?v=2"></script>
 <style>
 :root{color-scheme:light;--font-d:"Baloo 2",system-ui,sans-serif;--font-b:"Lexend",system-ui,sans-serif;
 --c1:#2EC4B6;--c1-ink:#1E1440;--c1-soft:#D6F6F2;--c1-deep:#0B6B63;
@@ -811,6 +811,7 @@ html.contrast :is(.mem-card,.m-item,.chip,.sort-bin,.ws-cell,.spot-cell,.memo,.r
   .class-share .modal-foot {flex-wrap:wrap}
 </style>
 <link rel="stylesheet" href="assets/chispas-skeleton.css?v=1">
+<link rel="stylesheet" href="assets/chispas-layout.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main-content">Ir al contenido</a>
@@ -1001,7 +1002,14 @@ html.contrast :is(.mem-card,.m-item,.chip,.sort-bin,.ws-cell,.spot-cell,.memo,.r
 </section>
 <section class="game" id="game" hidden></section>
 <section class="panel" id="editor" hidden>
-  <button type="button" class="btn outline profile-back" data-view="profile">Volver a mi perfil</button>
+  <div class="actions editor-nav st-workbar" role="group" aria-label="Navegación del taller">
+    <button type="button" class="btn outline st-workback" data-view="profile">← Mi perfil</button>
+    <button type="button" class="btn outline st-to-studio" data-editor="studio">Volver al Estudio</button>
+    <details class="st-tools-menu"><summary class="btn outline">Herramientas</summary><div class="st-menu-items">
+      <button class="btn outline" type="button" data-editor="import">Importar actividad</button>
+      <button class="btn outline" type="button" id="template">Descargar plantilla TXT</button>
+    </div></details>
+  </div>
   <h1>Taller docente</h1>
 <details class="help" id="guidance">
   <summary>Guía docente y práctica libre</summary>
@@ -1035,7 +1043,6 @@ html.contrast :is(.mem-card,.m-item,.chip,.sort-bin,.ws-cell,.spot-cell,.memo,.r
     <li><a href="https://www.mineducacion.gov.co/portal/salaprensa/Comunicados/432276:El-Ministerio-de-Educacion-Nacional-fortalece-la-politica-de-educacion-inclusiva-y-trabaja-para-garantizar-el-derecho-a-la-educacion-de-las-personas-con-discapacidad">Ministerio de Educación de Colombia · DUA y PIAR</a></li>
   </ul>
 </details>
-  <div class="actions editor-nav" role="group" aria-label="Taller"><button class="btn primary" data-editor="studio">Crear con plantillas</button><button class="btn outline" data-editor="form">Editor clásico</button><button class="btn outline" data-editor="import">Importar actividad</button><button class="btn outline" id="template">Descargar plantilla</button></div>
   <section id="chis-studio" aria-labelledby="st-heading" hidden></section>
   <div id="import" hidden>
     <p class="muted import-copy">Sube un TXT o PDF. Puedes ver un PDF escaneado y escribir su actividad aquí.</p>
@@ -1962,6 +1969,9 @@ function setupStudio(){
   studioApp=window.ChisStudioEditor.main($("chis-studio"),()=>({user:account.user,client:account.client}));
 }
 function editorTab(tab) {
+  const toolsMenu=$("editor").querySelector(".st-tools-menu");
+  if(toolsMenu)toolsMenu.open=false;
+  $("editor").querySelector("h1").textContent=tab==="import"?"Importar actividad":tab==="form"?"Editar actividad":"Taller docente";
   if(tab==="studio"){setupStudio();void studioApp?.refresh();}
   else studioApp?.leave();
   $("chis-studio").hidden=tab!=="studio";
@@ -2042,7 +2052,7 @@ function validate(a) {
   return "";
 }
 $("add").addEventListener("click",()=>addQuestion()?.querySelector(".prompt").focus());
-$("reset").addEventListener("click",()=>{if (window.confirm("¿Abrir una actividad nueva? Los cambios sin guardar se perderán.")) {fill(); $("title").focus();}});
+$("reset").addEventListener("click",()=>{if (window.confirm("¿Crear una actividad nueva? Los cambios sin guardar se perderán.")) {fill(); editorTab("studio"); $("st-heading")?.focus();}});
 $("form").addEventListener("submit",event=>{
   event.preventDefault();
   if(!mayUseWorkshop())return;

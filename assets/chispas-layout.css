@@ -1,0 +1,78 @@
+/* Shared page rhythm. Cards and panels use the available space; reading lines don't. */
+:root{--chis-edge:clamp(.75rem,2.5vw,3rem);--chis-page:calc(100% - 2 * var(--chis-edge));--chis-gap:clamp(.75rem,1.45vw,1.55rem)}
+body .wrap,body .top-wrap,body .story-wrap{inline-size:var(--chis-page);max-inline-size:none;margin-inline:auto}
+body.chis-room-page>main,body.chis-document>main{inline-size:var(--chis-page);max-inline-size:none;margin-inline:auto}
+body.chis-document>main{padding-inline:0}
+body.chis-document>main :is(p,li,summary){max-inline-size:76ch;overflow-wrap:anywhere}
+body.chis-document>main h1{max-inline-size:28ch}
+body.chis-document>main a{overflow-wrap:anywhere}
+body.chis-room-page>.top{padding-inline:0}
+body.chis-room-page :is(.sheet,.inner,.panel){min-inline-size:0}
+body.chis-room-page .inner p{max-inline-size:72ch}
+#main-content :is(#home,#catalog,#editor,#game,#profile,#avatar){min-inline-size:0}
+#main-content :is(#game,#avatar,#editor),#main-content #editor:has(#chis-studio:not([hidden])){width:100%;max-width:none;box-sizing:border-box}
+#main-content #game :is(h1,.hint,.lesson-teach>p){max-inline-size:clamp(32ch,60vw,64ch)}
+#main-content #game .panel{width:100%;max-width:none}
+#main-content #game .answers{grid-template-columns:repeat(auto-fit,minmax(min(100%,12.5rem),1fr))}
+#main-content #activity-results{grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+#main-content .profile-columns{grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr))}
+#main-content :is(.home-entrance,.catalog-hero,.profile-hero) :is(h1,p){min-inline-size:0}
+#main-content .home-entrance>div{min-inline-size:0}
+#main-content .home-entrance h1{max-inline-size:22ch}
+#main-content .home-search{inline-size:min(100%,42rem);max-inline-size:none}
+#main-content :is(#rooms,#vowel-rooms,#saved,#examples){gap:var(--chis-gap)}
+body.chis-arcade-hub main .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:var(--chis-gap)}
+body[data-arcade-theme=train] #scr.screen{inline-size:var(--chis-page);max-inline-size:none}
+body[data-arcade-theme=train].arcade-expanded #scr.screen,
+body[data-arcade-theme=train] #scr.screen:fullscreen{inline-size:100%}
+#editor .editor-nav.st-workbar{display:flex;gap:.45rem .65rem;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:0 0 .75rem}
+.st-workbar .st-workback{min-height:44px;margin:0}
+.st-tools-menu{position:relative;z-index:7;margin-inline-start:auto}
+.st-tools-menu>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:.4rem;min-height:44px}
+.st-tools-menu>summary::-webkit-details-marker{display:none}
+.st-tools-menu>summary::after{content:"▾";font-size:.82rem}
+.st-tools-menu[open]>summary::after{content:"▴"}
+.st-tools-menu .st-menu-items{position:absolute;inset-inline-end:0;inset-block-start:calc(100% + .38rem);display:grid;gap:.4rem;padding:.6rem;min-inline-size:min(16rem,calc(100vw - 3rem));border:1px solid var(--line-soft);border-radius:1rem;background:var(--surface);box-shadow:0 12px 23px #27184d24}
+.st-tools-menu .st-menu-items .btn{width:100%;justify-content:flex-start;text-align:start;min-height:44px}
+#editor .st-to-studio{min-height:44px}
+#editor:has(#chis-studio:not([hidden])) .st-to-studio{display:none}
+#editor:not(:has(#chis-studio:not([hidden]))) #import:not([hidden]){max-inline-size:64rem}
+#editor #st-heading{font-size:clamp(1.65rem,3.8vw,3rem)}
+#editor #st-heading+p{max-inline-size:58ch}
+#chis-studio .st-steps{margin:.75rem 0;gap:.4rem .85rem}
+#chis-studio .st-plan{max-inline-size:29rem;justify-self:end;width:100%}
+#chis-studio .st-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,14rem),1fr));gap:var(--chis-gap)}
+#chis-studio .st-card-actions{justify-content:space-between}
+#chis-studio .st-card-actions .st-btn{flex:1 1 auto;min-width:0;text-align:center}
+#chis-studio .st-sidehead{margin:0 0 .25rem;font-size:1.18rem}
+#chis-studio .st-sidecopy{margin:0 0 .65rem}
+#chis-studio .st-side .st-sorters{margin:.55rem 0 0}
+#chis-studio .st-filter-group{display:flex;flex-wrap:wrap;gap:.35rem}
+#chis-studio .st-filter-group .st-btn{flex:1 1 auto}
+#chis-studio .st-cardmain>header{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.35rem 1rem;padding:0 0 .42rem;border-bottom:1px solid var(--st-line)}
+#chis-studio .st-cardmain>header h3{color:var(--st-ink);font-size:clamp(1.25rem,2.8vw,1.9rem);margin:0}
+#chis-studio .st-cardmain #st-list h3{margin:0 0 .48rem}
+#chis-studio .st-cardmain .st-section{margin:1rem 0 1.35rem}
+#chis-studio .st-side{padding:.85rem;border:1px solid var(--st-line);border-radius:1rem;background:var(--st-soft)}
+#chis-studio .st-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--chis-gap);min-width:0}
+#chis-studio :is(.st-cardmain,.st-cardmain>header,.st-side){min-inline-size:0}
+#chis-studio .st-tool-inputs{display:grid;grid-template-columns:minmax(0,1fr);gap:.55rem}
+@media(min-width:660px) and (max-width:979px){#chis-studio .st-tool-inputs{grid-template-columns:2fr 1.2fr 1fr}}
+@media(min-width:980px){
+  #chis-studio .st-layout{grid-template-columns:minmax(13rem,15.5%) minmax(0,1fr);align-items:start}
+  #chis-studio .st-side{position:sticky;inset-block-start:1rem}
+  #chis-studio .st-hero{grid-template-columns:minmax(0,1fr) minmax(15rem,28%)}
+}
+@media(max-width:660px){
+  #main-content .profile-columns{grid-template-columns:minmax(0,1fr)}
+  #chis-studio .st-plan{justify-self:start}
+  #chis-studio .st-side .st-tool-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #chis-studio .st-side .st-tool-inputs label:first-child{grid-column:1/-1}
+  #chis-studio .st-sidecopy{display:none}
+  #chis-studio .st-side input,#chis-studio .st-side select{font-size:16px}
+  #chis-studio .st-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,13rem),1fr))}
+  body.chis-room-page>.top .top-wrap{gap:.4rem}
+  body.chis-room-page .brand img{width:38px;height:38px}
+  body.chis-room-page .badge{font-size:.7rem}
+}
+@media(max-width:370px){#editor .editor-nav.st-workbar{gap:.3rem}#editor .editor-nav.st-workbar .btn{padding-inline:.58rem}}
