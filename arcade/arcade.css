@@ -32,3 +32,16 @@ footer.wrap{margin-top:2rem;margin-bottom:1.4rem;color:#5e4e79;font-size:.83rem}
 .game-body .play{margin-top:auto}
 .game-body .controls{padding-bottom:.5rem}
 @media(min-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.game p.skill{color:#584879;font-size:.86rem;line-height:1.45;margin:0 0 .9rem}
+.transfer{border-top:1px solid #e9e1f4;margin-top:.75rem;color:#514076;font-size:.84rem}
+.transfer summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:.55rem;min-height:44px;font-weight:700;list-style:none}
+.transfer summary::-webkit-details-marker{display:none}
+.transfer summary::after{content:"+";font-size:1.25rem;line-height:1}
+.transfer[open] summary::after{content:"−"}
+.transfer summary:focus-visible{outline:3px solid #af6700;outline-offset:2px;border-radius:5px}
+.transfer p{margin:.1rem 0 .2rem;line-height:1.48}
+.read-path{display:flex;align-items:center;justify-content:space-between;gap:.65rem 1.25rem;flex-wrap:wrap;margin:2.1rem 0 .5rem;padding:1rem 1.15rem;border:1px solid #d5c8eb;border-radius:16px;background:#f0e9fd}
+.read-path h2{margin:0 0 .14rem;font-size:1.2rem}
+.read-path p{margin:0;color:#514076;font-size:.86rem}
+.read-path a{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;color:#4d2c84;font-size:.88rem;font-weight:750;text-underline-offset:4px}
+@media(prefers-color-scheme:dark){.game p.skill,.transfer,.read-path p{color:#e3d7f8}.transfer{border-color:#564279}.read-path{background:#302245;border-color:#67528b}.read-path a{color:#e6d7ff}}

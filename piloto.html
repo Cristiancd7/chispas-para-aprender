@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Piloto docente · Chispas para aprender</title>
+<meta name="description" content="Guía docente para ensayar la sala y observar el paso de palabras a frases en una clase de primera infancia.">
+<style>
+:root{color-scheme:light;--ink:#241842;--muted:#5e5076;--accent:#5432a0;--line:#ddcfee;--sheet:#fff;--paper:#f8f5fd;--mint:#dbf5ed;--hero:#302059}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.54 system-ui,sans-serif}a{color:#4c2c8c;text-underline-offset:.19em}.wrap{width:min(68rem,100% - 2rem);margin-inline:auto}header{background:var(--hero);color:#fff;padding:1rem 0 2.35rem;border-bottom:7px solid #c5b1f4}.bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}.bar a{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:none}.bar .brand{font-weight:800}.bar .route{text-decoration:underline}.spark{color:#ffe397;margin-right:.32em}.tag{font-weight:750;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:#bcefe4}.hero{padding-top:1.4rem}.hero h1{font-weight:850;letter-spacing:-.043em;font-size:clamp(2.5rem,8vw,4.3rem);margin:.1em 0 .2em;line-height:1.02}.hero p:not(.tag){max-width:39rem;margin:.65rem 0 0;color:#eee6ff;font-size:clamp(1rem,3vw,1.2rem)}
+main{padding-block:1.15rem 2rem}.jump{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:1rem}.jump a,.button,button{min-height:44px;border:1px solid #c8b4e9;border-radius:.66rem;padding:.55rem .78rem;font:inherit;font-weight:700;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#4c2c8c;text-decoration:none}.button.primary,button.primary{background:var(--accent);border-color:var(--accent);color:white}.button:hover,button:hover,.jump a:hover{filter:brightness(.94)}button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #08776d;outline-offset:3px}header a:focus-visible{outline-color:#fee398}
+section.sheet{scroll-margin:.5rem;padding:clamp(1rem,3vw,1.65rem);border:1px solid var(--line);border-radius:1.25rem;background:var(--sheet);margin-bottom:1rem}h2{font-size:clamp(1.45rem,5vw,2.05rem);letter-spacing:-.025em;margin:0 0 .45rem;line-height:1.16}h3{font-size:1.08rem;margin:.1rem 0 .4rem}p{margin:.4rem 0 .75rem}.eyebrow{font-size:.76rem;color:#5a4293;font-weight:850;letter-spacing:.075em;text-transform:uppercase;margin:0 0 .35rem}.muted{color:var(--muted)}.note{background:#eef9f5;border-left:4px solid #278b77;padding:.65rem .85rem;border-radius:.35rem;color:#214d45;margin:1rem 0}.muted,.note{max-width:65ch}.checklist{margin:.7rem 0 1rem;padding:0;list-style:none}.checklist label,.matched{display:flex;align-items:flex-start;gap:.65rem;min-height:44px;padding:.42rem 0}.checklist input,.matched input{flex:none;width:1.25rem;height:1.25rem;margin:.18rem 0 0;accent-color:var(--accent)}.lesson{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.66rem;list-style:none;margin:1rem 0;padding:0}.lesson li{background:#f7f2ff;border:1px solid #e3d6f4;border-radius:.75rem;padding:.65rem .8rem}.lesson strong{display:block}.forms,.numbers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}.form-card{border:1px solid var(--line);border-radius:.75rem;padding:.76rem .9rem;background:#fbf9ff}.form-card ol{padding-left:1.3rem;margin:.45rem 0}.form-card li+li{margin-top:.15rem}
+fieldset{min-width:0;margin:0;border:1px solid var(--line);border-radius:.8rem;padding:.7rem .9rem .85rem}legend{font-weight:800;padding:0 .3rem}label.value{display:block;font-weight:650;margin:.35rem 0 .6rem}input[type=number]{display:block;width:100%;max-width:14rem;padding:.45rem .6rem;margin-top:.25rem;min-height:44px;border:1px solid #ad96d2;border-radius:.54rem;color:var(--ink);background:#fff;font:inherit}input[aria-invalid=true]{border:2px solid #a42c50}.actions{display:flex;gap:.5rem;flex-wrap:wrap;margin:.7rem 0}.output:not(:empty){padding:.8rem;border:1px solid #c9b9e4;background:#f5efff;border-radius:.7rem}.output p:last-child{margin-bottom:0}.output .error{color:#892144;font-weight:700}.metrics{margin:.55rem 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}.metrics div{background:#fff;border:1px solid var(--line);border-radius:.55rem;padding:.56rem .6rem}.metrics dt{font-size:.8rem;color:var(--muted);font-weight:700}.metrics dd{margin:0;font-size:1.34rem;font-weight:850}.privacy{font-size:.9rem;color:var(--muted)}
+@media(max-width:640px){.lesson,.forms,.numbers{grid-template-columns:1fr}header{padding-bottom:1.55rem}.jump a{flex:1 1 auto}.metrics{grid-template-columns:1fr}.metrics div{display:flex;justify-content:space-between;align-items:center;gap:.65rem}.metrics dd{font-size:1.12rem}}@media(forced-colors:active){.button,button,.jump a{border:2px solid ButtonText}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav class="bar" aria-label="Chispas"><a class="brand" href="./"><span class="spark" aria-hidden="true">✦</span> Chispas para aprender</a><a class="route" href="ruta-lectura.html">Ruta de lectura</a></nav>
+<div class="hero"><p class="tag">Primera infancia · Guía docente</p><h1>Piloto de lectura</h1><p>Primero ensaya la sala con otra persona adulta. Después, en una clase distinta del ensayo, observa cómo el grupo lee palabras y frases cortas.</p></div>
+</div></header>
+<main class="wrap">
+<nav class="jump" aria-label="Secciones del piloto"><a href="#ensayo">1. Ensayo técnico</a><a href="#leccion">2. Clase piloto</a><a href="#registro">3. Registro grupal</a></nav>
+<section id="ensayo" class="sheet" aria-labelledby="ensayo-title"><p class="eyebrow">01 · Solo personas adultas</p><h2 id="ensayo-title">Ensaya antes de invitar al grupo</h2>
+<p>Usen una pantalla docente y dos celulares, solo entre dos personas adultas. Una organiza desde su cuenta; luego ambas hacen de estudiantes de prueba, cada una desde un celular, sin cuenta de estudiante ni nombre real.</p>
+<ul class="checklist">
+<li><label><input type="checkbox"> <span>Abre <strong>Frutas para la merienda</strong> como docente. Confirma que el juego ya está seleccionado.</span></label></li>
+<li><label><input type="checkbox"> <span>Amplía el QR y escanéalo con el primer celular. En el segundo, abre el enlace copiado. Comprueba que ambos llegan al mismo juego y aparecen con dos apodos distintos.</span></label></li>
+<li><label><input type="checkbox"> <span>Inicia el juego y contesta un reto en cada celular. En la pantalla docente, comprueba que llegaron las dos y pulsa <strong>Cerrar respuestas</strong> para ver los aciertos por apodo.</span></label></li>
+<li><label><input type="checkbox"> <span>Finaliza para ver el resultado. Luego pulsa <strong>Borrar sala y resultados</strong> y comprueba que el enlace de prueba ya no abre la sala.</span></label></li>
+</ul>
+<p class="note">Este juego sirve para probar la conexión, no para medir lectura. No uses los resultados de esta sala en el piloto.</p>
+<a class="button primary" href="sala.html?actividad=activity-ca-frutas" target="_blank" rel="noopener noreferrer">Abrir ensayo de Frutas para la merienda ↗</a>
+</section>
+<section id="leccion" class="sheet" aria-labelledby="leccion-title"><p class="eyebrow">02 · Una clase de lectura</p><h2 id="leccion-title">De palabras a frases cortas</h2>
+<p>Actividad exploratoria para un grupo de primera infancia que ya reconoce algunas palabras. Prepara tarjetas de letra grande, sin imágenes en las pruebas. Haz la lectura de prueba de manera individual, sin apurar al niño; conserva los mismos apoyos en ambos momentos.</p>
+<ol class="lesson">
+<li><strong>Antes · Forma A</strong>Muestra las cuatro tarjetas una por una. Di «Lee lo que ves». No leas la tarjeta en voz alta ni des pistas.</li>
+<li><strong>Durante · Practiquen</strong>Modela <em>pato</em> y <em>bola</em>. Luego lean «El pato nada» y «La bola rueda». Pueden señalar las palabras y armar las frases con tarjetas.</li>
+<li><strong>Después · Forma B</strong>Con los mismos niños, presenta otras cuatro tarjetas. Repite la instrucción y no ensayes estas tarjetas antes de mostrarlas.</li>
+</ol>
+<div class="forms">
+<article class="form-card"><h3>Forma A · Antes</h3><ol><li>luna</li><li>mesa</li><li>Mira la nube.</li><li>La gata toma leche.</li></ol></article>
+<article class="form-card"><h3>Forma B · Después</h3><ol><li>mano</li><li>sopa</li><li>Mira la rama.</li><li>La nena toma jugo.</li></ol></article>
+</div>
+<p class="note"><strong>Clave:</strong> la respuesta correcta es leer lo impreso en cada tarjeta sin ayuda. Da <strong>1 punto</strong> por palabra o frase completa, incluida la autocorrección espontánea en ese intento; <strong>0</strong> si hay ayuda, error no corregido o no hay respuesta. No penalices el acento ni la lectura pausada. Son cuatro intentos por forma y por niño, máximo 4 puntos. Si no completó los cuatro intentos en ambas formas, excluye ese caso de la comparación.</p>
+<p class="muted">Para preparar el registro, suma por separado los aciertos de cada forma solo para quienes completaron ambas. Usa una marca provisional por turno si la necesitas y registra únicamente totales, sin nombres, fotografías ni grabaciones.</p>
+</section>
+<section id="registro" class="sheet" aria-labelledby="registro-title"><p class="eyebrow">03 · Solo datos del grupo</p><h2 id="registro-title">Registra y compara</h2>
+<p>Tiempo de arranque: mide desde que abres la actividad de lectura hasta que el grupo puede comenzar (en segundos). Cuenta como participante a quien realizó al menos una actividad durante la práctica.</p>
+<form id="pilot-form" autocomplete="off" novalidate>
+<div class="numbers">
+<fieldset><legend>Grupo y arranque</legend>
+<label class="value" for="presentes">Estudiantes presentes<input id="presentes" type="number" inputmode="numeric" step="1" min="1" required></label>
+<label class="value" for="participan">Estudiantes que participaron<input id="participan" type="number" inputmode="numeric" step="1" min="0" required></label>
+<label class="value" for="tiempo">Tiempo de arranque (segundos)<input id="tiempo" type="number" inputmode="numeric" step="1" min="0" required></label>
+</fieldset>
+<fieldset><legend>Lectura antes y después</legend>
+<label class="value" for="nA">Niños evaluados antes<input id="nA" type="number" inputmode="numeric" step="1" min="0" required></label>
+<label class="value" for="totalA">Aciertos del grupo antes<input id="totalA" type="number" inputmode="numeric" step="1" min="0" required></label>
+<label class="value" for="nB">Niños evaluados después<input id="nB" type="number" inputmode="numeric" step="1" min="0" required></label>
+<label class="value" for="totalB">Aciertos del grupo después<input id="totalB" type="number" inputmode="numeric" step="1" min="0" required></label>
+</fieldset>
+</div>
+<label class="matched"><input id="matched" type="checkbox"> <span>Confirmo que estos totales corresponden a los mismos niños y que cada uno hizo cuatro intentos en cada forma.</span></label>
+<div class="actions"><button class="primary" id="calculate" type="submit">Calcular resultado</button><button id="export" type="button">Descargar CSV</button></div>
+</form>
+<div class="output" id="resultado" role="status" aria-live="polite" aria-atomic="true"></div>
+<noscript><p class="note">La guía se puede leer sin JavaScript. Actívalo para calcular o descargar los totales.</p></noscript>
+<p class="note"><strong>Cómo interpretarlo:</strong> porcentajes y cambio en puntos porcentuales describen lo observado en ese grupo. No demuestran que Chispas causó el cambio ni son una evaluación validada del aprendizaje.</p>
+<p class="privacy">La página no envía lo que escribes ni lo guarda de forma permanente. Si descargas el CSV, queda una copia en tu dispositivo. No registres datos personales en ese archivo.</p>
+</section>
+</main>
+<script>
+(() => {
+"use strict";
+const get=id=>document.getElementById(id);
+const form=get("pilot-form"), output=get("resultado");
+const fields={presentes:"Estudiantes presentes",participan:"Estudiantes que participaron",tiempo:"Tiempo de arranque",nA:"Niños evaluados antes",totalA:"Aciertos antes",nB:"Niños evaluados después",totalB:"Aciertos después"};
+const format=new Intl.NumberFormat("es-CO",{maximumFractionDigits:1});
+const show=(tag,text,parent=output,cls="")=>{const el=document.createElement(tag);if(cls)el.className=cls;el.textContent=text;parent.append(el);return el;};
+function showError(id,problem){
+  get(id).setAttribute("aria-invalid","true");show("p",problem,output,"error");get(id).focus();return null;
+}
+function result(){
+  output.replaceChildren();
+  Object.keys(fields).forEach(id=>get(id).removeAttribute("aria-invalid"));
+  const v={};
+  for(const [id,label] of Object.entries(fields)){
+    const raw=get(id).value.trim(),n=Number(raw),min=id==="presentes"?1:0;
+    if(!/^\d+$/.test(raw)||!Number.isSafeInteger(n)||n<min||n>Math.floor(Number.MAX_SAFE_INTEGER/4))
+      return showError(id,`${label}: escribe un número entero ${min?"de al menos 1":"igual o mayor que 0"}.`);
+    v[id]=n;
+  }
+  for(const id of ["participan","nA","nB"]){
+    if(v[id]>v.presentes)return showError(id,fields[id]+" no puede superar el número de presentes.");
+  }
+  for(const [id,n] of [["totalA",v.nA],["totalB",v.nB]]){
+    if(v[id]>4*n)return showError(id,fields[id]+`: máximo ${4*n} (${n} × 4 intentos).`);
+  }
+  const confirmed=get("matched").checked;
+  show("p",`Participación: ${v.participan} de ${v.presentes} · Arranque: ${v.tiempo} s.`);
+  const why=!v.nA||!v.nB?"No hay evaluados suficientes en ambos momentos.":v.nA!==v.nB?"El número de evaluados no coincide.":!confirmed?"Falta confirmar que fueron los mismos niños en ambas formas.":"";
+  if(why){
+    show("p",why+" Se conservan los totales, pero no se calculan porcentajes ni diferencia.");
+    return {...v,confirmed,why};
+  }
+  const before=100*(v.totalA/(4*v.nA)), after=100*(v.totalB/(4*v.nB)),
+    diff=100*((v.totalB-v.totalA)/(4*v.nA));
+  const dl=document.createElement("dl");dl.className="metrics";output.append(dl);
+  for(const [label,display] of [["Antes",format.format(before)+" %"],["Después",format.format(after)+" %"],["Cambio",(diff>0?"+":"")+format.format(diff)+" pp"]]){
+    const row=show("div","",dl);show("dt",label,row);show("dd",display,row);
+  }
+  show("p",`Comparación descriptiva de ${v.nA} niños con cuatro intentos por forma.`);
+  return {...v,before,after,diff,confirmed};
+}
+form.addEventListener("input",event=>{
+ if(event.target.id in fields)event.target.removeAttribute("aria-invalid");
+ output.replaceChildren();
+});
+form.addEventListener("submit",e=>{e.preventDefault();result();});
+get("export").addEventListener("click",()=>{
+  const v=result();if(!v)return;
+  const finite=n=>Number.isFinite(n)?n.toFixed(2):"";
+  const rows=[
+    "presentes,participaron,arranque_segundos,evaluados_antes,aciertos_antes,evaluados_despues,aciertos_despues,mismos_ninos_confirmado,porcentaje_antes,porcentaje_despues,cambio_pp",
+    [v.presentes,v.participan,v.tiempo,v.nA,v.totalA,v.nB,v.totalB,v.confirmed&&!v.why?"si":"no",finite(v.before),finite(v.after),finite(v.diff)].join(",")
+  ];
+  const uri=URL.createObjectURL(new Blob(["\ufeff",rows.join("\r\n"),"\r\n"],{type:"text/csv;charset=utf-8"}));
+  const link=document.createElement("a");link.href=uri;link.download="chispas-piloto-lectura.csv";document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(uri),1000);
+});
+})();
+</script>
+</body>
+</html>
