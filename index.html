@@ -8,8 +8,8 @@
 <meta name="claude:search" content="Rediseño limpio de un juego infantil para aprender a leer, creado por Steffanny Quintero Rivera: portada con una órbita de letras y tarjetas blancas tranquilas en morado Chispas y turquesa. Incluye vocales, sílabas, lateralidad, números, avatar y taller docente.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/chispas-banners.css?v=1">
-<link rel="stylesheet" href="assets/chispita.css?v=1">
-<script src="assets/chispita.js?v=1" defer></script>
+<link rel="stylesheet" href="assets/chispita.css?v=2">
+<script src="assets/chispita.js?v=2" defer></script>
 <style>
 :root{color-scheme:light;--font-d:"Baloo 2",system-ui,sans-serif;--font-b:"Lexend",system-ui,sans-serif;
 --c1:#2EC4B6;--c1-ink:#1E1440;--c1-soft:#D6F6F2;--c1-deep:#0B6B63;
@@ -855,6 +855,7 @@ html.contrast :is(.mem-card,.m-item,.chip,.sort-bin,.ws-cell,.spot-cell,.memo,.r
 <section id="home">
   <section class="home-entrance" aria-labelledby="hero-title">
     <div><h1 id="hero-title">Chispas <em>para aprender</em></h1><p>De reconocer palabras a leer frases, a tu ritmo.</p>
+      <div data-chispita="home"></div>
       <form class="home-search" id="home-activity-search" role="search" aria-label="Busca un juego">
         <div class="search-field"><label>Busca una actividad<input id="home-search-input" type="search" placeholder="Prueba: figuras" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="home-suggestions" autocomplete="off"></label><ul id="home-suggestions" class="search-pop" role="listbox" aria-label="Sugerencias" hidden></ul></div>
         <button class="btn primary" type="submit">Buscar</button>
@@ -867,7 +868,6 @@ html.contrast :is(.mem-card,.m-item,.chip,.sort-bin,.ws-cell,.spot-cell,.memo,.r
     <div class="entrance-art" aria-hidden="true"><div class="stage"><span class="ring"></span><img id="entrance-icon" alt="" width="240" height="240"><span class="float f1">A</span><span class="float f2">ma</span><span class="float f3">e</span><span class="float f4">★</span><span class="float f5">no</span></div></div>
   </section>
   <aside class="chis-ad-slot" id="publicidad-inicio" data-ad-surface="inicio" aria-label="Publicidad" hidden><p class="chis-ad-label">Publicidad</p><div class="chis-ad-body"></div></aside>
-  <div data-chispita="home"></div>
   <aside class="profile-notice" aria-label="Aviso para docentes">
     <p><strong>¿Das clases?</strong> Encuentra la ruta, las fichas y el kit en <a href="docentes.html">Recursos para docentes y familias</a>. En tu perfil puedes crear talleres.</p>
     <button class="btn outline" type="button" data-view="profile">Ir a mi perfil</button>
@@ -1079,7 +1079,6 @@ let session = null;
 
 function show(view) {
   if(view==="editor"&&!mayUseWorkshop())view="profile";
-  window.ChisGuide?.stop();
   if (view!=="game") {window.clearTimeout(hoverTimer);stopSound();}
   for (const id of ["home","game","editor","avatar","catalog","profile"]) $(id).hidden = id !== view;
   for (const id of ["home","avatar","catalog","profile"]) {
@@ -1565,7 +1564,6 @@ function play(activity, returnView="home", practice=false) {
   next();
 }
 function next() {
-  window.ChisGuide?.stop();
   window.clearTimeout(hoverTimer);
   stopSound();
   const q=session.activity.questions[session.index];

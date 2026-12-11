@@ -12,12 +12,11 @@
 .chispita .chis-controls{display:flex;align-items:center;gap:.12rem}
 .chispita .chis-action{display:inline-grid;place-items:center;width:44px;height:44px;min-width:44px;border:0;border-radius:50%;background:transparent;color:inherit;cursor:pointer;font:750 1.15rem system-ui,sans-serif;padding:0}
 .chispita .chis-action:hover{background:#6840a11b}.chispita .chis-action:focus-visible{outline:2px solid #8d4e00;outline-offset:1px}
-.chispita svg.chis-audio-icon{width:19px;height:19px}
 .chispita-play{margin-top:.55rem}
 @keyframes chis-arrive{from{opacity:0;transform:translate(-8px,5px) rotate(-9deg) scale(.92)}to{opacity:1;transform:none}}
 @keyframes chis-glance{0%,100%{transform:translateX(0)}24%,34%{transform:translateX(-3px)}55%,67%{transform:translateX(3px)}78%{transform:scaleY(.8)}}
 @keyframes chis-spark{0%,100%{opacity:.68}44%{opacity:1}}
-@media(max-width:400px){.chispita{gap:.25rem .45rem;padding-left:.42rem}.chispita .chis-controls{flex-direction:column}}
+@media(max-width:400px){.chispita{gap:.25rem .45rem;padding-left:.42rem}}
 @media(prefers-reduced-motion:reduce){.chispita *{animation:none!important;transition:none!important}}
 html.contrast .chispita{border:2px solid currentColor}
 @media(prefers-color-scheme:dark){.chispita .chis-action:focus-visible{outline-color:#8d4e00}}
