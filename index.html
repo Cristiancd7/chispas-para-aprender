@@ -8,6 +8,8 @@
 <meta name="claude:search" content="Rediseño limpio de un juego infantil para aprender a leer, creado por Steffanny Quintero Rivera: portada con una órbita de letras y tarjetas blancas tranquilas en morado Chispas y turquesa. Incluye vocales, sílabas, lateralidad, números, avatar y taller docente.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/chispas-banners.css?v=1">
+<link rel="stylesheet" href="assets/chispita.css?v=1">
+<script src="assets/chispita.js?v=1" defer></script>
 <style>
 :root{color-scheme:light;--font-d:"Baloo 2",system-ui,sans-serif;--font-b:"Lexend",system-ui,sans-serif;
 --c1:#2EC4B6;--c1-ink:#1E1440;--c1-soft:#D6F6F2;--c1-deep:#0B6B63;
@@ -865,6 +867,7 @@ html.contrast :is(.mem-card,.m-item,.chip,.sort-bin,.ws-cell,.spot-cell,.memo,.r
     <div class="entrance-art" aria-hidden="true"><div class="stage"><span class="ring"></span><img id="entrance-icon" alt="" width="240" height="240"><span class="float f1">A</span><span class="float f2">ma</span><span class="float f3">e</span><span class="float f4">★</span><span class="float f5">no</span></div></div>
   </section>
   <aside class="chis-ad-slot" id="publicidad-inicio" data-ad-surface="inicio" aria-label="Publicidad" hidden><p class="chis-ad-label">Publicidad</p><div class="chis-ad-body"></div></aside>
+  <div data-chispita="home"></div>
   <aside class="profile-notice" aria-label="Aviso para docentes">
     <p><strong>¿Das clases?</strong> Encuentra la ruta, las fichas y el kit en <a href="docentes.html">Recursos para docentes y familias</a>. En tu perfil puedes crear talleres.</p>
     <button class="btn outline" type="button" data-view="profile">Ir a mi perfil</button>
@@ -895,6 +898,7 @@ html.contrast :is(.mem-card,.m-item,.chip,.sort-bin,.ws-cell,.spot-cell,.memo,.r
     <label>Paso<select id="activity-level"><option value="">Todos</option><option value="1">Empieza</option><option value="2">Practica</option><option value="3">Reto</option></select></label>
     <button class="btn outline" id="activity-reset" type="button">Borrar filtros</button>
   </form>
+  <div id="catalog-chispita" data-chispita="en-catalog" hidden></div>
   <section class="catalog-download" aria-labelledby="workbook-title">
     <h2 id="workbook-title">Cuaderno para imprimir</h2>
     <p>12 fichas ilustradas, sus respuestas y una hoja para recortar.</p>
@@ -1075,6 +1079,7 @@ let session = null;
 
 function show(view) {
   if(view==="editor"&&!mayUseWorkshop())view="profile";
+  window.ChisGuide?.stop();
   if (view!=="game") {window.clearTimeout(hoverTimer);stopSound();}
   for (const id of ["home","game","editor","avatar","catalog","profile"]) $(id).hidden = id !== view;
   for (const id of ["home","avatar","catalog","profile"]) {
@@ -1085,6 +1090,7 @@ function show(view) {
   if(view==="avatar"){avatarControls();avatarDraw();}
   if(view==="catalog")renderCatalog();
   if(view==="profile")renderProfile();
+  if(view==="home"||view==="catalog")window.ChisGuide?.ambient();
   window.scrollTo(0,0);
   if (view!=="game") { const heading = $(view).querySelector("h1"); heading.tabIndex=-1; heading.focus({preventScroll:true}); }
 }
@@ -1559,6 +1565,7 @@ function play(activity, returnView="home", practice=false) {
   next();
 }
 function next() {
+  window.ChisGuide?.stop();
   window.clearTimeout(hoverTimer);
   stopSound();
   const q=session.activity.questions[session.index];
@@ -1576,7 +1583,10 @@ function next() {
     $("game").innerHTML=`<div class="game-top"><button class="btn outline" data-game="exit">Salir del reto</button><span>Reto ${session.index+1} de ${session.activity.questions.length}</span></div><progress value="${session.index+1}" max="${session.activity.questions.length}" aria-label="Progreso del juego"></progress><div class="panel"><p class="kicker">${esc(session.activity.title)}</p><h1 tabindex="-1">${esc(q.prompt)}</h1>${session.activity.intro?`<p class="muted">${esc(session.activity.intro)}</p>`:""}${q.hint?`<p class="hint">${esc(q.hint)}</p>`:""}<div class="listen-row">${speaker(spoken,"Escuchar")}</div>${q.teach?teachMarkup(q.teach):q.model?modelMarkup(q.model):""}${q.visual?visualMarkup(q.visual):!q.teach&&!q.model&&!q.memorize&&!q.pict&&!isRich(q)?`<div class="solo-visual" aria-hidden="true">${wordArtMarkup(session.activity.tokens?.find(t=>artKey(t))||subjectIllustrations[session.activity.category]?.[0]||"libro")}</div>`:""}${q.big?bigMarkup(q.big):""}${memoMarkup(q)}<div id="play-area"${q.memorize?" hidden":""}>${inputs}</div><p class="heard-note small" id="sound-status" role="status"></p><p id="feedback" aria-live="polite" hidden></p><div id="after" class="actions"><button class="btn outline" id="reveal" data-game="reveal" hidden>Ver respuesta</button><button id="next" class="btn primary" data-game="next" hidden>${session.index+1===session.activity.questions.length?"Terminar actividad":"Siguiente reto"}</button></div></div>`;
     if(q.kind==="order")renderPieces();if(isRich(q))richMount(q);
   }
-  $("game").querySelector("h1").focus({preventScroll:true});
+  const gameHeading=$("game").querySelector("h1");
+  if(!q)window.ChisGuide?.put(gameHeading,session.activity.category==="ingles"?"en-done":"es-done",{after:true,live:true});
+  else session.chisMistakes=0;
+  gameHeading.focus({preventScroll:true});
 }
 function renderPieces() {
   $("ordered").innerHTML=session.picked.length?session.picked.map(i=>`<button class="piece" data-game="undo" data-i="${i}" data-say="${esc(session.pieces[i])}" aria-label="Quitar ${esc(session.pieces[i])}">${pieceFace(session.pieces[i])}</button>`).join(""):`<span class="muted">${esc(session.activity.questions[session.index].slot||(session.activity.category==="secuencias"?"Pon aquí los pasos.":"Pon aquí las sílabas."))}</span>`;
@@ -1619,6 +1629,9 @@ function showFeedback(right,reveal=false){
   feedback.textContent=right?(q.kind==="order"&&(session.activity.category!=="secuencias"&&!q.slot)?"¡Bien hecho! Formaste: "+answer:"¡Bien hecho!"):reveal?"La respuesta es: "+answer:"Prueba otra vez.";
   feedback.hidden=false;
   $("reveal").hidden=right||reveal;
+  const guideLang=session.activity.category==="ingles"?"en":"es";
+  if(!right&&!reveal){session.chisMistakes=(session.chisMistakes||0)+1;if(session.chisMistakes===2&&!session.chisRetry){session.chisRetry=true;window.ChisGuide?.put(feedback,guideLang+"-retry",{after:true,live:true});}}
+  else if(right&&!session.chisGood){session.chisGood=true;window.ChisGuide?.put(feedback,guideLang+"-good",{after:true,live:true});}
   if(!right&&!reveal)return;
   session.done=true;
   session.score+=Number(right);
@@ -2547,6 +2560,8 @@ function renderCatalog(){
     nav.innerHTML=pages===1?"":`<button type="button" class="btn outline" data-catalog-page="-1"${currentCatalogPage===1?" disabled":""}>Anterior</button><span class="paging-label">Página ${currentCatalogPage} de ${pages}</span><button type="button" class="btn outline" data-catalog-page="1"${currentCatalogPage===pages?" disabled":""}>Siguiente</button>`;
   }
   renderSearchHelp(results);
+  $("catalog-chispita").hidden=$("activity-topic").value!=="ingles";
+  window.ChisGuide?.ambient();
 }
 for(const id of ["activity-pagination-top","activity-pagination-bottom"]){
   $(id).addEventListener("click",event=>{
