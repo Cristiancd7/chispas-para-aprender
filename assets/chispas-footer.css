@@ -1,0 +1,17 @@
+.footer.chis-footer{background:linear-gradient(128deg,#21143e 0%,#392465 75%,#482b7d 100%);color:#f8f4ff;padding:clamp(2.1rem,5vw,4rem) 0 1.45rem}
+.chis-footer .chis-footer-grid{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(0,.82fr) minmax(0,1fr);gap:clamp(1.25rem,4vw,3.7rem);align-items:start}
+.chis-footer .chis-footer-eyebrow{margin:0 0 .42rem;color:#ffdb86;font-size:.76rem;font-weight:800;letter-spacing:.11em}
+.chis-footer .chis-footer-about h2{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.12;margin:0 0 .64rem;letter-spacing:-.025em}
+.chis-footer h2{font-family:var(--font-d,system-ui);color:#fff;font-weight:800;line-height:1.25;margin:0 0 .55rem;font-size:1.25rem}
+.chis-footer p{margin:.25rem 0 0;max-width:36ch;color:#ede1ff;line-height:1.65;font-size:.96rem}
+.chis-footer ul{list-style:none;margin:.45rem 0 0;padding:0}
+.chis-footer :is(a,button){display:inline-flex;align-items:center;min-height:38px;color:#f8f4ff;font:inherit;line-height:1.35;text-align:left;text-decoration:underline;text-decoration-color:#cdb1fb;text-underline-offset:.22em;overflow-wrap:anywhere}
+.chis-footer button{background:none;border:none;box-shadow:none;padding:0;cursor:pointer}
+.chis-footer :is(a,button):hover{color:#ffdb86;text-decoration-color:currentColor}
+.chis-footer :is(a,button):focus-visible{outline:2px solid #ffdb86;outline-offset:4px;border-radius:.15rem}
+.chis-footer .chis-footer-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.35rem 1.5rem;margin-top:1.65rem;padding-top:.8rem;border-top:1px solid #f4eaff45;font-size:.87rem}
+.chis-footer .chis-footer-meta p{font-size:inherit;max-width:none;margin:0}
+.chis-footer .chis-footer-meta nav{display:flex;gap:.25rem 1.35rem;flex-wrap:wrap}
+@media(max-width:770px){.chis-footer .chis-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.chis-footer .chis-footer-about{grid-column:1/-1}}
+@media(max-width:430px){.chis-footer .chis-footer-grid{grid-template-columns:minmax(0,1fr);gap:1.35rem}.chis-footer :is(a,button){min-height:44px}}
+html.contrast .footer.chis-footer{background:#21143e}

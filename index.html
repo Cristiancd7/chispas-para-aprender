@@ -8,8 +8,9 @@
 <meta name="claude:search" content="Rediseño limpio de un juego infantil para aprender a leer, creado por Steffanny Quintero Rivera: portada con una órbita de letras y tarjetas blancas tranquilas en morado Chispas y turquesa. Incluye vocales, sílabas, lateralidad, números, avatar y taller docente.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/chispas-banners.css?v=1">
-<link rel="stylesheet" href="assets/chispita.css?v=5">
-<script src="assets/chispita.js?v=5" defer></script>
+<link rel="stylesheet" href="assets/chispita.css?v=6">
+<link rel="stylesheet" href="assets/chispas-footer.css?v=1">
+<script src="assets/chispita.js?v=6" defer></script>
 <style>
 :root{color-scheme:light;--font-d:"Baloo 2",system-ui,sans-serif;--font-b:"Lexend",system-ui,sans-serif;
 --c1:#2EC4B6;--c1-ink:#1E1440;--c1-soft:#D6F6F2;--c1-deep:#0B6B63;
@@ -848,11 +849,6 @@ html.contrast :is(.mem-card,.m-item,.chip,.sort-bin,.ws-cell,.spot-cell,.memo,.r
     <div class="actions" id="pdf-window-actions" hidden><a class="btn outline" id="pdf-window-open" target="_blank" rel="noopener">Abrir en otra pestaña</a><a class="btn primary" id="pdf-window-save">Descargar</a></div>
   </div>
 </dialog>
-<dialog id="brand-window" class="fresh-dialog brand-window" aria-labelledby="brand-window-title">
-  <div class="modal-head"><div><h2 id="brand-window-title">Elige un ícono</h2><p>Tu elección cambia el ícono y la pestaña.</p></div><form method="dialog"><button class="btn outline close-round" aria-label="Cerrar diseños">×</button></form></div>
-  <div id="brand-variants" class="brand-variants"></div>
-  <p id="brand-status" class="status" role="status"></p>
-</dialog>
 <main class="wrap" id="main-content" tabindex="-1">
 <section id="home">
   <section class="home-entrance" aria-labelledby="hero-title">
@@ -1049,7 +1045,41 @@ html.contrast :is(.mem-card,.m-item,.chip,.sort-bin,.ws-cell,.spot-cell,.memo,.r
   </form>
 </section>
 </main>
-<footer class="footer"><div class="wrap brand-footer"><div class="foot-txt">Chispas para aprender · Aprende jugando<small>Creada por Steffanny Quintero Rivera</small><small><a href="privacidad.html#privacidad">Privacidad</a> · <a href="privacidad.html#condiciones">Condiciones de uso</a></small></div><button type="button" class="btn outline" id="brand-open">Diseños del ícono</button></div></footer>
+<footer class="footer chis-footer">
+  <div class="wrap chis-footer-inner">
+    <div class="chis-footer-grid">
+      <section class="chis-footer-about" aria-label="Sobre Chispas para aprender">
+        <p class="chis-footer-eyebrow">APRENDER JUGANDO</p>
+        <h2>Chispas para aprender</h2>
+        <p>Un espacio para que niñas y niños practiquen la lectura, exploren el inglés y aprendan a su ritmo con juegos y fichas ilustradas.</p>
+      </section>
+      <nav aria-labelledby="chis-footer-explore">
+        <h2 id="chis-footer-explore">Explora Chispas</h2>
+        <ul>
+          <li><button type="button" data-view="catalog">Actividades y fichas</button></li>
+          <li><a href="ruta-lectura.html">Ruta de lectura</a></li>
+          <li><a href="?tema=ingles">Actividades en inglés</a></li>
+          <li><a href="arcade/">Arcade de Chispas</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="chis-footer-class">
+        <h2 id="chis-footer-class">En clase y en casa</h2>
+        <p>Usa los recursos a tu ritmo o comparte una actividad con tu grupo desde una sala con código.</p>
+        <ul>
+          <li><a href="docentes.html">Recursos para familias y docentes</a></li>
+          <li><a href="sala.html">Entrar a una sala</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="chis-footer-meta">
+      <p>Creada por Steffanny Quintero Rivera</p>
+      <nav aria-label="Información legal">
+        <a href="privacidad.html#privacidad">Privacidad</a>
+        <a href="privacidad.html#condiciones">Condiciones de uso</a>
+      </nav>
+    </div>
+  </div>
+</footer>
 <script>
 (() => {
   const byId=id=>document.getElementById(id);
@@ -1524,19 +1554,9 @@ function applyBrand(){
   $("brand-icon").src=brandImages[selected.id];
   $("entrance-icon").src=brandImages[selected.id];
   $("page-favicon").href=brandImages[selected.id];
-  $("brand-variants").innerHTML=chispitasMarks.map(m=>`<button class="brand-option" type="button" data-brand="${m.id}" aria-pressed="${m.id===selected.id}"><img src="${brandImages[m.id]}" alt="" width="64" height="64"><span>${m.name}</span></button>`).join("");
 }
 function setupBrand(){
   applyBrand();
-  $("brand-open").addEventListener("click",()=>{$("brand-window").showModal();});
-  $("brand-variants").addEventListener("click",event=>{
-    const choice=event.target.closest("[data-brand]");
-    if(!choice)return;
-    saveLocal("chispitas-icon",{id:choice.dataset.brand});
-    applyBrand();
-    $("brand-variants").querySelector("[aria-pressed=true]")?.focus();
-    $("brand-status").textContent="Ícono aplicado.";
-  });
   const canvas=document.createElement("canvas");
   canvas.width=canvas.height=32;
   const ctx=canvas.getContext("2d");

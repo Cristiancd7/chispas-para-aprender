@@ -76,3 +76,8 @@ html.contrast .chispita{border:2px solid currentColor}
 
 .chispita-intro[data-tintineo="on"] .chis-spark{animation:chis-twinkle .52s ease-out}
 @keyframes chis-twinkle{0%{opacity:.75}25%{opacity:1;filter:drop-shadow(0 0 4px #ffe77e)}100%{opacity:.8}}
+
+.chispita-intro .chis-audio-cue[hidden]{display:none}
+.chispita-intro .chis-audio-cue{display:inline-flex;align-items:center;min-height:36px;margin:.15rem 0 -.4rem;padding:0;border:0;background:none;color:#4f327c;font:750 .8rem/1.2 system-ui,sans-serif;text-decoration:underline;text-underline-offset:.2em;cursor:pointer;pointer-events:auto}
+.chispita-intro .chis-audio-cue:hover{color:#201238}
+.chispita-intro .chis-audio-cue:focus-visible{outline:2px solid #6b459b;outline-offset:3px;border-radius:.15rem}

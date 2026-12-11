@@ -4,7 +4,7 @@
   const hiddenKey='chispas-estrella-oculta';
   const readHidden=()=>{try{return sessionStorage.getItem(hiddenKey)==='1'}catch{return false}};
   let hidden=readHidden(),greetings=new WeakMap();
-  const welcomeKey='chispas-estrella-entrada-v3';
+  const welcomeKey='chispas-estrella-entrada-v4';
   let welcomed=false;try{welcomed=sessionStorage.getItem(welcomeKey)==='1'}catch{}
   const star='<svg class="chis-star" aria-hidden="true" focusable="false" viewBox="10 10 98 86"><ellipse cx="57" cy="58" rx="44" ry="14" fill="none" stroke="#8669b9" stroke-width="3" opacity=".75" transform="rotate(-22 57 58)"/><path d="M57 24L66.4 45.1L89.3 47.5L72.2 62.9L77 85.5L57 74L37 85.5L41.8 62.9L24.7 47.5L47.6 45.1Z" fill="#2EC4B6" stroke="#1E1440" stroke-width="4.5" stroke-linejoin="round"/><g class="chis-eyes" transform-origin="57px 57px"><circle cx="50" cy="57" r="3.4" fill="#1E1440"/><circle cx="64" cy="57" r="3.4" fill="#1E1440"/></g><path d="M51 65Q57 71 63 65" fill="none" stroke="#1E1440" stroke-width="3.6" stroke-linecap="round"/><g class="chis-spark"><circle cx="96" cy="44" r="5" fill="#ffc85a" stroke="#1E1440" stroke-width="2"/><path d="M28 14l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#ffc85a" stroke="#8c631e" stroke-width="1.1"/></g></svg>';
   const messages={
@@ -58,15 +58,16 @@
     function play(){
       if(played||quiet()||!context||context.state!=='running')return;
       played=true;el.dataset.tintineo='on';
+      const cue=el.querySelector('.chis-audio-cue');if(cue&&document.activeElement!==cue)cue.hidden=true;
       try{
         const now=context.currentTime;
-        const notes=[1174.66,1567.98,2093.0];
+        const notes=[880,1318.51,1760];
         notes.forEach((pitch,i)=>{
-          const when=now+.022+i*.078,duration=.28+i*.04;
+          const when=now+.006+i*.076,duration=.28+i*.042;
           const oscillator=context.createOscillator(),gain=context.createGain();
           oscillator.type='sine';oscillator.frequency.value=pitch;
           gain.gain.setValueAtTime(.0001,when);
-          gain.gain.exponentialRampToValueAtTime(.044/(1+i*.19),when+.014);
+          gain.gain.exponentialRampToValueAtTime(.128/(1+i*.22),when+.009);
           gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
           oscillator.connect(gain).connect(context.destination);oscillator.start(when);oscillator.stop(when+duration+.01);
           oscillator.onended=()=>{oscillator.disconnect();gain.disconnect();};
@@ -82,7 +83,7 @@
         else if(interaction)context.resume().then(play).catch(()=>{});
       }catch{}
     }
-    return {trigger,close};
+    return {trigger,close,canPrompt:()=>!!Tone&&!played&&!quiet()};
   }
   function put(host,key,opts={}){
     if(!host||(key==='home'&&welcomed))return;
@@ -95,21 +96,39 @@
       welcomed=true;try{sessionStorage.setItem(welcomeKey,'1')}catch{}
       const listening=new AbortController();
       const chime=returnChime(el);
-      const arrival=setTimeout(()=>chime.trigger(false),135);
+      const cue=button('Oír el tintineo de Chispita');
+      cue.className='chis-audio-cue';cue.textContent='Oír tintineo';cue.hidden=true;
+      el.querySelector('.chis-copy').append(cue);
+      cue.addEventListener('click',()=>{
+        const title=document.querySelector('#hero-title');if(title){title.tabIndex=-1;title.focus({preventScroll:true});}
+      });
+      const arrival=setTimeout(()=>chime.trigger(false),100);
+      const showCue=setTimeout(()=>{cue.hidden=!chime.canPrompt();},1150);
       let retired=false;
       const retire=(userActed=false)=>{
         if(retired)return;
         if(!userActed&&el.contains(document.activeElement)){
           el.addEventListener('focusout',()=>setTimeout(()=>retire(),0),{once:true});return;
         }
-        retired=true;listening.abort();clearTimeout(arrival);
+        retired=true;listening.abort();clearTimeout(arrival);clearTimeout(showCue);
         if(!userActed)chime.close();else setTimeout(chime.close,850);
         if(!el.isConnected||el.hidden)return;
         el.classList.add('chispita-leaving');
         setTimeout(()=>el.remove(),window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:200);
       };
-      document.addEventListener('click',event=>{if(event.isTrusted)chime.trigger(true);retire(true);},{capture:true,passive:true,once:true,signal:listening.signal});
-      setTimeout(retire,6800);
+      const options={capture:true,passive:true,signal:listening.signal};
+      const soundOnGesture=event=>{if(event.isTrusted)chime.trigger(true);};
+      document.addEventListener('pointerdown',event=>{
+        if(event.pointerType==='mouse'&&event.isPrimary&&event.button===0)soundOnGesture(event);
+      },options);
+      document.addEventListener('pointerup',event=>{
+        if(event.pointerType!=='mouse'&&event.isPrimary)soundOnGesture(event);
+      },options);
+      document.addEventListener('keydown',event=>{
+        if((event.key==='Enter'||event.key===' ')&&el.contains(event.target))soundOnGesture(event);
+      },options);
+      document.addEventListener('click',event=>{if(event.isTrusted){soundOnGesture(event);retire(true);}},options);
+      setTimeout(retire,9200);
     }
   }
   const ambient=()=>document.querySelectorAll('[data-chispita]').forEach(host=>{
