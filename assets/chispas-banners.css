@@ -1,0 +1,6 @@
+/* Manual placements only. Empty or disabled slots never occupy space. */
+.chis-ad-slot[hidden], .chis-ad-slot:not(:has(.chis-ad-body > *)){display:none!important}
+.chis-ad-slot{width:min(100%,970px);margin:1.25rem auto;padding:.65rem 0;border-block:1px solid var(--line-soft,#9587b875);color:inherit;font:inherit;background:transparent}
+.chis-ad-label{margin:0 0 .35rem;font:650 .75rem/1.3 system-ui,sans-serif;letter-spacing:.035em}
+.chis-ad-body{display:block;width:100%;min-width:0;min-height:90px}
+@media(max-width:640px){.chis-ad-slot{margin:.9rem auto}.chis-ad-body{min-height:64px}}
