@@ -4,7 +4,7 @@
   const hiddenKey='chispas-estrella-oculta';
   const readHidden=()=>{try{return sessionStorage.getItem(hiddenKey)==='1'}catch{return false}};
   let hidden=readHidden(),greetings=new WeakMap();
-  const welcomeKey='chispas-estrella-bienvenida';
+  const welcomeKey='chispas-estrella-entrada';
   let welcomed=false;try{welcomed=sessionStorage.getItem(welcomeKey)==='1'}catch{}
   const star='<svg class="chis-star" aria-hidden="true" focusable="false" viewBox="10 10 98 86"><ellipse cx="57" cy="58" rx="44" ry="14" fill="none" stroke="#8669b9" stroke-width="3" opacity=".75" transform="rotate(-22 57 58)"/><path d="M57 24L66.4 45.1L89.3 47.5L72.2 62.9L77 85.5L57 74L37 85.5L41.8 62.9L24.7 47.5L47.6 45.1Z" fill="#2EC4B6" stroke="#1E1440" stroke-width="4.5" stroke-linejoin="round"/><g class="chis-eyes" transform-origin="57px 57px"><circle cx="50" cy="57" r="3.4" fill="#1E1440"/><circle cx="64" cy="57" r="3.4" fill="#1E1440"/></g><path d="M51 65Q57 71 63 65" fill="none" stroke="#1E1440" stroke-width="3.6" stroke-linecap="round"/><g class="chis-spark"><circle cx="96" cy="44" r="5" fill="#ffc85a" stroke="#1E1440" stroke-width="2"/><path d="M28 14l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#ffc85a" stroke="#8c631e" stroke-width="1.1"/></g></svg>';
   const messages={
@@ -27,10 +27,10 @@
     const m=messages[key];
     if(!m||hidden||document.documentElement.classList.contains('calm'))return null;
     const root=document.createElement('aside');
-    root.className='chispita'+(live?' chispita-play':'');
+    root.className='chispita'+(key==='home'?' chispita-intro':'')+(live?' chispita-play':'');
     root.dataset.mood=m.mood;root.dataset.motion='on';
     root.setAttribute('aria-label','Mensaje de Chispita');
-    root.insertAdjacentHTML('afterbegin',star);
+    root.insertAdjacentHTML('afterbegin',(key==='home'?'<span class="chis-trail" aria-hidden="true"></span>':'')+star);
     const copy=document.createElement('div');copy.className='chis-copy';
     if(live)copy.setAttribute('role','status');
     const title=document.createElement('p');title.className='chis-name';title.textContent=m.mood==='thought'?'Chispita piensa':'Chispita';copy.append(title);
@@ -39,7 +39,12 @@
     if(m.es){const translation=document.createElement('span');translation.className='chis-translation';translation.lang='es';translation.textContent=m.es;message.append(translation)}
     copy.append(message);root.append(copy);
     const controls=document.createElement('div');controls.className='chis-controls';
-    const close=button('Ocultar a Chispita en esta pestaña');close.textContent='×';close.addEventListener('click',()=>{
+    const close=button(key==='home'?'Cerrar bienvenida':'Ocultar a Chispita en esta pestaña');close.textContent='×';close.addEventListener('click',()=>{
+      if(key==='home'){
+        root.remove();
+        const title=document.querySelector('#hero-title');if(title){title.tabIndex=-1;title.focus({preventScroll:true});}
+        return;
+      }
       const section=root.closest('#game,#catalog,#home,main');
       const safe=section?.querySelector('[data-game="next"]:not([hidden])')||section?.querySelector("h1");
       hide();if(safe){if(!safe.hasAttribute('tabindex')&&safe.tagName==='H1')safe.tabIndex=-1;safe.focus({preventScroll:true});}
@@ -56,9 +61,9 @@
     if(key==='home'){
       welcomed=true;try{sessionStorage.setItem(welcomeKey,'1')}catch{}
       const retire=()=>{if(!el.isConnected||el.hidden)return;
-        if(document.activeElement?.matches('button,a,input,select,textarea')&&el.closest('.home-entrance')?.contains(document.activeElement)){document.activeElement.addEventListener('blur',()=>setTimeout(retire,0),{once:true});return}
+        if(el.contains(document.activeElement)){document.activeElement.addEventListener('blur',()=>setTimeout(retire,0),{once:true});return}
         el.classList.add('chispita-leaving');
-        setTimeout(()=>el.remove(),window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:260);
+        setTimeout(()=>el.remove(),window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:350);
       };
       setTimeout(retire,6800);
     }
