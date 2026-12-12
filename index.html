@@ -815,6 +815,7 @@ html.contrast :is(.mem-card,.m-item,.chip,.sort-bin,.ws-cell,.spot-cell,.memo,.r
 <link rel="stylesheet" href="assets/chispas-skeleton.css?v=1">
 <link rel="stylesheet" href="assets/chispas-layout.css?v=1">
 <link rel="stylesheet" href="assets/chispas-polish.css?v=1">
+<link rel="stylesheet" href="assets/avatar-looks.css?v=1">
 <script src="assets/chispas-polish.js?v=1" defer></script>
 </head>
 <body>
@@ -984,17 +985,23 @@ html.contrast :is(.mem-card,.m-item,.chip,.sort-bin,.ws-cell,.spot-cell,.memo,.r
   <button type="button" id="account-import-guest" class="btn outline small" hidden>Pasar mi avance de invitado a mi cuenta</button>
 </section>
 <section id="avatar" hidden class="avatar-page">
-  <div class="section-head avatar-head"><div><h1>Mi avatar</h1><p class="muted">Elige una prenda. Mira cómo queda.</p></div><p class="coin avatar-economy" id="avx-balance"></p></div>
-  <div class="avx">
+  <div class="section-head avatar-head"><div><h1>Mi avatar</h1><p class="muted">Elige un personaje y dale tu propio estilo.</p></div><p class="coin avatar-economy" id="avx-balance"></p></div>
+  <div class="avx-pick" aria-labelledby="avx-pick-title">
+    <div class="avx-pick-copy"><span class="avx-step">PASO 1</span><h2 id="avx-pick-title">Elige tu personaje</h2><p>Niño o niña: elige cómo quieres que se vea tu avatar.</p></div>
+    <div class="avx-bases" id="avx-bases" role="group" aria-label="Personaje del avatar"></div>
+  </div>
+  <div class="avx" id="avx-workspace" hidden>
     <div class="avx-stage" id="avx-stage" data-bg="plaza">
       <div class="avx-model" id="avx-model" role="img" aria-label="Vista de tu avatar"></div>
       <p class="avatar-caption" id="avx-caption">Así se ve tu avatar</p>
       <div class="avx-emotes" role="group" aria-label="Poses"><button type="button" class="btn small" data-avx="pose" data-pose="saludar">Saludar</button><button type="button" class="btn small" data-avx="pose" data-pose="saltar">Saltar</button><button type="button" class="btn small" data-avx="pose" data-pose="bailar">Bailar</button><button type="button" class="btn small" data-avx="pose" data-pose="girar">Girar</button></div>
     </div>
     <div class="panel avx-closet">
+      <div class="avx-closet-head"><span class="avx-step">PASO 2</span><h2>Personaliza tu avatar</h2></div>
       <div class="avx-cats" id="avx-cats" role="group" aria-label="Partes del avatar"></div>
       <div class="avx-sub" id="avx-sub" role="group" aria-label="Qué quieres cambiar"></div>
       <div class="avx-items" id="avx-items"></div>
+      <button class="btn outline small avx-all" id="avx-all" type="button" data-avx="all" aria-pressed="false" hidden>Ver todas las opciones</button>
       <div id="avx-colors"></div>
       <div class="avx-actions"><button type="button" class="btn outline small" data-avx="random">Aleatorio</button><button type="button" class="btn outline small" data-avx="undo">Deshacer</button><button type="button" class="btn outline small" data-avx="reset">Como estaba</button></div>
       <div class="avx-save"><button type="button" class="btn primary" id="avx-save" data-avx="save">Guardar mi avatar</button><p class="status" id="avx-status" role="status"></p></div>
@@ -4403,7 +4410,13 @@ const AVX={
   },
   cats:[["cuerpo","Cuerpo",["skin","head"]],["cara","Cara",["eyes","brows","mouth","cheeks"]],["cabello","Cabello",["hair"]],["ropa","Ropa",["top","bottom","shoes"]],["accesorios","Accesorios",["glasses","hat","back","pet"]],["fondo","Fondo",["bg"]]]
 };
-function avDefault(){return {v:2,skin:AVX.skins[2],head:"redonda",eyes:"pestanas",brows:"suaves",mouth:"sonrisa",cheeks:"rubor",hair:"rizos",hairColor:"#1F1A1C",top:"camiseta",topColor:"#F7F5FB",bottom:"pantalon",bottomColor:"#6B3FC8",shoes:"tenis",shoesColor:"#F7F5FB",glasses:"cuadrados",glassesColor:"#262233",hat:"ninguno",hatColor:"#E5484D",back:"ninguno",backColor:"#3B6FE0",pet:"ninguna",bg:"plaza"};}
+function avDefault(){return {v:2,base:"",skin:AVX.skins[2],head:"redonda",eyes:"pestanas",brows:"suaves",mouth:"sonrisa",cheeks:"rubor",hair:"rizos",hairColor:"#1F1A1C",top:"camiseta",topColor:"#F7F5FB",bottom:"pantalon",bottomColor:"#6B3FC8",shoes:"tenis",shoesColor:"#F7F5FB",glasses:"cuadrados",glassesColor:"#262233",hat:"ninguno",hatColor:"#E5484D",back:"ninguno",backColor:"#3B6FE0",pet:"ninguna",bg:"plaza"};}
+const avBases={
+  boy:{label:"Niño",detail:"Corte corto y camiseta",starter:{hair:"corto",head:"cuadrada",eyes:"grandes",topColor:"#2EC4B6",bottom:"shorts",bottomColor:"#4A6FA5",glasses:"ninguno"},suggest:{hair:["corto","rizos","fleco","afro","cresta","calvo"],top:["camiseta","sudadera","camisa","overol","heroe","espacial"],bottom:["pantalon","shorts","deportivo"],hat:["ninguno","gorra","sombrero","casco","gato"],back:["ninguno","mochila","capa","cohete"]}},
+  girl:{label:"Niña",detail:"Coletas y camiseta",starter:{hair:"coletas",head:"redonda",eyes:"pestanas",topColor:"#B79CF0",bottom:"falda",bottomColor:"#6B3FC8",glasses:"ninguno"},suggest:{hair:["coletas","largo","rizos","mono","trenzas","fleco"],top:["camiseta","rayas","vestido","sudadera","heroe","espacial"],bottom:["falda","pantalon","shorts"],hat:["ninguno","flor","gato","corona","sombrero"],back:["ninguno","mochila","alas","capa"]}}
+};
+function avBase(value){return value==="boy"||value==="girl"?value:"";}
+function avStarter(base){return {...avDefault(),...avBases[base].starter,base};}
 function avMigrate(old){
   const l=avDefault();if(!old)return l;
   l.skin={light:AVX.skins[1],medium:AVX.skins[2],copper:AVX.skins[4],deep:AVX.skins[5]}[old.skin]||l.skin;
@@ -4545,7 +4558,36 @@ function avSVG(look,opt={}){
   return o;
 }
 const avViews={skin:"30 -4 140 140",head:"30 -4 140 140",eyes:"56 46 88 66",brows:"56 46 88 66",mouth:"56 60 88 66",cheeks:"50 50 100 74",hair:"18 -12 164 176",glasses:"52 52 96 56",hat:"24 -12 152 120",top:"22 96 156 168",bottom:"34 180 132 114",shoes:"52 236 96 60",back:"-6 80 212 212",portrait:"22 -10 156 170"};
-const avState={cat:"cuerpo",part:"skin",look:{...avatar.look},history:[],pose:""};
+const avState={cat:"cabello",part:"hair",look:{...avatar.look},history:[],pose:"",all:false};
+function avChoices(part,look,all=false){
+  const items=AVX.parts[part].items;
+  const picks=avBases[avBase(look.base)]?.suggest[part];
+  if(all||!picks)return items;
+  const order=[...new Set([...picks,look[part]])];
+  return order.map(id=>items.find(x=>x[0]===id)).filter(Boolean);
+}
+function avSelectBase(base){
+  if(!avBase(base)||avState.look.base===base)return;
+  const prev=avState.look, defaults=avDefault(), oldBase=avBase(prev.base);
+  const untouched=Object.keys(defaults).every(k=>k==="base"||prev[k]===defaults[k]);
+  const next=avStarter(base);
+  avState.history.push({...prev});if(avState.history.length>40)avState.history.shift();
+  if(untouched)avState.look=next;
+  else if(oldBase){
+    const old=avStarter(oldBase), wasStarter=Object.keys(defaults).every(k=>prev[k]===old[k]);
+    avState.look=wasStarter?next:{...prev,base};
+  }else avState.look={...prev,base};
+  avState.cat="cabello";avState.part="hair";avState.all=false;
+  avRender();
+  $("avx-status").textContent="Ahora puedes personalizar tu avatar de "+avBases[base].label.toLowerCase()+".";
+  $("avx-bases").querySelector('[data-base="'+base+'"]')?.focus();
+}
+function avRenderBases(base){
+  const panel=$("avx-bases");
+  if(!panel.children.length)panel.innerHTML=Object.entries(avBases).map(([id,info])=>`<button type="button" class="avx-base" data-avx="base" data-base="${id}" aria-pressed="false" aria-controls="avx-workspace" aria-label="${info.label}"><span class="avx-base-portrait" aria-hidden="true">${avSVG(avStarter(id),{view:avViews.portrait,uid:"base",noPet:true})}</span><span class="avx-base-copy"><strong>${info.label}</strong><small>${info.detail}</small></span><span class="avx-base-check" aria-hidden="true">✓</span></button>`).join("");
+  for(const btn of panel.children)btn.setAttribute("aria-pressed",String(btn.dataset.base===base));
+  $("avx-workspace").hidden=!base;
+}
 function avOwned(part,id){const it=AVX.parts[part]?.items.find(x=>x[0]===id);return !it||!it[2]||avatar.owned.includes(part+":"+id);}
 function avPrice(part,id){const it=AVX.parts[part]?.items.find(x=>x[0]===id);return it?it[2]:0;}
 function avCost(look){return Object.keys(AVX.parts).reduce((sum,p)=>sum+(avOwned(p,look[p])?0:avPrice(p,look[p])),0);}
@@ -4564,17 +4606,23 @@ function avSet(key,value){
 }
 function avRender(){
   const L=avState.look,stage=$("avx-stage");if(!stage)return;
+  avRenderBases(avBase(L.base));
+  $("avx-balance").textContent=progress.coins+" Chispitas";
+  if(!avBase(L.base))return;
   stage.dataset.bg=L.bg;
   $("avx-model").innerHTML=avSVG(L,{uid:"st"});
   $("avx-model").className="avx-model"+(avState.pose?" pose-"+avState.pose:"");
-  $("avx-balance").textContent=progress.coins+" Chispitas";
   $("avx-caption").textContent=avChanged()?"Probando cambios":"Así se ve tu avatar";
   $("avx-cats").innerHTML=AVX.cats.map(([id,label])=>`<button type="button" class="avx-cat" data-avx="cat" data-cat="${id}" aria-pressed="${avState.cat===id}"><span class="avx-cat-ico" aria-hidden="true">${avCatIcon(id)}</span>${label}</button>`).join("");
   const parts=AVX.cats.find(c=>c[0]===avState.cat)[2];
   if(!parts.includes(avState.part))avState.part=parts[0];
   $("avx-sub").innerHTML=parts.length>1?parts.map(p=>`<button type="button" class="avx-pill" data-avx="part" data-part="${p}" aria-pressed="${avState.part===p}">${AVX.parts[p].label}</button>`).join(""):"";
   const part=AVX.parts[avState.part];
-  $("avx-items").innerHTML=part.items.map(([id,name,price])=>{
+  const visible=avChoices(avState.part,L,avState.all), all=$("avx-all");
+  all.hidden=avChoices(avState.part,L).length===part.items.length;
+  all.textContent=avState.all?"Ver sugerencias":"Ver todas las opciones";
+  all.setAttribute("aria-pressed",String(avState.all));
+  $("avx-items").innerHTML=visible.map(([id,name,price])=>{
     const owned=avOwned(avState.part,id);
     return `<button type="button" class="avx-item" data-avx="item" data-id="${id}" aria-pressed="${L[avState.part]===id}" aria-label="${name}${price&&!owned?", "+price+" Chispitas":""}"><span class="avx-thumb">${avThumb(avState.part,id)}</span><span class="avx-name">${name}</span>${price?(owned?`<span class="avx-tag own">Tuyo</span>`:`<span class="avx-tag">${price}</span>`):""}</button>`;
   }).join("");
@@ -4594,7 +4642,7 @@ function avCatIcon(id){
 }
 function avSave(){
   const L=avState.look,cost=avCost(L);
-  if(cost>progress.coins)return;
+  if(!avBase(L.base)||cost>progress.coins)return;
   Object.keys(AVX.parts).forEach(p=>{if(!avOwned(p,L[p]))avatar.owned.push(p+":"+L[p]);});
   progress.coins-=cost;
   avatar.look={...L};account.avatarChanged=true;progress.avatar=avatar;
@@ -4606,7 +4654,7 @@ function avSave(){
 function avRandom(){
   const L={...avState.look},pick=a=>a[Math.floor(Math.random()*a.length)];
   Object.entries(AVX.parts).forEach(([p,def])=>{
-    const free=def.items.filter(([id])=>avOwned(p,id));if(free.length)L[p]=pick(free)[0];
+    const free=avChoices(p,L,avState.all).filter(([id])=>avOwned(p,id));if(free.length)L[p]=pick(free)[0];
     if(def.color){const pal=avPaletteFor(p);L[def.color]=pick(pal)[1];}
   });
   avState.history.push({...avState.look});avState.look=L;avRender();
@@ -4614,8 +4662,10 @@ function avRandom(){
 document.addEventListener("click",event=>{
   const b=event.target.closest("[data-avx]");if(!b)return;
   const a=b.dataset.avx;
-  if(a==="cat"){avState.cat=b.dataset.cat;avState.part=AVX.cats.find(c=>c[0]===avState.cat)[2][0];avRender();$("avx-cats").querySelector(`[data-cat="${avState.cat}"]`)?.focus();}
-  else if(a==="part"){avState.part=b.dataset.part;avRender();$("avx-sub").querySelector(`[data-part="${avState.part}"]`)?.focus();}
+  if(a==="base")avSelectBase(b.dataset.base);
+  else if(a==="all"){avState.all=!avState.all;avRender();}
+  else if(a==="cat"){avState.all=false;avState.cat=b.dataset.cat;avState.part=AVX.cats.find(c=>c[0]===avState.cat)[2][0];avRender();$("avx-cats").querySelector(`[data-cat="${avState.cat}"]`)?.focus();}
+  else if(a==="part"){avState.all=false;avState.part=b.dataset.part;avRender();$("avx-sub").querySelector(`[data-part="${avState.part}"]`)?.focus();}
   else if(a==="item"){avSet(avState.part,b.dataset.id);$("avx-items").querySelector(`[data-id="${b.dataset.id}"]`)?.focus();}
   else if(a==="color"){const key=AVX.parts[avState.part].color;avSet(key,b.dataset.c);$("avx-colors").querySelector(`[data-c="${b.dataset.c}"]`)?.focus();}
   else if(a==="random"){avRandom();$("avx-status").textContent="¡Avatar sorpresa! Guárdalo si te gusta.";}
@@ -4623,10 +4673,10 @@ document.addEventListener("click",event=>{
   else if(a==="reset"){avState.look={...avatar.look};avState.history=[];avRender();$("avx-status").textContent="Volviste a tu avatar guardado.";}
   else if(a==="save")avSave();
   else if(a==="keep"){avatar.outfits[Number(b.dataset.i)]={...avState.look};progress.avatar=avatar;saveLocal(progressKey,progress);avRender();$("avx-status").textContent="Traje "+(Number(b.dataset.i)+1)+" guardado.";}
-  else if(a==="wear"){const f=avatar.outfits[Number(b.dataset.i)];if(f){avState.history.push({...avState.look});avState.look={...avDefault(),...f};avRender();$("avx-status").textContent="Te pusiste el traje "+(Number(b.dataset.i)+1)+".";}}
+  else if(a==="wear"){const f=avatar.outfits[Number(b.dataset.i)];if(f){avState.history.push({...avState.look});avState.look={...avDefault(),...f,base:avBase(f.base)||avState.look.base};avState.all=false;avRender();$("avx-status").textContent="Te pusiste el traje "+(Number(b.dataset.i)+1)+".";}}
   else if(a==="pose"){avState.pose=b.dataset.pose;avRender();clearTimeout(avState.poseTimer);avState.poseTimer=setTimeout(()=>{avState.pose="";const m=$("avx-model");if(m)m.className="avx-model";},1900);}
 });
-avatarControls=function(){avState.look={...avatar.look};avState.history=[];$("avx-status").textContent="";avRender();};
+avatarControls=function(){avState.look={...avatar.look};avState.history=[];avState.all=false;$("avx-status").textContent="";avRender();};
 avatarDraw=function(){};
 drawAvatarModel=function(model,look){model.innerHTML=avSVG(look&&look.v===2?look:avatar.look,{view:avViews.portrait,uid:"pf",noPet:true});model.closest(".profile-avatar-frame")?.setAttribute("data-bg",(look&&look.bg)||avatar.look.bg);};
 profileAvatarLook=function(){const s=account.user?.user_metadata?.chispas_profile?.look;return !account.avatarChanged&&s&&s.v===2?{...avDefault(),...s}:avatar.look;};
@@ -4725,7 +4775,8 @@ function makeCloudSync(){
     for(const [k,v] of Object.entries(out)){
       const x=raw?.[k];
       if(typeof x!=="string")continue;
-      if(k.endsWith("Color")||k==="skin"){
+      if(k==="base")out.base=avBase(x);
+      else if(k.endsWith("Color")||k==="skin"){
         if(/^#[0-9a-f]{6}$/i.test(x))out[k]=x;
       }else if(Object.hasOwn(AVX.parts,k)){
         const item=AVX.parts[k].items.find(it=>it[0]===x);
