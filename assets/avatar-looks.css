@@ -22,3 +22,8 @@
 .avx-outfit-btns .btn{overflow-wrap:anywhere}
 @media(max-width:700px){#avx-workspace{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.avx-cats{grid-template-columns:repeat(3,minmax(0,1fr))}.avx-outfit-row{gap:5px}.avx-outfit{padding:5px}}
+.avx-preview-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;background:#fff;border:1px solid #d8d0ea;padding:4px;border-radius:16px}
+.avx-preview-tools .btn{background:#fff;color:#35245e;border:0;min-height:42px;box-shadow:none}
+.avx-preview-tools .btn[aria-pressed=true]{background:#5a35b5;color:#fff}
+.avx-preview-tools .btn:focus-visible{outline-color:#5a35b5;outline-offset:1px}
+@media(max-width:380px){.avx-preview-tools .btn{padding-inline:9px;font-size:.82rem}}

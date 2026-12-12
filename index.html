@@ -815,7 +815,7 @@ html.contrast :is(.mem-card,.m-item,.chip,.sort-bin,.ws-cell,.spot-cell,.memo,.r
 <link rel="stylesheet" href="assets/chispas-skeleton.css?v=1">
 <link rel="stylesheet" href="assets/chispas-layout.css?v=1">
 <link rel="stylesheet" href="assets/chispas-polish.css?v=1">
-<link rel="stylesheet" href="assets/avatar-looks.css?v=1">
+<link rel="stylesheet" href="assets/avatar-looks.css?v=2">
 <script src="assets/chispas-polish.js?v=1" defer></script>
 </head>
 <body>
@@ -994,6 +994,10 @@ html.contrast :is(.mem-card,.m-item,.chip,.sort-bin,.ws-cell,.spot-cell,.memo,.r
     <div class="avx-stage" id="avx-stage" data-bg="plaza">
       <div class="avx-model" id="avx-model" role="img" aria-label="Vista de tu avatar"></div>
       <p class="avatar-caption" id="avx-caption">Así se ve tu avatar</p>
+      <div class="avx-preview-tools" role="group" aria-label="Vista previa del avatar">
+        <button type="button" class="btn small" data-avx="zoom" data-zoom="full" aria-pressed="true">Cuerpo entero</button>
+        <button type="button" class="btn small" data-avx="zoom" data-zoom="detail" aria-pressed="false">Ver de cerca</button>
+      </div>
       <div class="avx-emotes" role="group" aria-label="Poses"><button type="button" class="btn small" data-avx="pose" data-pose="saludar">Saludar</button><button type="button" class="btn small" data-avx="pose" data-pose="saltar">Saltar</button><button type="button" class="btn small" data-avx="pose" data-pose="bailar">Bailar</button><button type="button" class="btn small" data-avx="pose" data-pose="girar">Girar</button></div>
     </div>
     <div class="panel avx-closet">
@@ -4389,31 +4393,34 @@ renderCollections();
 /* ===== Editor de avatar ===== */
 const AVX={
   skins:["#FDE3CF","#F6CBA5","#E8AE84","#D29262","#B5764A","#8E5634","#6B3E24","#4A2A18"],
+  irises:[["Café oscuro","#2B2140"],["Miel","#A76B36"],["Avellana","#79623D"],["Verde","#3E795D"],["Azul","#3573A9"],["Gris","#6B778E"],["Violeta","#7549AE"]],
   hair:[["Negro","#1F1A1C"],["Castaño","#5A3825"],["Café claro","#8A5A36"],["Rubio","#E2B55A"],["Pelirrojo","#C2542B"],["Gris","#A3A3B0"],["Morado","#7A4FD0"],["Turquesa","#21A99B"],["Rosado","#F07AAE"],["Azul","#3B6FE0"]],
   cloth:[["Blanco","#F7F5FB"],["Gris","#8E8AA0"],["Negro","#262233"],["Rojo","#E5484D"],["Naranja","#FF8A2B"],["Amarillo","#FFCC33"],["Verde","#2FB36B"],["Turquesa","#2EC4B6"],["Azul","#3B6FE0"],["Morado","#6B3FC8"],["Lila","#B79CF0"],["Rosado","#FF8FC2"],["Café","#9C6B3F"],["Jean","#4A6FA5"]],
   parts:{
     skin:{label:"Piel",items:[],color:"skin",palette:"skins"},
     head:{label:"Cabeza",items:[["redonda","Redonda",0],["cuadrada","Cuadrada",0],["ovalada","Ovalada",0]]},
-    eyes:{label:"Ojos",items:[["pestanas","Con pestañas",0],["felices","Felices",0],["grandes","Grandes",0],["dormidos","Dormilones",0],["guino","Guiño",2],["estrellas","Estrellas",4],["corazones","Corazones",4]]},
+    eyes:{label:"Ojos",items:[["pestanas","Con pestañas",0],["felices","Felices",0],["grandes","Grandes",0],["dormidos","Dormilones",0],["guino","Guiño",2],["estrellas","Estrellas",4],["corazones","Corazones",4],["chispa","Mirada chispeante",0]],color:"eyesColor",palette:"irises"},
     brows:{label:"Cejas",items:[["suaves","Suaves",0],["rectas","Rectas",0],["alegres","Alegres",0],["pobladas","Pobladas",0],["ninguna","Sin cejas",0]]},
     mouth:{label:"Boca",items:[["sonrisa","Sonrisa",0],["risa","Risa",0],["abierta","Abierta",0],["sorpresa","Sorpresa",0],["lengua","Lengua afuera",2]]},
     cheeks:{label:"Mejillas",items:[["rubor","Rubor",0],["pecas","Pecas",0],["nada","Sin nada",0]]},
-    hair:{label:"Peinado",items:[["rizos","Rizos",0],["corto","Corto",0],["fleco","Con fleco",0],["coletas","Coletas",0],["largo","Largo",0],["mono","Moño",2],["trenzas","Trenzas",3],["afro","Afro",3],["cresta","Cresta",5],["calvo","Sin cabello",0]],color:"hairColor",palette:"hair"},
-    top:{label:"Arriba",items:[["camiseta","Camiseta",0],["sudadera","Sudadera",2],["camisa","Camisa",2],["rayas","Rayas",3],["vestido","Vestido",3],["overol","Overol",4],["heroe","Superhéroe",8],["espacial","Traje espacial",10]],color:"topColor",palette:"cloth"},
-    bottom:{label:"Abajo",items:[["pantalon","Pantalón",0],["shorts","Shorts",0],["falda","Falda",0],["deportivo","Deportivo",2]],color:"bottomColor",palette:"cloth"},
-    shoes:{label:"Zapatos",items:[["tenis","Tenis",0],["sandalias","Sandalias",2],["botas","Botas",3],["patines","Patines",6]],color:"shoesColor",palette:"cloth"},
+    hair:{label:"Peinado",items:[["rizos","Rizos",0],["corto","Corto",0],["fleco","Con fleco",0],["coletas","Coletas",0],["largo","Largo",0],["mono","Moño",2],["trenzas","Trenzas",3],["afro","Afro",3],["cresta","Cresta",5],["ondas","Ondas largas",0],["mediacola","Media cola",0],["fade","Degradado",0],["calvo","Sin cabello",0]],color:"hairColor",palette:"hair"},
+    top:{label:"Arriba",items:[["camiseta","Camiseta",0],["sudadera","Sudadera",2],["camisa","Camisa",2],["rayas","Rayas",3],["vestido","Vestido",3],["overol","Overol",4],["heroe","Superhéroe",8],["espacial","Traje espacial",10],["chaqueta","Chaqueta con cremallera",0],["petocon","Chaleco con bolsillos",0],["bolero","Blusa con volantes",0]],color:"topColor",palette:"cloth"},
+    bottom:{label:"Abajo",items:[["pantalon","Pantalón",0],["shorts","Shorts",0],["falda","Falda",0],["deportivo","Deportivo",2],["cargo","Pantalón cargo",0],["plisada","Falda plisada",0]],color:"bottomColor",palette:"cloth"},
+    shoes:{label:"Zapatos",items:[["tenis","Tenis",0],["sandalias","Sandalias",2],["botas","Botas",3],["patines","Patines",6],["altos","Tenis altos",0],["lazo","Zapatos con lazo",0]],color:"shoesColor",palette:"cloth"},
     glasses:{label:"Lentes",items:[["ninguno","Sin lentes",0],["redondos","Redondos",0],["cuadrados","Cuadrados",0],["sol","De sol",3],["estrella","Estrella",5]],color:"glassesColor",palette:"cloth"},
-    hat:{label:"Sombreros",items:[["ninguno","Nada",0],["gorra","Gorra",2],["sombrero","Sombrero",3],["flor","Diadema con flor",3],["gato","Orejas de gato",4],["corona","Corona",8],["casco","Casco espacial",10]],color:"hatColor",palette:"cloth"},
+    hat:{label:"Sombreros",items:[["ninguno","Nada",0],["gorra","Gorra",2],["sombrero","Sombrero",3],["flor","Diadema con flor",3],["gato","Orejas de gato",4],["corona","Corona",8],["casco","Casco espacial",10],["audifonos","Audífonos",0],["pinzas","Ganchos de estrella",0]],color:"hatColor",palette:"cloth"},
     back:{label:"Espalda",items:[["ninguno","Nada",0],["mochila","Mochila",2],["capa","Capa",5],["alas","Alas",8],["cohete","Mochila cohete",10]],color:"backColor",palette:"cloth"},
+    ears:{label:"Aretes",items:[["ninguno","Sin aretes",0],["perla","Perlitas",0],["luna","Lunas",0],["aro","Aritos",0]],color:"earsColor",palette:"cloth"},
+    badge:{label:"Insignia",items:[["ninguna","Sin insignia",0],["chispa","Chispita",0],["planeta","Planeta",0],["corazon","Corazón",0]],color:"badgeColor",palette:"cloth"},
     pet:{label:"Mascota",items:[["ninguna","Sin mascota",0],["pato","Pato",4],["pez","Pez",4],["gato","Gato",5],["perro","Perro",5],["conejo","Conejo",6]]},
     bg:{label:"Fondo",items:[["plaza","Parque",0],["aula","Salón",0],["playa","Playa",3],["bosque","Bosque",3],["noche","Noche",4],["espacio","Espacio",6]]}
   },
-  cats:[["cuerpo","Cuerpo",["skin","head"]],["cara","Cara",["eyes","brows","mouth","cheeks"]],["cabello","Cabello",["hair"]],["ropa","Ropa",["top","bottom","shoes"]],["accesorios","Accesorios",["glasses","hat","back","pet"]],["fondo","Fondo",["bg"]]]
+  cats:[["cuerpo","Cuerpo",["skin","head"]],["cara","Cara",["eyes","brows","mouth","cheeks"]],["cabello","Cabello",["hair"]],["ropa","Ropa",["top","bottom","shoes"]],["accesorios","Accesorios",["glasses","hat","ears","badge","back","pet"]],["fondo","Fondo",["bg"]]]
 };
-function avDefault(){return {v:2,base:"",skin:AVX.skins[2],head:"redonda",eyes:"pestanas",brows:"suaves",mouth:"sonrisa",cheeks:"rubor",hair:"rizos",hairColor:"#1F1A1C",top:"camiseta",topColor:"#F7F5FB",bottom:"pantalon",bottomColor:"#6B3FC8",shoes:"tenis",shoesColor:"#F7F5FB",glasses:"cuadrados",glassesColor:"#262233",hat:"ninguno",hatColor:"#E5484D",back:"ninguno",backColor:"#3B6FE0",pet:"ninguna",bg:"plaza"};}
+function avDefault(){return {v:2,base:"",skin:AVX.skins[2],head:"redonda",eyes:"pestanas",eyesColor:"#2B2140",brows:"suaves",mouth:"sonrisa",cheeks:"rubor",hair:"rizos",hairColor:"#1F1A1C",top:"camiseta",topColor:"#F7F5FB",bottom:"pantalon",bottomColor:"#6B3FC8",shoes:"tenis",shoesColor:"#F7F5FB",glasses:"cuadrados",glassesColor:"#262233",hat:"ninguno",hatColor:"#E5484D",back:"ninguno",backColor:"#3B6FE0",ears:"ninguno",earsColor:"#FFCC33",badge:"ninguna",badgeColor:"#FFCC33",pet:"ninguna",bg:"plaza"};}
 const avBases={
-  boy:{label:"Niño",detail:"Corte corto y camiseta",starter:{hair:"corto",head:"cuadrada",eyes:"grandes",topColor:"#2EC4B6",bottom:"shorts",bottomColor:"#4A6FA5",glasses:"ninguno"},suggest:{hair:["corto","rizos","fleco","afro","cresta","calvo"],top:["camiseta","sudadera","camisa","overol","heroe","espacial"],bottom:["pantalon","shorts","deportivo"],hat:["ninguno","gorra","sombrero","casco","gato"],back:["ninguno","mochila","capa","cohete"]}},
-  girl:{label:"Niña",detail:"Coletas y camiseta",starter:{hair:"coletas",head:"redonda",eyes:"pestanas",topColor:"#B79CF0",bottom:"falda",bottomColor:"#6B3FC8",glasses:"ninguno"},suggest:{hair:["coletas","largo","rizos","mono","trenzas","fleco"],top:["camiseta","rayas","vestido","sudadera","heroe","espacial"],bottom:["falda","pantalon","shorts"],hat:["ninguno","flor","gato","corona","sombrero"],back:["ninguno","mochila","alas","capa"]}}
+  boy:{label:"Niño",detail:"Corte corto y camiseta",starter:{hair:"corto",head:"cuadrada",eyes:"grandes",topColor:"#2EC4B6",bottom:"shorts",bottomColor:"#4A6FA5",glasses:"ninguno"},suggest:{hair:["corto","fade","rizos","fleco","afro","cresta","calvo"],top:["camiseta","chaqueta","petocon","sudadera","camisa","overol","heroe","espacial"],bottom:["pantalon","cargo","shorts","deportivo"],hat:["ninguno","gorra","audifonos","sombrero","casco","gato"],back:["ninguno","mochila","capa","cohete"]}},
+  girl:{label:"Niña",detail:"Rizos largos y camiseta",starter:{hair:"rizos",head:"redonda",eyes:"pestanas",topColor:"#B79CF0",bottom:"falda",bottomColor:"#6B3FC8",glasses:"ninguno"},suggest:{hair:["rizos","coletas","ondas","mediacola","trenzas","largo","mono","fleco"],top:["camiseta","bolero","chaqueta","rayas","vestido","sudadera","heroe"],bottom:["falda","plisada","pantalon","shorts"],hat:["ninguno","pinzas","flor","audifonos","gato","corona","sombrero"],back:["ninguno","mochila","alas","capa"]}}
 };
 function avBase(value){return value==="boy"||value==="girl"?value:"";}
 function avStarter(base){return {...avDefault(),...avBases[base].starter,base};}
@@ -4443,13 +4450,19 @@ function avSVG(look,opt={}){
   const C=(cx,cy,r,fill,extra="")=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" ${O} ${extra}/>`;
   const star=(cx,cy,r)=>{let d="";for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,q=i%2?r*.45:r;d+=(i?"L":"M")+(cx+Math.cos(a)*q).toFixed(1)+" "+(cy+Math.sin(a)*q).toFixed(1);}return d+"Z";};
   const heart=(cx,cy,s)=>`M${cx} ${cy+s*.9}L${cx-s} ${cy-s*.1}Q${cx-s*1.1} ${cy-s} ${cx-s*.45} ${cy-s}Q${cx} ${cy-s} ${cx} ${cy-s*.4}Q${cx} ${cy-s} ${cx+s*.45} ${cy-s}Q${cx+s*1.1} ${cy-s} ${cx+s} ${cy-s*.1}Z`;
-  const skin=L.skin,hc=L.hairColor,tc=L.topColor,bc=L.bottomColor,sc=L.shoesColor;
+  const skin=L.skin,hc=L.hairColor,tc=L.topColor,bc=L.bottomColor,sc=L.shoesColor,iris=L.eyesColor;
+  const longCurls=L.hair==="rizos"&&L.base==="girl", wavyHair=L.hair==="ondas"||L.hair==="mediacola";
+  const curlInk=avShade(hc,-.30), curlLight=avShade(hc,.23);
+  const strand=(d,color=curlLight,width=2)=>`<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round"/>`;
+  function ringlet(x,y,r,flip=1,index=0){
+    return `<g transform="translate(${x} ${y}) scale(${flip*r/16} ${r/16})">${P("M-12 -6Q-7 -17 4 -13Q16 -11 16 0Q16 11 7 14Q1 17 -5 12Q-13 13 -15 5Q-17 0 -12 -6Z",avShade(hc,[.03,.08,-.09,.14][index%4]))}${strand("M-9 1C-8 -8 6 -10 10 -2C14 7 4 10 0 6C-3 3 2 -2 5 1",curlLight,2.1)}${strand("M-6 8Q-2 13 6 12",curlInk,1.8)}</g>`;
+  }
   const head=L.head==="cuadrada"?R(52,26,96,96,22):L.head==="ovalada"?R(56,20,88,104,42):R(52,26,96,96,44);
   const earX=L.head==="ovalada"?[57,143]:[53,147];
-  const longSleeve=["sudadera","camisa","rayas","heroe","espacial"].includes(L.top);
+  const longSleeve=["sudadera","camisa","rayas","heroe","espacial","chaqueta"].includes(L.top);
   const dress=L.top==="vestido",overall=L.top==="overol";
   const bottom=overall?"pantalon":L.bottom;
-  const legsColor=dress||bottom==="shorts"||bottom==="falda"?skin:bc;
+  const legsColor=dress||bottom==="shorts"||bottom==="falda"||bottom==="plisada"?skin:bc;
   const torsoFill=L.top==="espacial"?"#F2F4FA":tc;
   let o=`<svg viewBox="${opt.view||"0 0 200 300"}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="${u}s" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>`;
   o+=`<g class="av-body">`;
@@ -4461,6 +4474,17 @@ function avSVG(look,opt={}){
   if(L.back==="mochila")o+=P(R(58,140,84,66,16),avShade(bk,-.1));
   if(L.back==="cohete")o+=P("M58 214Q64 236 66 222Q70 240 74 214Z","#FF8A2B")+P("M126 214Q130 238 134 222Q138 236 142 214Z","#FF8A2B")+P(R(52,138,24,78,11),"#C9CCDA")+P(R(124,138,24,78,11),"#C9CCDA")+P(R(52,138,24,16,8),bk)+P(R(124,138,24,16,8),bk);
   /* cabello de atrás */
+  if(longCurls){
+    const silhouette="M100 13C68 4 38 24 34 58C21 74 31 92 25 111C17 131 29 142 25 156C21 179 32 188 42 190C39 204 56 211 66 201C82 203 79 182 75 170L72 89L128 89L124 171C116 194 131 210 144 201C156 204 168 194 164 182C184 177 176 157 175 147C186 127 169 114 174 99C183 82 168 68 169 55C169 24 134 6 100 13Z";
+    o+=`<g class="av-long-curls">`+P(silhouette,avShade(hc,-.24))+S(silhouette);
+    [[37,74,16],[32,101,15],[40,123,17],[30,144,14],[44,164,16],[40,184,13],[61,190,13],[162,76,16],[169,102,15],[159,125,17],[172,145,13],[157,165,16],[157,187,13],[139,191,12]].forEach(([x,y,r],i)=>{o+=ringlet(x,y,r,i<7?1:-1,i);});
+    o+="</g>";
+  }
+  if(wavyHair){
+    const hair="M100 17C58 6 30 40 37 78C48 113 21 135 39 159C51 174 27 192 53 195C69 197 86 184 79 166L76 89H124L119 174Q111 204 144 199Q172 201 162 174C154 151 184 145 167 113C154 82 174 59 157 35Q136 9 100 17Z";
+    o+=P(hair,hc)+S(hair)+strand("M44 68C54 108 35 127 48 151S43 180 54 188M155 69C144 104 174 132 151 154S152 181 141 191",curlLight,4);
+    if(L.hair==="mediacola")o+=P("M130 40Q176 43 177 79Q181 106 187 118Q162 118 155 97Q144 71 124 66Z",hc)+P(R(138,48,16,11,4),"#B79CF0");
+  }
   if(L.hair==="largo")o+=P(R(44,36,112,120,34),hc);
   if(L.hair==="afro")o+=C(100,64,64,hc);
   if(L.hair==="coletas")o+=C(38,70,18,hc)+C(162,70,18,hc)+C(50,70,5,L.hatColor)+C(150,70,5,L.hatColor);
@@ -4472,7 +4496,11 @@ function avSVG(look,opt={}){
   if(bottom==="deportivo"&&!dress)o+=P(R(72,194,56,22,8),bc)+`<path d="M76 258H95M105 258H124" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`;
   if(bottom==="shorts"&&!dress)o+=P(R(70,194,60,36,10),bc)+`<path d="M100 206V228" stroke="${ink}" stroke-width="2.5"/>`;
   if(bottom==="falda"&&!dress)o+=P("M70 194H130L144 240Q100 250 56 240Z",bc);
+  if(bottom==="cargo"&&!dress)o+=P(R(72,194,56,22,8),bc)+P(R(71,222,19,24,5),avShade(bc,.12))+P(R(110,222,19,24,5),avShade(bc,.12))+strand("M75 230H88M112 230H126",avShade(bc,-.35),2);
+  if(bottom==="plisada"&&!dress)o+=P("M70 194H130L144 240Q100 250 56 240Z",bc)+strand("M78 205L70 238M91 205L88 242M109 205L112 242M122 205L130 238",avShade(bc,-.28),2.4);
   const shoe=(x)=>{
+    if(L.shoes==="altos")return P(R(x-2,250,34,32,8),sc)+P(R(x-2,276,34,8,4),"#fff")+strand(`M${x+9} 259h12m-12 5h12m-12 5h12`,"#fff",2.6);
+    if(L.shoes==="lazo")return P(R(x-1,262,33,22,10),sc)+P(R(x-1,278,33,6,3),avShade(sc,-.30))+P(`M${x+16} 268q-16-12-12-1q1 4 12 2q13 2 13-2q3-11-13 1Z`,avShade(sc,.50));
     if(L.shoes==="botas")return P(R(x,244,30,40,9),sc)+`<path d="M${x+2} 272H${x+28}" stroke="${ink}" stroke-width="2.5"/>`;
     if(L.shoes==="sandalias")return P(R(x+2,268,28,16,7),skin)+`<path d="M${x+4} 274H${x+28}M${x+16} 268V282" stroke="${sc}" stroke-width="4" stroke-linecap="round"/>`+`<path d="M${x+1} 284H${x+31}" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>`;
     const base=P(R(x-2,262,34,22,10),sc)+P(R(x-2,277,34,8,4),"#ffffff");
@@ -4491,6 +4519,13 @@ function avSVG(look,opt={}){
   if(L.top==="heroe")o+=C(100,160,15,"#FFCC33")+P(star(100,160,10),"#E5484D")+P(R(62,192,76,10,3),avShade(tc,-.35));
   if(L.top==="espacial")o+=P(R(62,150,76,14,4),tc)+C(118,180,8,tc)+P(star(84,182,6),"#FFCC33");
   if(L.back==="mochila")o+=`<path d="M74 128V176M126 128V176" stroke="${bk}" stroke-width="8" stroke-linecap="round"/>`;
+  if(L.top==="chaqueta")o+=P("M74 129L98 146L89 158L78 145Z",avShade(tc,.33))+P("M126 129L102 146L111 158L122 145Z",avShade(tc,.33))+strand("M100 145V204M70 183L85 178M130 183L115 178",avShade(tc,-.37),3)+C(100,154,3,"#fff");
+  if(L.top==="petocon")o+=P("M78 128L98 154L122 128L130 186Q100 205 70 186Z",avShade(tc,-.14))+P(R(75,165,17,15,4),avShade(tc,.19))+P(R(108,165,17,15,4),avShade(tc,.19))+strand("M100 154V193",avShade(tc,-.37),2.8);
+  if(L.top==="bolero")o+=P("M63 138Q68 121 83 130L86 147Q77 155 72 149Q66 152 60 145Z",avShade(tc,.28))+P("M137 138Q132 121 117 130L114 147Q123 155 128 149Q134 152 140 145Z",avShade(tc,.28))+strand("M86 132Q100 148 114 132M68 188Q100 198 132 188",avShade(tc,-.34),3);
+  const bcPatch=L.badgeColor;
+  if(L.badge==="chispa")o+=P(star(112,166,10),bcPatch);
+  if(L.badge==="corazon")o+=P(heart(112,165,8),bcPatch);
+  if(L.badge==="planeta")o+=C(112,165,7,bcPatch)+`<ellipse cx="112" cy="165" rx="12" ry="3" transform="rotate(-25 112 165)" fill="none" stroke="${ink}" stroke-width="2"/>`;
   /* brazos */
   const sleeve=L.top==="espacial"?"#F2F4FA":tc;
   const arm=(cls,x,hx,origin)=>`<g class="${cls}" style="transform-origin:${origin}">${longSleeve?P(R(x,130,20,64,10),sleeve):P(R(x+2,150,16,46,8),skin)+P(R(x,130,20,32,10),dress?skin:sleeve)}${L.top==="espacial"?P(R(x,180,20,12,5),tc):""}${C(hx,202,11,skin)}</g>`;
@@ -4504,16 +4539,17 @@ function avSVG(look,opt={}){
   if(L.cheeks==="pecas")o+=[[68,92],[74,96],[64,97],[132,92],[126,96],[136,97]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8" fill="${avShade(skin,-.45)}"/>`).join("");
   /* ojos */
   let e="";
-  const openEye=(x)=>`<ellipse cx="${x}" cy="80" rx="6" ry="7.5" fill="${ink}"/><circle cx="${x+2}" cy="77" r="2.2" fill="#fff"/>`;
+  const openEye=(x)=>`<ellipse cx="${x}" cy="80" rx="6" ry="7.5" fill="${iris}"/><circle cx="${x+2}" cy="77" r="2.2" fill="#fff"/>`;
   const arcUp=x=>`<path d="M${x-8} 82Q${x} 72 ${x+8} 82" fill="none" stroke="${ink}" stroke-width="4" stroke-linecap="round"/>`;
   const arcDown=x=>`<path d="M${x-8} 78Q${x} 86 ${x+8} 78" fill="none" stroke="${ink}" stroke-width="4" stroke-linecap="round"/>`;
   if(L.eyes==="pestanas")e=[82,118].map(x=>openEye(x)+`<path d="M${x+(x<100?-6:6)} 73L${x+(x<100?-11:11)} 69M${x+(x<100?-3:3)} 72L${x+(x<100?-6:6)} 66" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>`).join("");
   else if(L.eyes==="felices")e=arcUp(82)+arcUp(118);
-  else if(L.eyes==="grandes")e=[82,118].map(x=>`<circle cx="${x}" cy="80" r="11" fill="#fff" ${O}/><circle cx="${x+1}" cy="81" r="6.5" fill="${ink}"/><circle cx="${x+3}" cy="78" r="2.2" fill="#fff"/>`).join("");
+  else if(L.eyes==="grandes")e=[82,118].map(x=>`<circle cx="${x}" cy="80" r="11" fill="#fff" ${O}/><circle cx="${x+1}" cy="81" r="6.5" fill="${iris}"/><circle cx="${x+3}" cy="78" r="2.2" fill="#fff"/>`).join("");
   else if(L.eyes==="dormidos")e=arcDown(82)+arcDown(118);
   else if(L.eyes==="guino")e=openEye(82)+arcUp(118);
   else if(L.eyes==="estrellas")e=P(star(82,80,10),"#FFCC33")+P(star(118,80,10),"#FFCC33");
   else if(L.eyes==="corazones")e=P(heart(82,80,9),"#E5484D")+P(heart(118,80,9),"#E5484D");
+  else if(L.eyes==="chispa")e=[82,118].map(x=>openEye(x)+`<path d="${star(x+3,76,3.5)}" fill="#fff"/>`).join("");
   o+=`<g class="av-eyes" style="transform-origin:100px 80px">${e}</g>`;
   const bcol=avShade(hc,-.15);
   const brows={suaves:`<path d="M73 66Q82 61 91 66M109 66Q118 61 127 66" fill="none" stroke="${bcol}" stroke-width="3.5" stroke-linecap="round"/>`,rectas:`<path d="M74 64H90M110 64H126" stroke="${bcol}" stroke-width="3.5" stroke-linecap="round"/>`,alegres:`<path d="M73 64Q82 55 91 61M109 61Q118 55 127 64" fill="none" stroke="${bcol}" stroke-width="3.5" stroke-linecap="round"/>`,pobladas:`<path d="M72 65Q82 59 92 64M108 64Q118 59 128 65" fill="none" stroke="${bcol}" stroke-width="7" stroke-linecap="round"/>`}[L.brows]||"";
@@ -4533,10 +4569,23 @@ function avSVG(look,opt={}){
     mono:"M48 70Q46 22 100 22Q154 22 152 70Q140 48 100 44Q60 48 48 70Z",
     trenzas:"M48 70Q46 18 100 18Q154 18 152 70Q142 46 100 42Q58 46 48 70Z",
     afro:"M44 76Q36 18 100 12Q164 18 156 76Q146 44 100 40Q54 44 44 76Z",
-    cresta:"M86 44L80 4L92 18L100 0L108 18L120 4L114 44Q100 40 86 44Z"
+    cresta:"M86 44L80 4L92 18L100 0L108 18L120 4L114 44Q100 40 86 44Z",
+    fade:"M49 69C44 48 48 22 70 17Q96 6 126 19Q154 29 151 59L140 58Q131 38 111 37L88 45L66 46Z",
+    ondas:"M46 74C39 48 50 19 75 14Q103 2 131 17Q161 36 154 77L145 59Q142 45 126 37C102 61 78 36 50 72Z",
+    mediacola:"M46 72Q41 33 70 17Q100 3 132 20Q160 37 154 71Q137 47 125 42Q110 48 101 40Q79 45 58 53Z"
   }[L.hair];
   if(hairFront)o+=P(hairFront,hc)+S(hairFront);
-  if(L.hair==="rizos")[[52,56,13],[58,38,14],[74,26,15],[94,20,15],[114,22,15],[132,32,14],[146,50,13]].forEach(([x,y,r])=>{o+=C(x,y,r,hc);});
+  if(L.hair==="rizos"&&!longCurls)[[52,56,13],[58,38,14],[74,26,15],[94,20,15],[114,22,15],[132,32,14],[146,50,13]].forEach(([x,y,r])=>{o+=C(x,y,r,hc);});
+  if(longCurls){
+    o+=`<g class="av-curl-fringe">`;
+    [[54,50,12],[55,33,13],[70,26,13],[87,20,14],[105,19,14],[126,24,13],[141,37,13],[145,53,12]].forEach(([x,y,r],i)=>{o+=ringlet(x,y,r,i<4?1:-1,i);});
+    o+=strand("M49 62Q38 76 44 90M151 61Q161 76 154 91",curlLight,3)+"</g>";
+  }
+  if(L.hair==="fade")o+=strand("M51 60l13-11M50 64l9-7M73 27q28-10 50 5",avShade(hc,.30),2.4);
+  if(wavyHair)o+=strand("M53 50q19-26 43-25M111 21q34 10 39 33",curlLight,3);
+  if(L.ears!=="ninguno"){
+    o+=`<g class="av-earrings">`+[51,149].map(x=>L.ears==="perla"?C(x,90,4.4,L.earsColor):L.ears==="aro"?`<circle cx="${x}" cy="93" r="6" fill="none" stroke="${L.earsColor}" stroke-width="4"/>`:C(x,88,2.7,L.earsColor)+P(`M${x+1} 91q-5 4 1 8q3 2 7-1q-3 6-9 4q-6-2-5-7q1-4 6-4Z`,L.earsColor)).join("")+"</g>";
+  }
   /* lentes */
   const gc=L.glassesColor;
   if(L.glasses==="redondos")o+=`<circle cx="82" cy="80" r="13" fill="#ffffff22" stroke="${gc}" stroke-width="4"/><circle cx="118" cy="80" r="13" fill="#ffffff22" stroke="${gc}" stroke-width="4"/><path d="M95 79H105" stroke="${gc}" stroke-width="4"/>`;
@@ -4545,6 +4594,8 @@ function avSVG(look,opt={}){
   if(L.glasses==="estrella")o+=`<path d="${star(82,80,17)}" fill="#ffffff33" stroke="${gc}" stroke-width="4" stroke-linejoin="round"/><path d="${star(118,80,17)}" fill="#ffffff33" stroke="${gc}" stroke-width="4" stroke-linejoin="round"/>`;
   /* sombreros */
   const hk=L.hatColor;
+  if(L.hat==="audifonos")o+=strand("M47 76V58Q49 17 100 17Q151 17 153 58V76",ink,10)+strand("M47 74V58Q49 17 100 17Q151 17 153 58V74",hk,6)+P(R(41,67,14,25,6),hk)+P(R(145,67,14,25,6),hk);
+  if(L.hat==="pinzas")o+=P(star(132,43,9),hk)+P(star(143,54,6),avShade(hk,.45));
   if(L.hat==="gorra")o+=P("M48 56Q48 12 100 12Q152 12 152 56Z",hk)+S("M48 56Q48 12 100 12Q152 12 152 56Z")+P("M96 52H166Q172 62 158 64H96Z",avShade(hk,-.15))+C(100,12,4,avShade(hk,-.2));
   if(L.hat==="sombrero")o+=`<ellipse cx="100" cy="42" rx="72" ry="11" fill="${avShade(hk,-.1)}" ${O}/>`+P(R(66,4,68,40,14),hk)+S(R(66,4,68,40,14))+`<rect x="67" y="30" width="66" height="7" fill="${avShade(hk,.5)}"/>`;
   if(L.hat==="gato")o+=P("M54 46L58 6L88 28Z",hk)+P("M146 46L142 6L112 28Z",hk)+P("M62 34L64 18L78 28Z","#FF9EC0")+P("M138 34L136 18L122 28Z","#FF9EC0");
@@ -4557,8 +4608,8 @@ function avSVG(look,opt={}){
   o+=`</g></svg>`;
   return o;
 }
-const avViews={skin:"30 -4 140 140",head:"30 -4 140 140",eyes:"56 46 88 66",brows:"56 46 88 66",mouth:"56 60 88 66",cheeks:"50 50 100 74",hair:"18 -12 164 176",glasses:"52 52 96 56",hat:"24 -12 152 120",top:"22 96 156 168",bottom:"34 180 132 114",shoes:"52 236 96 60",back:"-6 80 212 212",portrait:"22 -10 156 170"};
-const avState={cat:"cabello",part:"hair",look:{...avatar.look},history:[],pose:"",all:false};
+const avViews={skin:"30 -4 140 140",head:"30 -4 140 140",eyes:"56 46 88 66",brows:"56 46 88 66",mouth:"56 60 88 66",cheeks:"50 50 100 74",hair:"12 -12 176 230",ears:"34 65 132 55",badge:"67 132 78 66",glasses:"52 52 96 56",hat:"24 -12 152 120",top:"22 96 156 168",bottom:"34 180 132 114",shoes:"52 236 96 60",back:"-6 80 212 212",portrait:"22 -10 156 170"};
+const avState={cat:"cabello",part:"hair",look:{...avatar.look},history:[],pose:"",all:false,zoom:"full"};
 function avChoices(part,look,all=false){
   const items=AVX.parts[part].items;
   const picks=avBases[avBase(look.base)]?.suggest[part];
@@ -4596,7 +4647,7 @@ function avPaletteFor(part){const p=AVX.parts[part];return p.palette==="skins"?A
 function avThumb(part,id){
   if(part==="pet")return id==="ninguna"?`<span class="avx-none">—</span>`:`<img src="${wordArtUrl(id)}" alt="" width="64" height="64">`;
   if(part==="bg")return `<span class="avx-bgchip" data-bg="${id}"></span>`;
-  if(["glasses","hat","back"].includes(part)&&id==="ninguno")return `<span class="avx-none">—</span>`;
+  if((["glasses","hat","back","ears"].includes(part)&&id==="ninguno")||(part==="badge"&&id==="ninguna"))return `<span class="avx-none">—</span>`;
   return avSVG({...avState.look,[part]:id,pet:"ninguna"},{view:avViews[part]||avViews.head,uid:"t"});
 }
 function avSet(key,value){
@@ -4610,7 +4661,9 @@ function avRender(){
   $("avx-balance").textContent=progress.coins+" Chispitas";
   if(!avBase(L.base))return;
   stage.dataset.bg=L.bg;
-  $("avx-model").innerHTML=avSVG(L,{uid:"st"});
+  $("avx-model").innerHTML=avSVG(L,{uid:"st",view:avState.zoom==="detail"?"12 -10 176 231":undefined});
+  $("avx-model").dataset.zoom=avState.zoom;
+  for(const button of document.querySelectorAll(".avx-preview-tools button"))button.setAttribute("aria-pressed",String(button.dataset.zoom===avState.zoom));
   $("avx-model").className="avx-model"+(avState.pose?" pose-"+avState.pose:"");
   $("avx-caption").textContent=avChanged()?"Probando cambios":"Así se ve tu avatar";
   $("avx-cats").innerHTML=AVX.cats.map(([id,label])=>`<button type="button" class="avx-cat" data-avx="cat" data-cat="${id}" aria-pressed="${avState.cat===id}"><span class="avx-cat-ico" aria-hidden="true">${avCatIcon(id)}</span>${label}</button>`).join("");
@@ -4622,13 +4675,14 @@ function avRender(){
   all.hidden=avChoices(avState.part,L).length===part.items.length;
   all.textContent=avState.all?"Ver sugerencias":"Ver todas las opciones";
   all.setAttribute("aria-pressed",String(avState.all));
-  $("avx-items").innerHTML=visible.map(([id,name,price])=>{
+  $("avx-items").innerHTML=visible.map(([id,label,price])=>{
+    const name=avState.part==="hair"&&id==="rizos"&&L.base==="girl"?"Rizos largos":label;
     const owned=avOwned(avState.part,id);
     return `<button type="button" class="avx-item" data-avx="item" data-id="${id}" aria-pressed="${L[avState.part]===id}" aria-label="${name}${price&&!owned?", "+price+" Chispitas":""}"><span class="avx-thumb">${avThumb(avState.part,id)}</span><span class="avx-name">${name}</span>${price?(owned?`<span class="avx-tag own">Tuyo</span>`:`<span class="avx-tag">${price}</span>`):""}</button>`;
   }).join("");
   $("avx-items").hidden=!part.items.length;
   const pal=avPaletteFor(avState.part);
-  $("avx-colors").innerHTML=pal?`<p class="avx-label">${avState.part==="skin"?"Tono de piel":"Color"}</p><div class="avx-swatches">${pal.map(([name,hex])=>`<button type="button" class="avx-swatch" data-avx="color" data-c="${hex}" aria-label="${name}" aria-pressed="${L[part.color]===hex}" style="--sw:${hex}"></button>`).join("")}</div>`:"";
+  $("avx-colors").innerHTML=pal?`<p class="avx-label">${avState.part==="skin"?"Tono de piel":avState.part==="eyes"?"Color de ojos":"Color"}</p><div class="avx-swatches">${pal.map(([name,hex])=>`<button type="button" class="avx-swatch" data-avx="color" data-c="${hex}" aria-label="${name}" aria-pressed="${L[part.color]===hex}" style="--sw:${hex}"></button>`).join("")}</div>`:"";
   const cost=avCost(L),save=$("avx-save");
   if(!avChanged()){save.disabled=true;save.textContent="Tu avatar está guardado";}
   else if(!cost){save.disabled=false;save.textContent="Guardar mi avatar";}
@@ -4663,6 +4717,7 @@ document.addEventListener("click",event=>{
   const b=event.target.closest("[data-avx]");if(!b)return;
   const a=b.dataset.avx;
   if(a==="base")avSelectBase(b.dataset.base);
+  else if(a==="zoom"&&(b.dataset.zoom==="detail"||b.dataset.zoom==="full")){avState.zoom=b.dataset.zoom;avRender();}
   else if(a==="all"){avState.all=!avState.all;avRender();}
   else if(a==="cat"){avState.all=false;avState.cat=b.dataset.cat;avState.part=AVX.cats.find(c=>c[0]===avState.cat)[2][0];avRender();$("avx-cats").querySelector(`[data-cat="${avState.cat}"]`)?.focus();}
   else if(a==="part"){avState.all=false;avState.part=b.dataset.part;avRender();$("avx-sub").querySelector(`[data-part="${avState.part}"]`)?.focus();}
