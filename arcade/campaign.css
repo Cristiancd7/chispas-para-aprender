@@ -32,6 +32,17 @@
 .campaign h1 {font-size:clamp(2.4rem,8vw,5rem);margin:0;color:var(--accent);font-weight:800}
 .campaign h2 {font-size:clamp(1.55rem,3.8vw,2.7rem);margin:.25rem 0 .65rem}
 .campaign-lead {line-height:1.62;max-width:65ch;color:#fff8f5}
+.campaign-narration {margin:.75rem 0 1rem;max-width:65ch}
+.campaign-english {font-size:clamp(1rem,2.5vw,1.24rem);line-height:1.6;margin:0 0 .55rem;color:#fff8f5}
+.campaign-subtitle {
+  margin:.35rem 0 .85rem;padding:.62rem .8rem;max-width:62ch;border-inline-start:3px solid var(--accent);
+  border-radius:.25rem .6rem .6rem .25rem;background:#130e24;color:#f2ebff;font-size:.92rem;line-height:1.55
+}
+.campaign-narration-controls {display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .85rem}
+.campaign-narration-controls span {font-size:.86rem;line-height:1.45}
+.campaign button[aria-pressed="true"] {border-color:var(--accent);color:var(--accent)}
+.campaign-tile-subtitle {display:block;margin-top:.4rem;color:var(--accent);font-size:.84rem;line-height:1.4}
+.campaign-tile-subtitle[hidden] {display:none}
 .campaign-kicker,.campaign-counter {font-weight:700;color:var(--accent);font-size:.93rem;margin:0 0 .5rem}
 .campaign-counter {margin-top:.45rem}
 .campaign-panel {

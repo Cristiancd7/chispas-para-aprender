@@ -9,6 +9,8 @@
     root.querySelector("h1").textContent = "Elige una aventura en el Arcade";
     return;
   }
+  const captions = window.ChispasCaptions;
+  const narration = captions.stories[id];
 
   const controls = document.querySelector("[data-arcade-controls]");
   document.body.dataset.arcadeTheme = game.theme;
@@ -59,13 +61,36 @@
     }
     stopSpeech();
     const voice = new SpeechSynthesisUtterance(text);
+    const token = renderToken;
     voice.lang = "en-US";
     voice.rate = .8;
     voice.addEventListener("error",event=>{
-      if (!["canceled","interrupted"].includes(event.error) && turn?.status.isConnected) fallback();
+      if (token === renderToken && !["canceled","interrupted"].includes(event.error)) fallback();
     });
     window.ChisArcade?.duck(Math.min(9000,600+text.length*125));
     window.speechSynthesis.speak(voice);
+  }
+  function bilingual(english, spanish, voice=true) {
+    const block = node("div",undefined,"campaign-narration");
+    const line = node("p",english,"campaign-english");
+    const subtitle = node("p",spanish,"campaign-subtitle");
+    line.lang = "en";
+    subtitle.lang = "es";
+    block.append(line,subtitle);
+    if (voice) {
+      const player = node("div",undefined,"campaign-narration-controls");
+      const status = node("span","");
+      status.setAttribute("role","status");
+      player.append(button("Escuchar en inglés",()=>{
+        status.textContent="";
+        speak(english,()=>{status.textContent="La voz en inglés no está disponible en este navegador.";});
+      }),status);
+      block.append(player);
+    }
+    return block;
+  }
+  function storyLine(english, spanish) {
+    return english ? bilingual(english,spanish) : node("p",spanish,"campaign-lead");
   }
   function screen(focus=true) {
     renderToken++;
@@ -84,7 +109,7 @@
   }
   function map(focus) {
     const hero = screen(focus);
-    hero.append(node("p",game.intro,"campaign-lead"));
+    hero.append(storyLine(narration?.intro,game.intro));
     const actions = node("div",undefined,"campaign-actions");
     const done = progress.chapter===total;
     const startText = done ? "Volver a jugar" : progress.chapter || progress.task ? "Continuar aventura" : "Empezar aventura";
@@ -110,18 +135,19 @@
     });
     overview.append(list);
     root.append(overview);
-    if (done) overview.append(node("p",game.finale,"campaign-lead"));
+    if (done) overview.append(storyLine(narration?.finale,game.finale));
   }
   function brief(index) {
     chapterIndex=index;
     taskIndex=index===progress.chapter?progress.task:0;
     screen();
     const chapter = game.chapters[index];
+    const english = narration?.chapters[index];
     const panel = node("section",undefined,"campaign-panel");
     panel.append(node("p","Capítulo "+(index+1)+" de "+total,"campaign-kicker"));
-    const title = node("h2",chapter.name);
-    if (id==="story-steps") title.lang="en";
-    panel.append(title,node("p",chapter.story,"campaign-lead"));
+    const title = node("h2",english?.title ?? chapter.name);
+    if (english) title.lang="en";
+    panel.append(title,storyLine(english?.story,chapter.story));
     const actions=node("div",undefined,"campaign-actions");
     actions.append(button(taskIndex ? "Retomar reto "+(taskIndex+1) : "Jugar capítulo",()=>challenge(),"primary"),
       button("Volver al mapa",()=>map(true)));
@@ -160,8 +186,9 @@
     const chapter=game.chapters[chapterIndex];
     const final=chapterIndex+1===total;
     const panel=node("section",undefined,"campaign-panel");
-    panel.append(node("h2",final?"Aventura completada":"Capítulo completado"),node("p",chapter.ending,"campaign-lead"));
-    if (final) panel.append(node("p",game.finale,"campaign-lead"));
+    panel.append(node("h2",final?"Aventura completada":"Capítulo completado"),
+      storyLine(narration?.chapters[chapterIndex].ending,chapter.ending));
+    if (final) panel.append(storyLine(narration?.finale,game.finale));
     const actions=node("div",undefined,"campaign-actions");
     if (!final) actions.append(button("Siguiente capítulo",()=>brief(chapterIndex+1),"primary"));
     actions.append(button("Ver mapa",()=>map(true),final?"primary":""));
@@ -183,6 +210,9 @@
   function ordering(task) {
     const letters=game.type==="letters", scenes=game.type==="sequence";
     const tiles=shuffle([...task.answer,...task.extras]);
+    const translations=scenes ? new Map([...task.answer,...task.extras].map(
+      (text,index)=>[text,captions.steps[chapterIndex][taskIndex][index]]
+    )) : null;
     const picked=[];
     const tray=node("ol",undefined,"campaign-tray");
     tray.setAttribute("aria-label",letters?"Letras colocadas":"Tu orden");
@@ -192,6 +222,9 @@
       if (picked.every((index,i)=>tiles[index]===task.answer[i])) {
         const answer=letters?task.answer.join(""):task.answer.join(" ");
         finish(scenes?"La historia ya sigue el orden correcto.":"Correcto. "+answer);
+        if (game.type==="order") {
+          turn.panel.insertBefore(bilingual(answer,task.clue,false),turn.actions);
+        }
         const listen=button("Escuchar en inglés",()=>speak(letters?answer.toLowerCase():answer,()=>{
           turn.status.textContent="El audio no está disponible. Puedes leer la solución. "+answer;
         }));
@@ -211,6 +244,12 @@
         (check.disabled?next:check)?.focus();
       });
       tile.lang="en";
+      if (translations) {
+        const subtitle=node("span",translations.get(label),"campaign-tile-subtitle");
+        subtitle.lang="es";
+        subtitle.hidden=true;
+        tile.append(subtitle);
+      }
       return tile;
     });
     function refresh() {
@@ -235,6 +274,15 @@
     }
     pool.append(...pieces);
     turn.panel.insertBefore(tray,turn.status);
+    if (translations) {
+      const toggle=button("Subtítulos en español",()=>{
+        const showing=toggle.getAttribute("aria-pressed")!=="true";
+        toggle.setAttribute("aria-pressed",String(showing));
+        pieces.forEach(piece=>{piece.firstElementChild.hidden=!showing;});
+      });
+      toggle.setAttribute("aria-pressed","false");
+      turn.panel.insertBefore(toggle,turn.status);
+    }
     turn.panel.insertBefore(pool,turn.status);
     turn.actions.append(check,reset);
     hint(task);
@@ -247,12 +295,17 @@
       const wording=node("p",task.audio);
       wording.lang="en";
       transcript.append(node("summary","Leer el mensaje en inglés"),wording);
+      const subtitles=node("details",undefined,"campaign-hint");
+      const spanish=node("p",captions.radio[chapterIndex][taskIndex],"campaign-subtitle");
+      spanish.lang="es";
+      subtitles.append(node("summary","Ver subtítulos en español"),spanish);
       const listen=playButton("Escuchar mensaje",()=>speak(task.audio,()=>{
         transcript.open=true;
         turn.status.textContent="El audio no está disponible. Puedes leer el mensaje.";
       }),"primary");
       turn.panel.insertBefore(listen,turn.status);
       turn.panel.insertBefore(transcript,turn.status);
+      turn.panel.insertBefore(subtitles,turn.status);
     }
     for (const option of shuffle(task.options)) {
       pool.append(playButton(option,()=>{
@@ -405,10 +458,11 @@
     const header=screen();
     header.append(node("p","Capítulo "+(chapterIndex+1)+" de "+total+" · Reto "+(taskIndex+1)+" de "+chapter.tasks.length,"campaign-counter"));
     const panel=node("section",undefined,"campaign-panel");
-    const prompt=node("h2",task.clue || (game.type==="memory"?
+    const englishPrompt={order:"Build the sentence in English.",listen:"Listen to the message and choose what you would do."}[game.type];
+    const prompt=node("h2",englishPrompt || task.clue || (game.type==="memory"?
       {same:"Encuentra los dibujos iguales.",word:"Une cada dibujo con su palabra.",clue:"Une cada dibujo con su descripción."}[task.mode]:
       rules[task.rule]));
-    if (["letters","sequence"].includes(game.type)) prompt.lang="en";
+    if (englishPrompt || ["letters","sequence"].includes(game.type)) prompt.lang="en";
     const instruction={order:"Arma la frase en inglés. Algunas piezas sobran.",letters:"Completa la palabra en inglés. Algunas letras sobran.",
       sequence:"Ordena las escenas que pertenecen a la historia. Puede haber escenas extra.",
       memory:"Abre dos cartas por turno y recuerda su posición.",rhythm:"Mira la señal y responde usando la regla de esta ronda."}[game.type];
@@ -416,6 +470,11 @@
     status.setAttribute("role","status");
     const actions=node("div",undefined,"campaign-actions");
     panel.append(prompt);
+    const subtitle=game.type==="letters" ? captions.wordClues[chapterIndex][taskIndex] :
+      game.type==="sequence" ? captions.scenePrompts[chapterIndex][taskIndex] :
+      game.type==="listen" ? task.clue : "";
+    if (subtitle) panel.append(node("p",subtitle,"campaign-subtitle"));
+    if (game.type==="order") panel.append(node("p",task.clue,"campaign-subtitle campaign-target"));
     if (instruction) panel.append(node("p",instruction,"campaign-instruction"));
     panel.append(status,actions);
     root.append(panel);
