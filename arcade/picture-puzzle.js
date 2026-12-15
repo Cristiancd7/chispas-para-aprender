@@ -128,6 +128,7 @@
     insert(frame);
 
     function choose(index) {
+      if(index>=0)window.ChisArcade?.effect("grab");
       if (hintIndex>=0) targetButtons[hintIndex].classList.remove("hinted");
       hintIndex=-1;
       if (selected>=0) pieceButtons[selected].setAttribute("aria-pressed","false");
@@ -163,9 +164,10 @@
       announce(task.question,"en-US");
     }
     function drop(index) {
-      if (selected<0) {notice.textContent=tr("Elige primero una pieza.".trim());return;}
+      if (selected<0) {window.ChisArcade?.effect("wrong");notice.textContent=tr("Elige primero una pieza.".trim());return;}
       if (saved.has(index)) return;
       if (selected!==index) {
+        window.ChisArcade?.effect("wrong");
         notice.textContent=tr("Prueba otro lugar. Fíjate en la forma de los bordes.".trim());
         targetButtons[index].classList.add("shaking");
         setTimeout(()=>targetButtons[index].classList.remove("shaking"),270);
@@ -179,6 +181,7 @@
       targetButtons[index].classList.add("snapped");
       window.ChisArcade?.effect("flip");
       update();
+      window.ChisArcade?.effect("snap");
       notice.textContent=tr("¡Encajó!".trim());
       if(saved.size===total) quiz();
       else {

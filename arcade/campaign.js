@@ -211,11 +211,24 @@
     turn.solved=true;
     world?.win(turn.panel);
     remember();
-    sessionSound("correct");
+    const last = taskIndex+1===game.chapters[chapterIndex].tasks.length;
+    const panel=turn.panel;
+    sessionSound(last?"win":"correct");
+    const ledger=window.ChisArcadeRewards;
+    if(ledger) void ledger.winRound(id,chapterIndex+1,taskIndex+1,last,last&&chapterIndex+1===total).then(receipt=>{
+      document.dispatchEvent(new Event("chis-arcade-award"));
+      if(!receipt.amount||!panel.isConnected)return;
+      const note=node("div",undefined,"arcade-award");
+      note.setAttribute("role","status");
+      const extra=receipt.earned.map(e=>({"round":locale?"First clear":"Reto nuevo","chapter":locale?"Chapter badge":"Capítulo completo","adventure":locale?"Adventure chest":"Aventura completa","passport":locale?"Arcade passport":"Pasaporte Arcade"})[e.kind]);
+      note.append(node("strong","✦ +"+receipt.amount+" Chispitas"),node("span",extra.join(" · ")));
+      if(locale)spanish(note,"Premio por completar el reto");
+      panel.append(note);
+      sessionSound("reward");
+    });
     feedbackLine(turn.status,feedback);
     turn.status.dataset.result="success";
     turn.panel.querySelectorAll("button[data-play]").forEach(control=>control.disabled=true);
-    const last = taskIndex+1===game.chapters[chapterIndex].tasks.length;
     const next = button(last?"Cerrar capítulo":"Siguiente reto",()=>{
       if (last) summary(); else {taskIndex++;challenge();}
     },"primary");
@@ -240,7 +253,7 @@
     actions.append(button("Ver mapa",()=>map(true),final?"primary":""));
     panel.append(actions);
     root.append(panel);
-    sessionSound("win");
+    sessionSound("celebrate");
     world?.show("summary",chapterIndex,narration?.chapters[chapterIndex].ending??chapter.ending);
   }
   function playButton(text, action, style) {
@@ -284,12 +297,12 @@
           scenes?"Revisa qué escena depende de que ocurra otra primero.":"Revisa el sujeto, el verbo y las palabras que cambian el sentido.");
       }
     },"primary");
-    const reset=playButton("Quitar todas",()=>{picked.length=0;refresh();pool.firstElementChild?.focus();});
+    const reset=playButton("Quitar todas",()=>{sessionSound("remove");picked.length=0;refresh();pool.firstElementChild?.focus();});
     const pieces=tiles.map((label,index)=>{
       const tile=playButton(label,()=>{
         if (picked.length>=task.answer.length) return;
         if (world && scenes) world.announce(label,"en-US");
-        if (world) sessionSound("flip");
+        sessionSound("place");
         picked.push(index);
         refresh();
         const next=pieces.slice(index+1).find(element=>!element.disabled)||pieces.find(element=>!element.disabled);
@@ -310,6 +323,7 @@
         const item=node("li");
         if (i<picked.length) {
           const piece=playButton(tiles[picked[i]],()=>{
+            sessionSound("remove");
             const [index]=picked.splice(i,1);
             refresh();
             pieces[index].focus();

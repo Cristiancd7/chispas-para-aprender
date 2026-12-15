@@ -48,9 +48,14 @@
     detective:{beat:.38,type:'triangle',tune:[67,null,70,71,74,null,73,70,67,63,65,67,66,null,62,null],bass:[43,50,46,53,41,48,38,45]},
     story:{beat:.44,type:'sine',tune:[69,72,76,null,74,72,69,67,65,69,72,77,76,74,72,null],bass:[45,52,43,50,41,48,48,55]}
   };
-  const theme=themes[document.body.dataset.arcadeTheme]||themes.forest;
+  const themeName=document.body.dataset.arcadeTheme;
+  const theme=themes[themeName]||themes.forest;
   const Audio=window.AudioContext||window.webkitAudioContext;
-  let ctx,musicBus,effectsBus,musicOn=false,effectsOn=false,ducked=false,timer=null,nextBeat=0,beat=0;
+  const effectsKey="chispas-arcade-effects-v2";
+  let preferred=true;
+  try{preferred=localStorage.getItem(effectsKey)!=="off";}catch{}
+  let ctx,musicBus,effectsBus,musicOn=false,effectsOn=!!effectsButton&&preferred,ducked=false,timer=null,nextBeat=0,beat=0;
+  if(effectsOn)setButton(effectsButton,'Efectos activados',true);
   const musicNodes=new Set(),effectNodes=new Set();
   let duckTimer=null;
   const musicVolume=()=>ducked ? 0 : duckTimer!==null ? .06 : .22;
@@ -113,16 +118,51 @@
   });
   if(effectsButton)effectsButton.addEventListener('click',async()=>{
     if(effectsPending)return;
-    if(effectsOn){effectsOn=false;stopNodes(effectNodes);setButton(effectsButton,'Efectos',false);say('');return;}
+    if(effectsOn){effectsOn=false;stopNodes(effectNodes);setButton(effectsButton,'Efectos',false);say('');
+      try{localStorage.setItem(effectsKey,"off");}catch{}return;}
     effectsPending=true;const ok=await readyAudio();effectsPending=false;
     if(!ok){say('Los efectos no están disponibles en este navegador.');return;}
     effectsOn=true;setButton(effectsButton,'Efectos activados',true);say('');
+    try{localStorage.setItem(effectsKey,"on");}catch{}effect('tap');
   });
-  const motifs={flip:[72],correct:[72,79],wrong:[57,53],win:[72,76,79,84]};
-  function effect(key){
-    if(!effectsOn||document.hidden||ctx?.state!=='running'||!Object.prototype.hasOwnProperty.call(motifs,key))return;
-    const now=ctx.currentTime+.015;
-    motifs[key].forEach((note,i)=>tone(effectsBus,note,now+i*.105,key==='flip'?.12:.19,.39,key==='wrong'?'triangle':'sine'));
+  const motifs={
+    tap:[[67],.07,'triangle'],grab:[[72,76],.075,'sine'],flip:[[76,71],.09,'triangle'],
+    place:[[67,74],.10,'sine'],remove:[[72,64],.09,'triangle'],
+    snap:[[79,84],.12,'triangle'],step:[[65],.085,'sine'],
+    correct:[[72,79],.18,'sine'],wrong:[[57,53],.15,'triangle'],
+    win:[[72,76,79,84],.22,'sine'],celebrate:[[76,79,84,88],.22,'triangle'],reward:[[84,88],.16,'sine']
+  };
+  let cue=0,lastPlayed=-100,lastEffect="",pendingCue=0;
+  function effect(key) {
+    if(!effectsOn||document.hidden||!Object.hasOwn(motifs,key))return;
+    const stamp=++cue;
+    function sound(){
+      if(!effectsOn||document.hidden||ctx?.state!=="running")return;
+      const elapsed=performance.now()-lastPlayed;
+      if(elapsed<85 && key===lastEffect)return;
+      if(elapsed<95 && key==="tap")return;
+      if(elapsed<260 && key==="reward" && /^(win|correct)$/.test(lastEffect))return;
+      lastPlayed=performance.now();lastEffect=key;
+      const [notes,duration,wave]=motifs[key],now=ctx.currentTime+.014;
+      const shift=({forest:0,fireflies:2,train:5,detective:-3,story:3})[themeName]??0;
+      notes.forEach((note,i)=>tone(effectsBus,note+shift,now+i*Math.min(.115,duration*.85),duration,key==="tap"?.17:.30,wave));
+    }
+    if(ctx?.state==="running"){sound();return;}
+    pendingCue=stamp;
+    void readyAudio().then(ok=>{if(ok&&pendingCue===stamp)sound();});
+  }
+  // First child gesture unlocks local sound. Specific game effects beat the fallback UI tick.
+  if(effectsButton) {
+    const activate=()=>{if(effectsOn&&ctx?.state!=="running")void readyAudio();};
+    document.addEventListener("pointerdown",activate,{capture:true,passive:true});
+    document.addEventListener("keydown",activate,{capture:true,passive:true});
+    let beforeCue=0;
+    document.addEventListener("click",()=>{beforeCue=cue;},true);
+    document.addEventListener("click",event=>{
+      const b=event.target.closest?.('button:not(:disabled),summary,a');
+      if(!b||b.closest('[data-arcade-controls]')||b.matches(".read-prompt"))return;
+      if(beforeCue===cue)effect(b.dataset.move?"step":"tap");
+    });
   }
   // Games with important spoken or rhythmic cues can temporarily pause only the music.
   function pauseMusic(paused){
@@ -133,8 +173,13 @@
   }
   function duck(ms=1000){
     if(duckTimer!==null)clearTimeout(duckTimer);
-    duckTimer=setTimeout(()=>{duckTimer=null;if(musicBus)musicBus.gain.setTargetAtTime(musicVolume(),ctx.currentTime,.05);},Math.max(80,Math.min(15000,Number(ms)||1000)));
+    duckTimer=setTimeout(()=>{
+      duckTimer=null;
+      if(musicBus)musicBus.gain.setTargetAtTime(musicVolume(),ctx.currentTime,.05);
+      if(effectsBus)effectsBus.gain.setTargetAtTime(.28,ctx.currentTime,.03);
+    },Math.max(80,Math.min(15000,Number(ms)||1000)));
     if(musicBus)musicBus.gain.setTargetAtTime(musicVolume(),ctx.currentTime,.02);
+    if(effectsBus)effectsBus.gain.setTargetAtTime(.18,ctx.currentTime,.01);
   }
   window.ChisArcade=Object.freeze({effect,pauseMusic,duck});
   document.addEventListener('visibilitychange',()=>{

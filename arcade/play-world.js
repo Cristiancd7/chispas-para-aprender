@@ -205,7 +205,7 @@
         setTimeout(()=>turtle.classList.remove("shaking"),280);
         return;
       }
-      window.ChisArcade?.effect("flip");
+      window.ChisArcade?.effect("step");
       cells[path[cursor]].classList.add("visited");
       trail.children[cursor].textContent=moves[direction][0];
       trail.children[cursor].classList.add("taken");

@@ -11,6 +11,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="arcade.css?v=4">
 <link rel="stylesheet" href="campaign-cards.css?v=4">
+<link rel="stylesheet" href="rewards.css?v=1">
+<script defer src="arcade-rewards.js?v=1"></script>
+<script defer src="rewards-ui.js?v=1"></script>
 <script src="arcade-catalog.js?v=2" defer></script>
 <link rel="stylesheet" href="../assets/chispita.css?v=7">
 <script src="../assets/chispita.js?v=7" defer></script>
@@ -29,6 +32,16 @@
     <p>Solve puzzles, follow clues and explore a reef. Play in English with Spanish subtitles and no ads.<span lang="es" class="hub-es">Arma rompecabezas, sigue pistas y explora un arrecife. Juega en inglés con subtítulos en español, sin anuncios.</span></p>
   </section>
 <div data-chispita="arcade"></div>
+  <details class="spark-quests" open>
+    <summary>✦ Spark Quest <span class="arcade-wallet"><span class="arcade-coin" aria-hidden="true">✦</span> <strong data-arcade-balance>0</strong> Chispitas</span><span lang="es" class="hub-es">Misiones del Arcade</span></summary>
+    <ul class="quest-list">
+      <li><strong>+3 · First clear</strong> Solve a challenge for the first time.<small lang="es">Resuelve un reto por primera vez.</small></li>
+      <li><strong>+7 · Chapter badge</strong> Finish every challenge in a chapter.<small lang="es">Completa un capítulo.</small></li>
+      <li><strong>+20 · Adventure chest</strong> Finish a whole adventure.<small lang="es">Completa una aventura entera.</small></li>
+      <li><strong>+12 · Arcade passport</strong> Finish a chapter in 3 different games. <b data-arcade-passport>0 / 3</b><small lang="es">Completa un capítulo en 3 juegos distintos.</small></li>
+    </ul>
+    <small>One reward per milestone. Your Arcade balance stays on this device.<span lang="es" class="hub-es">Cada premio se gana una vez. El saldo del Arcade queda en este dispositivo.</span></small>
+  </details>
   <section aria-labelledby="games-title" class="shelf">
     <div class="section-head"><h2 id="games-title">Choose a game</h2><span id="arcade-count" role="status">10 games available</span></div>
     <div class="language-tabs" role="group" aria-label="Game categories" hidden>
