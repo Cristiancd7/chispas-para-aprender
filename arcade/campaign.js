@@ -575,7 +575,7 @@
     const subtitle=game.type==="letters" ? captions.wordClues[chapterIndex][taskIndex] :
       game.type==="sequence" ? captions.scenePrompts[chapterIndex][taskIndex] :
       game.type==="listen" ? task.clue : task.es??"";
-    const localizedClue=detectivePrompt || (locale && originalPrompt!==tr(originalPrompt) ? originalPrompt : "");
+    const localizedClue=(detectivePrompt || (locale && originalPrompt!==tr(originalPrompt))) ? originalPrompt : "";
     if (subtitle || localizedClue) {
       const es=node("p",subtitle||localizedClue,"campaign-subtitle");
       es.lang="es";

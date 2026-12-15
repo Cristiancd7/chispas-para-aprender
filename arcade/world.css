@@ -297,3 +297,5 @@
 .bilingual-arcade .campaign-memory button[data-face=up]{overflow-wrap:anywhere;min-height:3.5rem}
 .bilingual-arcade[data-adventure=memory] .campaign-memory[data-mode=clue] button[data-face=up]{aspect-ratio:auto;min-height:7rem}
 @media(max-width:520px){.bilingual-arcade .campaign-memory:is([data-mode=clue],[data-mode=word]){grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+@media(max-width:580px){.bilingual-arcade .mission h2{grid-column:1/-1}.bilingual-arcade .mission .read-prompt{justify-self:start}}
