@@ -148,12 +148,12 @@
     actions.append(button(startText,()=>brief(done?0:progress.chapter), "primary"));
     if (["order","sequence","memory","rhythm","choice"].includes(game.type)) {
       const quick = node("a","Modo rápido");
-      quick.href=id==="verb-express" ? "games/"+id+".html?modo=rapido" : "campaign.html?juego="+id+"&quick=1";
+      quick.href=id==="verb-express" ? "games/"+id+".html?modo=rapido" : "campaign.html?juego="+id+"&quick=1&v=12";
       actions.append(quick);
     }
     if (game.type==="jigsaw") {
       const letters=node("a","Jugar con letras");
-      letters.href="campaign.html?juego=word-puzzle-expedition&modo=letras";
+      letters.href="campaign.html?juego=word-puzzle-expedition&modo=letras&v=12";
       actions.append(letters);
     }
     hero.append(actions);
@@ -315,6 +315,7 @@
         sessionSound("place");
         picked.push(index);
         refresh();
+        if(world)LivingStage.fly(tile,tray.children[picked.length-1].firstElementChild);
         const next=pieces.slice(index+1).find(element=>!element.disabled)||pieces.find(element=>!element.disabled);
         (check.disabled?next:check)?.focus();
       });
@@ -324,6 +325,7 @@
         subtitle.lang="es";
         subtitle.hidden=true;
         tile.append(subtitle);
+        tile.append(LivingStage.photo(task,chapterIndex,taskIndex,label));
       }
       return tile;
     });
@@ -340,6 +342,7 @@
           });
           piece.lang="en";
           piece.setAttribute("aria-label","Remove "+tiles[picked[i]]);
+          if(scenes)piece.prepend(LivingStage.photo(task,chapterIndex,taskIndex,tiles[picked[i]]));
           item.append(piece);
         } else item.append(node("span",String(i+1),"campaign-empty"));
         tray.append(item);
@@ -347,6 +350,10 @@
       pieces.forEach((element,index)=>element.disabled=picked.includes(index)||picked.length>=task.answer.length);
       check.disabled=picked.length!==task.answer.length;
       reset.disabled=!picked.length;
+      if(letters){
+        const sky=turn.panel.querySelector(".constellation");
+        if(sky)[...sky.children].forEach((star,i)=>star.classList.toggle("alight",i<picked.length));
+      }
     }
     pool.append(...pieces);
     turn.panel.insertBefore(tray,turn.status);
@@ -381,14 +388,14 @@
       wording.lang="en";
       transcript.append(node("summary","Leer el mensaje en inglés"),wording);
       const subtitles=node("details",undefined,"campaign-hint");
-      const spanish=node("p",captions.radio[chapterIndex][taskIndex],"campaign-subtitle");
-      spanish.lang="es";
-      subtitles.append(node("summary","Ver subtítulos en español"),spanish);
+      const esCaption=node("p",captions.radio[chapterIndex][taskIndex],"campaign-subtitle");
+      esCaption.lang="es";
+      subtitles.append(node("summary","Ver subtítulos en español"),esCaption);
       if(locale) subtitles.open=true;
       const listen=playButton("Escuchar mensaje",()=>speak(task.audio,()=>{
         transcript.open=true;
         feedbackLine(turn.status,"El audio no está disponible. Puedes leer el mensaje.");
-      }),"primary");
+      }),"primary transmit");
       turn.panel.insertBefore(listen,turn.status);
       turn.panel.insertBefore(transcript,turn.status);
       turn.panel.insertBefore(subtitles,turn.status);
@@ -441,7 +448,7 @@
     const board=node("div",undefined,"campaign-memory");
     board.dataset.mode=task.mode;
     board.style.setProperty("--cards",String(({8:4,10:5,12:4,14:5,16:4,18:6,20:5,22:6,24:6})[deck.length]||5));
-    const count=node("p","0 de "+task.pairs.length+" parejas");
+    const count=node("p","0 de "+task.pairs.length+" parejas","match-count");
     const cards=[];
     let first=-1;
     let locked=false;
@@ -457,11 +464,11 @@
         const face=node("span",undefined,"forest-face");
         const position=Object.keys(lexicon).indexOf(item.key);
         face.style.backgroundPosition=(position%4*100/3)+"% "+(Math.floor(position/4)*100/3)+"%";
-        card.replaceChildren(face);
+        card.firstElementChild.replaceChildren(face);
       }else {
         const english=locale?.lexicon[item.key]?.[item.face==="clue"?1:0]??label;
-        card.textContent=english;
-        if(english!==label)spanish(card,label);
+        card.firstElementChild.textContent=english;
+        if(english!==label)spanish(card.firstElementChild,label);
       }
       sessionSound("flip");
       turn.status.textContent="";
@@ -470,6 +477,12 @@
       card.dataset.face="up";
       if (first<0) {first=index;return;}
       if (item.key===deck[first].key) {
+        const badge=turn.panel.querySelector(".trophy-case")?.children[matched];
+        if(badge){
+          const token=LivingStage.sprite(Object.keys(lexicon).indexOf(item.key),"prize");
+          badge.append(token);
+          LivingStage.fly(card,token);
+        }
         for (const match of [cards[first],card]) {
           match.disabled=true;
           match.classList.add("matched");
@@ -489,15 +502,18 @@
         if (token!==renderToken) return;
         for (const i of [first,index]) {
           cards[i].dataset.face="down";
-          cards[i].textContent=String(i+1);
-          cards[i].setAttribute("aria-label","Carta "+(i+1)+" boca abajo");
+          cards[i].setAttribute("aria-label","Card "+(i+1)+" face down");
         }
         first=-1;
         locked=false;
       },task.mode==="clue"?2600:1250);
     }
     deck.forEach((_,i)=>{
-      const card=playButton(String(i+1),()=>flip(i));
+      const card=playButton("",()=>flip(i));
+      const front=node("span",undefined,"front-side");
+      const back=LivingStage.sprite(8);
+      back.classList.add("back-side");
+      card.append(front,back);
       card.dataset.number=String(i+1);
       card.style.setProperty("--deal",Math.min(i,12)*.025+"s");
       card.setAttribute("aria-label","Card "+(i+1)+" face down");
@@ -546,6 +562,8 @@
       const pad=playButton(name,()=>{
         if (playingPattern) return;
         tone(index);
+        const notes=turn.panel.querySelector(".light-string");
+        if(expected[cursor]===index&&notes)notes.children[cursor].append(LivingStage.sprite(index));
         if (expected[cursor]!==index) {
           incorrect("La señal no coincide. Escúchala de nuevo y aplica la regla.");
           pads.forEach(element=>element.disabled=true);
@@ -554,6 +572,8 @@
         else feedbackLine(turn.status,cursor+" de "+expected.length+" pulsos correctos.");
       });
       pad.dataset.light=String(index);
+      pad.setAttribute("aria-label",tr(name)+" · "+["Green","Pink","Yellow","Blue"][index]);
+      pad.prepend(LivingStage.sprite(index));
       pad.disabled=true;
       return pad;
     });
@@ -563,6 +583,8 @@
       const token=renderToken;
       playingPattern=true;
       cursor=0;
+      const notes=turn.panel.querySelector(".light-string");
+      if(notes)[...notes.children].forEach(lamp=>lamp.replaceChildren());
       replay.disabled=true;
       pads.forEach(pad=>pad.disabled=true);
       turn.status.dataset.result="";
@@ -582,7 +604,7 @@
       pads.forEach(pad=>pad.disabled=false);
       feedbackLine(turn.status,"Tu turno. Introduce "+expected.length+" pulsos.");
       pads[0].focus();
-    },"primary");
+    },"primary signal-button");
     turn.panel.insertBefore(replay,turn.status);
     input.append(...pads);
     turn.panel.insertBefore(input,turn.status);
@@ -662,6 +684,7 @@
       if(game.type==="jigsaw")window.ChispasJigsaw(api);
       if(game.type==="balloons")window.PlayWorld.balloons(api);
       if(game.type==="reef")window.PlayWorld.reef(api);
+      LivingStage.mount({game,panel,task,chapter:chapterIndex,round:taskIndex,node,button,status});
     }
     const back=button("Mapa de capítulos",()=>map(true));
     back.className="campaign-back";

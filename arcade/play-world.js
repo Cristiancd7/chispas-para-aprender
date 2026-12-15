@@ -156,6 +156,7 @@
         }
       },"balloon");
       balloon.lang="en";
+      balloon.dataset.word=option;
       window.ChispasEnglish.addCaption(balloon,window.ChispasEnglish.words[option]);
       const paints={Red:"#de4359",Green:"#228b60",Blue:"#2675bf",Yellow:"#ecb425",Purple:"#934dae",Orange:"#e37632"};
       balloon.style.setProperty("--balloon",paints[option]??["#db457e","#2675bf","#ed9424","#2f9d83"][index]);
@@ -202,6 +203,7 @@
         return;
       }
       window.ChisArcade?.effect("step");
+      if(direction==="L"||direction==="R")turtle.classList.toggle("facing-left",direction==="L");
       cells[path[cursor]].classList.add("visited");
       trail.children[cursor].textContent=moves[direction][0];
       trail.children[cursor].classList.add("taken");

@@ -1,0 +1,282 @@
+/* Boards have their own scenery and responsive play area. */
+.immersive:not([data-adventure=jigsaw]) [data-screen=play] .campaign-panel {
+  padding:0;background:none;border:0;box-shadow:none
+}
+.immersive:not([data-adventure=jigsaw]) [data-screen=play] .mission {
+  background:linear-gradient(105deg,#10112acf,#10162d85);border:1px solid #ffffff30;
+  padding:.55rem .85rem;border-radius:1.25rem
+}
+.immersive:not([data-adventure=jigsaw]) [data-screen=play] .mission-photo {width:5.7rem}
+.immersive:not([data-adventure=jigsaw]) [data-screen=play] .mission h2 {font-size:clamp(1.22rem,2.2vw,1.8rem)}
+.immersive:not([data-adventure=jigsaw]) [data-screen=play] .campaign-instruction {margin:.45rem .25rem .8rem}
+.landscape {
+  width:100%;isolation:isolate;position:relative;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:1.1rem;min-height:clamp(22rem,36vw,35rem);
+  margin-top:.8rem;overflow:hidden;border-radius:1.6rem;border:2px solid #ffeecc78;
+  box-shadow:0 .4rem 0 #040a2055,0 1rem 2rem #040a2038;
+  background:var(--night);padding:clamp(1rem,2vw,1.7rem);
+}
+.panorama,.floating-lights {position:absolute;inset:0;pointer-events:none;z-index:-2;container-type:size;overflow:hidden}
+.panorama::before {
+  content:"";position:absolute;top:50%;left:50%;width:103%;height:103%;
+  width:max(103cqw,155cqh);height:auto;aspect-ratio:1.5;transform:translate(-50%,-50%);
+  background-image:var(--image);background-size:200% 200%;background-position:var(--cx) var(--cy);
+}
+.panorama::after {content:"";position:absolute;inset:0;background:linear-gradient(#07041218,transparent 38%,#03031d44);box-shadow:inset 0 0 3rem #04091a5e}
+.floating-lights{z-index:-1}
+.floating-lights i {position:absolute;width:5px;aspect-ratio:1;background:#ffffcc;border-radius:100%;box-shadow:0 0 9px 2px #ffc32de0;animation:stardust 6s linear infinite}
+@keyframes stardust {0%{opacity:0;translate:0 35px}40%{opacity:1;translate:-15px 0}100%{translate:15px -85px;opacity:0}}
+.treasure,.prize,.journal-frame {display:block;aspect-ratio:1;background:url("treasures.webp") var(--u) var(--v)/400% 400% no-repeat;pointer-events:none;flex-shrink:0}
+.treasure {clip-path:inset(1% 1.25% 1% 1.25% round 16%)}
+.journal-frame {background-image:url("journal.webp");clip-path:inset(1% round .6rem)}
+.prize {background-image:url("forest.webp");border-radius:100%;width:100%;animation:found .5s ease-out}
+@keyframes found {0%{scale:.22}65%{scale:1.22}}
+.immersive .landscape .campaign-memory {
+  width:min(77%,calc(var(--cards) * clamp(6.6rem,10.4vw,9.25rem)));gap:clamp(.3rem,.75vw,.72rem);
+  margin:0;perspective:none
+}
+.memory-meter,.light-string,.journal-title,.detective-guide {
+  display:flex;align-items:center;justify-content:center;gap:.7rem;flex-wrap:wrap;
+  color:#fff9db;background:#0c231fde;border:1px solid #fff7;border-radius:1.35rem;
+  padding:.5rem 1rem;box-shadow:0 5px 16px #06041955
+}
+.memory-meter p {font-size:.95rem;font-weight:600;margin:0}
+.trophy-case,.light-string {display:flex;gap:.28rem}
+.trophy-case>span,.light-string>span {
+  border-radius:50%;width:clamp(1.35rem,2.55vw,2.25rem);aspect-ratio:1;display:block;
+  background:#0004;border:1px dashed #f5ffbAAA;box-shadow:inset 0 2px 4px #080c2488
+}
+.immersive .landscape .campaign-memory button[data-face] {
+  background:transparent;padding:0;min-height:0;aspect-ratio:1;border:0;box-shadow:none;
+  perspective:700px;display:grid;place-items:center;transition:translate .18s,filter .2s;
+  filter:drop-shadow(0 6px 4px #080a1d73);opacity:1
+}
+.immersive .landscape .campaign-memory button[data-face=up]{animation:none}
+.immersive .landscape .campaign-memory button[data-face=down]::before {display:none}
+.immersive .landscape .campaign-memory button[data-face=down]::after {
+  color:#473112;background:#fff2af;bottom:7%;right:8%;padding:.12rem .35rem;
+  border-radius:1rem;line-height:1.25;font-size:clamp(.65rem,1vw,.83rem);font-weight:700;
+  animation:label-in .22s backwards
+}
+@keyframes label-in{from{opacity:0}}
+.immersive .landscape .campaign-memory button[data-face=down]:hover {translate:0 -4px;filter:drop-shadow(0 4px 7px #fff68d99) brightness(1.12)}
+.immersive .landscape .campaign-memory button.matched {outline:0;filter:drop-shadow(0 0 6px #acff83)}
+.campaign-memory :is(.front-side,.back-side) {
+  position:absolute;inset:0;backface-visibility:hidden;transition:transform .44s cubic-bezier(.18,.8,.3,1);
+  pointer-events:none;border-radius:15%
+}
+.campaign-memory .back-side {scale:1.14;clip-path:inset(6% 7% 7% 8% round 15%);aspect-ratio:auto}
+.campaign-memory .front-side {
+  display:grid;place-items:center;background:linear-gradient(140deg,#fff5cf,#f8de93);
+  border:3px solid #ffeba3;box-shadow:inset 0 0 0 2px #ca8433,0 4px #83471e;
+  padding:6%;color:#153734;transform:rotateY(180deg);font-size:clamp(.76rem,1.06vw,1.02rem);line-height:1.2
+}
+.campaign-memory [data-face=up] .front-side{transform:rotateY(0deg)}
+.campaign-memory [data-face=up] .back-side{transform:rotateY(-180deg)}
+.campaign-memory .matched .front-side {background:#e2ffb1;border-color:#90fca8;box-shadow:0 4px #31853f}
+.immersive .landscape .campaign-memory .forest-face {width:100%;height:auto;aspect-ratio:1;border-radius:12%}
+.immersive .landscape .campaign-memory .matched::after {animation:found .38s ease-out .18s both;z-index:2}
+.immersive .landscape .campaign-pads {width:min(96%,58rem);margin:0;align-items:center;gap:1rem}
+.immersive .landscape .campaign-pads button[data-light] {
+  min-height:0;padding:0 0 .6rem;gap:.35rem;background:none;box-shadow:none;border:0;
+  color:white;font-size:1.18rem;text-shadow:0 1px 4px #06082e,0 2px 7px #06082e;
+  position:relative;opacity:1
+}
+.immersive .landscape .campaign-pads button[data-light]::before{display:none}
+.campaign-pads .treasure {width:100%;filter:brightness(.8) saturate(.95);animation:wing 3s ease-in-out infinite alternate}
+.campaign-pads button:nth-child(even) .treasure {animation-delay:-2s}
+.immersive .landscape .campaign-pads button[data-light]::after {
+  content:"";position:absolute;inset:3% 5% 19%;z-index:-1;background:var(--pad);
+  filter:blur(17px);border-radius:100%;opacity:0
+}
+.immersive .landscape .campaign-pads button[data-light]:is(.lit,:active)::after {opacity:.94}
+.immersive .landscape .campaign-pads button[data-light]:is(.lit,:active) .treasure {
+  scale:1.13;filter:brightness(1.4) saturate(1.25);animation:none
+}
+@keyframes wing {from{translate:0 -4px;rotate:-3deg}to{translate:0 5px;rotate:3deg}}
+.light-string {background:#0c0b39c9}
+.light-string .treasure {width:100%;animation:found .28s}
+.immersive .landscape .campaign-pads button.lit {outline:4px solid var(--pad);outline-offset:5px}
+.immersive .landscape .signal-button {order:3;margin-bottom:.4rem}
+.immersive .landscape .campaign-pool {margin:0;width:100%}
+.immersive[data-adventure=choice] .landscape .campaign-pool {
+  width:min(90%,51rem);grid-template-columns:repeat(2,minmax(0,1fr));padding:.85rem 0;
+  border:0;box-shadow:none;background:none
+}
+.immersive[data-adventure=choice] .landscape .campaign-pool button {
+  font:800 clamp(1.15rem,2vw,1.6rem)/1.18 "Baloo 2",system-ui;color:#492c26;
+  box-shadow:0 6px 9px #1d0808a6;border-radius:.4rem
+}
+.immersive[data-adventure=choice] .landscape .campaign-pool button::before {font-size:.95rem}
+.detective-guide {background:#2d1721ea;padding:.4rem .6rem .4rem 1.1rem;position:relative;margin-left:4rem}
+.detective-guide>.treasure {width:7rem;position:absolute;bottom:-.65rem;left:-6.1rem;animation:wing 4s ease-in-out infinite alternate}
+.immersive .campaign .glass-tool {display:flex;align-items:center;gap:.55rem;background:#fce5a5;color:#44241a;padding:.25rem .75rem}
+.glass-tool .treasure {width:2.4rem}
+.glass-tool:is(:hover,.inspecting) .treasure {animation:search-lens 1.3s ease-in-out infinite}
+@keyframes search-lens{50%{transform:translateX(-.6rem) rotate(-24deg) scale(1.22)}}
+.immersive .landscape .campaign-hint {margin:0}
+.landscape .campaign-hint summary {display:none}
+.landscape .campaign-hint[open] {background:#fff5ca;color:#291739;border-radius:.75rem;padding:.5rem 1rem;animation:found .35s}
+.immersive[data-adventure=letters] .landscape .campaign-pool {justify-content:center}
+.immersive[data-adventure=letters] .landscape .campaign-tray {justify-content:center;margin:0;background:#130e37c9}
+.immersive[data-adventure=letters] .landscape .campaign-pool button {
+  background:radial-gradient(ellipse at 32% 15%,#fff,#ffdc8a 52%,#eca043);color:#352059;
+  box-shadow:0 4px #b46830,0 6px 8px #0e082a90,inset 0 0 0 3px #fff7
+}
+.immersive[data-adventure=letters] .landscape .campaign-pool button:disabled {opacity:.28}
+.constellation {display:flex;align-items:center;justify-content:center;width:min(90%,40rem);height:6rem}
+.constellation .treasure {width:min(10%,4rem);translate:0 var(--alt);filter:grayscale(1) brightness(.65);opacity:.72}
+.constellation .alight {animation:found .35s ease-out;filter:brightness(1.16);opacity:1}
+.journal-title {padding:.25rem .8rem .25rem .25rem;font-weight:700;border-radius:.85rem}
+.journal-title .journal-frame {width:3.3rem}
+.immersive[data-adventure=sequence] .landscape {gap:.7rem}
+.immersive[data-adventure=sequence] .landscape .campaign-tray {
+  width:100%;min-height:4.5rem;margin:0;align-items:stretch;justify-content:center;
+  border-color:#ffe8b8ac;background:#281516a6
+}
+.immersive[data-adventure=sequence] .campaign-tray li {flex:1 1 8.4rem;justify-content:center}
+.immersive[data-adventure=sequence] .campaign-tray li:has(.campaign-empty){flex:1 1 2.4rem;align-items:center}
+.immersive[data-adventure=sequence] .campaign-tray .campaign-empty {border-radius:1rem;background:#20132999}
+.immersive[data-adventure=sequence] .campaign-tray button {
+  display:flex;align-items:center;gap:.45rem;width:100%;padding:.45rem;font-size:.83rem;line-height:1.27;text-align:left
+}
+.campaign-tray .journal-frame {width:clamp(2rem,4vw,3.3rem)}
+.immersive[data-adventure=sequence] .landscape .campaign-pool {grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))}
+.immersive[data-adventure=sequence] .landscape .campaign-pool button {
+  display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+  background:#fffbeb;padding:.55rem .65rem .8rem;border-radius:1rem;font-size:1rem;line-height:1.28
+}
+.immersive[data-adventure=sequence] .landscape .campaign-pool button:disabled {opacity:.68;filter:grayscale(.6)}
+.immersive[data-adventure=sequence] .landscape .campaign-pool button::before {display:none}
+.campaign-pool .journal-frame {width:min(100%,11rem);margin:0 auto .65rem;order:-1;transition:scale .22s}
+.campaign-pool button:hover .journal-frame {scale:1.04}
+.receiver {display:flex;align-items:flex-end;gap:.5rem;margin:1rem auto}
+.receiver>.treasure {width:clamp(7rem,15vw,13.5rem);animation:wing 4s ease-in-out alternate infinite}
+.receiver>.treasure:last-child {width:clamp(5rem,11vw,10rem);rotate:12deg}
+.tuning {padding:.8rem 1rem 1.1rem;border:3px solid #d99a50;border-radius:1.5rem;text-align:center;background:linear-gradient(145deg,#453943,#221c32);box-shadow:inset 0 0 0 5px #151022,0 6px #26121d}
+.tuning>span {font:700 1rem monospace;color:#94fee1;letter-spacing:.08em}
+.tuning .radio-scope {width:clamp(14rem,27vw,25rem);height:4rem;margin:.6rem auto;border-radius:.6rem;border-color:#645063;background:#0c1021}
+.speaking .receiver>.treasure:last-child {animation:radio-call .42s infinite alternate}
+@keyframes radio-call{to{filter:drop-shadow(0 0 18px #ffbc52);rotate:5deg}}
+.immersive[data-adventure=listen] .campaign-hint {display:inline-block;margin:0 1rem .35rem 0;vertical-align:top}
+.immersive[data-adventure=listen] .landscape .campaign-pool {max-width:63rem}
+.immersive[data-adventure=listen] .landscape .campaign-pool button {background:linear-gradient(#fff6da,#ffd27f);color:#371d23}
+.immersive[data-adventure=listen] .landscape .campaign-pool button.discovered {background:#b9fcd4}
+.immersive .landscape .air-field {
+  overflow:visible;width:100%;min-height:0;padding:1rem 0 1.5rem;background:none;box-shadow:none;
+  align-items:flex-start;gap:1rem
+}
+.immersive .landscape .air-field::before,.immersive .landscape .air-field::after,
+.immersive .landscape .air-field button.balloon::before,.immersive .landscape .air-field button.balloon::after {display:none}
+.immersive .landscape .air-field button.balloon {
+  background:#221940ee;box-shadow:0 4px #120d2a;aspect-ratio:auto;display:flex;flex-direction:column;
+  align-items:center;max-width:14rem;padding:.55rem .5rem;border:2px solid #fff8;
+  border-radius:1rem;color:white;margin-top:clamp(9rem,16vw,14rem);text-shadow:none
+}
+.air-field .balloon .treasure {position:absolute;bottom:100%;width:clamp(9rem,16vw,14rem);filter:drop-shadow(0 8px 7px #28123c40)}
+.immersive .landscape .air-field button.balloon:focus-visible {outline-color:#342057}
+.immersive .landscape .air-field button.balloon:is(.delivered,.missed) {animation-play-state:running}
+.immersive .landscape .reef-layout {width:100%;position:relative;z-index:2}
+.immersive .landscape .water {background:linear-gradient(#147ea494,#092354ba);backdrop-filter:blur(2px)}
+.immersive .landscape .wave {border:1px solid #e3ffff59}
+.immersive .landscape .wave.visited {background:#5efcce65}
+.immersive .landscape .wave.visited:after {animation:found .3s ease-out}
+.helm {padding:1.25rem .9rem;border:1px solid #cffaff99;background:#061e3aca;border-radius:1.5rem;box-shadow:0 6px 17px #02092b46}
+.swimming {width:clamp(3.2rem,7vw,6rem);position:absolute;top:12%;left:2%;animation:crossing 22s linear infinite}
+@keyframes crossing{0%{left:-10%}45%{left:102%;scale:1 1}50%{left:105%;scale:-1 1;top:63%}97%{left:-12%;scale:-1 1;top:71%}100%{left:-12%;scale:1 1}}
+.air-field .balloon .treasure {pointer-events:auto}
+.landscape .turtle.facing-left {scale:-1 1}
+.immersive[data-adventure=memory] .landscape {padding-block:1rem 1.65rem}
+@media(max-width:1020px) {
+ .immersive .landscape .campaign-memory {width:min(85%,33rem)}
+ .immersive .landscape .campaign-memory[data-mode=clue] {width:min(97%,37rem)}
+ .immersive .landscape .campaign-memory button[data-face] {min-width:0}
+ .immersive .landscape .reef-layout {gap:1.2rem}
+ .immersive .landscape .water {width:min(100%,23rem)}
+ .immersive[data-adventure=sequence] .landscape .campaign-pool {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px) {
+ .landscape {padding:.9rem .65rem 1.2rem;gap:.9rem;min-height:19rem;border-radius:1.15rem}
+ .immersive:not([data-adventure=jigsaw]) [data-screen=play] .mission-photo {width:4.6rem}
+ .immersive .landscape .campaign-memory {width:min(100%,28rem);gap:.58rem .38rem}
+ .immersive .landscape .campaign-memory[data-mode=clue] button {min-height:7.1rem;aspect-ratio:auto}
+ .immersive .landscape .campaign-memory[data-mode=clue] .forest-face {width:min(100%,5.6rem)}
+ .immersive .landscape .campaign-memory[data-mode=word] .front-side {font-size:.75rem}
+ .memory-meter,.light-string {padding:.45rem .6rem;gap:.4rem}
+ .trophy-case {flex-wrap:wrap;justify-content:center}
+ .trophy-case>span,.light-string>span {width:1.14rem}
+ .immersive .landscape .campaign-pads {gap:.75rem;width:min(90%,26rem)}
+ .immersive .landscape .campaign-pads .treasure {width:min(92%,7.6rem)}
+ .immersive .landscape .campaign-pads button[data-light] {font-size:1rem}
+ .immersive .landscape .air-field {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.9rem .65rem;padding:1rem 0}
+ .immersive .landscape .air-field button.balloon {margin-top:clamp(6rem,28vw,9.5rem);width:100%;max-width:11rem;font-size:1rem;min-height:44px}
+ .landscape .air-field button.balloon .treasure {width:clamp(6rem,28vw,9.5rem)}
+ .immersive .landscape .air-field button.balloon:last-child:nth-child(odd) {max-width:46%}
+ .receiver {margin:.5rem 0;gap:.15rem;position:relative}
+ .receiver>.treasure {width:4.7rem}
+ .receiver>.treasure:last-child {display:none}
+ .tuning {padding:.7rem}
+ .tuning .radio-scope {width:10.2rem;height:3.2rem;gap:.18rem}
+ .immersive .landscape .tuning .transmit {font-size:1rem;padding:.55rem}
+ .immersive[data-adventure=choice] .landscape .campaign-pool {width:94%;gap:1.45rem .65rem}
+ .immersive[data-adventure=choice] .landscape .campaign-pool button {font-size:1.08rem;padding:1.65rem .4rem .75rem}
+ .detective-guide {margin-left:4.2rem;font-size:.84rem;max-width:11.2rem;gap:.4rem;padding:.6rem}
+ .detective-guide>.treasure {width:5.6rem;left:-5rem}
+ .immersive .campaign .glass-tool {font-size:.85rem;padding:.3rem}
+ .immersive .campaign .glass-tool .treasure {width:1.65rem}
+ .immersive[data-adventure=sequence] .landscape .campaign-pool {grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+ .immersive[data-adventure=sequence] .landscape .campaign-pool button {font-size:.88rem;padding:.4rem .45rem .6rem}
+ .immersive[data-adventure=sequence] .campaign-tray li {flex:1 1 48%}
+ .immersive[data-adventure=sequence] .campaign-tray {gap:.35rem}
+ .immersive[data-adventure=sequence] .campaign-tray button {font-size:.75rem}
+ .immersive[data-adventure=sequence] .campaign-tile-subtitle {font-size:.79rem}
+ .immersive .landscape .water {width:min(100%,18rem)}
+ .helm {padding:.6rem .9rem}
+ .swim-steps {margin:0 0 .4rem}
+ .swim-pad {grid-template-columns:repeat(3,3.6rem)}
+ .immersive .campaign .swim-pad button {min-height:3rem}
+}
+@media(max-width:370px){
+ .receiver>.treasure {display:none}
+ .immersive .landscape .campaign-memory .front-side {font-size:.7rem;padding:3%}
+ .immersive .landscape .campaign-memory[data-mode=word] .front-side {font-size:.67rem}
+ .immersive .landscape .campaign-memory[data-mode=clue] button {min-height:6.7rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .floating-lights,.swimming {display:none}
+ .immersive .landscape *,.immersive .landscape *::before,.immersive .landscape *::after {animation:none!important;transition:none!important}
+}
+
+/* Leave room for both languages, including multi-line clues. */
+.immersive[data-adventure=memory] .landscape .campaign-memory[data-mode=clue] {
+  width:min(95%,68rem);grid-template-columns:repeat(5,minmax(0,1fr))
+}
+.immersive[data-adventure=memory] .landscape .campaign-memory[data-mode=clue] button[data-face] {
+  min-height:10rem;aspect-ratio:auto;width:100%;align-self:stretch
+}
+.immersive[data-adventure=memory] .landscape .campaign-memory[data-mode=clue] .front-side {
+  font-size:clamp(.78rem,1vw,.96rem);padding:.45rem;display:flex;flex-direction:column;justify-content:center;
+  overflow:auto;line-height:1.16
+}
+.landscape .campaign-memory .front-side .arcade-es-note {font-size:.78rem;line-height:1.18}
+.immersive .landscape .campaign-memory[data-mode=clue] .forest-face {max-width:8rem;max-height:100%;width:auto;height:85%}
+.immersive .landscape .campaign-memory[data-mode=word] .front-side {display:flex;justify-content:center;flex-direction:column}
+.immersive .landscape .glass-tool{display:grid;grid-template-columns:auto auto;gap:0 .4rem}
+.glass-tool .treasure {grid-row:1/3}
+.immersive .landscape .campaign-pads button[data-light] {gap:.1rem}
+.immersive .landscape .campaign-pads button[data-light] .arcade-es-note {margin:0;opacity:1}
+@media(max-width:1020px){
+  .immersive[data-adventure=memory] .landscape .campaign-memory[data-mode=clue] {width:100%;grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .immersive[data-adventure=memory] .landscape .campaign-memory[data-mode=clue] {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .immersive .landscape .campaign-memory[data-mode=word] .front-side .arcade-es-note {font-size:.68rem}
+  .immersive[data-arcade-game]:not([data-adventure=jigsaw]) [data-screen=play] .mission .mission-art {display:none}
+  .immersive[data-arcade-game]:not([data-adventure=jigsaw]) [data-screen=play] .mission {display:flex}
+  .immersive[data-arcade-game]:not([data-adventure=jigsaw]) [data-screen=play] .campaign-instruction {padding:.35rem .6rem;font-size:.82rem}
+  .immersive[data-arcade-game]:not([data-adventure=jigsaw]) [data-screen=play] .campaign-instruction .arcade-es-note {font-size:.78rem}
+}
+@media(max-width:530px) {
+ .immersive[data-adventure=memory] .landscape .campaign-memory[data-mode=clue] {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .immersive .landscape .campaign-memory[data-mode=word] {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
