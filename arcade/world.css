@@ -1,0 +1,270 @@
+/* Shared storybook stage. The train keeps the original campaign style. */
+.immersive {
+  --accent:#ffe796;--night:#1d1742;--midnight:#100e29;--bright:#a99aff;
+  --paper:#fff9e8;--ink:#28204a;--edge:#ffffff35;
+  position:relative;isolation:isolate;overflow-x:hidden;
+  background:linear-gradient(160deg,var(--night),var(--midnight) 80%);min-height:100svh;
+}
+.immersive[data-adventure=memory],.immersive[data-adventure=sequence] {
+  --night:#0d4037;--midnight:#071e25;--accent:#ffdf7c;--bright:#95f9d2;--ink:#193c33
+}
+.immersive[data-adventure=choice],.immersive[data-adventure=listen] {
+  --night:#50273e;--midnight:#22142f;--accent:#ffdb85;--bright:#ffcbb3
+}
+.immersive[data-adventure=jigsaw],.immersive[data-adventure=reef] {
+  --night:#064c63;--midnight:#0a1b38;--accent:#ffde74;--bright:#a8ffed;--ink:#0c3454
+}
+.immersive[data-adventure=balloons] {--night:#534286;--midnight:#241944;--accent:#ffdf91;--bright:#f6c1ff}
+.immersive [hidden]{display:none!important}
+.immersive::before,.scene-photo {
+  background-image:url("worlds.webp");background-repeat:no-repeat;
+  background-size:300% 300%;background-position:var(--sx) var(--sy)
+}
+.immersive::before {
+  content:"";position:fixed;width:max(106vw,160vh);aspect-ratio:1.5;top:50%;left:50%;
+  transform:translate(-50%,-50%);opacity:.27;filter:blur(10px) saturate(1.35);z-index:-3;pointer-events:none
+}
+.immersive::after {content:"";position:fixed;inset:0;background:linear-gradient(0deg,var(--midnight),transparent 75%);z-index:-2;pointer-events:none}
+.immersive .campaign-nav {
+  padding: .5rem max(3.5vw,1rem);background:#0d102968;backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--edge);gap:.6rem
+}
+.immersive .campaign-nav > a {font:800 1.29rem/1.2 "Baloo 2",system-ui,sans-serif;text-decoration:none}
+.immersive .campaign-nav .arcade-controls {width:auto;margin:0;flex:1 1 auto;gap:.4rem}
+.immersive .campaign-nav .arcade-player-button {
+  background:#0e122562;border:1px solid var(--edge);border-radius:2rem;padding:.45rem .86rem;
+  color:#fff;min-height:40px
+}
+.immersive .campaign-nav .arcade-player-button[aria-pressed=true]{background:#fff2;color:var(--bright);border-color:var(--bright)}
+.immersive .voice-notice:empty{display:none}
+.immersive .voice-notice:not(:empty){width:100%;font-size:.78rem;text-align:end}
+.immersive .campaign {width:min(94%,86rem);padding:clamp(1rem,2.4vw,2.2rem) 0 2.6rem}
+.immersive .campaign button {
+  border-color:var(--edge);border-radius:1rem;background:#090c2244;min-height:46px;
+  transition:box-shadow .18s,transform .2s,border-color .18s,background .2s
+}
+.immersive .campaign button.primary {
+  background:linear-gradient(#ffea9f,#ffcd57);border:1px solid #fff0b9;
+  box-shadow:inset 0 2px #fff8,0 5px #bd751d,0 10px 20px #0a081840;
+  color:#302041;font:800 1.27rem/1.1 "Baloo 2",system-ui,sans-serif;padding:.78rem 1.45rem
+}
+.immersive .campaign button.primary:not(:disabled):hover{transform:translateY(-3px);filter:brightness(1.06)}
+.immersive .campaign button.primary:active{transform:translateY(3px);box-shadow:0 2px #bd751d}
+.immersive .campaign button:focus-visible,.immersive .campaign a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.immersive .campaign h1,.immersive .campaign h2 {text-wrap:balance;color:var(--paper);font-weight:800}
+.immersive .campaign h1 {font-size:clamp(2.7rem,5.8vw,5.4rem);line-height:.98;letter-spacing:-.035em;text-shadow:0 4px 0 #0003}
+.immersive .campaign-kicker {color:var(--bright);text-transform:uppercase;letter-spacing:.14em;font-size:.79rem}
+.immersive .campaign-lead,.immersive .campaign-english {font-size:clamp(1.01rem,1.4vw,1.18rem);line-height:1.55;margin:.7rem 0 1rem}
+.immersive .campaign-subtitle {background:transparent;color:#e0f1f3;border-color:var(--bright);margin:.5rem 0 .85rem;padding:.1rem 0 .1rem .75rem;font-size:.97rem}
+.immersive .campaign-intro {margin-bottom:1.2rem}
+.immersive .campaign-panel {
+  position:relative;background:linear-gradient(150deg,color-mix(in srgb,var(--night) 83%,transparent),color-mix(in srgb,var(--midnight) 92%,transparent));
+  border:1px solid var(--edge);border-radius:1.65rem;box-shadow:0 18px 40px #0604193b,inset 0 1px #fff1;
+  animation:arrive .45s ease-out
+}
+.immersive :is([data-screen=map] .campaign-intro,[data-screen=brief] .campaign-panel,[data-screen=summary] .campaign-panel) {
+  position:relative;isolation:isolate;overflow:hidden;border-radius:2rem;
+  min-height:clamp(23rem,33vw,31rem);display:flex;align-items:flex-start;flex-direction:column;justify-content:center;
+  padding:clamp(1.4rem,3.4vw,3.25rem);padding-right:52%;
+  border:1px solid var(--edge);background:var(--night);box-shadow:0 14px 38px #03052340;
+  animation:arrive .52s ease-out
+}
+.immersive .scene-window {
+  width:62%;inset:0 0 0 auto;position:absolute;z-index:-1;overflow:hidden;
+  mask-image:linear-gradient(90deg,transparent,#0004 12%,#000 38%);pointer-events:none;
+  container-type:size
+}
+.scene-window .scene-photo {
+  position:absolute;left:50%;top:50%;width:max(103cqw,155cqh);aspect-ratio:1.5;
+  transform:translate(-50%,-50%) scale(1.02);animation:drift 16s ease-in-out alternate infinite
+}
+.glints{position:absolute;inset:0;pointer-events:none}
+.glints i,.atmosphere i{position:absolute;border-radius:50%;background:#fffbc0;box-shadow:0 0 11px 3px #ffd556b0;width:5px;height:5px;animation:firelight 5s ease-in-out infinite}
+.glints i:nth-child(1){left:36%;top:66%}
+.glints i:nth-child(2){left:56%;top:26%;animation-delay:-1.2s}
+.glints i:nth-child(3){left:26%;top:35%;animation-delay:-2.2s}
+.glints i:nth-child(4){left:91%;top:68%;animation-delay:-1.7s}
+.glints i:nth-child(5){left:86%;top:19%;animation-delay:-3.5s}
+.glints i:nth-child(6){left:76%;top:81%;animation-delay:-3.1s}
+.glints i:nth-child(7){left:56%;top:90%;animation-delay:-2.6s}
+.glints i:nth-child(8){left:65%;top:58%;animation-delay:-4.5s}
+.atmosphere{position:fixed;inset:0;z-index:-1;opacity:.53;pointer-events:none}
+.atmosphere i {width:3px;height:3px;animation-duration:9s}
+.immersive .campaign-narration-controls button,.immersive .campaign button.read-prompt {
+  display:inline-flex;align-items:center;gap:.52rem;font-size:.92rem;color:var(--bright);font-weight:600;
+  padding:.5rem .92rem;border-radius:2rem;min-height:42px
+}
+.immersive .campaign-narration-controls button::before,.immersive .read-prompt::before {
+  content:"";width:1.05rem;height:1rem;display:inline-block;background:currentColor;
+  clip-path:polygon(0 32%,20% 32%,48% 7%,48% 93%,20% 68%,0 68%,0 32%,58% 32%,58% 68%,68% 68%,68% 32%,78% 32%,78% 84%,91% 84%,91% 16%,78% 16%,78% 32%)
+}
+.immersive.speaking .read-prompt::before,.immersive.speaking .campaign-narration-controls button::before{animation:voice-wave .4s alternate infinite}
+.immersive .campaign-narration {margin:0 0 .2rem}
+.immersive [data-screen=map] .campaign-panel {
+  background:none;border:0;box-shadow:none;padding:.65rem .3rem
+}
+.immersive [data-screen=map] .campaign-panel h2 {font-size:clamp(1.6rem,2.5vw,2.3rem);margin-bottom:.15rem}
+.immersive [data-screen=map] .campaign-panel>p {font-size:.9rem;color:var(--bright);margin:.2rem 0}
+.immersive .campaign-map {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:.65rem;counter-reset:chapters;
+  position:relative;isolation:isolate;margin:1.4rem 0 0
+}
+.immersive .campaign-map::before {
+  content:"";border-top:3px dashed #e6f7ee66;position:absolute;inset:2.15rem 7% auto;z-index:-1
+}
+.immersive .campaign-map li {
+  display:flex;align-items:center;flex-direction:column;gap:.12rem;padding:0;
+  text-align:center;position:relative;background:none;min-width:0
+}
+.immersive .campaign-map .landmark {
+  display:grid;place-items:center;width:4.2rem;height:4.2rem;background:linear-gradient(#53667a,#28374b);
+  color:#f5fbff;border:3px solid #7890a9;border-radius:50%;box-shadow:0 5px #0a182b,0 0 0 7px #0c102632;
+  font:800 1.7rem/1 "Baloo 2",system-ui,sans-serif;transition:transform .2s
+}
+.immersive .campaign-map [data-state=active] .landmark {
+  background:linear-gradient(#fff0a3,#ffbf35);color:#442621;border-color:#fff6c7;
+  box-shadow:0 5px #a35f23,0 0 22px #ffcf5970;animation:float 2.6s ease-in-out infinite
+}
+.immersive .campaign-map [data-state=done] .landmark {background:#2e9172;border-color:#bdf6ce}
+.immersive .campaign-map [data-state=done] .landmark::after {content:"✓";position:absolute;margin:2.9rem 0 0 2.4rem;color:#fff;background:#1d6a50;border-radius:100%;padding:.22rem;font-size:1rem}
+.immersive .campaign-map [data-state=locked] .landmark {font-size:0}
+.immersive .campaign-map [data-state=locked] .landmark::before {content:"";display:block;width:1.25rem;height:1rem;background:#c6d5e4;border-radius:.24rem;margin-top:.4rem}
+.immersive .campaign-map [data-state=locked] .landmark::after {content:"";position:absolute;top:1.3rem;width:.9rem;height:1rem;border:3px solid #c6d5e4;border-radius:.6rem}
+.immersive .campaign-map button.chapter {
+  font-size:.96rem;min-height:0;line-height:1.25;padding:.65rem 0 .17rem;
+  position:static;text-align:center;background:transparent;border:0;width:100%
+}
+.immersive .campaign-map button.chapter::before {content:"";position:absolute;inset:0;border-radius:1rem}
+.immersive .campaign-map button.chapter:not(:disabled):hover {transform:none;color:var(--accent)}
+.immersive .campaign-map button.chapter:disabled {opacity:.85;color:#ccd1df}
+.immersive .campaign-map small {font-size:.8rem;color:var(--bright)}
+.immersive .campaign-map .sample {width:100%;aspect-ratio:1.5;clip-path:inset(1% round .8rem);margin-bottom:-1.25rem}
+.immersive .campaign-map li:has(.sample) .landmark {width:2.6rem;height:2.6rem;font-size:1.16rem;position:relative;pointer-events:none}
+.immersive .campaign-map li[data-state=locked]:has(.sample) .landmark {font-size:0}
+.immersive .campaign-map li:has(.sample) .landmark::after {top:.44rem}
+.immersive [data-screen=brief] .campaign-intro h1,.immersive [data-screen=summary] .campaign-intro h1 {font-size:clamp(2.1rem,4vw,3.3rem)}
+.immersive [data-screen=play] .campaign-intro {display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap;margin-bottom:.95rem}
+.immersive [data-screen=play] h1 {font-size:clamp(1.6rem,3vw,2.5rem)}
+.immersive [data-screen=play] .campaign-kicker {display:none}
+.immersive .campaign-counter {color:var(--bright);margin:0}
+.immersive [data-screen=play] .campaign-panel {padding:clamp(1rem,2.4vw,2rem)}
+.mission {display:flex;align-items:center;gap:1rem;margin-bottom:.55rem}
+.immersive .mission h2 {margin:0;font-size:clamp(1.4rem,2.5vw,2.15rem);flex:1;line-height:1.17}
+.mission-photo {width:clamp(6rem,10vw,9rem);aspect-ratio:1.5;clip-path:inset(1% round 1rem);flex:none}
+.immersive .campaign-instruction {color:#e8f2f4;font-size:.97rem;margin:.5rem 0 1rem}
+.immersive .campaign-status {min-height:0;margin:.75rem 0 0;font-weight:600}
+.immersive .campaign-status:empty,.immersive .campaign-actions:empty {display:none}
+.immersive .campaign-status[data-result=success]{color:#bdfdd7}
+.immersive .campaign-status[data-result=retry]{color:#ffecb5}
+.immersive .campaign-memory {
+  grid-template-columns:repeat(var(--cards,5),minmax(0,1fr));gap:clamp(.45rem,1vw,.9rem);perspective:1200px;
+  width:min(100%,calc(var(--cards,5) * 10.25rem));margin:1rem auto
+}
+.immersive .campaign-memory button {
+  padding:.32rem;position:relative;aspect-ratio:1.09;min-height:0;min-width:0;
+  border:2px solid #f0df94aa;border-radius:clamp(.65rem,1.35vw,1.3rem);
+  box-shadow:inset 0 0 0 4px #155348, inset 0 0 0 5px #f3d47777,0 5px #062a27,0 8px 17px #0002;
+  line-height:1.25;font-size:clamp(.78rem,1.15vw,1.04rem);font-weight:600
+}
+.immersive .campaign-memory button[data-face=down] {
+  background:radial-gradient(ellipse at 50% 40%,#308376,#175847 65%,#103d38);color:transparent;
+  animation:deal .34s ease-out backwards;animation-delay:var(--deal)
+}
+.immersive .campaign-memory button[data-face=down]::before {
+  content:"";position:absolute;inset:19%;background:url("../assets/marca-chispas-estrella.svg") center/contain no-repeat;
+  filter:drop-shadow(0 4px 4px #07262965);transform:rotate(-8deg)
+}
+.immersive .campaign-memory button[data-face=down]::after {content:attr(data-number);position:absolute;right:11%;bottom:9%;color:#d0f5d1;font-size:.7rem}
+.immersive .campaign-memory button[data-face=up] {background:#fff5d7;color:#19342d;box-shadow:0 5px #a6804d;animation:reveal .35s ease-out}
+.immersive .campaign-memory .forest-face {display:block;width:100%;height:100%;background-image:url("forest.webp");background-size:400% 400%;border-radius:.75rem}
+.immersive .campaign-memory button.matched {opacity:1;outline:3px solid #8cf4b2;outline-offset:-1px;box-shadow:0 3px #32875a}
+.immersive .campaign-memory button.matched:after {content:"✓";color:white;position:absolute;right:3%;bottom:3%;border-radius:50%;background:#187052;padding:.17rem .4rem}
+.immersive .campaign-pads {position:relative;gap:clamp(.5rem,2vw,1.4rem);margin-top:1.25rem}
+.immersive .campaign-pads button {background:#131735;border-color:var(--pad);display:grid;place-items:center;gap:.6rem;min-height:clamp(8rem,17vw,13rem)}
+.immersive .campaign-pads button::before {
+  content:"";width:clamp(3.6rem,8vw,6.5rem);aspect-ratio:1;
+  background:radial-gradient(circle at 34% 29%,white 2%,var(--pad) 25%,#394c61 92%);
+  border-radius:50%;box-shadow:inset 0 -5px #0002,0 0 18px color-mix(in srgb,var(--pad),transparent 60%);
+  animation:float 3.7s ease-in-out infinite
+}
+.immersive .campaign-pads button[data-light="0"]::before {border-radius:90% 0 90% 0}
+.immersive .campaign-pads button[data-light="1"]::before {clip-path:polygon(50% 0,64% 21%,89% 11%,79% 36%,100% 50%,79% 64%,89% 89%,64% 79%,50% 100%,36% 79%,11% 89%,21% 64%,0 50%,21% 36%,11% 11%,36% 21%)}
+.immersive .campaign-pads button[data-light="2"]::before {clip-path:polygon(50% 0,63% 34%,100% 38%,72% 61%,81% 98%,50% 76%,19% 98%,28% 61%,0 38%,37% 34%)}
+.immersive .campaign-pads button[data-light="3"]::before {border-radius:70% 30% 65% 65%;rotate:-35deg}
+.immersive .campaign-pads button.lit,.immersive .campaign-pads button:active {color:#101128;background:var(--pad);box-shadow:0 0 28px var(--pad);transform:scale(1.04)}
+.immersive .campaign-pool {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));align-items:stretch;gap:.9rem}
+.immersive .campaign-pool button,.immersive .campaign-tray button {
+  background:linear-gradient(#fffdf6,#fff0ce);border:1px solid #fff4ce;box-shadow:0 4px #bb8855;
+  color:var(--ink);font-size:1.1rem;padding:1rem;line-height:1.4
+}
+.immersive .campaign-pool button:not(:disabled):hover {background:#ffdf8c;transform:translateY(-4px)}
+.immersive .campaign-pool button:disabled {opacity:.48}
+.immersive .campaign-tray {padding:.8rem;gap:.6rem;background:#020a1744;border:2px dashed #fed98488}
+.immersive .campaign-tray button {animation:deal .25s ease-out}
+.immersive .campaign-tile-subtitle {color:#465576;font-weight:500}
+.immersive[data-adventure=letters] .campaign-pool {display:flex;gap:.6rem}
+.immersive[data-adventure=letters] :is(.campaign-pool,.campaign-tray) button {width:clamp(2.5rem,5vw,4rem);font-size:1.44rem;padding:.45rem}
+.immersive .campaign-hint {margin:.5rem 0}
+.immersive[data-adventure=choice] .campaign-pool {counter-reset:clues}
+.immersive[data-adventure=choice] .campaign-pool button {counter-increment:clues;position:relative;padding:1.6rem 1rem 1.1rem;min-height:6rem}
+.immersive[data-adventure=choice] .campaign-pool button::before {content:counter(clues,upper-alpha);position:absolute;top:-.5rem;left:1rem;background:#963f48;color:#fff;padding:.15rem .52rem;border-radius:.35rem;font-size:.87rem}
+.radio-scope {height:4.8rem;display:flex;justify-content:center;align-items:center;gap:clamp(.2rem,.7vw,.6rem);background:#190f29;border:2px solid #b77a57;margin:1rem 0;border-radius:1rem}
+.radio-scope i {height:21%;width:1.1%;background:linear-gradient(#ffbe70,#abedc6);border-radius:1rem}
+.speaking .radio-scope i {animation:frequency .68s ease-in-out infinite alternate}
+.burst{pointer-events:none;position:fixed;inset:0;z-index:40;overflow:hidden}
+.burst i{position:absolute;left:50%;top:45%;width:.75rem;height:1.2rem;background:#ffe585;border-radius:.2rem;animation:pop 1s ease-out both}
+.burst i:nth-child(3n){background:#76f4d3}
+.burst i:nth-child(3n+1){background:#ef99d3}
+@keyframes pop {to{opacity:0;transform:translate(var(--x),var(--y)) rotate(340deg)}}
+@keyframes drift {to{transform:translate(-49.5%,-50.5%) scale(1.09)}}
+@keyframes firelight {0%,100%{opacity:0;transform:translate(0,16px)}42%{opacity:1}80%{transform:translate(-18px,-38px)}}
+@keyframes float {50%{transform:translateY(-5px)}}
+@keyframes voice-wave {to{transform:scale(1.2)}}
+@keyframes frequency {0%{height:12%}36%{height:65%}67%{height:34%}100%{height:80%}}
+@keyframes arrive {from{opacity:0;transform:translateY(10px)}}
+@keyframes deal {from{opacity:0;transform:translateY(12px) rotate(3deg)}}
+@keyframes reveal {from{transform:rotateY(90deg)}to{transform:rotateY(0)}}
+@keyframes shake {25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.shaking {animation:shake .25s ease-in-out}
+.task-route {display:flex;gap:.35rem;margin-top:.5rem}
+.task-route i {height:.38rem;flex:1;border-radius:1rem;background:#fff2}
+.task-route i.current {background:var(--accent);box-shadow:0 0 10px #ffda7655}
+.task-route i.past {background:#79efc7;box-shadow:0 0 10px #71f5bd61}
+.immersive[data-adventure=choice] .campaign-pool {
+  background:radial-gradient(#b8865255 1px,transparent 1.7px) 0 0/6px 6px,linear-gradient(140deg,#835337,#492722);
+  border:5px solid #bb794a;box-shadow:0 5px #633626,inset 0 2px 10px #1c071677;
+  padding:clamp(1.25rem,3vw,2.5rem) clamp(.8rem,2vw,2rem);border-radius:1.3rem;gap:1.45rem 1rem
+}
+.immersive[data-adventure=choice] .campaign-pool button {
+  border-radius:.25rem;box-shadow:0 6px 10px #1507145c;
+  background:repeating-linear-gradient(transparent 0 1.62rem,#94785e28 1.62rem 1.68rem),#fff3d3;
+  animation:pin .42s ease-out
+}
+.immersive[data-adventure=choice] .campaign-pool button:nth-child(odd) {rotate:-1.6deg}
+.immersive[data-adventure=choice] .campaign-pool button:nth-child(even) {rotate:1.2deg}
+.immersive[data-adventure=choice] .campaign-pool button::after {
+  content:"";position:absolute;top:-.45rem;left:49%;width:1.12rem;height:1.12rem;border-radius:50%;
+  background:radial-gradient(circle at 33% 30%,#ffb096,#cd354c 43%,#702138);box-shadow:2px 4px 3px #472a235e
+}
+.immersive .campaign-pool button.shaking {animation:shake .28s ease-in-out}
+.immersive .campaign-panel.won .campaign-pool button.discovered {
+  opacity:1;background:#c9ffda;color:#114737;outline:3px solid #62e4ab;rotate:0deg;
+  animation:snap .4s ease-out
+}
+.immersive[data-adventure=sequence] .campaign-pool button {
+  position:relative;padding-top:1.7rem;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+  border-radius:.6rem 1.8rem .6rem .6rem;overflow:hidden;animation:pin .44s ease-out
+}
+.immersive[data-adventure=sequence] .campaign-pool button::before {
+  content:"";position:absolute;top:0;right:0;width:2.1rem;height:2.1rem;
+  clip-path:polygon(0 0,100% 0,100% 100%);background:linear-gradient(45deg,#cb955d,#f1ba6d)
+}
+.immersive[data-adventure=letters] .campaign-pool button {
+  background:linear-gradient(#ffe9b7,#f4c46e);box-shadow:inset 0 0 0 4px #fff4,0 5px #a96c39;
+  aspect-ratio:1;animation:pin .35s ease-out
+}
+.immersive[data-adventure=letters] .campaign-empty {
+  background:#1716388a;border:1px dashed #fff5;color:#e8e1ff;border-radius:.75rem;
+  width:clamp(2.5rem,5vw,4rem);aspect-ratio:1
+}
+@keyframes pin{from{transform:rotate(-7deg) translateY(-14px);opacity:0}}
