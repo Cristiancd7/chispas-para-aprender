@@ -66,3 +66,35 @@ test("offline queued change persists on reload and is sent once when connection 
     assert.equal(a.data.value.coins,10);assert.deepEqual(a.data.value.done,["v-i"]);
   }finally{a.sync.stop();}
 });
+test("Arcade rewards credit the same wallet once and valid avatar purchases deduct from it",()=>{
+  const a=prog("a",{done:["v-a"],arcadeAwards:["round:picture-puzzle:1:1","chapter:picture-puzzle:1","made-up","round:fake:1:1"]});
+  const b=prog("b",{arcadeAwards:["chapter:picture-puzzle:1","round:picture-puzzle:1:1"],buy:["top:brillo"]});
+  const p=project([a,b],config);
+  assert.equal(p.coins,14);
+  assert.deepEqual(p.arcadeAwards,["round:picture-puzzle:1:1","chapter:picture-puzzle:1"]);
+  assert.deepEqual(p.avatar.owned,["top:brillo"]);
+});
+test("Arcade credit reaches the account wallet on another device, not another account",async()=>{
+  const a=setup(),b=setup(),remote=server();
+  try{
+    a.sync.start("alice",remote,[]);
+    assert.equal(a.sync.creditArcade(["round:picture-puzzle:1:1","chapter:picture-puzzle:1"]).coins,10);
+    await a.sync.refresh();
+    b.sync.start("alice",remote,[]);await b.sync.refresh();
+    assert.equal(b.sync.wallet().coins,10);
+    assert.equal(b.sync.creditArcade(["round:picture-puzzle:1:1"]).coins,10);
+    b.sync.start("bob",remote,[]);await b.sync.refresh();
+    assert.equal(b.sync.wallet().coins,0);
+  }finally{a.sync.stop();b.sync.stop();}
+});
+test("explicit guest import keeps old arcade rewards and a second import cannot duplicate them",async()=>{
+  const a=setup(),remote=server();
+  try{
+    a.sync.start("alice",remote,[]);
+    const data={done:["v-a"],arcadeAwards:["round:reef-routes:1:1"]};
+    a.sync.importGuest(data);a.sync.importGuest(data);
+    await a.sync.refresh();
+    assert.equal(a.sync.wallet().coins,13);
+    assert.deepEqual(a.sync.wallet().arcadeAwards,["round:reef-routes:1:1"]);
+  }finally{a.sync.stop();}
+});

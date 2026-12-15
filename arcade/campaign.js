@@ -18,6 +18,9 @@
   if (locale) {
     document.documentElement.lang="en";
     document.body.classList.add("bilingual-arcade");
+    document.body.dataset.rewardGame=id;
+    const ledgerBar=document.querySelector("[data-arcade-ledger]");
+    if(ledgerBar)ledgerBar.hidden=false;
     document.querySelector(".campaign-nav > a").textContent="← Chispas Arcade";
   }
   function spanish(host,text) {
@@ -57,7 +60,7 @@
     if (text !== undefined) {
       const original=className?.includes("subtitle") || className==="campaign-english";
       element.textContent=original ? text : tr(text);
-      if (locale && !original && element.textContent!==text && ["h1","h2","summary","button"].includes(tag))
+      if (locale && !original && element.textContent!==text && ["summary","button"].includes(tag))
         spanish(element,text);
     }
     if (className) element.className = className;
@@ -161,8 +164,6 @@
       const item = node("li");
       const name=locale ? narration?.chapters[index]?.title ?? chapter.name : chapter.name;
       const open = button(name,()=>brief(index),"chapter");
-      if(locale && name!==chapter.name && (id==="verb-express" || !/^[A-Za-z ,']+$/.test(chapter.name)))spanish(open,chapter.name);
-      else if(locale && locale.stories[id] && name!==chapter.name)spanish(open,chapter.name);
       if (game.english && world) open.lang = "en";
       open.disabled = index > progress.chapter;
       const detail = index < progress.chapter ? "Completado" : index > progress.chapter ? "Bloqueado" :
@@ -189,7 +190,6 @@
     panel.append(node("p","Capítulo "+(index+1)+" de "+total,"campaign-kicker"));
     const title = node("h2",english?.title ?? chapter.name);
     if (english) title.lang="en";
-    if (locale?.stories[id] || id==="verb-express") spanish(title,chapter.name);
     panel.append(title,storyLine(english?.story,chapter.story));
     const actions=node("div",undefined,"campaign-actions");
     actions.append(button(taskIndex ? "Retomar reto "+(taskIndex+1) : "Jugar capítulo",()=>challenge(),"primary"),
@@ -214,8 +214,17 @@
     const panel=turn.panel;
     sessionSound(last?"win":"correct");
     const ledger=window.ChisArcadeRewards;
-    if(ledger) void ledger.winRound(id,chapterIndex+1,taskIndex+1,last,last&&chapterIndex+1===total).then(receipt=>{
-      document.dispatchEvent(new Event("chis-arcade-award"));
+    const awardChapter=chapterIndex+1,awardTask=taskIndex+1;
+    const postAward=()=>ledger.winRound(id,awardChapter,awardTask,last,last&&awardChapter===total).then(receipt=>{
+      document.dispatchEvent(new CustomEvent("chis-arcade-award",{detail:{game:id,amount:receipt.amount}}));
+      if(receipt.pending&&panel.isConnected){
+        const retry=button("Retry wallet sync",()=>{retry.disabled=true;disconnected.remove();void postAward();});
+        const disconnected=node("p","Could not reach your account wallet.","campaign-instruction");
+        spanish(disconnected,"No se pudo abrir tu saldo. Vuelve a intentar para guardar el premio.");
+        disconnected.append(retry);
+        panel.append(disconnected);
+        return;
+      }
       if(!receipt.amount||!panel.isConnected)return;
       const note=node("div",undefined,"arcade-award");
       note.setAttribute("role","status");
@@ -225,6 +234,7 @@
       panel.append(note);
       sessionSound("reward");
     });
+    if(ledger)void postAward();
     feedbackLine(turn.status,feedback);
     turn.status.dataset.result="success";
     turn.panel.querySelectorAll("button[data-play]").forEach(control=>control.disabled=true);
@@ -382,6 +392,24 @@
       turn.panel.insertBefore(listen,turn.status);
       turn.panel.insertBefore(transcript,turn.status);
       turn.panel.insertBefore(subtitles,turn.status);
+      if(task.audio.startsWith("When the light turns green")) {
+        const lightGuide=node("ol",undefined,"arcade-signal-steps");
+        for(const [color,en,es] of [
+          ["red","Wait at the red light.","Espera mientras la luz esté en rojo."],
+          ["green","Cross when it turns green.","Cruza cuando cambie a verde."],
+          ["tower","Meet at the tower.","Ve al punto de encuentro en la torre."]
+        ]) {
+          const line=node("li",undefined,color);
+          line.append(node("strong",en));
+          spanish(line,es);
+          lightGuide.append(line);
+        }
+        const demo=node("details",undefined,"campaign-hint");
+        const label=node("summary","See the signal as three steps");
+        spanish(label,"Ver la señal en tres pasos");
+        demo.append(label,lightGuide);
+        turn.panel.insertBefore(demo,turn.status);
+      }
       turn.transcript=transcript;
     }
     for (const option of shuffle(task.options)) {

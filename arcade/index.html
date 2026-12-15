@@ -11,9 +11,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="arcade.css?v=4">
 <link rel="stylesheet" href="campaign-cards.css?v=4">
-<link rel="stylesheet" href="rewards.css?v=1">
-<script defer src="arcade-rewards.js?v=1"></script>
-<script defer src="rewards-ui.js?v=1"></script>
+<link rel="stylesheet" href="rewards.css?v=2">
+<script defer src="arcade-rewards.js?v=2"></script>
+<script defer src="wallet-client.js?v=1"></script>
+<script defer src="rewards-ui.js?v=2"></script>
 <script src="arcade-catalog.js?v=2" defer></script>
 <link rel="stylesheet" href="../assets/chispita.css?v=7">
 <script src="../assets/chispita.js?v=7" defer></script>
@@ -32,15 +33,20 @@
     <p>Solve puzzles, follow clues and explore a reef. Play in English with Spanish subtitles and no ads.<span lang="es" class="hub-es">Arma rompecabezas, sigue pistas y explora un arrecife. Juega en inglés con subtítulos en español, sin anuncios.</span></p>
   </section>
 <div data-chispita="arcade"></div>
-  <details class="spark-quests" open>
-    <summary>✦ Spark Quest <span class="arcade-wallet"><span class="arcade-coin" aria-hidden="true">✦</span> <strong data-arcade-balance>0</strong> Chispitas</span><span lang="es" class="hub-es">Misiones del Arcade</span></summary>
+<section class="spark-balance spark-balance-hub" aria-label="Arcade Chispitas">
+    <div><span class="spark-coin" aria-hidden="true">✦</span><span>Arcade balance<small lang="es">Saldo total</small></span><strong><b data-arcade-balance>0</b> Chispitas</strong></div>
+    <div><span>Arcade passport<small lang="es">Capítulos en juegos distintos</small></span><progress data-arcade-passport-track max="3" value="0" aria-label="Arcade passport progress"></progress><strong data-arcade-passport>0 / 3</strong></div>
+  </section>
+  <p class="spark-wallet-import" hidden data-arcade-import><a href="../?perfil=1">Bring this browser’s old Arcade rewards into your account</a><span class="hub-es" lang="es">Si las Chispitas anteriores son tuyas, abre tu perfil y pasa el avance de invitado a tu cuenta.</span></p>
+  <details class="spark-quests">
+    <summary>✦ Spark Quest</summary>
     <ul class="quest-list">
       <li><strong>+3 · First clear</strong> Solve a challenge for the first time.<small lang="es">Resuelve un reto por primera vez.</small></li>
       <li><strong>+7 · Chapter badge</strong> Finish every challenge in a chapter.<small lang="es">Completa un capítulo.</small></li>
       <li><strong>+20 · Adventure chest</strong> Finish a whole adventure.<small lang="es">Completa una aventura entera.</small></li>
-      <li><strong>+12 · Arcade passport</strong> Finish a chapter in 3 different games. <b data-arcade-passport>0 / 3</b><small lang="es">Completa un capítulo en 3 juegos distintos.</small></li>
+      <li><strong>+12 · Arcade passport</strong> Finish a chapter in 3 different games.<small lang="es">Completa un capítulo en 3 juegos distintos.</small></li>
     </ul>
-    <small>One reward per milestone. Your Arcade balance stays on this device.<span lang="es" class="hub-es">Cada premio se gana una vez. El saldo del Arcade queda en este dispositivo.</span></small>
+    <small>One reward per milestone. Your Chispitas match the balance on the main site. Sign in to sync across devices.<span lang="es" class="hub-es">Cada premio se gana una vez. El saldo es el mismo que en la página principal. Inicia sesión para sincronizar entre dispositivos.</span></small>
   </details>
   <section aria-labelledby="games-title" class="shelf">
     <div class="section-head"><h2 id="games-title">Choose a game</h2><span id="arcade-count" role="status">10 games available</span></div>
@@ -94,7 +100,7 @@
         <div class="art cover-art" aria-hidden="true"><img src="covers/memoria-del-bosque.svg" width="640" height="390" alt="" decoding="async"><span>ILLUSTRATED PAIRS</span></div>
         <div class="game-body">
           <div class="tags"><span>Memory</span><span>Observation</span></div>
-          <h3>Forest Memory<span lang="es" class="hub-es">Memoria del bosque</span></h3>
+          <h3>Forest Memory</h3>
           <p>Help Runa rebuild an atlas. Match pictures, words and clues on boards that get bigger as you play.<span lang="es" class="hub-es">Acompaña a Runa y reconstruye un atlas. Empareja dibujos, palabras y pistas en tableros cada vez más grandes.</span></p>
           <p class="skill"><strong>Practice:</strong> Visual discrimination: spot the details that make two pictures alike or different.<span lang="es" class="hub-es">Discriminación visual: fíjate en los detalles que hacen iguales dos dibujos.</span></p>
           <a class="play" href="campaign.html?juego=memoria-del-bosque" aria-label="Play Forest Memory">▶ Play <span aria-hidden="true">↗</span></a>
@@ -118,7 +124,7 @@
         <div class="art cover-art" aria-hidden="true"><img src="covers/ritmo-de-luciernagas.svg" width="640" height="390" alt="" decoding="async"><span>FOLLOW THE PATTERN</span></div>
         <div class="game-body">
           <div class="tags"><span>Sequences</span><span>Rhythm</span></div>
-          <h3>Firefly Rhythm<span lang="es" class="hub-es">Ritmo de luciérnagas</span></h3>
+          <h3>Firefly Rhythm</h3>
           <p>Guide Luma past six beacons. Repeat the lights, reverse the sequence or skip a flash as the rule changes.<span lang="es" class="hub-es">Guía a Luma por seis balizas. Repite las luces, invierte la secuencia o descarta un destello según la regla.</span></p>
           <p class="skill"><strong>Practice:</strong> Sequence memory: remember which light comes first and which comes next.<span lang="es" class="hub-es">Memoria secuencial: recuerda qué luz va primero y cuál sigue.</span></p>
           <a class="play" href="campaign.html?juego=ritmo-de-luciernagas" aria-label="Play Firefly Rhythm">▶ Play <span aria-hidden="true">↗</span></a>
@@ -130,7 +136,7 @@
       <article class="game detective" data-language="es">
         <div class="art cover-art" aria-hidden="true"><img src="covers/detectives-de-palabras.svg" width="640" height="390" alt="" decoding="async"><span>SOLVE THE CASE</span></div>
         <div class="game-body"><div class="tags"><span>Reading</span><span>Spanish</span></div>
-          <h3>Word Detectives<span lang="es" class="hub-es">Detectives de palabras</span></h3><p>Help Inés find a missing map. Read statements, sort the evidence and figure out what happened.<span lang="es" class="hub-es">Acompaña a Inés en la búsqueda de un mapa. Lee testimonios, ordena pruebas y deduce qué pasó.</span></p>
+          <h3>Word Detectives</h3><p>Help Inés find a missing map. Read statements, sort the evidence and figure out what happened.<span lang="es" class="hub-es">Acompaña a Inés en la búsqueda de un mapa. Lee testimonios, ordena pruebas y deduce qué pasó.</span></p>
           <p class="skill"><strong>Practice:</strong> Recognize whole words using pictures and written clues.<span lang="es" class="hub-es">Reconocer palabras completas con ayuda de dibujos y pistas.</span></p>
           <a class="play" href="campaign.html?juego=detectives-de-palabras" aria-label="Play Word Detectives">▶ Play <span aria-hidden="true">↗</span></a>
           <details class="transfer"><summary>At home or in class</summary><p>Choose an object in the classroom and write its name on a card. Trade clues with someone.<span lang="es" class="hub-es">Elige un objeto del salón y escribe su nombre en una tarjeta. Luego intercambia una pista con alguien.</span></p></details>

@@ -16,8 +16,22 @@
     for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);
     return "legacy-"+(h>>>0).toString(36);
   };
+  const arcadeChapters={"picture-puzzle":9,"verb-express":8,"memoria-del-bosque":6,"reef-routes":4,
+    "ritmo-de-luciernagas":6,"detectives-de-palabras":6,"sky-courier":4,"story-steps":6,
+    "word-puzzle-expedition":6,"radio-rescue":6};
+  function arcadeAwardValue(key) {
+    if(typeof key!=="string")return 0;
+    if(key==="passport")return 12;
+    const [kind,game,c,r,...extra]=key.split(":");
+    if(extra.length||!Object.hasOwn(arcadeChapters,game))return 0;
+    if(kind==="adventure")return c===undefined?20:0;
+    if(!/^[1-9]$/.test(c??"")||Number(c)>arcadeChapters[game])return 0;
+    if(kind==="chapter")return r===undefined?7:0;
+    return kind==="round"&&/^[1-9]$/.test(r??"")?3:0;
+  }
   function project(rows, config) {
-    const state = {conflictedSpend:false,coins:0,opened:["v-a"],done:[],avatar:{owned:[],look:copy(config.initialLook),equipped:{},outfits:[]},drafts:[]};
+    const state = {conflictedSpend:false,coins:0,opened:["v-a"],done:[],arcadeAwards:[],avatar:{owned:[],look:copy(config.initialLook),equipped:{},outfits:[]},drafts:[]};
+    const arcadeAwards=new Set();
     const done = new Set(), opened = new Set(state.opened), owned = new Set(), drafts = new Map();
     for(const {event_id:id,payload:p} of rows) {
       if(!p) continue;
@@ -28,6 +42,9 @@
         const conflict=before && before.id!==p.base;
         drafts.set(conflict?id:p.key,{id,activity:cleanDraft(p.activity)});
       } else if(p.kind==="progress") {
+        for(const key of unique(p.arcadeAwards))if(arcadeAwardValue(key)&&!arcadeAwards.has(key)){
+          arcadeAwards.add(key);state.coins+=arcadeAwardValue(key);
+        }
         for(const item of unique(p.opened)) if(config.room(item)) opened.add(item);
         for(const item of unique(p.done)) if(!done.has(item)&&config.room(item)) {done.add(item);state.coins+=10;}
         const buy=unique(p.buy).filter(item=>!owned.has(item)&&Number.isSafeInteger(config.price(item))&&config.price(item)>0);
@@ -40,14 +57,14 @@
         for(const i of [0,1,2]) if(p.outfits?.[i]) state.avatar.outfits[i]=config.cleanLook(p.outfits[i],owned);
       }
     }
-    state.done=[...done];state.opened=[...opened];state.avatar.owned=[...owned];
+    state.done=[...done];state.arcadeAwards=[...arcadeAwards];state.opened=[...opened];state.avatar.owned=[...owned];
     state.drafts=[...drafts].map(([id,{id:version,activity}])=>({...activity,_syncId:id,_syncVersion:version}));
     return state;
   }
   function difference(a,b) {
     const add=(x,y)=>unique(x).filter(v=>!unique(y).includes(v));
     const change=(x,y)=>Object.fromEntries(Object.entries(obj(x)).filter(([k,v])=>!equal(v,obj(y)[k])));
-    return {kind:"progress",opened:add(a.opened,b.opened),done:add(a.done,b.done),
+    return {kind:"progress",arcadeAwards:add(a.arcadeAwards,b.arcadeAwards).filter(arcadeAwardValue),opened:add(a.opened,b.opened),done:add(a.done,b.done),
       buy:add(a.avatar?.owned,b.avatar?.owned),look:change(a.avatar?.look,b.avatar?.look),
       equipped:change(a.avatar?.equipped,b.avatar?.equipped),outfits:change(a.avatar?.outfits?.slice(0,3)?.reduce((o,v,i)=>(o[i]=v,o),{}),b.avatar?.outfits?.slice(0,3)?.reduce((o,v,i)=>(o[i]=v,o),{}))};
   }
@@ -158,6 +175,20 @@
       s.last=view(s);
       return true;
     }
+    function wallet(){
+      const s=active;
+      if(!s)return null;
+      mergePending(s);
+      const data=view(s);
+      return {coins:data.coins,arcadeAwards:data.arcadeAwards};
+    }
+    function creditArcade(keys){
+      const s=active;if(!s)return null;
+      const before=wallet();
+      const fresh=unique(keys).filter(key=>arcadeAwardValue(key)&&!before.arcadeAwards.includes(key));
+      if(fresh.length&&add(s,{kind:"progress",arcadeAwards:fresh}))apply(s);
+      return wallet();
+    }
     function saveDraft(activity,key,base){
       const s=active;if(!s)return null;
       const id=config.uuid(), useKey=key||id;
@@ -175,6 +206,7 @@
       const baseline=view(s), candidate=copy(baseline);
       candidate.opened=[...baseline.opened,...unique(guest.opened)];
       candidate.done=[...baseline.done,...unique(guest.done)];
+      candidate.arcadeAwards=[...baseline.arcadeAwards,...unique(guest.arcadeAwards)].filter(arcadeAwardValue);
       candidate.avatar={...baseline.avatar,owned:[...baseline.avatar.owned,...unique(guest.avatar?.owned)]};
       if(guest.avatar?.look)candidate.avatar.look=guest.avatar.look;
       if(guest.avatar?.equipped)candidate.avatar.equipped=guest.avatar.equipped;
@@ -183,7 +215,7 @@
       apply(s);
       return true;
     }
-    return {start,stop,refresh,saveProgress,saveDraft,importGuest,isActive:()=>!!active};
+    return {start,stop,refresh,saveProgress,saveDraft,importGuest,wallet,creditArcade,isActive:()=>!!active};
   }
-  root.ChispasSync={create,project,difference};
+  root.ChispasSync={create,project,difference,arcadeAwardValue};
 })(globalThis);

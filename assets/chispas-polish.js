@@ -79,3 +79,12 @@
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
+
+if (typeof account !== "undefined" && typeof progress !== "undefined") {
+  const base=new URL(".",document.currentScript.src);
+  for(const name of ["chispas-wallet-page.js","traffic-light-activity.js"]){
+    const script=document.createElement("script");
+    script.src=new URL(name+"?v=1",base).href;
+    document.head.append(script);
+  }
+}
