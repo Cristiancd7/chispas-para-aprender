@@ -291,3 +291,9 @@
 @media(prefers-reduced-motion:reduce){
  .immersive[data-arcade-game] :is(.chapter-art,.campaign-pool,.campaign-pads,.campaign-memory,.air-field,.reef-layout){animation:none}
 }
+
+.bilingual-arcade .arcade-es-note{display:block;font:500 .82rem/1.4 Lexend,system-ui,sans-serif;margin-top:.22rem;color:inherit;opacity:.88}
+.bilingual-arcade .campaign-panel h2 .arcade-es-note{font-size:clamp(.85rem,1.2vw,1.02rem)}
+.bilingual-arcade .campaign-memory button[data-face=up]{overflow-wrap:anywhere;min-height:3.5rem}
+.bilingual-arcade[data-adventure=memory] .campaign-memory[data-mode=clue] button[data-face=up]{aspect-ratio:auto;min-height:7rem}
+@media(max-width:520px){.bilingual-arcade .campaign-memory:is([data-mode=clue],[data-mode=word]){grid-template-columns:repeat(3,minmax(0,1fr))}}

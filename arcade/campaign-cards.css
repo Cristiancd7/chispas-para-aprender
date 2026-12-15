@@ -36,3 +36,6 @@
 .game:is(:hover,:focus-within) .cover-art img{transform:scale(1.045)}
 .chis-arcade-hub .game .cover-art span{top:auto;bottom:.65rem;left:.72rem;background:#20182eeb;color:#fff6df;border:1px solid #fff5;box-shadow:0 2px 4px #0003;border-radius:.55rem;letter-spacing:.06em}
 @media(prefers-reduced-motion:reduce){.cover-art img{transition:none}.game:is(:hover,:focus-within) .cover-art img{transform:none}}
+
+.hub-es{display:block;font-size:.87em;line-height:1.45;margin-top:.35rem;color:inherit;opacity:.86}
+.game-body h3 .hub-es{font:600 .83rem/1.35 Lexend,system-ui,sans-serif}

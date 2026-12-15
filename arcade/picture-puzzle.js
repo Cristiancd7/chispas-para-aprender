@@ -1,5 +1,6 @@
 (() => {
   "use strict";
+  const tr=text=>window.ChispasEnglish?.translate(text)??text;
   // Walk each piece clockwise. Adjacent pieces share the same edge with opposite normals.
   function pieceOutline(col,row,cols,rows) {
     const sign=(x,y)=>((x*17+y*13+x*y*7)%5<2 ? 1 : -1);
@@ -82,7 +83,7 @@
     let selected=-1;
     let drag=null;
     let hintIndex=-1;
-    const update=()=>{count.textContent=saved.size+" / "+total+" piezas";};
+    const update=()=>{count.textContent=saved.size+" / "+total+" pieces";};
     update();
     const pages=node("div",undefined,"puzzle-pages");
     const pageLabel=node("span");
@@ -109,7 +110,7 @@
     const reference=button("Ver imagen",()=>{
       const show=board.classList.toggle("reference");
       reference.setAttribute("aria-pressed",String(show));
-      reference.textContent=show?"Ocultar imagen":"Ver imagen";
+      reference.textContent=tr(show?"Ocultar imagen":"Ver imagen");
     });
     reference.setAttribute("aria-pressed","false");
     const help=button("Pista",()=>{
@@ -119,7 +120,7 @@
       hintIndex=selected;
       notice.textContent=locationOf(selected);
     });
-    const locationOf=i=>"Fila "+(Math.floor(i/cols)+1)+", columna "+(i%cols+1)+".";
+    const locationOf=i=>"Row "+(Math.floor(i/cols)+1)+", column "+(i%cols+1)+".";
     tools.append(count,reference,help);
     reference.disabled=help.disabled=true;
     rack.append(trayTitle,pages,tiles);
@@ -133,7 +134,7 @@
       selected=index;
       if (selected>=0) {
         pieceButtons[index].setAttribute("aria-pressed","true");
-        notice.textContent="Busca su lugar en el tablero.";
+        notice.textContent=tr("Busca su lugar en el tablero.".trim());
       }
     }
     function quiz() {
@@ -141,7 +142,7 @@
       rack.classList.add("quiz");
       reference.hidden=help.hidden=true;
       board.classList.add("complete");
-      notice.textContent="¡Imagen completa! Ahora responde.";
+      notice.textContent=tr("¡Imagen completa! Ahora responde.".trim());
       const title=node("h3",task.question);
       title.lang="en";
       title.tabIndex=-1;
@@ -155,16 +156,17 @@
           } else incorrect("Mira la imagen con atención y vuelve a intentarlo.");
         });
         answer.lang="en";
+        window.ChispasEnglish.addCaption(answer,window.ChispasEnglish.words[option]);
         rack.append(answer);
       }
       title.focus();
       announce(task.question,"en-US");
     }
     function drop(index) {
-      if (selected<0) {notice.textContent="Elige primero una pieza.";return;}
+      if (selected<0) {notice.textContent=tr("Elige primero una pieza.".trim());return;}
       if (saved.has(index)) return;
       if (selected!==index) {
-        notice.textContent="Prueba otro lugar. Fíjate en la forma de los bordes.";
+        notice.textContent=tr("Prueba otro lugar. Fíjate en la forma de los bordes.".trim());
         targetButtons[index].classList.add("shaking");
         setTimeout(()=>targetButtons[index].classList.remove("shaking"),270);
         window.ChisArcade?.effect("wrong");
@@ -177,7 +179,7 @@
       targetButtons[index].classList.add("snapped");
       window.ChisArcade?.effect("flip");
       update();
-      notice.textContent="¡Encajó!";
+      notice.textContent=tr("¡Encajó!".trim());
       if(saved.size===total) quiz();
       else {
         paginate();
@@ -237,7 +239,7 @@
           suppress=true;
           const target=findSlot(e);
           if (target>=0) drop(target);
-          else notice.textContent="Toca el lugar donde quieres colocarla.";
+          else notice.textContent=tr("Toca el lugar donde quieres colocarla.".trim());
         }
       };
       for (const name of ["pointerup","pointercancel","lostpointercapture"]) piece.addEventListener(name,release);
@@ -246,7 +248,7 @@
     const image=new Image();
     image.onload=()=>{
       if(!frame.isConnected)return;
-      notice.textContent="Elige una pieza para empezar.";
+      notice.textContent=tr("Elige una pieza para empezar.".trim());
       for(let i=0;i<total;i++) {
         const slot=playButton("",()=>drop(i),"puzzle-slot");
         slot.setAttribute("aria-label",locationOf(i));
@@ -280,7 +282,7 @@
     };
     image.onerror=()=>{
       if(!frame.isConnected)return;
-      notice.textContent="No se cargó la imagen. ";
+      notice.textContent=tr("No se cargó la imagen. ".trim());
       notice.append(button("Reintentar",()=>{image.src="worlds.webp?retry="+Date.now();}));
     };
     image.src="worlds.webp";

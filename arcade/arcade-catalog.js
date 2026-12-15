@@ -11,6 +11,6 @@
     group.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
     cards.forEach((card) => {card.hidden = language !== 'all' && card.dataset.language !== language;});
     const total = cards.filter((card) => !card.hidden).length;
-    count.textContent = total + (total === 1 ? ' juego disponible' : ' juegos disponibles');
+    count.textContent = total + (total === 1 ? ' game available' : ' games available');
   });
 })();

@@ -7,6 +7,7 @@
   };
   function install({id,game,root,node,button,controls}) {
     const body=document.body;
+    const tr=window.ChispasEnglish.translate;
     const scene=scenes[id];
     body.classList.add("immersive");
     body.dataset.adventure=game.type;
@@ -32,21 +33,21 @@
     reader.append(text);
     function update() {
       reader.setAttribute("aria-pressed",String(enabled));
-      text.textContent=enabled?"Voz activada":"Activar voz";
+      text.textContent=tr(enabled?"Voz activada":"Activar voz");
     }
     update();
     controls.append(reader);
     const error=node("span","","voice-notice");
     error.setAttribute("role","status");
     controls.append(error);
-    let current={text:"",lang:"es-CO"};
+    let current={text:"",lang:"en-US"};
     let utterance=null;
     function stop() {
       utterance=null;
       if(window.speechSynthesis)window.speechSynthesis.cancel();
       body.classList.remove("speaking");
     }
-    function announce(message,lang="es-CO",manual=false,fallback) {
+    function announce(message,lang="en-US",manual=false,fallback) {
       if(!message)return;
       if(!manual)current={text:message,lang};
       if(!enabled&&!manual)return;
@@ -54,7 +55,7 @@
       error.textContent="";
       const unavailable=()=>{
         body.classList.remove("speaking");
-        error.textContent="La voz no está disponible. Puedes leer el texto.";
+        error.textContent=tr("La voz no está disponible. Puedes leer el texto.");
         fallback?.();
       };
       if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){unavailable();return;}
@@ -70,7 +71,7 @@
         voice.onend=()=>{if(utterance===voice)body.classList.remove("speaking");};
         voice.onerror=event=>{
           if(utterance!==voice||["canceled","interrupted"].includes(event.error))return;
-          if(event.error==="not-allowed")error.textContent="Pulsa Escuchar para oír la lectura.";
+          if(event.error==="not-allowed")error.textContent=tr("Pulsa Escuchar para oír la lectura.");
           else unavailable();
         };
         window.ChisArcade?.duck(500+message.length*95);
@@ -105,8 +106,8 @@
           }
         });
       }
-      const lang=game.english?"en-US":"es-CO";
-      if(!game.english) {
+      const lang="en-US";
+      if(!game.english && !window.ChispasEnglish.stories[id]) {
         const repeat=button("Escuchar",()=>announce(copy,lang,true),"read-prompt");
         host.insertBefore(repeat,host.querySelector(".campaign-actions")??host.querySelector(".campaign-lead")?.nextSibling??null);
       }
@@ -159,6 +160,7 @@
         }
       },"balloon");
       balloon.lang="en";
+      window.ChispasEnglish.addCaption(balloon,window.ChispasEnglish.words[option]);
       const paints={Red:"#de4359",Green:"#228b60",Blue:"#2675bf",Yellow:"#ecb425",Purple:"#934dae",Orange:"#e37632"};
       balloon.style.setProperty("--balloon",paints[option]??["#db457e","#2675bf","#ed9424","#2f9d83"][index]);
       balloon.style.setProperty("--wait",-index*1.4+"s");
@@ -198,7 +200,7 @@
     function swim(direction) {
       if(cursor===task.steps.length)return;
       if(direction!==task.steps[cursor]) {
-        incorrect("Vuelve a escuchar el paso "+(cursor+1)+".");
+        incorrect("Listen again to step "+(cursor+1)+".");
         turtle.classList.add("shaking");
         setTimeout(()=>turtle.classList.remove("shaking"),280);
         return;
@@ -210,8 +212,8 @@
       moveTo(path[++cursor]);
       if(cursor===task.steps.length) {
         pearl.classList.add("collected");
-        finish("¡Llegaste a la perla!");
-      } else status.textContent="Paso "+cursor+" de "+task.steps.length+".";
+        finish("You reached the pearl!");
+      } else status.textContent=window.ChispasEnglish.translate("Paso "+cursor+" de "+task.steps.length+".");
     }
     for(const key of ["U","L","D","R"]) {
       const control=playButton(moves[key][0],()=>swim(key));

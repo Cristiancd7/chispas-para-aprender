@@ -14,10 +14,16 @@
     view:'<path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/>'
   };
   const svg=key=>'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icons[key]+'</svg>';
+  const localized=label=>document.body.classList.contains("bilingual-arcade") ?
+    ({"Música activada":"Music on","Efectos activados":"Sound effects on","Salir de vista ampliada":"Exit expanded view",
+      "La música no está disponible en este navegador.":"Music is unavailable in this browser.",
+      "Los efectos no están disponibles en este navegador.":"Sound effects are unavailable in this browser.",
+      "Vista ampliada dentro del navegador.":"Expanded view in your browser.",
+      "No se pudo salir desde este botón. Usa los controles de tu navegador.":"Use your browser controls to exit."}[label]??window.ChispasEnglish.translate(label)) : label;
   function button(key,title,toggle=true) {
     const b=document.createElement('button');
     b.type='button';b.className='arcade-player-button';b.dataset.arcadeControl=key;
-    b.innerHTML=svg(key)+'<span></span>';b.lastElementChild.textContent=title;
+    b.innerHTML=svg(key)+'<span></span>';b.lastElementChild.textContent=localized(title);
     if(toggle)b.setAttribute('aria-pressed','false');
     mount.append(b);return b;
   }
@@ -27,10 +33,10 @@
   const status=document.createElement('span');
   status.className='arcade-player-status';
   status.setAttribute('role','status');status.setAttribute('aria-live','polite');mount.append(status);
-  const say=text=>{status.textContent=text;};
+  const say=text=>{status.textContent=localized(text);};
   function setButton(b,title,on) {
     if(!b)return;
-    b.lastElementChild.textContent=title;
+    b.lastElementChild.textContent=localized(title);
     b.setAttribute('aria-pressed',String(on));
   }
 
