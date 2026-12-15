@@ -1,6 +1,10 @@
 (() => {
   "use strict";
   const tr=text=>window.ChispasEnglish?.translate(text)??text;
+  const show=(host,es)=>{
+    host.textContent=tr(es);
+    if(host.textContent!==es)window.ChispasEnglish?.addCaption(host,es);
+  };
   // Walk each piece clockwise. Adjacent pieces share the same edge with opposite normals.
   function pieceOutline(col,row,cols,rows) {
     const sign=(x,y)=>((x*17+y*13+x*y*7)%5<2 ? 1 : -1);
@@ -72,7 +76,7 @@
     const tools=node("div",undefined,"puzzle-toolbar");
     const count=node("strong");
     const board=node("div",undefined,"puzzle-board");
-    board.setAttribute("aria-label","Tablero de "+cols+" columnas por "+rows+" filas");
+    board.setAttribute("aria-label","Board with "+cols+" columns and "+rows+" rows");
     board.setAttribute("role","group");
     const rack=node("div",undefined,"puzzle-rack");
     const tiles=node("div",undefined,"puzzle-tiles");
@@ -91,8 +95,8 @@
     let page=0;
     const prev=button("‹",()=>paginate(-1));
     const next=button("›",()=>paginate(1));
-    prev.setAttribute("aria-label","Piezas anteriores");
-    next.setAttribute("aria-label","Más piezas");
+    prev.setAttribute("aria-label","Previous pieces");
+    next.setAttribute("aria-label","More pieces");
     pages.append(prev,pageLabel,next);
     pages.hidden=true;
     function paginate(delta=0) {
@@ -111,6 +115,7 @@
       const show=board.classList.toggle("reference");
       reference.setAttribute("aria-pressed",String(show));
       reference.textContent=tr(show?"Ocultar imagen":"Ver imagen");
+      window.ChispasEnglish.addCaption(reference,show?"Ocultar imagen":"Ver imagen");
     });
     reference.setAttribute("aria-pressed","false");
     const help=button("Pista",()=>{
@@ -119,6 +124,7 @@
       targetButtons[selected].classList.add("hinted");
       hintIndex=selected;
       notice.textContent=locationOf(selected);
+      window.ChispasEnglish.addCaption(notice,"Fila "+(Math.floor(selected/cols)+1)+", columna "+(selected%cols+1)+".");
     });
     const locationOf=i=>"Row "+(Math.floor(i/cols)+1)+", column "+(i%cols+1)+".";
     tools.append(count,reference,help);
@@ -135,7 +141,7 @@
       selected=index;
       if (selected>=0) {
         pieceButtons[index].setAttribute("aria-pressed","true");
-        notice.textContent=tr("Busca su lugar en el tablero.".trim());
+        show(notice,"Busca su lugar en el tablero.".trim());
       }
     }
     function quiz() {
@@ -143,7 +149,7 @@
       rack.classList.add("quiz");
       reference.hidden=help.hidden=true;
       board.classList.add("complete");
-      notice.textContent=tr("¡Imagen completa! Ahora responde.".trim());
+      show(notice,"¡Imagen completa! Ahora responde.".trim());
       const title=node("h3",task.question);
       title.lang="en";
       title.tabIndex=-1;
@@ -164,11 +170,11 @@
       announce(task.question,"en-US");
     }
     function drop(index) {
-      if (selected<0) {window.ChisArcade?.effect("wrong");notice.textContent=tr("Elige primero una pieza.".trim());return;}
+      if (selected<0) {window.ChisArcade?.effect("wrong");show(notice,"Elige primero una pieza.".trim());return;}
       if (saved.has(index)) return;
       if (selected!==index) {
         window.ChisArcade?.effect("wrong");
-        notice.textContent=tr("Prueba otro lugar. Fíjate en la forma de los bordes.".trim());
+        show(notice,"Prueba otro lugar. Fíjate en la forma de los bordes.".trim());
         targetButtons[index].classList.add("shaking");
         setTimeout(()=>targetButtons[index].classList.remove("shaking"),270);
         window.ChisArcade?.effect("wrong");
@@ -182,7 +188,7 @@
       window.ChisArcade?.effect("flip");
       update();
       window.ChisArcade?.effect("snap");
-      notice.textContent=tr("¡Encajó!".trim());
+      show(notice,"¡Encajó!".trim());
       if(saved.size===total) quiz();
       else {
         paginate();
@@ -242,7 +248,7 @@
           suppress=true;
           const target=findSlot(e);
           if (target>=0) drop(target);
-          else notice.textContent=tr("Toca el lugar donde quieres colocarla.".trim());
+          else show(notice,"Toca el lugar donde quieres colocarla.".trim());
         }
       };
       for (const name of ["pointerup","pointercancel","lostpointercapture"]) piece.addEventListener(name,release);
@@ -251,7 +257,7 @@
     const image=new Image();
     image.onload=()=>{
       if(!frame.isConnected)return;
-      notice.textContent=tr("Elige una pieza para empezar.".trim());
+      show(notice,"Elige una pieza para empezar.".trim());
       for(let i=0;i<total;i++) {
         const slot=playButton("",()=>drop(i),"puzzle-slot");
         slot.setAttribute("aria-label",locationOf(i));
@@ -271,7 +277,7 @@
       order.forEach((i,number)=>{
         const piece=node("button",undefined,"puzzle-piece");
         piece.type="button";
-        piece.setAttribute("aria-label","Pieza "+(number+1));
+        piece.setAttribute("aria-label","Piece "+(number+1));
         piece.setAttribute("aria-pressed","false");
         piece.append(tileCanvas(image,task,i,false));
         makeDraggable(piece,i);
@@ -285,7 +291,7 @@
     };
     image.onerror=()=>{
       if(!frame.isConnected)return;
-      notice.textContent=tr("No se cargó la imagen. ".trim());
+      show(notice,"No se cargó la imagen. ".trim());
       notice.append(button("Reintentar",()=>{image.src="worlds.webp?retry="+Date.now();}));
     };
     image.src="worlds.webp";

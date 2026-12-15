@@ -1,17 +1,18 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#19132b">
-  <title>Aventuras · Arcade Chispas</title>
+  <title>Adventures · Chispas Arcade</title>
   <link rel="icon" href="../assets/marca-chispas-estrella.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="arcade-player.css?v=1">
   <link rel="stylesheet" href="campaign.css?v=2">
-  <script defer src="arcade-english.js?v=1"></script>
+  <script defer src="narrator.js?v=1"></script>
+  <script defer src="arcade-english.js?v=2"></script>
   <script defer src="campaigns.js?v=1"></script>
   <script defer src="campaign-captions.js?v=1"></script>
   <link rel="stylesheet" href="world.css?v=4">
@@ -20,20 +21,20 @@
   <script defer src="arcade-rewards.js?v=1"></script>
   <script defer src="rewards-ui.js?v=1"></script>
   <script defer src="adventures.js?v=1"></script>
-  <script defer src="play-world.js?v=4"></script>
-  <script defer src="picture-puzzle.js?v=3"></script>
-  <script defer src="campaign.js?v=7"></script>
-  <script defer src="arcade-player.js?v=3"></script>
+  <script defer src="play-world.js?v=5"></script>
+  <script defer src="picture-puzzle.js?v=4"></script>
+  <script defer src="campaign.js?v=8"></script>
+  <script defer src="arcade-player.js?v=4"></script>
 </head>
 <body class="campaign-page">
   <nav class="campaign-nav" aria-label="Arcade">
-    <a href="./">← Arcade Chispas</a>
+    <a href="./">← Chispas Arcade</a>
     <span class="arcade-wallet"><span class="arcade-coin" aria-hidden="true">✦</span> <strong data-arcade-balance>0</strong> Chispitas</span>
     <div data-arcade-controls></div>
   </nav>
   <main id="campaign" class="campaign">
-    <h1>Aventuras del Arcade</h1>
-    <noscript>Activa JavaScript para jugar.</noscript>
+    <h1>Arcade adventures</h1>
+    <noscript>Turn on JavaScript to play. <span lang="es">Activa JavaScript para jugar.</span></noscript>
   </main>
 </body>
 </html>

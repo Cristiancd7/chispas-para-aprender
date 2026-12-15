@@ -55,14 +55,12 @@ function img(e,sz){if(!(e in IC)){try{const c=document.createElement('canvas');c
 
 /* save */
 let S={stars:0,un:0,intro:0,end:0,expert:false,es:true};
-try{const r=JSON.parse(localStorage.getItem('verbexpress-v1'));if(r && typeof r==='object'){S.stars=Number.isSafeInteger(r.stars)&&r.stars>=0?r.stars:0;S.un=Number.isInteger(r.un)?Math.max(0,Math.min(4,r.un)):0;S.intro=r.intro===1?1:0;S.end=r.end===1?1:0;S.expert=r.expert===true;S.es=r.es!==false}}catch(e){}
-const save=()=>{try{localStorage.setItem('verbexpress-v1',JSON.stringify(S))}catch(e){}};
+try{const r=JSON.parse(localStorage.getItem('verbexpress-v1'));if(r && typeof r==='object'){S.stars=Number.isSafeInteger(r.stars)&&r.stars>=0?r.stars:0;S.un=Number.isInteger(r.un)?Math.max(0,Math.min(4,r.un)):0;S.intro=r.intro===1?1:0;S.end=r.end===1?1:0;S.expert=r.expert===true;S.es=r.subtitleVersion===2?r.es!==false:true}}catch(e){}
+const save=()=>{try{localStorage.setItem('verbexpress-v1',JSON.stringify({...S,subtitleVersion:2}))}catch(e){}};
 
 /* sound and voice */
-let sound=true,ac=null,vEn=null;
-const pickV=()=>{try{const vs=speechSynthesis.getVoices();vEn=vs.find(v=>/^en[-_]US/i.test(v.lang)&&/google|samantha|aria|jenny/i.test(v.name))||vs.find(v=>/^en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}catch(e){}};
-try{pickV();speechSynthesis.onvoiceschanged=pickV}catch(e){}
-function say(t,queue){if(!sound)return;try{if(!queue)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/✕/g,'X').replace(/\b[A-Z]{2,}\b/g,m=>m.toLowerCase()));u.lang='en-US';if(vEn)u.voice=vEn;u.rate=.82;try{window.ChisArcade?.duck(Math.min(8000,500+t.length*85))}catch(_){};speechSynthesis.speak(u)}catch(e){}}
+let sound=true,ac=null;
+function say(t,queue){if(!sound)return;try{if(!queue)speechSynthesis.cancel();const u=window.ChispasNarrator.utterance(t.replace(/✕/g,'X').replace(/\b[A-Z]{2,}\b/g,m=>m.toLowerCase()));if(!u)return;window.ChisArcade?.duck(Math.min(8000,500+t.length*85));speechSynthesis.speak(u)}catch(e){}}
 function tone(f,d,t0,type){if(!sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.type=type||'square';o.frequency.value=f;const t=ac.currentTime+(t0||0);g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
 const blip=()=>tone(660,.06),ding=()=>{tone(988,.08);tone(1319,.12,.08)},boo=()=>{tone(196,.12,0,'sawtooth');tone(147,.2,.12,'sawtooth')};
 const yay=()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.12,i*.09));
@@ -77,14 +75,14 @@ const keys=l=>`<div class="keys">${l.map(([a,t])=>`<button class="key ${KEYS[a][
 let cur=null;
 const show=s=>{cur=s;s.draw()};
 function act(a){
- if(a==='lang'){S.es=!S.es;save();document.body.classList.toggle('noes',!S.es);$('#lang').textContent='ESPAÑOL: '+(S.es?'SÍ':'NO');return}
+ if(a==='lang'){S.es=!S.es;save();document.body.classList.toggle('noes',!S.es);$('#lang').textContent='SPANISH SUBTITLES: '+(S.es?'ON':'OFF');return}
  if(a==='colors'){S.expert=!S.expert;save();blip();if(cur&&cur.colors)cur.draw();return}
  if(cur&&cur.input)cur.input(a);
 }
 
 /* screens */
 const Title={draw(){scr.innerHTML=`<div class="title"><div class="logo">VERB<br>EXPRESS</div>${E('El tren de los verbos')}<div>${spr(PIP,9)} &nbsp; ${spr(MIX,8)}</div>
- <button class="cta px" data-a="ok"><span class="blink">▶ PRESS START</span></button>
+ <button class="cta px" data-a="ok"><span class="blink">▶ PRESS START</span>${E('Presiona para empezar')}</button>
  <p class="mini">CLICK OR PRESS ENTER ONCE TO TURN ON SOUND${E('Haz clic o presiona Enter una vez para activar el sonido')}</p></div>`},
  input(a){if(a==='ok'||a==='start'){yay();show(S.intro?Map:story(INTRO,()=>{S.intro=1;save();show(Map)}))}}};
 
@@ -156,7 +154,7 @@ function Build(n){
  const o={colors:1,
  start(){const r=rounds[k];w=r[0];blocks=w.map((t,i)=>({t,r:ROLE[i]}));if(n===4)blocks.push({t:r[3],r:'do',bad:1});blocks=shuf(blocks);placed=[];c=0;done=false;miss=false;msg='';o.draw();say(n===4?'Who? Action with S. Then what!':'Build the train!')},
  draw(){const r=rounds[k],av=avail();
-  scr.innerHTML=hud(ST[n][0],`TRAIN ${k+1} / ${rounds.length}`,ST[n][2])+`<div class="pics">${r[1].map(e=>img(e,96)).join('')}</div><p class="task">${E(r[2])}</p>
+  scr.innerHTML=hud(ST[n][0],`TRAIN ${k+1} / ${rounds.length}`,ST[n][2])+`<div class="pics">${r[1].map(e=>img(e,96)).join('')}</div><p class="task">${n===4?'BUILD THE SENTENCE. LOOK FOR THE MAGIC S!':'BUILD THE SENTENCE FROM THE PICTURE.'}${E(r[2])}</p>
   <div class="train" id="tr">${w.map((t,i)=>`<div class="car ${ROLE[i]}">${i?'':'<i></i>'}<span class="lab">${LAB[i]}${E(LABES[i])}</span><span class="slot ${placed[i]!=null?'full':''}">${placed[i]!=null?fmt(blocks[placed[i]]):''}</span></div>`).join('')}</div>
   <div class="pile">${blocks.map((b,i)=>placed.includes(i)?`<span class="blk ghost">${b.t}</span>`:`<button class="blk px ${S.expert?'plain':b.r} ${!done&&i===av[c]?'cur':''}" id="b${i}" data-pick="${i}" tabindex="-1">${fmt(b)}</button>`).join('')}</div>
   <p class="msg">${msg}</p>
@@ -197,7 +195,7 @@ function poll(t){let any=false;const gps=navigator.getGamepads?navigator.getGame
 try{requestAnimationFrame(poll)}catch(e){}
 addEventListener('gamepadconnected',()=>ding());
 
-const lang=()=>{document.body.classList.toggle('noes',!S.es);$('#lang').textContent='ESPAÑOL: '+(S.es?'SÍ':'NO')};lang();
+const lang=()=>{document.body.classList.toggle('noes',!S.es);$('#lang').textContent='SPANISH SUBTITLES: '+(S.es?'ON':'OFF')};lang();
 $('#lang').onclick=()=>{S.es=!S.es;save();lang()};
 $('#snd').onclick=()=>{sound=!sound;$('#snd').textContent='SOUND: '+(sound?'ON':'OFF');if(!sound)try{speechSynthesis.cancel()}catch(e){}};
 addEventListener('resize',()=>{if(cur&&cur.cols&&(innerWidth<=560?3:4)!==cur.cols)cur.draw()});

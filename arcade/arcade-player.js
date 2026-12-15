@@ -6,7 +6,7 @@
   mount.dataset.arcadeReady='true';
   mount.classList.add('arcade-controls');
   mount.setAttribute('role','group');
-  mount.setAttribute('aria-label','Controles del Arcade');
+  mount.setAttribute('aria-label',document.body.classList.contains('bilingual-arcade')?'Arcade controls':'Controles del Arcade');
   const ownEffects=document.body.hasAttribute('data-arcade-own-effects');
   const icons={
     music:'<path d="M9 17V5l11-2v12M9 8l11-2"/><ellipse cx="6" cy="17" rx="3" ry="2"/><ellipse cx="17" cy="15" rx="3" ry="2"/>',
@@ -60,8 +60,8 @@
   let duckTimer=null;
   const musicVolume=()=>ducked ? 0 : duckTimer!==null ? .06 : .22;
   if(!Audio){
-    musicButton.disabled=true;musicButton.title='El navegador no admite música';
-    if(effectsButton){effectsButton.disabled=true;effectsButton.title='El navegador no admite efectos';}
+    musicButton.disabled=true;musicButton.title=localized('La música no está disponible en este navegador.');
+    if(effectsButton){effectsButton.disabled=true;effectsButton.title=localized('Los efectos no están disponibles en este navegador.');}
   }
   async function readyAudio(){
     if(!Audio)return false;

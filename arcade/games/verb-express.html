@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Verb Express</title>
-<script src="../campaign-entry.js?v=1" data-campaign="verb-express"></script>
+<script src="../campaign-entry.js?v=4" data-campaign="verb-express"></script>
 <meta name="claude:search" content="An 8-bit bilingual story game, English with optional Spanish captions, for young children to learn English action verbs and word order in affirmative sentences. Pip and his word train travel through five stages, fixing sentences mixed up by Mixy the monster, by placing blue WHO, red ACTION and yellow WHAT or WHERE blocks into train cars. Plays with a game controller, keyboard, mouse or touch, with a reading voice and retro sounds. Similar to a retro console adventure or a word-order puzzle.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,8 +25,8 @@ button:focus-visible{outline:4px solid var(--org);outline-offset:2px}
 <link rel="stylesheet" href="../arcade-player.css?v=1">
 <link rel="stylesheet" href="../../assets/chispas-layout.css?v=1">
 </head>
-<body data-arcade-theme="train" data-arcade-own-effects>
-<a class="arcade-back" href="../" lang="es">← Arcade Chispas</a>
+<body class="bilingual-arcade" data-arcade-theme="train" data-arcade-own-effects>
+<a class="arcade-back" href="../">← Chispas Arcade</a>
 <style>
 .arcade-back{display:inline-flex;align-items:center;min-height:44px;margin:8px 12px 0;color:#fff1e8;font:700 14px system-ui,sans-serif;text-underline-offset:4px}
 .arcade-back:focus-visible{outline:3px solid #ffec27;outline-offset:3px}
@@ -43,7 +43,7 @@ button:focus-visible{outline:4px solid var(--org);outline-offset:2px}
 .bar button{background:var(--gray);padding:8px 12px;min-height:44px;color:var(--ink)}
 #pad{color:var(--gray)}#pad.on{color:#00e436}
 </style>
-<div class="bar"><span id="pad">🎮 NO CONTROLLER</span><span><button id="lang">ESPAÑOL: SÍ</button> <button id="snd">SOUND: ON</button></span></div>
+<div class="bar"><span id="pad">🎮 NO CONTROLLER</span><span><button id="lang">SPANISH SUBTITLES: ON</button> <button id="snd">SOUND: ON</button></span></div>
 
 <style>
 .screen{position:relative;max-width:1200px;margin:0 auto;min-height:min(88vh,760px);background:var(--night) radial-gradient(#fff1e8 1px,transparent 1.6px) 0 0/64px 64px;border:6px solid #c2c3c7;overflow:hidden;display:flex;flex-direction:column;padding:18px clamp(10px,2.5vw,28px) 64px;user-select:none}
@@ -61,14 +61,14 @@ button:focus-visible{outline:4px solid var(--org);outline-offset:2px}
 .key i{font-style:normal;width:28px;height:28px;border-radius:50%;background:#000;display:grid;place-items:center;font-family:system-ui,sans-serif;font-size:16px;font-weight:900}
 .k-ok{color:#7fb8ff}.k-back{color:#ff5a6e}.k-listen{color:#3fe0a0}.k-hint{color:#ff9bd2}.k-start i{border-radius:4px;width:auto;padding:0 6px;font-size:11px;color:#fff}
 </style>
-<div class="train-player" data-arcade-controls lang="es"></div>
+<div class="train-player" data-arcade-controls></div>
 <style>
 .train-player{max-width:1200px;margin:.2rem auto .45rem;padding-inline:.75rem}
 .arcade-expanded .train-player,.arcade-expanded .bar{max-width:min(100%,1520px)}
 .arcade-expanded .screen{max-width:min(100%,1520px);min-height:calc(100dvh - 175px);border-radius:10px}
 @media(max-height:580px) and (orientation:landscape){.arcade-expanded .screen{padding-bottom:50px}.arcade-expanded .node{min-height:135px}.arcade-expanded .node .who{min-height:36px}}
 </style>
-<main class="screen" id="scr" aria-live="polite"><noscript lang="es">Activa JavaScript para jugar.</noscript></main>
+<main class="screen" id="scr" aria-live="polite"><noscript>Turn on JavaScript to play. <span lang="es">Activa JavaScript para jugar.</span></noscript></main>
 
 <style>
 .title{text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px;flex:1;justify-content:center}
@@ -151,7 +151,7 @@ button:focus-visible{outline:4px solid var(--org);outline-offset:2px}
   </details>
 </section>
 
-<script src="../arcade-player.js?v=3" defer></script><script src="verb-express.js?v=2"></script>
+<script src="../arcade-english.js?v=2"></script><script src="../narrator.js?v=1"></script><script src="../arcade-player.js?v=4" defer></script><script src="verb-express.js?v=3"></script>
 </body>
 </html>
 

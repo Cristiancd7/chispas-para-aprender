@@ -60,13 +60,9 @@
       };
       if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){unavailable();return;}
       try{
-        const voice=new SpeechSynthesisUtterance(message.replace(/_+/g,lang.startsWith("es")?" espacio en blanco ":" blank "));
+        const voice=window.ChispasNarrator.utterance(message);
+        if(!voice){unavailable();return;}
         utterance=voice;
-        voice.rate=.86;
-        voice.lang=lang;
-        const voices=window.speechSynthesis.getVoices();
-        const chosen=voices.find(v=>v.lang===lang) || voices.find(v=>v.lang.split(/[-_]/)[0]===lang.slice(0,2));
-        if(chosen)voice.voice=chosen;
         voice.onstart=()=>{if(utterance===voice)body.classList.add("speaking");};
         voice.onend=()=>{if(utterance===voice)body.classList.remove("speaking");};
         voice.onerror=event=>{
@@ -200,7 +196,7 @@
     function swim(direction) {
       if(cursor===task.steps.length)return;
       if(direction!==task.steps[cursor]) {
-        incorrect("Listen again to step "+(cursor+1)+".");
+        incorrect("Vuelve a escuchar el paso "+(cursor+1)+".");
         turtle.classList.add("shaking");
         setTimeout(()=>turtle.classList.remove("shaking"),280);
         return;
@@ -212,7 +208,7 @@
       moveTo(path[++cursor]);
       if(cursor===task.steps.length) {
         pearl.classList.add("collected");
-        finish("You reached the pearl!");
+        finish("¡Llegaste a la perla!");
       } else status.textContent=window.ChispasEnglish.translate("Paso "+cursor+" de "+task.steps.length+".");
     }
     for(const key of ["U","L","D","R"]) {

@@ -51,6 +51,16 @@
     "No se cargó la imagen.":"The picture did not load.",
     "Escucha otra vez y elige otro globo.":"Listen again and try another balloon."
   };
+  Object.assign(en,{
+    "¡Correcto!":"Correct!","Build the sentence in English.":"Build the sentence in English.",
+    "Arma la frase en inglés. Algunas piezas sobran.":"Build the sentence in English. Some tiles are extra.",
+    "Revisa el sujeto, el verbo y las palabras que cambian el sentido.":"Check the subject, verb and any words that change the meaning.",
+    "Mira la imagen con atención y vuelve a intentarlo.":"Look closely at the picture and try again.",
+    "¡Llegaste a la perla!":"You reached the pearl!",
+    "Elige una aventura en el Arcade":"Choose an adventure in the Arcade",
+    "Escucha el mensaje y escoge qué harías.":"Listen to the message and choose what you would do.",
+    "La voz en inglés no está disponible en este navegador.":"English narration is unavailable in this browser."
+  });
   const chapter=(title,story,ending)=>({title,story,ending});
   const stories = {
     "memoria-del-bosque":{
@@ -128,7 +138,9 @@
     [/^(\d+) de (\d+) parejas$/,"$1 of $2 pairs"],[/^(\d+) de (\d+) pulsos correctos\.$/,"$1 of $2 flashes correct."],
     [/^Tu turno\. Introduce (\d+) pulsos\.$/,"Your turn. Enter $1 flashes."],
     [/^Paso (\d+) de (\d+)\.$/,"Step $1 of $2."],
-    [/^¡Entrega completada! (.*)$/,"Delivery complete! $1"],[/^Correcto\. (.*)$/,"Correct. $1"]
+    [/^¡Entrega completada! (.*)$/,"Delivery complete! $1"],
+    [/^Vuelve a escuchar el paso (\d+)\.$/,"Listen again to step $1."],
+    [/^¡Lo lograste! (.*)$/,"You did it! $1"],[/^Correcto\. (.*)$/,"Correct. $1"]
   ];
   function translate(text) {
     if(typeof text!=="string")return text;
@@ -137,6 +149,16 @@
     return text;
   }
   const hints={
+    "verb-express":[
+      ["Put the subject before the action.","Use open with I.","At tells you where they wait."],
+      ["With a singular name, the verb changes.","Add -es to push here.","Crosses is the action. The river is what the train crosses."],
+      ["Use do not and the base verb with we.","Use the base verb after does not.","Use do with they."],
+      ["Start the question with do.","Put does before Mixy.","Where asks about a place."],
+      ["Use the base form after can.","Cannot means that someone or something is unable to do it.","Put can first in the question."],
+      ["Found is the past tense of find.","Did already marks the past. Use lose.","Start a past-tense question with did."],
+      ["Use be and an -ing verb for an action happening now.","Use are with we.","Put is before the subject in a question."],
+      ["Because introduces the reason for waiting.","Put the condition before we will move.","Before shows which action happens first."]
+    ],
     "story-steps":[
       ["She hears something first, then goes to investigate.","Unlock the gate before pushing it open."],
       ["The note says where to find the key.","They mark the spot after watching where the sun reaches."],
@@ -191,7 +213,7 @@
     ["We delivered it.","Ya lo entregamos."],["We will deliver it.","Lo entregaremos."],["We can deliver it.","Podemos entregarlo."],["Please deliver it.","Por favor, entrégalo."],
     ["A scarf","Una bufanda"],["A hat","Un sombrero"],["Glasses","Gafas"],["A watering can","Una regadera"],["A shovel","Una pala"],["A fence","Una cerca"],["Fireflies","Luciérnagas"],["Candles","Velas"],["Lanterns","Faroles"],
     ["A magnifying glass","Una lupa"],["A compass","Una brújula"],["A mirror","Un espejo"],["A raccoon","Un mapache"],["A fox","Un zorro"],["An owl","Un búho"],
-    ["Blue and yellow","Azul y amarillo"],["Pink and red","Rosa y rojo"],["Green and white","Verde y blanco"],["A sea turtle","Una tortuga marina"],["A dolphin","Un delfín"],["A jellyfish","Una medusa"],["A telescope","Un telescopio"],["A microscope","Un microscopio"],["A camera","Una cámara"]
+    ["Blue and yellow","Azul y amarillo"],["Pink and red","Rosa y rojo"],["Green and white","Verde y blanco"],["A sea turtle","Una tortuga marina"],["A turtle","Una tortuga"],["A whale","Una ballena"],["A crab","Un cangrejo"],["A dolphin","Un delfín"],["A jellyfish","Una medusa"],["A telescope","Un telescopio"],["A microscope","Un microscopio"],["A camera","Una cámara"]
   ]);
   const addCaption=(el,es)=>{
     if(!es)return;

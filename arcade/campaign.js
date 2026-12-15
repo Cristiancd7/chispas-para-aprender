@@ -12,7 +12,7 @@
     return;
   }
   const captions = window.ChispasCaptions;
-  const locale = id !== "verb-express" ? window.ChispasEnglish : null;
+  const locale = window.ChispasEnglish;
   const tr = locale?.translate ?? (text=>text);
   const narration = locale?.stories[id] ?? captions.stories[id];
   if (locale) {
@@ -35,7 +35,7 @@
   const controls = document.querySelector("[data-arcade-controls]");
   const world=id==="verb-express" ? null : window.PlayWorld.install({id,game,root,node,button,controls});
   document.body.dataset.arcadeTheme = game.theme;
-  document.title = tr(game.title)+" · Arcade Chispas";
+  document.title = tr(game.title)+" · Chispas Arcade";
   const storageKey = "chis-arcade-campaign-v1:"+id;
   let saved;
   try { saved = JSON.parse(localStorage.getItem(storageKey)); } catch {}
@@ -88,10 +88,9 @@
       return;
     }
     stopSpeech();
-    const voice = new SpeechSynthesisUtterance(text);
+    const voice = window.ChispasNarrator.utterance(text);
+    if(!voice){fallback();return;}
     const token = renderToken;
-    voice.lang = "en-US";
-    voice.rate = .8;
     voice.addEventListener("error",event=>{
       if (token === renderToken && !["canceled","interrupted"].includes(event.error)) fallback();
     });
@@ -146,7 +145,7 @@
     actions.append(button(startText,()=>brief(done?0:progress.chapter), "primary"));
     if (["order","sequence","memory","rhythm","choice"].includes(game.type)) {
       const quick = node("a","Modo rápido");
-      quick.href=locale ? "campaign.html?juego="+id+"&quick=1" : "games/"+id+".html?modo=rapido";
+      quick.href=id==="verb-express" ? "games/"+id+".html?modo=rapido" : "campaign.html?juego="+id+"&quick=1";
       actions.append(quick);
     }
     if (game.type==="jigsaw") {
@@ -162,7 +161,7 @@
       const item = node("li");
       const name=locale ? narration?.chapters[index]?.title ?? chapter.name : chapter.name;
       const open = button(name,()=>brief(index),"chapter");
-      if(locale && name!==chapter.name && !/^[A-Za-z ,']+$/.test(chapter.name))spanish(open,chapter.name);
+      if(locale && name!==chapter.name && (id==="verb-express" || !/^[A-Za-z ,']+$/.test(chapter.name)))spanish(open,chapter.name);
       else if(locale && locale.stories[id] && name!==chapter.name)spanish(open,chapter.name);
       if (game.english && world) open.lang = "en";
       open.disabled = index > progress.chapter;
@@ -190,7 +189,7 @@
     panel.append(node("p","Capítulo "+(index+1)+" de "+total,"campaign-kicker"));
     const title = node("h2",english?.title ?? chapter.name);
     if (english) title.lang="en";
-    if (locale?.stories[id]) spanish(title,chapter.name);
+    if (locale?.stories[id] || id==="verb-express") spanish(title,chapter.name);
     panel.append(title,storyLine(english?.story,chapter.story));
     const actions=node("div",undefined,"campaign-actions");
     actions.append(button(taskIndex ? "Retomar reto "+(taskIndex+1) : "Jugar capítulo",()=>challenge(),"primary"),
@@ -220,7 +219,7 @@
       if(!receipt.amount||!panel.isConnected)return;
       const note=node("div",undefined,"arcade-award");
       note.setAttribute("role","status");
-      const extra=receipt.earned.map(e=>({"round":locale?"First clear":"Reto nuevo","chapter":locale?"Chapter badge":"Capítulo completo","adventure":locale?"Adventure chest":"Aventura completa","passport":locale?"Arcade passport":"Pasaporte Arcade"})[e.kind]);
+      const extra=receipt.earned.map(e=>({round:"First clear",chapter:"Chapter badge",adventure:"Adventure chest",passport:"Arcade passport"})[e.kind]);
       note.append(node("strong","✦ +"+receipt.amount+" Chispitas"),node("span",extra.join(" · ")));
       if(locale)spanish(note,"Premio por completar el reto");
       panel.append(note);
@@ -264,7 +263,7 @@
   function hint(task) {
     if (!task.hint) return;
     const help=node("details",undefined,"campaign-hint");
-    const localized=locale&&id==="detectives-de-palabras" ? locale.detective[chapterIndex*3+taskIndex].hint : locale?.hints[id]?.[chapterIndex]?.[taskIndex];
+    const localized=id==="detectives-de-palabras" ? locale.detective[chapterIndex*3+taskIndex].hint : locale.hints[id]?.[chapterIndex]?.[taskIndex];
     const hintBody=node("p",localized??task.hint);
     if(localized)spanish(hintBody,task.hint);
     help.append(node("summary","Ver una pista"),hintBody);
@@ -278,7 +277,7 @@
     )) : null;
     const picked=[];
     const tray=node("ol",undefined,"campaign-tray");
-    tray.setAttribute("aria-label",letters?"Letras colocadas":"Tu orden");
+    tray.setAttribute("aria-label",letters?"Placed letters":"Your sequence");
     const pool=node("div",undefined,"campaign-pool");
     pool.dataset.layout=scenes?"scenes":"tiles";
     const check=playButton("Comprobar",()=>{
@@ -289,7 +288,7 @@
           turn.panel.insertBefore(bilingual(answer,task.clue,false),turn.actions);
         }
         const listen=button("Escuchar en inglés",()=>speak(letters?answer.toLowerCase():answer,()=>{
-          turn.status.textContent="El audio no está disponible. Puedes leer la solución. "+answer;
+          feedbackLine(turn.status,"El audio no está disponible. Puedes leer la solución. "+answer,"Audio is unavailable. You can read the answer. "+answer);
         }));
         turn.actions.prepend(listen);
       } else {
@@ -302,6 +301,7 @@
       const tile=playButton(label,()=>{
         if (picked.length>=task.answer.length) return;
         if (world && scenes) world.announce(label,"en-US");
+        if (id==="verb-express") speak(label,()=>{});
         sessionSound("place");
         picked.push(index);
         refresh();
@@ -329,7 +329,7 @@
             pieces[index].focus();
           });
           piece.lang="en";
-          piece.setAttribute("aria-label","Quitar "+tiles[picked[i]]);
+          piece.setAttribute("aria-label","Remove "+tiles[picked[i]]);
           item.append(piece);
         } else item.append(node("span",String(i+1),"campaign-empty"));
         tray.append(item);
@@ -377,7 +377,7 @@
       if(locale) subtitles.open=true;
       const listen=playButton("Escuchar mensaje",()=>speak(task.audio,()=>{
         transcript.open=true;
-        turn.status.textContent="El audio no está disponible. Puedes leer el mensaje.";
+        feedbackLine(turn.status,"El audio no está disponible. Puedes leer el mensaje.");
       }),"primary");
       turn.panel.insertBefore(listen,turn.status);
       turn.panel.insertBefore(transcript,turn.status);
@@ -395,7 +395,7 @@
           if (translated!==option) {
             finish("Correct!");
             spanish(turn.status,"¡Correcto!");
-          } else finish(locale ? "Correct!" : "¡Correcto! "+task.hint);
+          } else finish("¡Correcto!");
         } else {
           choice.classList.add("shaking");
           setTimeout(()=>choice.classList.remove("shaking"),300);
@@ -472,7 +472,7 @@
       const card=playButton(String(i+1),()=>flip(i));
       card.dataset.number=String(i+1);
       card.style.setProperty("--deal",Math.min(i,12)*.025+"s");
-      card.setAttribute("aria-label","Carta "+(i+1)+" boca abajo");
+      card.setAttribute("aria-label","Card "+(i+1)+" face down");
       card.dataset.face="down";
       cards.push(card);
     });
@@ -595,7 +595,14 @@
       es.lang="es";
       panel.append(es);
     }
-    if (game.type==="order") panel.append(node("p",task.clue,"campaign-subtitle campaign-target"));
+    if (game.type==="order") {
+      const cue=node("p",task.clue,"campaign-subtitle campaign-target");
+      cue.lang="es";
+      panel.append(cue);
+      panel.append(button("Escuchar en inglés",()=>speak("Build the sentence in English. Read the Spanish clue. Some tiles are extra.",()=>{
+        feedbackLine(status,"La voz no está disponible. Puedes leer el texto.");
+      })));
+    }
     const actionGuide=world && {
       choice:"Lee la pista antes de elegir una respuesta.",
       listen:"Escucha el mensaje. Si no oyes la voz, abre la transcripción.",
@@ -634,5 +641,5 @@
   }
   window.addEventListener("pagehide",()=>{renderToken++;stopSpeech();});
   window.addEventListener("pageshow",event=>{if (event.persisted) map(false);});
-  if (locale && params.get("quick")==="1") challenge(); else map(false);
+  if (params.get("quick")==="1" && id!=="verb-express") challenge(); else map(false);
 })();
