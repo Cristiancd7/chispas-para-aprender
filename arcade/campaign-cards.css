@@ -1,0 +1,17 @@
+.campaign-card-art {
+  isolation:isolate;position:relative;aspect-ratio:330 / 176;overflow:hidden;
+  background:radial-gradient(circle at 74% 27%,var(--card-light),transparent 34%),var(--card-sky)
+}
+.campaign-card-art::before,.campaign-card-art::after {
+  content:"";position:absolute;z-index:-1;inset:44% -20% -65%;border-radius:50%;
+  background:var(--card-hill);transform:rotate(-9deg)
+}
+.campaign-card-art::after {inset:70% -35% -85%;opacity:.8;transform:rotate(7deg)}
+.word-expedition {--card-sky:#392870;--card-hill:#5e4693;--card-light:#8069c1;--tile:#ffe39b;--tile-ink:#352352}
+.radio-rescue {--card-sky:#154b56;--card-hill:#20716a;--card-light:#3f8d81;--tile:#bff5de;--tile-ink:#123d38}
+.campaign-card-art>div {position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:clamp(.35rem,1vw,.7rem);padding-top:.75rem}
+.campaign-card-art b {
+  border-radius:.65rem;background:var(--tile);color:var(--tile-ink);font:800 clamp(1.1rem,3vw,1.9rem)/1 system-ui,sans-serif;
+  box-shadow:0 5px 0 #100c2d70;display:grid;place-items:center;min-height:2.85rem;min-width:2.6rem;transform:rotate(-8deg)
+}
+.campaign-card-art b:nth-child(even) {transform:rotate(7deg)}
