@@ -532,7 +532,14 @@
       game.type==="listen" ? task.clue : task.es??"";
     if (subtitle) panel.append(node("p",subtitle,"campaign-subtitle"));
     if (game.type==="order") panel.append(node("p",task.clue,"campaign-subtitle campaign-target"));
-    if (instruction) panel.append(node("p",instruction,"campaign-instruction"));
+    const actionGuide=world && {
+      choice:"Lee la pista antes de elegir una respuesta.",
+      listen:"Escucha el mensaje. Si no oyes la voz, abre la transcripción.",
+      jigsaw:"Elige o arrastra una pieza y encájala en el tablero.",
+      balloons:"Escucha la pista y toca el globo con la respuesta.",
+      reef:"Sigue las instrucciones en orden y lleva a Shelly hasta la perla."
+    }[game.type];
+    if (instruction || actionGuide) panel.append(node("p",instruction || actionGuide,"campaign-instruction"));
     panel.append(status,actions);
     root.append(panel);
     turn={panel,status,actions,solved:false};

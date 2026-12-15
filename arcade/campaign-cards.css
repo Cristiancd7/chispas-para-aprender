@@ -29,3 +29,10 @@
   .world-art i{display:none}
   .world-art::before{transition:none}
 }
+
+/* Original, game-specific covers. Verb Express uses its original inline art. */
+.chis-arcade-hub .game .cover-art{position:relative;aspect-ratio:640/390;overflow:hidden;background:#261e37}
+.cover-art img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .42s ease}
+.game:is(:hover,:focus-within) .cover-art img{transform:scale(1.045)}
+.chis-arcade-hub .game .cover-art span{top:auto;bottom:.65rem;left:.72rem;background:#20182eeb;color:#fff6df;border:1px solid #fff5;box-shadow:0 2px 4px #0003;border-radius:.55rem;letter-spacing:.06em}
+@media(prefers-reduced-motion:reduce){.cover-art img{transition:none}.game:is(:hover,:focus-within) .cover-art img{transform:none}}

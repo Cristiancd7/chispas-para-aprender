@@ -10,16 +10,9 @@
     const scene=scenes[id];
     body.classList.add("immersive");
     body.dataset.adventure=game.type;
-    const particles=node("div",undefined,"atmosphere");
-    particles.setAttribute("aria-hidden","true");
-    for (let i=0;i<15;i++) {
-      const spark=node("i");
-      spark.style.left=(i*37%101)+"%";
-      spark.style.top=(i*23%96)+"%";
-      spark.style.animationDelay=-i*1.21+"s";
-      particles.append(spark);
-    }
-    body.prepend(particles);
+    body.dataset.arcadeGame=id;
+    const cover = "url('covers/" + id + ".svg')";
+    body.style.setProperty("--illustration",cover);
     function artwork(host,index) {
       host.style.setProperty("--sx",(index%3*50)+"%");
       host.style.setProperty("--sy",(Math.floor(index/3)*50)+"%");
@@ -95,9 +88,8 @@
       const hero=node("div",undefined,"scene-window");
       hero.setAttribute("aria-hidden","true");
       const photo=node("div",undefined,"scene-photo");
-      const glints=node("div",undefined,"glints");
-      for(let i=0;i<8;i++) glints.append(node("i"));
-      hero.append(photo,glints);
+      photo.classList.add("chapter-art");
+      hero.append(photo);
       host.prepend(hero);
       if(view==="map"){
         const list=root.querySelector(".campaign-map");
@@ -127,6 +119,7 @@
       const bar=node("div",undefined,"mission");
       const image=node("div",undefined,"scene-photo mission-photo");
       image.setAttribute("aria-hidden","true");
+      image.classList.add("mission-art");
       const repeat=button("Escuchar",()=>announce(message,locale,true,fallback),"read-prompt");
       panel.insertBefore(bar,heading);
       bar.append(image,heading,repeat);

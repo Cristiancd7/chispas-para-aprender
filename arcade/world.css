@@ -268,3 +268,26 @@
   width:clamp(2.5rem,5vw,4rem);aspect-ratio:1
 }
 @keyframes pin{from{transform:rotate(-7deg) translateY(-14px);opacity:0}}
+
+/* Themed illustrations and clear, reading-first mission layouts. */
+.immersive[data-arcade-game] .scene-window .chapter-art,
+.immersive[data-arcade-game] .mission-art{background-image:var(--illustration);background-size:cover;background-position:center}
+.immersive[data-arcade-game] .mission-art{clip-path:none;border-radius:.68rem;border:1px solid #e6dcca80}
+.immersive[data-arcade-game] .atmosphere{display:none}
+.immersive[data-arcade-game] .campaign-instruction {
+  color:#fcf6e6;background:#fff1ca12;border-left:3px solid #e5c18a;border-radius:.35rem;
+  width:fit-content;max-width:100%;padding:.6rem .85rem;line-height:1.5;overflow-wrap:anywhere
+}
+.immersive[data-arcade-game] .campaign-subtitle{color:#f4f8f7;line-height:1.5;overflow-wrap:anywhere}
+.immersive[data-arcade-game] :is(.campaign-pool,.campaign-pads,.campaign-memory,.air-field,.reef-layout) {animation:arrival-board .36s ease-out both}
+@keyframes arrival-board {from{opacity:.72;translate:0 7px}to{opacity:1;translate:0 0}}
+@media(max-width:580px){
+ .immersive[data-arcade-game] .mission{display:grid;grid-template-columns:1fr auto;gap:.55rem;align-items:center}
+ .immersive[data-arcade-game] .mission-art{grid-column:1/-1;width:100%;aspect-ratio:3/1;background-position:center 42%}
+ .immersive[data-arcade-game] .mission h2{overflow-wrap:anywhere}
+ .immersive[data-arcade-game] .mission .read-prompt{min-height:44px;padding-inline:.65rem}
+ .immersive[data-arcade-game] .campaign-instruction{font-size:.92rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .immersive[data-arcade-game] :is(.chapter-art,.campaign-pool,.campaign-pads,.campaign-memory,.air-field,.reef-layout){animation:none}
+}
