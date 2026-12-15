@@ -82,7 +82,7 @@
 
 if (typeof account !== "undefined" && typeof progress !== "undefined") {
   const base=new URL(".",document.currentScript.src);
-  for(const name of ["chispas-wallet-page.js","traffic-light-activity.js"]){
+  for(const name of ["chispas-wallet-page.js","traffic-light-activity.js","past-simple-spotlight.js","actions-motion.js"]){
     const script=document.createElement("script");
     script.src=new URL(name+"?v=1",base).href;
     document.head.append(script);
