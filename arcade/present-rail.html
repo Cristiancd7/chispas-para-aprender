@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#19132b">
+  <title>Present Simple Express · Chispas Arcade</title>
+  <link rel="icon" href="../assets/marca-chispas-estrella.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="arcade-player.css?v=1">
+
+<script defer src="narrator.js?v=1"></script>
+<script defer src="arcade-english.js?v=2"></script>
+<script defer src="arcade-rewards.js?v=3"></script>
+<script defer src="wallet-client.js?v=1"></script>
+<script defer src="rewards-ui.js?v=2"></script>
+<script defer src="arcade-player.js?v=4"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#211646;color:#fff;font:600 16px Lexend,system-ui,sans-serif;min-height:100dvh;display:flex;flex-direction:column}
+nav,.row,.words{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+nav{padding:9px 3vw;background:#1e163e;justify-content:space-between}
+a{color:white;text-decoration:none}a:hover{text-decoration:underline}
+nav .arcade-controls,body.arcade-expanded nav .arcade-controls{width:auto;margin:0;justify-content:center}
+nav .arcade-player-status{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#coins{color:#ffdf63;font-size:.92rem}
+button{cursor:pointer;border:0;font:inherit;border-radius:17px;padding:11px 19px;background:#6937ce;color:white;box-shadow:0 4px #452695;transition:transform .18s;touch-action:manipulation}
+button:enabled:hover{transform:translateY(-3px);filter:brightness(1.09)}
+button:enabled:active{transform:translateY(2px)}
+:focus-visible{outline:4px solid #00b9d6;outline-offset:4px}
+button:disabled{cursor:default}
+#voice{padding:8px 11px;background:#382961;box-shadow:none;font-size:14px}
+main#ride{width:100%;max-width:none;flex:1;display:flex;flex-direction:column;align-items:center;background:radial-gradient(ellipse at 50% 0,#8553da,#301e64 75%);padding-bottom:15px}
+#scene{width:100%;flex:1;min-height:clamp(160px,32dvh,460px);position:relative;overflow:hidden;background:linear-gradient(#7246df,#ff97bd 63%,#ffe99a);display:grid;place-items:center}
+#scene svg{position:absolute;height:100%;width:auto;max-width:none;mask-image:linear-gradient(90deg,transparent,#000 10% 90%,transparent)}
+#scene:after{content:"";position:absolute;inset:83% 0 0;background:linear-gradient(#301949 5%,#43287c 5%,#34215e);z-index:0;mask-image:linear-gradient(90deg,black,transparent 34% 66%,black)}
+#engine{animation:bob 1.2s ease-in-out infinite alternate}
+#engine>g:first-child{animation:puff 2s infinite ease-out}
+.go #engine{animation:go 1.25s ease-in both}
+@keyframes puff{to{transform:translate(-42px,-26px);opacity:0}}
+@keyframes bob{to{transform:translateY(-4px)}}
+@keyframes go{20%{transform:translateX(-22px)}100%{transform:translateX(900px)}}
+#panel{width:min(1000px,94%);background:#fcfaff;color:#302251;text-align:center;border-radius:30px;padding:clamp(15px,2.4vh,32px) 3%;box-shadow:0 7px #bb9bec,0 16px 40px #21134455;position:relative;margin:-12px auto 10px;z-index:2}
+h1,h2,p{margin:0}
+h1,h2{font:800 clamp(30px,4.6vw,56px)/1.07 "Baloo 2",system-ui;letter-spacing:-.03em}
+h2{font-size:clamp(23px,3vw,34px)}
+small{display:block;font-size:.81em;font-weight:500;margin-top:3px;line-height:1.3}
+#panel>p{margin:12px auto}
+#route{display:flex;justify-content:center;align-items:center;gap:7px;margin:0 auto 12px;color:#6636bf;font-size:14px}
+#route i{width:clamp(14px,3vw,38px);height:9px;border-radius:8px;background:#dfd6f6}
+#route .lit{background:#7137d7}
+#route .past{background:#0eac92}
+#start,#next,#check{color:#382147;background:#ffda49;box-shadow:0 5px #ec9517;padding-inline:30px}
+#start{font-size:21px}
+#train{border-bottom:5px double #a096c1;background:#ede6fc;padding:12px 8px 19px;border-radius:15px;margin:15px auto 10px}
+.words{gap:12px}
+.words button,.slot{font-size:clamp(17px,2.1vw,23px);min-width:50px;padding:9px 14px;border-radius:12px;animation:enter .24s ease-out}
+#train button{position:relative;background:#6a3bd1}
+#train button:after{content:"";position:absolute;bottom:-12px;left:12%;width:11px;height:11px;background:#3d2961;border-radius:50%;box-shadow:0 0 0 2px #dbcafa}
+#train button:before{content:"";position:absolute;bottom:-12px;right:12%;width:11px;height:11px;background:#3d2961;border-radius:50%}
+#train .bad{background:#ae2854}
+#train .good{background:#087760}
+.slot{border:2px dashed #b6a4de;color:#71618f}
+.slot.active{border-color:#7040d4;background:white}
+#bank{min-height:60px}
+#bank button,.light{background:#fff;box-shadow:0 3px #cbb8f1;border:2px solid #d8c9f5;color:#4c2d91}
+#feedback{min-height:46px;color:#59319d;display:grid;align-content:center}
+#feedback.error{color:#a11949}
+#panel .success{color:#006851}
+@keyframes enter{from{opacity:.3;transform:translateY(8px)}}
+[hidden]{display:none!important}
+@media(max-width:920px){nav .arcade-player-button span{position:absolute;clip-path:inset(50%)}nav .arcade-player-button{padding:8px;min-width:40px;justify-content:center}nav{gap:6px;font-size:14px;justify-content:center}#coins{font-size:13px}}
+@media(max-width:600px),(max-height:720px){#scene{min-height:clamp(105px,22dvh,170px)}#panel{padding:14px 10px;border-radius:22px}body{font-size:14px}#panel>p{margin:8px auto}button{padding:9px 11px}.words{gap:9px}.words button,.slot{padding:8px 9px;min-width:37px;font-size:17px}#train{row-gap:18px;margin:10px auto 6px}#route{font-size:12px;gap:4px}#bank{min-height:49px}#check,#next{padding-inline:15px}}
+@media(max-height:500px) and (orientation:landscape){main#ride{flex-direction:row;gap:8px;padding:8px}#scene{width:24%;min-height:100%;border-radius:20px}#scene svg{height:48%}#scene:after{display:none}#panel{margin:0;width:75%}#panel>p{margin:6px auto}#route{margin-bottom:5px}#panel small{margin:0}#feedback{min-height:32px}nav{padding:3px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body class="bilingual-arcade" data-reward-game="present-rail" data-arcade-theme="train">
+<nav><a href="./">← Arcade</a><span id="coins">✦ <b data-arcade-balance>…</b> Chispitas · +<b data-arcade-game-earned>0</b> <span lang="es">aquí</span></span>
+<button id="voice" aria-pressed="true">Voice ✓</button><div data-arcade-controls></div></nav>
+<main id="ride"><div id="scene" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#7246df"/><stop offset=".63" stop-color="#ff97bd"/><stop offset="1" stop-color="#ffe99a"/></linearGradient>
+<linearGradient id="paint" x2="0" y2="1"><stop stop-color="#c791ff"/><stop offset=".42" stop-color="#9454ef"/><stop offset="1" stop-color="#5634bd"/></linearGradient>
+<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff794"/><stop offset=".65" stop-color="#ffc333"/><stop offset="1" stop-color="#ff871b"/></linearGradient>
+<path id="spark" d="M0 -10 Q1 0 8 0 Q1 1 0 10 Q-1 1 -8 0 Q-1 0 0 -10" fill="#fff6bf"/>
+<path id="cloud" d="M0 0q0-23 23-21a31 31 0 0 1 61-6q26-4 28 15q23-1 22 12Z" fill="#fff5ee"/>
+<g id="pine"><path fill="#342579" d="M-3 0v-45h6V0Z"/><path fill="#236196" d="M0-87l-21 45h10l-18 29h58L11-42h10Z"/><path fill="#39c7ba" d="M0-87l-21 45h10l-18 29 29-10Z"/></g>
+<pattern id="bridge" width="105" height="72" patternUnits="userSpaceOnUse" y="304"><path fill="#382363" d="M0 72V0h105v72h-12v-9a40.5 40.5 0 0 0-81 0v9Z"/><path stroke="#aa71de" stroke-width="5" d="M0 12h105"/></pattern>
+<g id="wheel" stroke="#311947" stroke-width="6"><circle r="29" fill="#483473"/><circle r="21" fill="#ff778d" stroke="#ffa981" stroke-width="4"/><path d="M0-19v38M-19 0h38" stroke="#c43969"/><circle r="9" fill="#ffda52" stroke-width="4"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h960v360H0z"/>
+<circle cx="664" cy="137" r="98" fill="#fff0ae" opacity=".18"/><circle cx="664" cy="137" r="74" fill="#fff1ab"/>
+<g opacity=".68"><use xlink:href="#cloud" x="54" y="101"/><use xlink:href="#cloud" x="758" y="80"/><use xlink:href="#cloud" x="619" y="173"/></g>
+<use xlink:href="#spark" transform="translate(0 12) scale(1)"/><use xlink:href="#spark" transform="translate(181 59) scale(0.45)"/><use xlink:href="#spark" transform="translate(362 106) scale(0.45)"/><use xlink:href="#spark" transform="translate(543 13) scale(1)"/><use xlink:href="#spark" transform="translate(724 60) scale(0.45)"/><use xlink:href="#spark" transform="translate(905 107) scale(0.45)"/><use xlink:href="#spark" transform="translate(126 14) scale(1)"/><use xlink:href="#spark" transform="translate(307 61) scale(0.45)"/><use xlink:href="#spark" transform="translate(488 108) scale(0.45)"/><use xlink:href="#spark" transform="translate(669 15) scale(1)"/><use xlink:href="#spark" transform="translate(850 62) scale(0.45)"/><use xlink:href="#spark" transform="translate(71 109) scale(0.45)"/><use xlink:href="#spark" transform="translate(252 16) scale(1)"/><use xlink:href="#spark" transform="translate(433 63) scale(0.45)"/><use xlink:href="#spark" transform="translate(614 110) scale(0.45)"/><use xlink:href="#spark" transform="translate(795 17) scale(1)"/><use xlink:href="#spark" transform="translate(16 64) scale(0.45)"/><use xlink:href="#spark" transform="translate(197 111) scale(0.45)"/><use xlink:href="#spark" transform="translate(378 18) scale(1)"/><use xlink:href="#spark" transform="translate(559 65) scale(0.45)"/><use xlink:href="#spark" transform="translate(740 112) scale(0.45)"/><use xlink:href="#spark" transform="translate(921 19) scale(1)"/><use xlink:href="#spark" transform="translate(142 66) scale(0.45)"/><use xlink:href="#spark" transform="translate(323 113) scale(0.45)"/><use xlink:href="#spark" transform="translate(504 20) scale(1)"/><use xlink:href="#spark" transform="translate(685 67) scale(0.45)"/><use xlink:href="#spark" transform="translate(866 114) scale(0.45)"/><use xlink:href="#spark" transform="translate(87 21) scale(1)"/>
+<path fill="#ac68cf" d="M0 246L153 99l102 119 78-75 126 110L552 131l109 102 144-130 155 153v84H0Z"/>
+<path fill="#ffe4ff" d="M106 145l47-46 42 49-33-16-11 13-14-12Zm652 1 47-43 50 49-31-13-12 9-20-15Z"/>
+<path fill="#6840ac" d="M0 167Q145 269 321 224T617 236T960 157V340H0"/>
+<path fill="#403781" d="M0 223Q156 193 328 259T707 253T960 229V330H0"/>
+<use xlink:href="#pine" transform="translate(20 306) scale(0.75)"/><use xlink:href="#pine" transform="translate(78 306) scale(1.2)"/><use xlink:href="#pine" transform="translate(111 306) scale(1.65)"/><use xlink:href="#pine" transform="translate(157 306) scale(0.75)"/><use xlink:href="#pine" transform="translate(212 306) scale(1.2)"/><use xlink:href="#pine" transform="translate(775 306) scale(1.65)"/><use xlink:href="#pine" transform="translate(825 306) scale(0.75)"/><use xlink:href="#pine" transform="translate(860 306) scale(1.2)"/><use xlink:href="#pine" transform="translate(921 306) scale(1.65)"/><use xlink:href="#pine" transform="translate(954 306) scale(0.75)"/>
+<path fill="url(#bridge)" d="M0 304h960v56H0Z"/><path stroke="#301949" stroke-width="10" d="M0 303h960"/><path stroke="#ffbc69" stroke-width="4" d="M0 298h960"/>
+<g id="engine">
+<g fill="#fff7f2"><circle cx="570" cy="84" r="11"/><circle cx="549" cy="64" r="16"/><circle cx="521" cy="51" r="21"/><circle cx="484" cy="43" r="26"/><circle cx="451" cy="47" r="17"/></g>
+<g stroke="#331953" stroke-width="6" stroke-linejoin="round">
+<path fill="url(#gold)" d="M562 184l-10-66h52l-8 66Z"/><rect x="544" y="104" width="68" height="23" rx="8" fill="#ff5779"/>
+<rect x="323" y="110" width="163" height="137" rx="16" fill="url(#paint)"/>
+<rect x="343" y="126" width="118" height="92" rx="15" fill="#402479"/>
+<path fill="url(#gold)" d="M392 139q9-18 19 0l10 17 22 3q17 3 4 16l-16 15 4 21q3 18-14 10l-20-10-20 10q-16 8-13-10l4-21-16-15q-12-13 5-16l21-3Z" stroke-width="4"/>
+<path stroke-linecap="round" d="M387 174v5m28-5v5m-21 9q7 8 14 0" fill="none" stroke-width="4"/>
+<path d="M307 112q-4-34 44-35h107q45 1 44 35Z" fill="#ff5786"/><path stroke="#ffb399" stroke-width="6" stroke-linecap="round" d="M332 92h115"/>
+<rect x="465" y="162" width="167" height="82" rx="28" fill="url(#paint)"/>
+<path stroke="#ffe052" stroke-width="13" d="M503 166v73m85-73v73"/>
+<rect x="619" y="171" width="25" height="67" rx="10" fill="#ff7291"/>
+<circle cx="643" cy="195" r="19" fill="#fff7a6"/>
+<path fill="#ff5677" d="M611 246h39l30 43h-72Z"/>
+<rect x="301" y="229" width="353" height="23" rx="9" fill="url(#gold)"/>
+</g>
+<use xlink:href="#wheel" transform="translate(379 258) scale(1.24)"/><use xlink:href="#wheel" x="477" y="266"/><use xlink:href="#wheel" x="561" y="266"/>
+<path d="M379 258l98 8h84" stroke="#392055" stroke-width="14" stroke-linecap="round"/><path d="M379 258l98 8h84" stroke="#fff3bc" stroke-width="7" stroke-linecap="round"/>
+</g></svg></div>
+<section id="panel"><div id="route"></div><div id="stage"></div></section></main>
+<script>addEventListener("DOMContentLoaded",()=>{
+const Q=[["I play soccer every day","Juego fútbol todos los días.","con I se usa el verbo normal: play"],["We go to the park","Vamos al parque.","con we se usa go"],["They watch TV at night","Ellos ven televisión por la noche.","con they se usa watch"],["We enjoy our holidays","Disfrutamos nuestras vacaciones.","con we se usa enjoy, sin -s"],["She visits her grandma","Ella visita a su abuela.","con she se agrega -s: visits"],["He eats a red apple","Él come una manzana roja.","con he se agrega -s: eats"],["My dog runs very fast","Mi perro corre muy rápido.","my dog es como it: runs"],["My sister draws beautiful pictures","Mi hermana hace dibujos hermosos.","my sister es como she: draws"],["She teaches mathematics","Ella enseña matemáticas.","con she, teach agrega -es: teaches"],["He washes his hands","Él se lava las manos.","con he, wash agrega -es: washes"],["He fixes computers","Él arregla computadoras.","con he, fix agrega -es: fixes"],["My grandmother grows flowers","Mi abuela cultiva flores.","my grandmother es como she: grows"],["The baby cries at night","El bebé llora por la noche.","cry cambia la y por -ies: cries"],["She carries her backpack","Ella lleva su mochila.","carry cambia la y por -ies: carries"],["I do not like onions","No me gusta la cebolla.","Negativo: do not + verbo"],["They do not eat meat","Ellos no comen carne.","Con they usa do not y el verbo base."],["He does not play tennis","Él no juega tenis.","Después de does not usa play, sin s."],["She does not watch TV","Ella no ve televisión.","Después de does not usa watch."],["We do not work on Sundays","No trabajamos los domingos.","Usa we + do not + work."],["My cat does not like water","A mi gato no le gusta el agua.","My cat equivale a it. Usa does not like."],["Do you ride a bike?","¿Montas en bicicleta?","Empieza con Do, luego you y ride."],["Does she teach English?","¿Ella enseña inglés?","Does va antes de she. Usa teach, sin es."],["Do they visit their grandma?","¿Ellos visitan a su abuela?","Usa Do + they + visit."],["Does he catch the train?","¿Él alcanza el tren?","Usa Does + he + catch."]];
+const stops=[["Sunrise Valley","Valle del Alba"],["Apple Grove","El Manzanal"],["Workshop Hill","Colina de los Talleres"],["Moonlight Lake","Lago de la Luna"],["Cloud Bridge","Puente de las Nubes"],["Star Station","Estación Estrella"]];
+const $=id=>document.getElementById(id), stage=$("stage"),game="present-rail",wallet=ChisWalletClient;
+const pair=(en,es)=>en+'<small lang="es">'+es+'</small>';
+const fx=k=>ChisArcade.effect(k);
+let voice=true,i=0,answer,bank,picked,locked=false,wrong=-1,playing=false,scope;
+function speak(t,slow=false){
+ if(!voice||!window.speechSynthesis)return;
+ const u=ChispasNarrator.utterance(t);if(!u)return;
+ u.onerror=e=>{if(playing&&["language-unavailable","voice-unavailable","synthesis-unavailable","synthesis-failed"].includes(e.error)&&!locked)message(pair(Q[i][0],Q[i][1]))};
+ speechSynthesis.cancel();u.rate=slow?.68:(t.includes(" ")? .88:.8);
+ ChisArcade.duck(Math.max(900,t.length*90));speechSynthesis.speak(u);
+}
+$("voice").onclick=()=>{
+ voice=!voice;$("voice").textContent=voice?"Voice ✓":"Voice ×";$("voice").setAttribute("aria-pressed",voice);
+ if(!voice)window.speechSynthesis?.cancel();else speak(playing?Q[i][0]:"All aboard!");
+};
+if(!window.speechSynthesis){$("voice").disabled=true;$("voice").textContent="Text only"}
+addEventListener("pagehide",()=>window.speechSynthesis?.cancel());
+document.addEventListener("visibilitychange",()=>{if(document.hidden)window.speechSynthesis?.cancel()});
+function route(){
+ const c=Math.floor(i/4);
+ $("route").innerHTML=stops.map((s,j)=>'<i class="'+(j<c?'past':j===c?'lit':'')+'"></i>').join("")+'<span>'+ (c+1)+'/6 · '+stops[c][0]+' · '+(i%4+1)+'/4<small lang="es">'+stops[c][1]+'</small></span>';
+ $("sky").firstElementChild.setAttribute("stop-color",["#6143dd","#168ed0","#166bc0","#373dae","#5d43c6","#271663"][c]);
+ $("sky").children[1].setAttribute("stop-color",["#ff97bd","#66e5cf","#ffa06c","#8978e6","#f78aba","#8755ea"][c]);
+}
+function intro(){
+ playing=false;
+ const state=wallet.immediate();
+ scope=state.scope||state.mode;
+ const keys=new Set(state.arcadeAwards||[]);
+ let first=Q.findIndex((_,n)=>!keys.has('round:'+game+':'+(1+Math.floor(n/4))+':'+(n%4+1)));
+ i=first<0?0:first;route();
+ stage.innerHTML='<h1>Present Simple Express</h1><strong lang="es">El tren del presente</strong><p>'+pair("Help Chispita light up six stations. Listen and tap the words in order.","Enciende seis estaciones con Chispita. Escucha y toca las palabras en orden.")+'</p><button id="start">'+(state.mode==="pending"?pair("Loading…","Cargando saldo…"):first>0?pair("Continue ▶","Continuar · "+(i+1)+"/24"):pair("All aboard! ▶","¡A jugar!"))+'</button>';
+ $("start").disabled=state.mode==="pending";
+ $("start").onclick=()=>{
+  if(!document.fullscreenElement&&!document.body.classList.contains("arcade-expanded"))document.querySelector('[data-arcade-control="view"]').click();
+  playing=true;round();
+ };
+}
+document.addEventListener("chis-wallet-update",()=>{if(!playing&&$("start"))intro()});
+function round(){
+ locked=false;wrong=-1;route();$("scene").classList.remove("go");
+ answer=Q[i][0].replace(/[?]$/,"").split(" ");picked=[];bank=answer.slice();
+ for(let n=bank.length-1;n>0;n--){const k=Math.floor(Math.random()*(n+1));[bank[n],bank[k]]=[bank[k],bank[n]]}
+ if(bank.join(" ")===answer.join(" "))bank.push(bank.shift());
+ stage.innerHTML='<h2 lang="es">'+Q[i][1]+'</h2><p>'+pair("Tap words in order. Tap a wagon to undo.","Toca en orden. Toca un vagón para quitarlo.")+'</p><div class="row"><button class="light" id="hear">'+pair("▷ Listen","Escuchar")+'</button><button class="light" id="slow">'+pair("0.7×","Más lento")+'</button><button class="light" id="hint">'+pair("✦ Hint","Pista")+'</button></div><div class="words" id="train"></div><div id="bank" class="words"></div><p id="feedback" role="status"></p><div class="row" id="actions"><button id="reset" class="light">'+pair("↺ Reset","Reiniciar")+'</button><button id="check">'+pair("Check ✓","Comprobar")+'</button></div>';
+ $("hear").onclick=()=>speak(Q[i][0]);$("slow").onclick=()=>speak(Q[i][0],true);
+ $("reset").onclick=()=>{bank.push(...picked);picked=[];changed();fx("remove")};
+ $("hint").onclick=()=>{let k=answer.findIndex((w,j)=>picked[j]!==w);message(pair(k<0?"Ready to check!":"Wagon "+(k+1)+" · "+answer[k],Q[i][2]));speak(k<0?Q[i][0]:answer[k])};
+ if(!voice)message(pair("Use the clue",Q[i][2]));
+ if(!window.speechSynthesis){$("hear").disabled=$("slow").disabled=true;$("feedback").innerHTML=Q[i][0]}
+ $("check").onclick=check;paint();speak(Q[i][0]);
+}
+function message(html,cls=""){$("feedback").className=cls;$("feedback").innerHTML=html}
+function changed(){wrong=-1;message("");paint()}
+function paint(){
+ for(const [id,list,other] of [["train",picked,bank],["bank",bank,picked]]){
+  const box=$(id);box.replaceChildren();
+  list.forEach((w,k)=>{
+   const b=document.createElement("button");b.textContent=w;b.disabled=locked;
+   if(id==="train")b.className=locked||k<wrong?"good":k===wrong?"bad":"";
+   b.onclick=()=>{
+    other.push(list.splice(k,1)[0]);fx(id==="bank"?"place":"remove");speak(w);changed();
+    (box.querySelectorAll("button")[k]||box.querySelector("button")||$("check"))?.focus({preventScroll:true});
+   };box.append(b);
+  });
+ }
+ for(let j=picked.length;j<answer.length;j++){
+  const el=document.createElement("span");el.className="slot"+(j===picked.length?" active":"");el.textContent=j+1;$("train").append(el);
+ }
+ if(i>=20)$("train").append("?");
+ $("check").disabled=!!bank.length||locked;$("check").style.opacity=bank.length?".48":"1";
+ $("reset").disabled=!picked.length||locked;
+ if(!bank.length&&!locked&&wrong<0)$("bank").innerHTML=pair("Ready?","Pulsa Comprobar");
+}
+async function check(){
+ if(locked||bank.length)return;
+ wrong=picked.findIndex((w,j)=>answer[j]!==w);
+ if(wrong>=0){
+  paint();fx("wrong");message(pair("Try again from wagon "+(wrong+1),Q[i][2]),"error");
+  $("bank").innerHTML='<button id="repair">'+pair("↶ Keep correct words","Conservar los aciertos")+'</button>';
+  $("repair").onclick=()=>{bank.push(...picked.splice(wrong));changed();speak(Q[i][0],true)};return;
+ }
+ locked=true;paint();$("hint").disabled=true;
+ const end=i===23,chapter=i%4===3,c=Math.floor(i/4)+1;
+ $("scene").classList.add("go");fx(end?"celebrate":chapter?"win":"correct");speak(Q[i][0]);
+ $("bank").innerHTML=pair(Q[i][0],Q[i][2]);message(pair("Saving…","Guardando…"));
+ $("actions").replaceChildren();
+ let receipt;
+ try{
+  const now=await wallet.ready();
+  if((now.scope||now.mode)!==scope||now.mode==="pending")throw Error();
+  receipt=await ChisArcadeRewards.winRound(game,c,i%4+1,chapter,end);
+  if(receipt.pending)throw Error();
+ }catch{
+  message(pair("Check your connection or account.","Revisa tu conexión o vuelve al Arcade si cambiaste de cuenta."),"error");
+  $("actions").innerHTML='<button id="retry">Retry · Reintentar</button>';$("retry").onclick=()=>{locked=false;check()};return;
+ }
+ document.dispatchEvent(new CustomEvent("chis-arcade-award",{detail:{...receipt,game}}));
+ const bonus=receipt.amount?" ✦ +"+receipt.amount+" Chispitas":"";
+ message(pair((end?"All six stations lit!":chapter?"Station lit!":"Great work!")+bonus,end?"¡Encendiste las seis estaciones!":chapter?"¡Estación encendida!":"¡Muy bien!"),"success");
+ $("actions").innerHTML='<button id="next">'+(end?pair("Play again","Volver a jugar"):pair("Next →",chapter?stops[c][1]:"Siguiente"))+'</button>';
+ $("next").onclick=()=>{if(end)intro();else{i++;round()}};
+ $("next").focus({preventScroll:true});
+}
+intro();
+wallet.ready().then(state=>{
+ if(state.mode==="pending"&&!playing&&$("start")){
+ $("start").disabled=false;$("start").innerHTML=pair("Reconnect","Reconectar cuenta");
+ $("start").onclick=()=>location.reload();
+ }
+});
+});</script></body></html>
