@@ -56,7 +56,7 @@ body.chis-arcade-hub .grid .game-body .play{margin-top:0}
 }
 </style><link rel="stylesheet" href="arcade-player.css?v=1">
 <script defer src="arcade-english.js?v=2"></script>
-<script defer src="arcade-player.js?v=6"></script>
+<script defer src="arcade-player.js?v=7"></script>
 <style>
 .chis-arcade-hub .bar{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
 .chis-arcade-hub .top .arcade-controls{width:auto;margin:0;gap:.35rem;justify-content:center}
@@ -90,11 +90,28 @@ body.chis-arcade-hub .grid .game-body .play{margin-top:0}
  body.chis-arcade-hub .language-tabs{gap:.35rem;margin-bottom:.75rem}
  body.chis-arcade-hub .language-tabs button{font-size:.82rem;padding:.45rem .85rem;min-height:42px}
 }
-</style></head>
+</style><style>
+body.bilingual-arcade:is(.campaign-page,[data-reward-game])>nav:first-of-type,body.chis-arcade-hub .top .bar{
+ display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.5rem;padding:.58rem clamp(.65rem,2.6vw,2.5rem);width:100%;box-sizing:border-box;min-height:0}
+body.bilingual-arcade nav .return-link,body.chis-arcade-hub .top .bar .back{justify-self:start;grid-column:1;grid-row:1;margin:0;box-sizing:border-box}
+body.bilingual-arcade nav #coins,body.bilingual-arcade nav .spark-balance-playing,body.bilingual-arcade .top .hub-coins{grid-column:2;grid-row:1;white-space:nowrap;margin:0}
+body.bilingual-arcade .hub-coins{display:inline-block;color:#ffe499;background:#302345;border:1px solid #ffdc8455;border-radius:14px;padding:.6rem .85rem;font:600 .92rem/1.35 Lexend,system-ui}
+body.bilingual-arcade nav [data-arcade-controls],body.chis-arcade-hub .top .bar [data-arcade-controls]{grid-column:3;grid-row:1;justify-self:end;margin:0;padding:0;justify-content:flex-end;width:auto;max-width:100%}
+body.bilingual-arcade nav [data-arcade-controls]>button:not([data-arcade-control=view]),body.bilingual-arcade #snd{display:none!important}
+body.bilingual-arcade nav .voice-notice:not(:empty){position:absolute;right:0;top:100%;background:#291e43;color:white;padding:4px}
+@media(max-width:760px){
+ body.bilingual-arcade nav [data-arcade-control=view] span{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ body.bilingual-arcade nav [data-arcade-control=view]{min-width:43px;width:43px;padding:.4rem;justify-content:center}
+ body.bilingual-arcade:is(.campaign-page,[data-reward-game])>nav:first-of-type,body.chis-arcade-hub .top .bar{grid-template-columns:auto minmax(0,1fr) auto;gap:.28rem;padding:.48rem .5rem}
+ body.bilingual-arcade nav #coins,body.bilingual-arcade nav .spark-balance-playing:not([hidden]),body.bilingual-arcade .top .hub-coins{justify-self:center;font-size:.78rem;padding:.42rem .43rem}
+ body.bilingual-arcade nav .return-link,body.chis-arcade-hub .top .bar .back{padding:.45rem .55rem;font:600 .83rem Lexend,system-ui}
+}
+@media(max-width:360px){body.bilingual-arcade nav #coins .here,body.bilingual-arcade nav .spark-balance-playing>div+div span[lang]{display:none}}
+</style><style>.spark-balance.spark-balance-hub{grid-template-columns:1fr}.spark-balance-hub progress{flex:1;width:auto}.spark-balance-hub>div>strong{margin:0}</style></head>
 <body class="chis-arcade-hub bilingual-arcade" data-arcade-theme="forest">
 <header class="top"><div class="wrap bar">
-  <a href="../" class="brand" aria-label="Chispas para aprender, home"><img src="../assets/marca-chispas-estrella.svg" alt="" width="54" height="54"><span><strong>Chispas</strong><small>para aprender</small></span></a>
-  <div data-arcade-controls></div><a class="back" href="../">Home</a>
+  <span class="hub-coins">✦ <b data-arcade-balance>…</b> Chispitas</span>
+  <div data-arcade-controls></div><a class="back" href="../" aria-label="Volver al inicio">Inicio</a>
 </div></header>
 <main class="wrap">
   <section class="intro" aria-labelledby="arcade-title">
@@ -103,7 +120,7 @@ body.chis-arcade-hub .grid .game-body .play{margin-top:0}
   </section>
 <div data-chispita="arcade"></div>
 <section class="spark-balance spark-balance-hub" aria-label="Arcade Chispitas">
-    <div><span class="spark-coin" aria-hidden="true">✦</span><span>Arcade balance<small lang="es">Saldo total</small></span><strong><b data-arcade-balance>0</b> Chispitas</strong></div>
+
     <div><span>Arcade passport<small lang="es">Capítulos en juegos distintos</small></span><progress data-arcade-passport-track max="3" value="0" aria-label="Arcade passport progress"></progress><strong data-arcade-passport>0 / 3</strong></div>
   </section>
   <p class="spark-wallet-import" hidden data-arcade-import><a href="../?perfil=1">Bring this browser’s old Arcade rewards into your account</a><span class="hub-es" lang="es">Si las Chispitas anteriores son tuyas, abre tu perfil y pasa el avance de invitado a tu cuenta.</span></p>
@@ -123,7 +140,7 @@ body.chis-arcade-hub .grid .game-body .play{margin-top:0}
           <h3>Present Simple Express</h3>
           <p>Listen and link the words to move the train.<span lang="es" class="hub-es">Escucha y une las palabras para que avance el tren.</span></p>
           
-          <a class="play" href="present-rail.html?ui=3" aria-label="Play Present Simple Express"><span aria-hidden="true">▶</span> Play <small lang="es">Jugar</small></a>
+          <a class="play" href="present-rail.html?ui=4" aria-label="Play Present Simple Express"><span aria-hidden="true">▶</span> Play <small lang="es">Jugar</small></a>
           <details class="transfer"><summary>Practice ideas <span lang="es">Para practicar</span></summary><p class="skill"><strong>Practice:</strong> Present simple statements, negatives and questions.<span lang="es" class="hub-es">Afirmaciones, negativas y preguntas en presente simple.</span></p><p>Write a sentence on paper, cut it into words and ask a friend to rebuild it.<span class="hub-es" lang="es">Escribe una oración, recorta cada palabra y pídele a alguien que la vuelva a armar.</span></p></details>
         </div>
       </article>
@@ -134,7 +151,7 @@ body.chis-arcade-hub .grid .game-body .play{margin-top:0}
           <h3>Picture Puzzle</h3>
           <p>Piece together nine landscapes with Luna.<span lang="es" class="hub-es">Arma nueve paisajes con Luna y responde una pregunta.</span></p>
           
-          <a class="play" href="campaign.html?ui=3&amp;juego=picture-puzzle" aria-label="Play Picture Puzzle"><span aria-hidden="true">▶</span> Play <small lang="es">Jugar</small></a>
+          <a class="play" href="campaign.html?ui=4&amp;juego=picture-puzzle" aria-label="Play Picture Puzzle"><span aria-hidden="true">▶</span> Play <small lang="es">Jugar</small></a>
           <details class="transfer"><summary>Practice ideas <span lang="es">Para practicar</span></summary><p class="skill"><strong>Practice:</strong> Visual attention and English vocabulary.<span lang="es" class="hub-es">Atención visual y vocabulario en inglés.</span></p><p>Take turns hiding a picture. Remember three objects and say their names in English.<span lang="es" class="hub-es">Tápense los ojos por turnos y recuerden tres objetos de la imagen. Díganlos en inglés.</span></p></details>
         </div>
       </article>
@@ -160,7 +177,7 @@ body.chis-arcade-hub .grid .game-body .play{margin-top:0}
           <h3 lang="en">Verb Express</h3>
           <p>Build sentences to help Pip reach the lighthouse.<span lang="es" class="hub-es">Arma oraciones y guía a Pip hasta el faro.</span></p>
           
-          <a class="play" href="campaign.html?ui=3&amp;juego=verb-express" aria-label="Play Verb Express"><span aria-hidden="true">▶</span> Play <small lang="es">Jugar</small></a>
+          <a class="play" href="campaign.html?ui=4&amp;juego=verb-express" aria-label="Play Verb Express"><span aria-hidden="true">▶</span> Play <small lang="es">Jugar</small></a>
           <details class="transfer">
             <summary>Practice ideas <span lang="es">Para practicar</span></summary><p class="skill"><strong>Practice:</strong> Word order and action verbs.<span lang="es" class="hub-es">Orden de palabras y verbos de acción.</span></p>
             <p>Say “I can jump” and jump. Make a new sentence by changing only the action.<span lang="es" class="hub-es">Di «I can jump» y salta. Inventa otra frase cambiando la acción.</span></p>
@@ -174,7 +191,7 @@ body.chis-arcade-hub .grid .game-body .play{margin-top:0}
           <h3>Forest Memory</h3>
           <p>Find matching pictures, words and clues.<span lang="es" class="hub-es">Encuentra parejas de dibujos, palabras y pistas.</span></p>
           
-          <a class="play" href="campaign.html?ui=3&amp;juego=memoria-del-bosque&amp;v=12" aria-label="Play Forest Memory"><span aria-hidden="true">▶</span> Play <small lang="es">Jugar</small></a>
+          <a class="play" href="campaign.html?ui=4&amp;juego=memoria-del-bosque&amp;v=12" aria-label="Play Forest Memory"><span aria-hidden="true">▶</span> Play <small lang="es">Jugar</small></a>
           <details class="transfer">
             <summary>Practice ideas <span lang="es">Para practicar</span></summary><p class="skill"><strong>Practice:</strong> Visual discrimination: spot the details that make two pictures alike or different.<span lang="es" class="hub-es">Discriminación visual: fíjate en los detalles que hacen iguales dos dibujos.</span></p><p>Compare two leaves or drawings. What detail makes them alike or different?<span lang="es" class="hub-es">Pide que compare dos hojas o dibujos: «¿Qué detalle te dice que son iguales o diferentes?».</span></p>
           </details>
@@ -187,7 +204,7 @@ body.chis-arcade-hub .grid .game-body .play{margin-top:0}
           <h3>Reef Routes</h3>
           <p>Listen and guide Shelly to the pearl.<span lang="es" class="hub-es">Escucha las indicaciones y guía a Shelly hasta la perla.</span></p>
           
-          <a class="play" href="campaign.html?ui=3&amp;juego=reef-routes&amp;v=12" aria-label="Play Reef Routes"><span aria-hidden="true">▶</span> Play <small lang="es">Jugar</small></a>
+          <a class="play" href="campaign.html?ui=4&amp;juego=reef-routes&amp;v=12" aria-label="Play Reef Routes"><span aria-hidden="true">▶</span> Play <small lang="es">Jugar</small></a>
           <details class="transfer"><summary>Practice ideas <span lang="es">Para practicar</span></summary><p class="skill"><strong>Practice:</strong> Directions in English, orientation and memory.<span lang="es" class="hub-es">Direcciones en inglés, orientación y memoria.</span></p><p>Draw a grid and guide someone with up, down, left and right.<span lang="es" class="hub-es">Dibuja una cuadrícula y dirige a otra persona con <span lang="en">up, down, left, right</span>.</span></p></details>
         </div>
       </article>
@@ -198,7 +215,7 @@ body.chis-arcade-hub .grid .game-body .play{margin-top:0}
           <h3>Firefly Rhythm</h3>
           <p>Follow the rule to repeat or reverse the lights.<span lang="es" class="hub-es">Sigue la regla y repite o invierte la secuencia.</span></p>
           
-          <a class="play" href="campaign.html?ui=3&amp;juego=ritmo-de-luciernagas&amp;v=12" aria-label="Play Firefly Rhythm"><span aria-hidden="true">▶</span> Play <small lang="es">Jugar</small></a>
+          <a class="play" href="campaign.html?ui=4&amp;juego=ritmo-de-luciernagas&amp;v=12" aria-label="Play Firefly Rhythm"><span aria-hidden="true">▶</span> Play <small lang="es">Jugar</small></a>
           <details class="transfer">
             <summary>Practice ideas <span lang="es">Para practicar</span></summary><p class="skill"><strong>Practice:</strong> Sequence memory: remember which light comes first and which comes next.<span lang="es" class="hub-es">Memoria secuencial: recuerda qué luz va primero y cuál sigue.</span></p><p>Clap twice and tap the table. Repeat the pattern and add a new step.<span lang="es" class="hub-es">Haz dos palmas y un golpe suave en la mesa. Repitan el patrón y añadan un paso.</span></p>
           </details>
@@ -209,7 +226,7 @@ body.chis-arcade-hub .grid .game-body .play{margin-top:0}
         <div class="game-body"><div class="tags"><span>Reading</span><span>Spanish</span></div>
           <h3>Word Detectives</h3><p>Read the clues and find the missing map.<span lang="es" class="hub-es">Lee las pistas y encuentra el mapa perdido.</span></p>
           
-          <a class="play" href="campaign.html?ui=3&amp;juego=detectives-de-palabras&amp;v=12" aria-label="Play Word Detectives"><span aria-hidden="true">▶</span> Play <small lang="es">Jugar</small></a>
+          <a class="play" href="campaign.html?ui=4&amp;juego=detectives-de-palabras&amp;v=12" aria-label="Play Word Detectives"><span aria-hidden="true">▶</span> Play <small lang="es">Jugar</small></a>
           <details class="transfer"><summary>Practice ideas <span lang="es">Para practicar</span></summary><p class="skill"><strong>Practice:</strong> Recognize whole words using pictures and written clues.<span lang="es" class="hub-es">Reconocer palabras completas con ayuda de dibujos y pistas.</span></p><p>Choose an object in the classroom and write its name on a card. Trade clues with someone.<span lang="es" class="hub-es">Elige un objeto del salón y escribe su nombre en una tarjeta. Luego intercambia una pista con alguien.</span></p></details>
         </div>
       </article>
@@ -220,7 +237,7 @@ body.chis-arcade-hub .grid .game-body .play{margin-top:0}
           <h3>Sky Courier</h3>
           <p>Listen and pick the balloon with the right word.<span lang="es" class="hub-es">Escucha y elige el globo con la palabra correcta.</span></p>
           
-          <a class="play" href="campaign.html?ui=3&amp;juego=sky-courier&amp;v=12" aria-label="Play Sky Courier"><span aria-hidden="true">▶</span> Play <small lang="es">Jugar</small></a>
+          <a class="play" href="campaign.html?ui=4&amp;juego=sky-courier&amp;v=12" aria-label="Play Sky Courier"><span aria-hidden="true">▶</span> Play <small lang="es">Jugar</small></a>
           <details class="transfer"><summary>Practice ideas <span lang="es">Para practicar</span></summary><p class="skill"><strong>Practice:</strong> Colors, actions, synonyms and cause and effect.<span lang="es" class="hub-es">Colores, acciones, sinónimos y relaciones de causa y efecto.</span></p><p>Pick an object without showing it. Give a clue in English about its color or what it does.<span lang="es" class="hub-es">Elige un objeto sin mostrarlo. Da una pista en inglés sobre su color o para qué sirve.</span></p></details>
         </div>
       </article>
@@ -229,7 +246,7 @@ body.chis-arcade-hub .grid .game-body .play{margin-top:0}
         <div class="game-body"><div class="tags"><span>Stories</span><span>English</span></div>
           <h3>Story Steps</h3><p>Put the scenes in order to tell the story.<span lang="es" class="hub-es">Ordena las escenas para contar la historia.</span></p>
           
-          <a class="play" href="campaign.html?ui=3&amp;juego=story-steps&amp;v=12" aria-label="Play Story Steps"><span aria-hidden="true">▶</span> Play <small lang="es">Jugar</small></a>
+          <a class="play" href="campaign.html?ui=4&amp;juego=story-steps&amp;v=12" aria-label="Play Story Steps"><span aria-hidden="true">▶</span> Play <small lang="es">Jugar</small></a>
           <details class="transfer"><summary>Practice ideas <span lang="es">Para practicar</span></summary><p class="skill"><strong>Practice:</strong> Understand what happened first, next and last.<span lang="es" class="hub-es">Entender qué pasó primero, después y al final.</span></p><p>Explain how you made a snack. Use first, then and last to tell the story in order.<span lang="es" class="hub-es">Cuenta cómo preparaste una merienda. Usa las pistas <span lang="en">first, then, last</span> para contarla en orden.</span></p></details>
         </div>
       </article>
@@ -240,7 +257,7 @@ body.chis-arcade-hub .grid .game-body .play{margin-top:0}
           <h3>Word Puzzle Expedition</h3>
           <p>Choose the letters to spell each word.<span lang="es" class="hub-es">Elige las letras para formar cada palabra.</span></p>
           
-          <a class="play" href="campaign.html?ui=3&amp;juego=word-puzzle-expedition&amp;modo=letras&amp;v=12" aria-label="Play Word Puzzle Expedition"><span aria-hidden="true">▶</span> Play <small lang="es">Jugar</small></a>
+          <a class="play" href="campaign.html?ui=4&amp;juego=word-puzzle-expedition&amp;modo=letras&amp;v=12" aria-label="Play Word Puzzle Expedition"><span aria-hidden="true">▶</span> Play <small lang="es">Jugar</small></a>
           <details class="transfer"><summary>Practice ideas <span lang="es">Para practicar</span></summary><p class="skill"><strong>Practice:</strong> Spelling and vocabulary about travel, nature and finding your way.<span lang="es" class="hub-es">Ortografía y vocabulario en contexto de viajes, naturaleza y orientación.</span></p><p>Mix up the letters of a place name. Give a clue about the place.<span lang="es" class="hub-es">Mezcla las letras del nombre de un lugar y da una pista para adivinarlo.</span></p></details>
         </div>
       </article>
@@ -251,7 +268,7 @@ body.chis-arcade-hub .grid .game-body .play{margin-top:0}
           <h3>Radio Rescue</h3>
           <p>Listen to the radio and choose what to do.<span lang="es" class="hub-es">Escucha el mensaje por radio y decide qué hacer.</span></p>
           
-          <a class="play" href="campaign.html?ui=3&amp;juego=radio-rescue&amp;v=12" aria-label="Play Radio Rescue"><span aria-hidden="true">▶</span> Play <small lang="es">Jugar</small></a>
+          <a class="play" href="campaign.html?ui=4&amp;juego=radio-rescue&amp;v=12" aria-label="Play Radio Rescue"><span aria-hidden="true">▶</span> Play <small lang="es">Jugar</small></a>
           <details class="transfer"><summary>Practice ideas <span lang="es">Para practicar</span></summary><p class="skill"><strong>Practice:</strong> Listening comprehension, directions and instructions with several steps.<span lang="es" class="hub-es">Comprensión auditiva, direcciones e instrucciones de varios pasos.</span></p><p>Send a voice message asking for supplies. Have a partner repeat the order.<span lang="es" class="hub-es">Pide provisiones por audio. Tu compañero debe repetir el pedido.</span></p></details>
         </div>
       </article>
