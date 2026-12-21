@@ -27,8 +27,6 @@
     if(toggle)b.setAttribute('aria-pressed','false');
     mount.append(b);return b;
   }
-  const musicButton=button('music','Música');
-  const effectsButton=ownEffects?null:button('effects','Efectos');
   const viewButton=button('view','Pantalla completa');
   const status=document.createElement('span');
   status.className='arcade-player-status';
@@ -51,16 +49,10 @@
   const themeName=document.body.dataset.arcadeTheme;
   const theme=themes[themeName]||themes.forest;
   const Audio=window.AudioContext||window.webkitAudioContext;
-  let ctx,musicBus,effectsBus,musicOn=!!Audio,effectsOn=!!Audio&&!!effectsButton,ducked=false,timer=null,nextBeat=0,beat=0;
-  if(musicOn)setButton(musicButton,'Música activada',true);
-  if(effectsOn)setButton(effectsButton,'Efectos activados',true);
+  let ctx,musicBus,effectsBus,musicOn=!!Audio,effectsOn=!!Audio&&!ownEffects,ducked=false,timer=null,nextBeat=0,beat=0;
   const musicNodes=new Set(),effectNodes=new Set();
   let duckTimer=null;
   const musicVolume=()=>ducked ? 0 : duckTimer!==null ? .06 : .22;
-  if(!Audio){
-    musicButton.disabled=true;musicButton.title=localized('La música no está disponible en este navegador.');
-    if(effectsButton){effectsButton.disabled=true;effectsButton.title=localized('Los efectos no están disponibles en este navegador.');}
-  }
   async function readyAudio(){
     if(!Audio)return false;
     try{
@@ -106,23 +98,6 @@
     if(timer!==null||!musicOn||ducked||document.hidden||ctx?.state!=='running')return;
     nextBeat=ctx.currentTime+.05;schedule();timer=setInterval(schedule,75);
   }
-  let musicPending=false,effectsPending=false;
-  musicButton.addEventListener('click',async()=>{
-    if(musicPending)return;
-    if(musicOn){musicOn=false;stopMusic();setButton(musicButton,'Música',false);say('');return;}
-    musicPending=true;const ok=await readyAudio();musicPending=false;
-    if(!ok){say('La música no está disponible en este navegador.');return;}
-    musicOn=true;setButton(musicButton,'Música activada',true);say('');startMusic();
-  });
-  if(effectsButton)effectsButton.addEventListener('click',async()=>{
-    if(effectsPending)return;
-    if(effectsOn){effectsOn=false;stopNodes(effectNodes);setButton(effectsButton,'Efectos',false);say('');
-      return;}
-    effectsPending=true;const ok=await readyAudio();effectsPending=false;
-    if(!ok){say('Los efectos no están disponibles en este navegador.');return;}
-    effectsOn=true;setButton(effectsButton,'Efectos activados',true);say('');
-    effect('tap');
-  });
   // Short-short steam whistle, accelerating exhaust and paired rail joints.
   let departureBuffer;
   function trainDeparture(){
@@ -194,7 +169,7 @@
   }
   for(const name of ["pointerdown","pointerup","keydown","click"])
     document.addEventListener(name,activate,{capture:true,passive:true});
-  if(effectsButton) {
+  if(effectsOn) {
     let beforeCue=0;
     document.addEventListener("click",()=>{beforeCue=cue;},true);
     document.addEventListener("click",event=>{
