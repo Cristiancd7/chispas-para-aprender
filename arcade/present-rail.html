@@ -17,7 +17,7 @@
 <script defer src="arcade-rewards.js?v=3"></script>
 <script defer src="wallet-client.js?v=1"></script>
 <script defer src="rewards-ui.js?v=2"></script>
-<script defer src="arcade-player.js?v=6"></script>
+<script defer src="arcade-player.js?v=7"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#211646;color:#fff;font:600 16px Lexend,system-ui,sans-serif;min-height:100dvh;display:flex;flex-direction:column}
@@ -35,11 +35,10 @@ button:disabled{cursor:default}
 #voice{padding:8px 11px;background:#382961;box-shadow:none;font-size:14px}
 main#ride{width:100%;max-width:none;flex:1;display:flex;flex-direction:column;align-items:center;background:radial-gradient(ellipse at 50% 0,#8553da,#301e64 75%);padding-bottom:15px}
 #scene{width:100%;flex:1;min-height:clamp(160px,32dvh,460px);position:relative;overflow:hidden;background:linear-gradient(#7246df,#ff97bd 63%,#ffe99a);display:grid;place-items:center}
-#scene svg{position:absolute;height:100%;width:auto;max-width:none;mask-image:linear-gradient(90deg,transparent,#000 10% 90%,transparent)}
-#scene:after{content:"";position:absolute;inset:83% 0 0;background:linear-gradient(#301949 5%,#43287c 5%,#34215e);z-index:0;mask-image:linear-gradient(90deg,black,transparent 34% 66%,black)}
+#scene svg{position:absolute;height:100%;width:auto;max-width:none;mask-image:none}
 #engine{animation:bob 1.2s ease-in-out infinite alternate}
 #engine>g:first-child{animation:puff 2s infinite ease-out}
-.go #engine{animation:go 1.25s ease-in both}
+
 @keyframes puff{to{transform:translate(-42px,-26px);opacity:0}}
 @keyframes bob{to{transform:translateY(-4px)}}
 @keyframes go{20%{transform:translateX(-22px)}100%{transform:translateX(900px)}}
@@ -134,9 +133,9 @@ body nav .arcade-player-status:not(:empty){position:absolute;clip-path:inset(50%
 }
 @media(max-width:355px){body[data-reward-game="present-rail"] nav #coins{padding:.35rem;font-size:.74rem}}
 </style><style>
-#convoy>g:first-of-type{animation:puff 2s infinite ease-out}
+
 #engine>g:first-child{animation:none}
-#scene svg{mask-image:linear-gradient(90deg,transparent,#000 3% 94%,transparent)}
+#scene svg{mask-image:none}
 #convoy{transform:translate(227px,54px) scale(.815)}
 #route{font-size:1rem;gap:.85rem;margin-bottom:.65rem}
 #route progress{width:min(38vw,260px);height:12px;accent-color:#7041d8;border:none;border-radius:20px;background:#e2d7f8;overflow:hidden}
@@ -157,8 +156,7 @@ body nav .arcade-player-status:not(:empty){position:absolute;clip-path:inset(50%
 .car strong{position:relative;top:-12%;font-size:clamp(1rem,1.55vw,1.35rem);font-weight:700}
 .car strong.long{font-size:clamp(.86rem,1.3vw,1.13rem)}
 #train button strong{animation:enter .24s}
-#panel #train.depart>.car{animation:roll 1.25s ease-in-out}
-@keyframes roll{0%,100%{translate:0}48%{translate:110vw;opacity:1}49%,50%{opacity:0}51%{translate:-110vw;opacity:1}}
+
 @keyframes shake{25%,75%{translate:-4px}50%{translate:5px}}
 @media(max-width:850px){
  #panel #train>.car{flex-basis:33.3%;height:76px}
@@ -178,11 +176,68 @@ body nav .arcade-player-status:not(:empty){position:absolute;clip-path:inset(50%
  #stage #actions{margin-top:.65rem}
 }
 @media(max-height:500px) and (orientation:landscape){#scene svg{width:125%;height:auto}#panel #train>.car{height:60px}#scene{min-height:200px}}
+</style><style>
+body.bilingual-arcade:is(.campaign-page,[data-reward-game])>nav:first-of-type,body.chis-arcade-hub .top .bar{
+ display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.5rem;padding:.58rem clamp(.65rem,2.6vw,2.5rem);width:100%;box-sizing:border-box;min-height:0}
+body.bilingual-arcade nav .return-link,body.chis-arcade-hub .top .bar .back{justify-self:start;grid-column:1;grid-row:1;margin:0;box-sizing:border-box}
+body.bilingual-arcade nav #coins,body.bilingual-arcade nav .spark-balance-playing,body.bilingual-arcade .top .hub-coins{grid-column:2;grid-row:1;white-space:nowrap;margin:0}
+body.bilingual-arcade .hub-coins{display:inline-block;color:#ffe499;background:#302345;border:1px solid #ffdc8455;border-radius:14px;padding:.6rem .85rem;font:600 .92rem/1.35 Lexend,system-ui}
+body.bilingual-arcade nav [data-arcade-controls],body.chis-arcade-hub .top .bar [data-arcade-controls]{grid-column:3;grid-row:1;justify-self:end;margin:0;padding:0;justify-content:flex-end;width:auto;max-width:100%}
+body.bilingual-arcade nav [data-arcade-controls]>button:not([data-arcade-control=view]),body.bilingual-arcade #snd{display:none!important}
+body.bilingual-arcade nav .voice-notice:not(:empty){position:absolute;right:0;top:100%;background:#291e43;color:white;padding:4px}
+@media(max-width:760px){
+ body.bilingual-arcade nav [data-arcade-control=view] span{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ body.bilingual-arcade nav [data-arcade-control=view]{min-width:43px;width:43px;padding:.4rem;justify-content:center}
+ body.bilingual-arcade:is(.campaign-page,[data-reward-game])>nav:first-of-type,body.chis-arcade-hub .top .bar{grid-template-columns:auto minmax(0,1fr) auto;gap:.28rem;padding:.48rem .5rem}
+ body.bilingual-arcade nav #coins,body.bilingual-arcade nav .spark-balance-playing:not([hidden]),body.bilingual-arcade .top .hub-coins{justify-self:center;font-size:.78rem;padding:.42rem .43rem}
+ body.bilingual-arcade nav .return-link,body.chis-arcade-hub .top .bar .back{padding:.45rem .55rem;font:600 .83rem Lexend,system-ui}
+}
+@media(max-width:360px){body.bilingual-arcade nav #coins .here,body.bilingual-arcade nav .spark-balance-playing>div+div span[lang]{display:none}}
+</style><style>
+body[data-reward-game=present-rail] nav #coins{grid-column:2;grid-row:1;justify-self:center}
+body[data-reward-game=present-rail] nav .arcade-controls{grid-column:3;grid-row:1;justify-self:end;margin:0}
+#scene{isolation:isolate;width:100%;max-height:none;min-height:clamp(180px,32dvh,480px);background:#7246df}
+#scene::after{display:none}
+#scene #landscape,#scene #rolling{display:block;inset:0;margin:auto;position:absolute;width:auto;height:100%;max-height:none;mask-image:none;overflow:visible;max-width:none;left:50%;right:auto;transform:translateX(-50%);pointer-events:none}
+#scene #rolling{max-width:100%;width:auto;z-index:1;overflow:visible}
+#scene #landscape{width:auto;max-width:none}
+#scene #rolling .coach-action{cursor:pointer;pointer-events:all;outline:none}
+#scene .coach-action:is(:hover,:focus-visible) .sign{fill:#ffe768;stroke:#4c259a}
+#scene #convoy{transform:translate(260px,54px) scale(.815)}
+#steam{animation:puff 2s infinite ease-out}
+#scene.go #rolling{animation:leaveTrack 1.25s ease-in both;pointer-events:none}
+#scene.go .coach-action{pointer-events:none}
+#scene.returning #rolling{animation:backToStation 1s cubic-bezier(.21,.64,.3,1) both}
+@keyframes leaveTrack{0%{transform:translateX(-50%)}16%{transform:translateX(-51%)}100%{transform:translateX(calc(50vw + 5%))}}
+@keyframes backToStation{0%{transform:translateX(calc(50vw + 5%))}87%{transform:translateX(-51%)}100%{transform:translateX(-50%)}}
+#movement{position:absolute;top:8px;right:12px;max-width:90%;background:#271747ed;color:#fff4b2;border-radius:14px;padding:.48rem .86rem;font-size:clamp(.82rem,1.2vw,1.06rem);z-index:3;pointer-events:none}
+#movement:empty{display:none}
+#panel #train .car strong{position:absolute;top:37%;left:50%;transform:translate(-50%,-50%);line-height:1;animation:none}
+#panel #train .car:enabled:active{scale:.97}
+#panel #train .car.slot{cursor:help}
+#stage #next:disabled{opacity:.76}
+#stage #fromStart,#stage #start{vertical-align:middle}
+@media(max-width:700px){
+ #scene{min-height:145px;max-height:52vw}
+ #scene #rolling{width:119%;max-width:none;height:auto;top:auto;bottom:calc(17% - 7.5vw)}
+ #scene #landscape{height:100%;width:auto}
+ #stage p{line-height:1.32}
+ #panel{margin-top:-4px}
+ main#ride{justify-content:flex-start}
+ #stage #start,#stage #fromStart{padding:.65rem 1rem;font-size:1rem;margin:.35rem;min-height:65px}
+ #panel #train .car strong{top:36%}
+}
+@media(max-height:500px) and (orientation:landscape){
+ main#ride{display:block;padding:0}
+ #scene{width:100%;min-height:135px;height:38dvh;border-radius:0}
+ #scene #rolling{width:100%;height:100%;inset:0 auto 0 50%}
+ #panel{width:96%;margin:0 auto;padding:10px}
+}
 </style></head>
 <body class="bilingual-arcade" data-reward-game="present-rail" data-arcade-theme="train">
-<nav><a class="return-link" href="./#game-present-rail" aria-label="Back to Arcade · Volver al Arcade">Arcade</a><span id="coins">✦ <b data-arcade-balance>…</b> Chispitas · +<b data-arcade-game-earned>0</b> <span lang="es">aquí</span></span>
-<button id="voice" aria-pressed="true">Voice ✓</button><div data-arcade-controls></div></nav>
-<main id="ride"><div id="scene" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" xmlns:xlink="http://www.w3.org/1999/xlink">
+<nav><a class="return-link" href="./#game-present-rail" aria-label="Back to Arcade · Volver al Arcade">Arcade</a><span id="coins">✦ <b data-arcade-balance>…</b> Chispitas · +<b data-arcade-game-earned>0</b> <span class="here" lang="es">aquí</span></span>
+<div data-arcade-controls></div></nav>
+<main id="ride"><div id="scene"><svg id="landscape" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" xmlns:xlink="http://www.w3.org/1999/xlink">
 <defs>
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#7246df"/><stop offset=".63" stop-color="#ff97bd"/><stop offset="1" stop-color="#ffe99a"/></linearGradient>
 <linearGradient id="paint" x2="0" y2="1"><stop stop-color="#c791ff"/><stop offset=".42" stop-color="#9454ef"/><stop offset="1" stop-color="#5634bd"/></linearGradient>
@@ -193,7 +248,7 @@ body nav .arcade-player-status:not(:empty){position:absolute;clip-path:inset(50%
 <pattern id="bridge" width="105" height="72" patternUnits="userSpaceOnUse" y="304"><path fill="#382363" d="M0 72V0h105v72h-12v-9a40.5 40.5 0 0 0-81 0v9Z"/><path stroke="#aa71de" stroke-width="5" d="M0 12h105"/></pattern>
 <g id="wheel" stroke="#311947" stroke-width="6"><circle r="29" fill="#483473"/><circle r="21" fill="#ff778d" stroke="#ffa981" stroke-width="4"/><path d="M0-19v38M-19 0h38" stroke="#c43969"/><circle r="9" fill="#ffda52" stroke-width="4"/></g>
 </defs>
-<path fill="url(#sky)" d="M0 0h960v360H0z"/>
+<g id="valley"><path fill="url(#sky)" d="M0 0h960v360H0z"/>
 <circle cx="664" cy="137" r="98" fill="#fff0ae" opacity=".18"/><circle cx="664" cy="137" r="74" fill="#fff1ab"/>
 <g opacity=".68"><use xlink:href="#cloud" x="54" y="101"/><use xlink:href="#cloud" x="758" y="80"/><use xlink:href="#cloud" x="619" y="173"/></g>
 <use xlink:href="#spark" transform="translate(0 12) scale(1)"/><use xlink:href="#spark" transform="translate(181 59) scale(0.45)"/><use xlink:href="#spark" transform="translate(362 106) scale(0.45)"/><use xlink:href="#spark" transform="translate(543 13) scale(1)"/><use xlink:href="#spark" transform="translate(724 60) scale(0.45)"/><use xlink:href="#spark" transform="translate(905 107) scale(0.45)"/><use xlink:href="#spark" transform="translate(126 14) scale(1)"/><use xlink:href="#spark" transform="translate(307 61) scale(0.45)"/><use xlink:href="#spark" transform="translate(488 108) scale(0.45)"/><use xlink:href="#spark" transform="translate(669 15) scale(1)"/><use xlink:href="#spark" transform="translate(850 62) scale(0.45)"/><use xlink:href="#spark" transform="translate(71 109) scale(0.45)"/><use xlink:href="#spark" transform="translate(252 16) scale(1)"/><use xlink:href="#spark" transform="translate(433 63) scale(0.45)"/><use xlink:href="#spark" transform="translate(614 110) scale(0.45)"/><use xlink:href="#spark" transform="translate(795 17) scale(1)"/><use xlink:href="#spark" transform="translate(16 64) scale(0.45)"/><use xlink:href="#spark" transform="translate(197 111) scale(0.45)"/><use xlink:href="#spark" transform="translate(378 18) scale(1)"/><use xlink:href="#spark" transform="translate(559 65) scale(0.45)"/><use xlink:href="#spark" transform="translate(740 112) scale(0.45)"/><use xlink:href="#spark" transform="translate(921 19) scale(1)"/><use xlink:href="#spark" transform="translate(142 66) scale(0.45)"/><use xlink:href="#spark" transform="translate(323 113) scale(0.45)"/><use xlink:href="#spark" transform="translate(504 20) scale(1)"/><use xlink:href="#spark" transform="translate(685 67) scale(0.45)"/><use xlink:href="#spark" transform="translate(866 114) scale(0.45)"/><use xlink:href="#spark" transform="translate(87 21) scale(1)"/>
@@ -203,10 +258,12 @@ body nav .arcade-player-status:not(:empty){position:absolute;clip-path:inset(50%
 <path fill="#403781" d="M0 223Q156 193 328 259T707 253T960 229V330H0"/>
 <use xlink:href="#pine" transform="translate(20 306) scale(0.75)"/><use xlink:href="#pine" transform="translate(78 306) scale(1.2)"/><use xlink:href="#pine" transform="translate(111 306) scale(1.65)"/><use xlink:href="#pine" transform="translate(157 306) scale(0.75)"/><use xlink:href="#pine" transform="translate(212 306) scale(1.2)"/><use xlink:href="#pine" transform="translate(775 306) scale(1.65)"/><use xlink:href="#pine" transform="translate(825 306) scale(0.75)"/><use xlink:href="#pine" transform="translate(860 306) scale(1.2)"/><use xlink:href="#pine" transform="translate(921 306) scale(1.65)"/><use xlink:href="#pine" transform="translate(954 306) scale(0.75)"/>
 <path fill="url(#bridge)" d="M0 304h960v56H0Z"/><path stroke="#301949" stroke-width="10" d="M0 303h960"/><path stroke="#ffbc69" stroke-width="4" d="M0 298h960"/>
+</g><use xlink:href="#valley" transform="translate(-3840 0) scale(-1 1)"/><use xlink:href="#valley" transform="translate(-3840 0) scale(1 1)"/><use xlink:href="#valley" transform="translate(-1920 0) scale(-1 1)"/><use xlink:href="#valley" transform="translate(-1920 0) scale(1 1)"/><use xlink:href="#valley" transform="translate(0 0) scale(-1 1)"/><use xlink:href="#valley" transform="translate(1920 0) scale(-1 1)"/><use xlink:href="#valley" transform="translate(1920 0) scale(1 1)"/><use xlink:href="#valley" transform="translate(3840 0) scale(-1 1)"/><use xlink:href="#valley" transform="translate(3840 0) scale(1 1)"/><use xlink:href="#valley" transform="translate(5760 0) scale(-1 1)"/></svg>
+<svg id="rolling" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 360" preserveAspectRatio="xMidYMax meet" aria-label="Tren de Chispita">
 <g id="engine"><g id="convoy" transform="translate(227 54) scale(.815)">
 <defs><g id="coach"><rect x="0" y="141" width="207" height="110" rx="14" fill="currentColor" stroke="#301949" stroke-width="7"/><rect x="-7" y="128" width="221" height="25" rx="12" fill="url(#gold)" stroke="#301949" stroke-width="6"/><path d="M4 230H203" stroke="#ffce57" stroke-width="9"/><path d="M-19 244H228" stroke="#301949" stroke-width="11"/><rect x="4" y="243" width="201" height="12" rx="5" fill="#f96892" stroke="#301949" stroke-width="5"/><rect x="17" y="165" width="50" height="48" rx="10" fill="#a6f8ff" stroke="#311950" stroke-width="6"/><path d="M25 192l16-18h12l-25 29Z" fill="white" opacity=".64"/><rect x="78" y="165" width="50" height="48" rx="10" fill="#a6f8ff" stroke="#311950" stroke-width="6"/><path d="M86 192l16-18h12l-25 29Z" fill="white" opacity=".64"/><rect x="139" y="165" width="50" height="48" rx="10" fill="#a6f8ff" stroke="#311950" stroke-width="6"/><path d="M147 192l16-18h12l-25 29Z" fill="white" opacity=".64"/><use xlink:href="#wheel" x="43" y="266"/><use xlink:href="#wheel" x="163" y="266"/></g></defs>
-<use xlink:href="#coach" x="79" color="#8151dd"/><use xlink:href="#coach" x="-148" color="#0ab7ad"/>
-<g fill="#fff7f2"><circle cx="570" cy="84" r="11"/><circle cx="549" cy="64" r="16"/><circle cx="521" cy="51" r="21"/><circle cx="484" cy="43" r="26"/><circle cx="451" cy="47" r="17"/></g>
+<g class="coach-action" id="listenCar" role="button" tabindex="0" aria-label="Escuchar" transform="translate(-148 0)"><title>Escuchar</title><g class="spring"><use xlink:href="#coach" color="#0ab7ad"/><path d="M103 128v-20" stroke="#301949" stroke-width="7"/><rect class="sign" x="-2" y="55" width="211" height="60" rx="24" fill="#fff9dc" stroke="#301949" stroke-width="6"/><path d="M12 78h9l12-10v34L21 92h-9Z" fill="#6239ac"/><path d="M39 76q10 9 0 18" stroke="#6239ac" stroke-width="5" fill="none"/><text x="123" y="96" font-family="Lexend,system-ui" font-size="32" font-weight="700" fill="#30204c" text-anchor="middle">Escuchar</text><rect x="-5" y="48" width="216" height="248" fill="transparent"/></g></g><g class="coach-action" id="hintCar" role="button" tabindex="0" aria-label="Pista" transform="translate(79 0)"><title>Pista</title><g class="spring"><use xlink:href="#coach" color="#8151dd"/><path d="M103 128v-20" stroke="#301949" stroke-width="7"/><rect class="sign" x="-2" y="55" width="211" height="60" rx="24" fill="#fff9dc" stroke="#301949" stroke-width="6"/><path d="M31 94c0-8-8-8-8-17a14 14 0 1 1 28 0c0 8-8 10-8 17Z" fill="#ffd233" stroke="#47216b" stroke-width="4"/><path d="M31 101h12" stroke="#47216b" stroke-width="5"/><text x="123" y="96" font-family="Lexend,system-ui" font-size="32" font-weight="700" fill="#30204c" text-anchor="middle">Pista</text><rect x="-5" y="48" width="216" height="248" fill="transparent"/></g></g>
+<g id="steam" fill="#fff7f2"><circle cx="570" cy="84" r="11"/><circle cx="549" cy="64" r="16"/><circle cx="521" cy="51" r="21"/><circle cx="484" cy="43" r="26"/><circle cx="451" cy="47" r="17"/></g>
 <g stroke="#331953" stroke-width="6" stroke-linejoin="round">
 <path fill="url(#gold)" d="M562 184l-10-66h52l-8 66Z"/><rect x="544" y="104" width="68" height="23" rx="8" fill="#ff5779"/>
 <rect x="323" y="110" width="163" height="137" rx="16" fill="url(#paint)"/>
@@ -223,7 +280,7 @@ body nav .arcade-player-status:not(:empty){position:absolute;clip-path:inset(50%
 </g>
 <use xlink:href="#wheel" transform="translate(379 258) scale(1.24)"/><use xlink:href="#wheel" x="477" y="266"/><use xlink:href="#wheel" x="561" y="266"/>
 <path d="M379 258l98 8h84" stroke="#392055" stroke-width="14" stroke-linecap="round"/><path d="M379 258l98 8h84" stroke="#fff3bc" stroke-width="7" stroke-linecap="round"/>
-</g></g></svg></div>
+</g></g></svg><span id="movement" role="status"></span></div>
 <section id="panel"><div id="route"></div><div id="stage"></div></section></main>
 <script>addEventListener("DOMContentLoaded",()=>{
 const Q=[["I play soccer every day","Juego fútbol todos los días.","con I se usa el verbo normal: play"],["She visits her grandma","Ella visita a su abuela.","con she se agrega -s: visits"],["We go to the park","Vamos al parque.","con we se usa go"],["He eats a red apple","Él come una manzana roja.","con he se agrega -s: eats"],["They watch TV at night","Ellos ven televisión por la noche.","con they se usa watch"],["I do not like onions","No me gusta la cebolla.","Negativo: do not + verbo"],["My dog runs very fast","Mi perro corre muy rápido.","my dog es como it: runs"],["She teaches mathematics","Ella enseña matemáticas.","con she, teach agrega -es: teaches"],["He washes his hands","Él se lava las manos.","con he, wash agrega -es: washes"],["My sister draws beautiful pictures","Mi hermana hace dibujos hermosos.","my sister es como she: draws"],["The birds sing every morning","Los pájaros cantan todas las mañanas.","the birds es como they: sing, sin -s"],["He fixes computers","Él arregla computadoras.","con he, fix agrega -es: fixes"],["My grandmother grows flowers","Mi abuela cultiva flores.","my grandmother es como she: grows"],["The baby cries at night","El bebé llora por la noche.","cry cambia la y por -ies: cries"],["She carries her backpack","Ella lleva su mochila.","carry cambia la y por -ies: carries"],["We enjoy our holidays","Disfrutamos nuestras vacaciones.","con we se usa enjoy, sin -s"]];
@@ -231,22 +288,47 @@ const $=id=>document.getElementById(id), stage=$("stage"),game="present-rail",wa
 const pair=(en,es)=>en+'<small lang="es">'+es+'</small>';
 const fx=k=>ChisArcade.effect(k);
 let departureTimer;
-let voice=true,i=0,answer,bank,picked,locked=false,wrong=-1,playing=false,scope;
+let i=0,answer,bank,picked,locked=false,wrong=-1,playing=false,scope;
 function speak(t,slow=false){
  clearTimeout(departureTimer);
- if(!voice||!window.speechSynthesis)return;
+ if(!window.speechSynthesis)return;
  const u=ChispasNarrator.utterance(t);if(!u)return;
  u.onerror=e=>{if(playing&&["language-unavailable","voice-unavailable","synthesis-unavailable","synthesis-failed"].includes(e.error)&&!locked)message(pair(Q[i][0],Q[i][1]))};
  speechSynthesis.cancel();u.rate=slow?.68:(t.includes(" ")? .88:.8);
  ChisArcade.duck(Math.max(900,t.length*90));speechSynthesis.speak(u);
 }
-$("voice").onclick=()=>{
- voice=!voice;$("voice").textContent=voice?"Voice ✓":"Voice ×";$("voice").setAttribute("aria-pressed",voice);
- if(!voice)window.speechSynthesis?.cancel();else speak(playing?Q[i][0]:"All aboard!");
-};
-if(!window.speechSynthesis){$("voice").disabled=true;$("voice").textContent="Text only"}
 addEventListener("pagehide",()=>window.speechSynthesis?.cancel());
 document.addEventListener("visibilitychange",()=>{if(document.hidden){clearTimeout(departureTimer);window.speechSynthesis?.cancel()}});
+let movementTimer;
+function notice(txt,ms=1700){
+ clearTimeout(movementTimer);
+ $("movement").textContent=txt;
+ movementTimer=setTimeout(()=>$("movement").textContent="",ms);
+}
+function bounce(el){
+ if(!el||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ el.animate([{transform:"translateY(0)"},{transform:"translateY(-12px) rotate(-3deg)",offset:.32},{transform:"translateY(2px)",offset:.65},{transform:"translateY(-4px)",offset:.82},{transform:"translateY(0)"}],{duration:420,easing:"ease-out"});
+}
+for(const id of ["listenCar","hintCar"]){
+ const car=$(id);
+ const use=()=>{
+  if($("scene").classList.contains("go"))return;
+  bounce(car.querySelector(".spring"));fx("grab");
+  if(id==="listenCar"){
+   speak(Q[i][0]);notice(Q[i][0],2400);
+  }else if(playing&&!locked){$("hint").click()}
+  else{notice("Empieza con «"+Q[i][0].split(" ")[0]+"»");speak(Q[i][0].split(" ")[0])}
+ };
+ car.addEventListener("click",use);
+ car.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();use()}});
+}
+function arrive(){
+ const scene=$("scene");
+ if(scene.classList.contains("go")){
+  scene.classList.remove("go");scene.classList.add("returning");
+  notice("← El tren regresa",1000);fx("step");
+ }else{notice("",0)}
+}
 function route(){
  const c=Math.floor(i/4);
  $("route").innerHTML='<span lang="es">Oración <b>'+(i+1)+' de '+Q.length+'</b></span><progress aria-label="Oración actual" max="'+Q.length+'" value="'+(i+1)+'"></progress>';
@@ -254,7 +336,7 @@ function route(){
  $("sky").children[1].setAttribute("stop-color",["#ff97bd","#66e5cf","#ffa06c","#8978e6","#f78aba","#8755ea"][c]);
 }
 function intro(){
- $("scene").classList.remove("go");clearTimeout(departureTimer);
+ arrive();clearTimeout(departureTimer);
  playing=false;
  const state=wallet.immediate();
  scope=state.scope||state.mode;
@@ -274,15 +356,15 @@ function intro(){
 }
 document.addEventListener("chis-wallet-update",()=>{if(!playing&&$("start"))intro()});
 function round(){
- locked=false;wrong=-1;route();$("scene").classList.remove("go");
+ locked=false;wrong=-1;route();arrive();
  answer=Q[i][0].replace(/[?]$/,"").split(" ");picked=[];bank=answer.slice();
  for(let n=bank.length-1;n>0;n--){const k=Math.floor(Math.random()*(n+1));[bank[n],bank[k]]=[bank[k],bank[n]]}
  if(bank.join(" ")===answer.join(" "))bank.push(bank.shift());
- stage.innerHTML='<h2 lang="es">'+Q[i][1]+'</h2><p>'+pair("Tap a word to load it. Tap a wagon to take it back.","Toca una palabra para subirla y el vagón para bajarla.")+'</p><div class="row"><button class="light" id="hear">'+pair("▷ Listen","Escuchar")+'</button><button class="light" id="slow">'+pair("0.7×","Más lento")+'</button><button class="light" id="hint">'+pair("✦ Hint","Pista")+'</button></div><div class="words" id="train"></div><div id="bank" class="words"></div><p id="feedback" role="status"></p><div class="row" id="actions"><button id="reset" class="light">'+pair("↺ Reset","Reiniciar")+'</button><button id="check">'+pair("Check ✓","Comprobar")+'</button></div>';
+ stage.innerHTML='<h2 lang="es">'+Q[i][1]+'</h2><p>'+pair("Tap a word to load it. Empty wagons give clues.","Toca un vagón vacío para una pista y uno lleno para quitar la palabra.")+'</p><div class="row"><button class="light" id="hear">'+pair("▷ Listen","Escuchar")+'</button><button class="light" id="slow">'+pair("0.7×","Más lento")+'</button><button class="light" id="hint">'+pair("✦ Hint","Pista")+'</button></div><div class="words" id="train"></div><div id="bank" class="words"></div><p id="feedback" role="status"></p><div class="row" id="actions"><button id="reset" class="light">'+pair("↺ Reset","Reiniciar")+'</button><button id="check">'+pair("Check ✓","Comprobar")+'</button></div>';
  $("hear").onclick=()=>speak(Q[i][0]);$("slow").onclick=()=>speak(Q[i][0],true);
  $("reset").onclick=()=>{bank.push(...picked);picked=[];changed();fx("remove")};
  $("hint").onclick=()=>{let k=answer.findIndex((w,j)=>picked[j]!==w);message(pair(k<0?"Ready to check!":"Wagon "+(k+1)+" · "+answer[k],Q[i][2]));speak(k<0?Q[i][0]:answer[k])};
- if(!voice)message(pair("Use the clue",Q[i][2]));
+
  if(!window.speechSynthesis){$("hear").disabled=$("slow").disabled=true;$("feedback").innerHTML=Q[i][0]}
  $("check").onclick=check;paint();speak(Q[i][0]);
 }
@@ -304,13 +386,17 @@ function paint(){
     dress(b,w,k);b.setAttribute("aria-label","Vagón "+(k+1)+", "+w+(locked?"":". Toca para quitar"));
    }
    b.onclick=()=>{
-    other.push(list.splice(k,1)[0]);fx(id==="bank"?"place":"remove");speak(w);changed();
-    (box.querySelectorAll("button")[k]||box.querySelector("button")||$("check"))?.focus({preventScroll:true});
+    const pos=id==="bank"?picked.length:k;
+    other.push(list.splice(k,1)[0]);fx(id==="bank"?"place":"remove");speak(w);changed();bounce($("train").children[pos]);
+    (box.querySelectorAll("button:not(.slot)")[k]||box.querySelector("button:not(.slot)")||$("check"))?.focus({preventScroll:true});
    };box.append(b);
   });
  }
  for(let j=picked.length;j<answer.length;j++){
-  const el=document.createElement("span");el.className="slot"+(j===picked.length?" active":"");dress(el,j+1,j);$("train").append(el);
+  const el=document.createElement("button");el.className="slot"+(j===picked.length?" active":"");dress(el,j+1,j);
+  el.setAttribute("aria-label","Vagón "+(j+1)+". Escuchar pista");
+  el.onclick=()=>{bounce(el);fx("grab");speak(answer[j],true);message(pair("Wagon "+(j+1)+" · "+answer[j],Q[i][2]))};
+  $("train").append(el);
  }
  $("train").style.setProperty("--wagons",answer.length);
  $("train").classList.toggle("depart",locked);
@@ -330,9 +416,9 @@ async function check(){
  }
  locked=true;paint();$("hint").disabled=true;
  const end=i===Q.length-1,chapter=i%4===3,c=Math.floor(i/4)+1;
- $("scene").classList.add("go");window.speechSynthesis?.cancel();
+ $("scene").classList.remove("returning");$("scene").classList.add("go");notice("¡En marcha! →",1200);window.speechSynthesis?.cancel();
  fx("departure");
- const solved=i;
+ const solved=i,startTime=performance.now();
  departureTimer=setTimeout(()=>{
   if(document.hidden||!playing||i!==solved)return;
   if(chapter)fx(end?"celebrate":"win");
@@ -355,6 +441,10 @@ async function check(){
  message(pair((end?"All aboard! You did it!":"Great work!")+bonus,end?"¡Completaste las 16 oraciones!":"¡Muy bien!"),"success");
  $("actions").innerHTML='<button id="next">'+(end?pair("Play again","Volver a jugar"):pair("Next →","Siguiente"))+'</button>';
  $("next").onclick=()=>{if(end)intro();else{i++;round()}};
+ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+   const btn=$("next");btn.disabled=true;
+   setTimeout(()=>{btn.disabled=false},Math.max(0,1250-(performance.now()-startTime)));
+ }
  $("next").focus({preventScroll:true});
 }
 intro();
