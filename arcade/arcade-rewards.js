@@ -3,7 +3,7 @@
   "use strict";
   const prefix="chispas-arcade-quest-v1:";
   const chapters=Object.freeze({
-    "picture-puzzle":9,"verb-express":8,"memoria-del-bosque":6,"reef-routes":4,
+    "picture-puzzle":9,"present-rail":6,"verb-express":8,"memoria-del-bosque":6,"reef-routes":4,
     "ritmo-de-luciernagas":6,"detectives-de-palabras":6,"sky-courier":4,
     "story-steps":6,"word-puzzle-expedition":6,"radio-rescue":6
   });
