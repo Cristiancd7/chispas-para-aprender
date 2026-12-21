@@ -21,7 +21,10 @@
     document.body.dataset.rewardGame=id;
     const ledgerBar=document.querySelector("[data-arcade-ledger]");
     if(ledgerBar)ledgerBar.hidden=false;
-    document.querySelector(".campaign-nav > a").textContent="← Chispas Arcade";
+    const exit = document.querySelector(".campaign-nav > a");
+    exit.textContent="Arcade";
+    exit.href="./#game-"+id;
+    exit.setAttribute("aria-label","Back to Arcade · Volver al Arcade");
   }
   function spanish(host,text) {
     const caption=document.createElement("span");
@@ -122,12 +125,13 @@
   function storyLine(english, spanish) {
     return english ? bilingual(english,spanish) : node("p",spanish,"campaign-lead");
   }
-  function screen(focus=true) {
+  function screen(focus=true,view="brief") {
+    root.dataset.screen=view;
     renderToken++;
     playingPattern=false;
     stopSpeech();
     root.replaceChildren();
-    if (world && focus) window.scrollTo({top:0,behavior:"instant"});
+    if (focus) window.scrollTo({top:0,behavior:"instant"});
     const hero = node("header",undefined,"campaign-intro");
     const kicker = node("p","Arcade Chispas","campaign-kicker");
     const title = node("h1",game.title);
@@ -135,11 +139,15 @@
     title.tabIndex=-1;
     hero.append(kicker,title);
     root.append(hero);
-    if (focus) title.focus();
+    if (focus) title.focus({preventScroll:true});
     return hero;
   }
   function map(focus) {
-    const hero = screen(focus);
+    const hero = screen(focus,"map");
+    if(!world){
+      const art=document.querySelector("#pip-art");
+      if(art)hero.append(art.content.cloneNode(true));
+    }
     hero.append(storyLine(narration?.intro,game.intro));
     const actions = node("div",undefined,"campaign-actions");
     const done = progress.chapter===total;
@@ -171,7 +179,7 @@
       const board=chapter.tasks[0];
       const placed=game.type==="jigsaw"?window.ChispasJigsaw.count(board):0;
       const info=game.type==="jigsaw" ? (placed?placed+" / ":"")+board.cols*board.rows+" piezas" : detail;
-      if(world) item.dataset.state=index<progress.chapter?"done":open.disabled?"locked":"active";
+      item.dataset.state=index<progress.chapter?"done":open.disabled?"locked":"active";
       item.append(open,node("small",info));
       list.append(item);
     });
@@ -250,7 +258,7 @@
     turn.status.dataset.result="retry";
   }
   function summary() {
-    screen();
+    screen(true,"summary");
     const chapter=game.chapters[chapterIndex];
     const final=chapterIndex+1===total;
     const panel=node("section",undefined,"campaign-panel");
@@ -612,7 +620,7 @@
   function challenge() {
     const chapter = game.chapters[chapterIndex];
     const task = chapter.tasks[taskIndex];
-    const header=screen();
+    const header=screen(true,'play');
     header.append(node("p","Capítulo "+(chapterIndex+1)+" de "+total+" · Reto "+(taskIndex+1)+" de "+chapter.tasks.length,"campaign-counter"));
     if(world&&chapter.tasks.length>1){
       const route=node("span",undefined,"task-route");
@@ -688,7 +696,8 @@
     }
     const back=button("Mapa de capítulos",()=>map(true));
     back.className="campaign-back";
-    root.append(back);
+    back.setAttribute("aria-label","Chapter map · Mapa de capítulos");
+    header.append(back);
   }
   window.addEventListener("pagehide",()=>{renderToken++;stopSpeech();});
   window.addEventListener("pageshow",event=>{if (event.persisted) map(false);});
