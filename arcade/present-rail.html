@@ -16,7 +16,7 @@
 <script defer src="arcade-rewards.js?v=3"></script>
 <script defer src="wallet-client.js?v=1"></script>
 <script defer src="rewards-ui.js?v=2"></script>
-<script defer src="arcade-player.js?v=4"></script>
+<script defer src="arcade-player.js?v=5"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#211646;color:#fff;font:600 16px Lexend,system-ui,sans-serif;min-height:100dvh;display:flex;flex-direction:column}
@@ -126,8 +126,10 @@ const stops=[["Sunrise Valley","Valle del Alba"],["Apple Grove","El Manzanal"],[
 const $=id=>document.getElementById(id), stage=$("stage"),game="present-rail",wallet=ChisWalletClient;
 const pair=(en,es)=>en+'<small lang="es">'+es+'</small>';
 const fx=k=>ChisArcade.effect(k);
+let departureTimer;
 let voice=true,i=0,answer,bank,picked,locked=false,wrong=-1,playing=false,scope;
 function speak(t,slow=false){
+ clearTimeout(departureTimer);
  if(!voice||!window.speechSynthesis)return;
  const u=ChispasNarrator.utterance(t);if(!u)return;
  u.onerror=e=>{if(playing&&["language-unavailable","voice-unavailable","synthesis-unavailable","synthesis-failed"].includes(e.error)&&!locked)message(pair(Q[i][0],Q[i][1]))};
@@ -140,7 +142,7 @@ $("voice").onclick=()=>{
 };
 if(!window.speechSynthesis){$("voice").disabled=true;$("voice").textContent="Text only"}
 addEventListener("pagehide",()=>window.speechSynthesis?.cancel());
-document.addEventListener("visibilitychange",()=>{if(document.hidden)window.speechSynthesis?.cancel()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){clearTimeout(departureTimer);window.speechSynthesis?.cancel()}});
 function route(){
  const c=Math.floor(i/4);
  $("route").innerHTML=stops.map((s,j)=>'<i class="'+(j<c?'past':j===c?'lit':'')+'"></i>').join("")+'<span>'+ (c+1)+'/6 · '+stops[c][0]+' · '+(i%4+1)+'/4<small lang="es">'+stops[c][1]+'</small></span>';
@@ -207,7 +209,14 @@ async function check(){
  }
  locked=true;paint();$("hint").disabled=true;
  const end=i===23,chapter=i%4===3,c=Math.floor(i/4)+1;
- $("scene").classList.add("go");fx(end?"celebrate":chapter?"win":"correct");speak(Q[i][0]);
+ $("scene").classList.add("go");window.speechSynthesis?.cancel();
+ fx("departure");
+ const solved=i;
+ departureTimer=setTimeout(()=>{
+  if(document.hidden||!playing||i!==solved)return;
+  if(chapter)fx(end?"celebrate":"win");
+  speak(Q[solved][0]);
+ },1250);
  $("bank").innerHTML=pair(Q[i][0],Q[i][2]);message(pair("Saving…","Guardando…"));
  $("actions").replaceChildren();
  let receipt;
