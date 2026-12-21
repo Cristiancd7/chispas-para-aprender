@@ -233,6 +233,30 @@ body[data-reward-game=present-rail] nav .arcade-controls{grid-column:3;grid-row:
  #scene #rolling{width:100%;height:100%;inset:0 auto 0 50%}
  #panel{width:96%;margin:0 auto;padding:10px}
 }
+</style><style>
+/* The landscape is a viewport-sized strip, independent of the answer panel. */
+html{scrollbar-gutter:stable;overflow-anchor:none}
+main#ride #scene{flex:none;height:clamp(180px,100svh - 579px,44svh);min-height:0;max-height:37vw}
+@media(max-width:700px){
+ main#ride #scene{height:clamp(138px,100svh - 628px,52vw);max-height:52vw}
+}
+@media(max-height:500px) and (orientation:landscape){
+ main#ride #scene{height:135px;max-height:none}
+}
+#stage #bank{min-height:max(var(--bank-height,0px),5em)}
+#stage #bank .result{display:grid;align-content:center;justify-items:center;gap:3px;line-height:1.2}
+#stage #bank .result small{margin:0}
+#stage #bank .result b{color:#006851;font-size:.95em}
+#stage #feedback:empty{height:0;min-height:0;margin:0}
+#stage #actions{min-height:4.35em}
+#stage #actions.saving{visibility:hidden}
+#panel #train{overflow:clip}
+#panel #train .car .coach-body{position:absolute;inset:0;display:block;pointer-events:none}
+#panel #train.depart .coach-body{animation:cars-leave 1.25s ease-in both}
+#panel #train.arrival .coach-body{animation:cars-return 1s cubic-bezier(.21,.64,.3,1) both}
+@keyframes cars-leave{0%{transform:translateX(0)}16%{transform:translateX(-8px)}100%{transform:translateX(var(--travel))}}
+@keyframes cars-return{from{transform:translateX(var(--travel))}87%{transform:translateX(-8px)}to{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){#panel #train .coach-body{animation:none!important}}
 </style></head>
 <body class="bilingual-arcade" data-reward-game="present-rail" data-arcade-theme="train">
 <nav><a class="return-link" href="./#game-present-rail" aria-label="Back to Arcade · Volver al Arcade">Arcade</a><span id="coins">✦ <b data-arcade-balance>…</b> Chispitas · +<b data-arcade-game-earned>0</b> <span class="here" lang="es">aquí</span></span>
@@ -356,6 +380,7 @@ function intro(){
 }
 document.addEventListener("chis-wallet-update",()=>{if(!playing&&$("start"))intro()});
 function round(){
+ const returning=$("scene").classList.contains("go");
  locked=false;wrong=-1;route();arrive();
  answer=Q[i][0].replace(/[?]$/,"").split(" ");picked=[];bank=answer.slice();
  for(let n=bank.length-1;n>0;n--){const k=Math.floor(Math.random()*(n+1));[bank[n],bank[k]]=[bank[k],bank[n]]}
@@ -366,15 +391,26 @@ function round(){
  $("hint").onclick=()=>{let k=answer.findIndex((w,j)=>picked[j]!==w);message(pair(k<0?"Ready to check!":"Wagon "+(k+1)+" · "+answer[k],Q[i][2]));speak(k<0?Q[i][0]:answer[k])};
 
  if(!window.speechSynthesis){$("hear").disabled=$("slow").disabled=true;$("feedback").innerHTML=Q[i][0]}
- $("check").onclick=check;paint();speak(Q[i][0]);
+ $("check").onclick=check;paint();
+ const track=$("train"),pool=$("bank");
+ pool.style.setProperty("--bank-height",pool.offsetHeight+"px");
+ if(returning){
+  track.style.setProperty("--travel",(track.clientWidth+20)+"px");
+  track.classList.add("arrival");
+  const clear=()=>track.classList.remove("arrival");
+  track.addEventListener("animationend",e=>{if(e.animationName==="cars-return")clear()});
+  setTimeout(clear,1050);
+ }
+ speak(Q[i][0]);
 }
 function message(html,cls=""){$("feedback").className=cls;$("feedback").innerHTML=html}
-function changed(){wrong=-1;message("");paint()}
+function changed(){$("train").classList.remove("arrival");wrong=-1;message("");paint()}
 function dress(el,label,k){
  el.classList.add("car");
  el.innerHTML='<svg viewBox="0 0 160 104" preserveAspectRatio="none" aria-hidden="true"><g stroke="#30204c" stroke-width="4" stroke-linejoin="round"><path d="M-8 71H168" stroke-width="9"/><rect x="8" y="12" width="144" height="65" rx="9" fill="var(--paint)"/><path d="M12 59h136v11H12Z" fill="#fff" opacity=".2" stroke="none"/><rect x="3" y="5" width="154" height="14" rx="7" fill="var(--roof)"/><path d="M15 10H141" stroke="#fff" opacity=".57" stroke-linecap="round"/><rect x="16" y="24" width="128" height="37" rx="7" fill="var(--glass)" stroke-width="3"/><path d="M18 67h124" stroke="#ffdd78"/><rect x="4" y="74" width="152" height="8" rx="3" fill="#615485"/>'+[35,125].map(x=>'<g transform="translate('+x+' 88)"><circle r="13" fill="#423563"/><circle r="8" fill="#ffb15e" stroke-width="2"/><circle r="3" fill="#fff8cd" stroke="none"/></g>').join("")+'</g></svg>';
  const name=document.createElement("strong");name.textContent=label;
- if(String(label).length>=9)name.className="long";el.append(name);
+ if(String(label).length>=9)name.className="long";const body=document.createElement("span");
+ body.className="coach-body";body.append(el.firstElementChild,name);el.append(body);
 }
 function paint(){
  for(const [id,list,other] of [["train",picked,bank],["bank",bank,picked]]){
@@ -414,6 +450,8 @@ async function check(){
   $("bank").innerHTML='<button id="repair">'+pair("↶ Keep correct words","Conservar los aciertos")+'</button>';
   $("repair").onclick=()=>{bank.push(...picked.splice(wrong));changed();speak(Q[i][0],true)};return;
  }
+ $("train").classList.remove("arrival");
+ $("train").style.setProperty("--travel",($("train").clientWidth+20)+"px");
  locked=true;paint();$("hint").disabled=true;
  const end=i===Q.length-1,chapter=i%4===3,c=Math.floor(i/4)+1;
  $("scene").classList.remove("returning");$("scene").classList.add("go");notice("¡En marcha! →",1200);window.speechSynthesis?.cancel();
@@ -424,8 +462,12 @@ async function check(){
   if(chapter)fx(end?"celebrate":"win");
   speak(Q[solved][0]);
  },1250);
- $("bank").innerHTML=pair(Q[i][0],Q[i][2]);message(pair("Saving…","Guardando…"));
- $("actions").replaceChildren();
+ message("");
+ const result=document.createElement("div");
+ result.className="result";result.setAttribute("role","status");
+ result.innerHTML=pair(Q[i][0],Q[i][2])+"<b>Guardando…</b>";
+ $("bank").replaceChildren(result);
+ $("actions").classList.add("saving");
  let receipt;
  try{
   const now=await wallet.ready();
@@ -433,12 +475,15 @@ async function check(){
   receipt=await ChisArcadeRewards.winRound(game,c,i%4+1,chapter,end);
   if(receipt.pending)throw Error();
  }catch{
+  $("actions").classList.remove("saving");
+  result.querySelector("b").textContent="";
   message(pair("Check your connection or account.","Revisa tu conexión o vuelve al Arcade si cambiaste de cuenta."),"error");
   $("actions").innerHTML='<button id="retry">Retry · Reintentar</button>';$("retry").onclick=()=>{locked=false;check()};return;
  }
  document.dispatchEvent(new CustomEvent("chis-arcade-award",{detail:{...receipt,game}}));
  const bonus=receipt.amount?" ✦ +"+receipt.amount+" Chispitas":"";
- message(pair((end?"All aboard! You did it!":"Great work!")+bonus,end?"¡Completaste las 16 oraciones!":"¡Muy bien!"),"success");
+ result.querySelector("b").textContent=(end?"¡Completaste las 16 oraciones!":"Great work! · ¡Muy bien!")+bonus;
+ $("actions").classList.remove("saving");
  $("actions").innerHTML='<button id="next">'+(end?pair("Play again","Volver a jugar"):pair("Next →","Siguiente"))+'</button>';
  $("next").onclick=()=>{if(end)intro();else{i++;round()}};
  if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
