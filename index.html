@@ -2583,7 +2583,7 @@ function itemDetails(item){const a=item.activity;return [a.topic,activityTopics[
 function arcadeMatches(query){
   const words=searchWords(query);
   if(words.join("").length<3)return [];
-  return [["Present Simple Express","tren del presente presente simple ferrocarril vagones oraciones","arcade/present-rail.html?ui=3"],["Picture Puzzle","rompecabezas imágenes puzle puzzle","arcade/campaign.html?ui=3&juego=picture-puzzle"],["Verb Express","tren de verbos verbos tren pip","arcade/campaign.html?ui=3&juego=verb-express"],["Forest Memory","memoria bosque parejas","arcade/campaign.html?ui=3&juego=memoria-del-bosque&v=12"],["Reef Routes","arrecife rutas tortuga","arcade/campaign.html?ui=3&juego=reef-routes&v=12"],["Firefly Rhythm","ritmo luciérnagas","arcade/campaign.html?ui=3&juego=ritmo-de-luciernagas&v=12"],["Word Detectives","detectives palabras mapa","arcade/campaign.html?ui=3&juego=detectives-de-palabras&v=12"],["Sky Courier","globos cielo correo","arcade/campaign.html?ui=3&juego=sky-courier&v=12"],["Story Steps","historias cuentos","arcade/campaign.html?ui=3&juego=story-steps&v=12"],["Word Puzzle Expedition","palabras letras ortografía","arcade/campaign.html?ui=3&juego=word-puzzle-expedition&modo=letras&v=12"],["Radio Rescue","radio rescate","arcade/campaign.html?ui=3&juego=radio-rescue&v=12"]].filter(([name,tags])=>{
+  return [["Present Simple Express","el tren del presente presente simple ferrocarril vagones oraciones","arcade/present-rail.html?ui=3"],["Picture Puzzle","rompecabezas imágenes puzle puzzle","arcade/campaign.html?ui=3&juego=picture-puzzle"],["Verb Express","tren de verbos verbos tren pip","arcade/campaign.html?ui=3&juego=verb-express"],["Forest Memory","memoria bosque parejas","arcade/campaign.html?ui=3&juego=memoria-del-bosque&v=12"],["Reef Routes","arrecife rutas tortuga","arcade/campaign.html?ui=3&juego=reef-routes&v=12"],["Firefly Rhythm","ritmo luciérnagas","arcade/campaign.html?ui=3&juego=ritmo-de-luciernagas&v=12"],["Word Detectives","detectives palabras mapa","arcade/campaign.html?ui=3&juego=detectives-de-palabras&v=12"],["Sky Courier","globos cielo correo","arcade/campaign.html?ui=3&juego=sky-courier&v=12"],["Story Steps","historias cuentos","arcade/campaign.html?ui=3&juego=story-steps&v=12"],["Word Puzzle Expedition","palabras letras ortografía","arcade/campaign.html?ui=3&juego=word-puzzle-expedition&modo=letras&v=12"],["Radio Rescue","radio rescate","arcade/campaign.html?ui=3&juego=radio-rescue&v=12"]].filter(([name,tags])=>{
     const tokens=searchWords(name+" "+tags+" arcade");
     return words.every(w=>tokens.some(t=>t.startsWith(w)));
   }).map(([label,tags,url])=>({label,detail:"Juego del Arcade",url}));
@@ -2745,7 +2745,7 @@ $("home-activity-search").addEventListener("submit",event=>{
   $("activity-level").value="";
   const query=$("home-search-input").value;
   const games=arcadeMatches(query);
-  if(games.length===1||["tren","el tren del presente","tren del presente"].includes(searchable(query).trim())){if(games.length){selectSuggestion(games[0]);return;}}
+  if(games.length && (searchable(games[0].label)===searchable(query).trim()||["tren","el tren del presente","tren del presente","present simple","tren de verbos"].includes(searchable(query).trim()))){selectSuggestion(games[0]);return;}
   if(searchable(query).trim()==="arcade"){location.assign("arcade/");return;}
   openCatalog(query);
 });
