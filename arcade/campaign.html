@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" translate="no" class="notranslate">
 <head>
   <meta charset="utf-8">
+<meta name="google" content="notranslate">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#19132b">
   <title>Adventures · Chispas Arcade</title>
@@ -18,7 +19,7 @@
   <link rel="stylesheet" href="world.css?v=4">
   <link rel="stylesheet" href="boards.css?v=1">
   <link rel="stylesheet" href="rewards.css?v=2">
-  <script defer src="arcade-rewards.js?v=2"></script>
+  <script defer src="arcade-rewards.js?v=3"></script>
 <script defer src="wallet-client.js?v=1"></script>
   <script defer src="rewards-ui.js?v=2"></script>
   <script defer src="adventures.js?v=1"></script>
@@ -26,18 +27,120 @@
   <script defer src="picture-puzzle.js?v=4"></script>
   <link rel="stylesheet" href="living-stage.css?v=12">
   <script defer src="living-stage.js?v=12"></script>
-  <script defer src="campaign.js?v=12"></script>
-  <script defer src="arcade-player.js?v=4"></script>
-</head>
+  <script defer src="campaign.js?v=13"></script>
+  <script defer src="arcade-player.js?v=5"></script>
+<style>.chis-arcade-hub .top a.back,body nav>a.return-link,body a.arcade-back.return-link{
+ display:inline-flex;align-items:center;justify-content:center;gap:.65rem;min-height:46px;padding:.55rem 1.05rem .55rem .72rem;border-radius:15px;
+ background:#39266b;color:#fff;border:1px solid #a990f4;text-decoration:none;font:700 1rem/1.15 Lexend,system-ui,sans-serif;
+ box-shadow:0 3px #160e32;transition:background .18s,transform .18s;white-space:nowrap}
+:is(a.return-link,.top a.back)::before{content:"";width:.54rem;height:.54rem;margin-left:.35rem;border:solid #ffe08a;border-width:0 0 3px 3px;transform:rotate(45deg)}
+body :is(a.return-link,.top a.back):is(:hover,:focus-visible){background:#603fbb;transform:translateY(-1px);outline:2px solid #ffdc72;outline-offset:2px}
+@media(max-width:550px){body nav>a.return-link,.chis-arcade-hub .top a.back{font-size:.88rem;min-height:43px;padding:.5rem .75rem;gap:.4rem}}
+body:is(.campaign-page,[data-reward-game])>nav:first-of-type{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem .95rem;padding:.72rem clamp(.8rem,3vw,3.5rem);background:#19132eea;border-bottom:1px solid #ffffff2b;box-shadow:0 4px 20px #0e062828;position:relative;z-index:13}
+body.campaign-page nav .spark-balance-playing:not([hidden]),nav #coins{display:flex;position:relative;align-items:center;justify-content:center;top:auto;width:auto;gap:.5rem;margin:0;padding:.54rem .86rem;overflow:visible;background:#302345;color:#ffde87;border:1px solid #ffdc8442;border-radius:14px;box-shadow:none;font:600 .93rem/1.4 Lexend,system-ui,sans-serif}
+nav #coins{display:inline-block}
+body nav .spark-balance-playing>div{background:none;padding:0;gap:.32rem}
+body nav .spark-balance-playing>div+div{border-left:1px solid #fff3;padding-left:.65rem;color:#f9efff;font-size:.86rem}
+body nav .spark-balance-playing [data-arcade-recent]:not([hidden]){position:absolute;top:100%;right:0}
+body:is(.campaign-page,[data-reward-game]) nav .arcade-controls{flex:0 1 auto;margin:0;width:auto;gap:.45rem;justify-content:center}
+body:is(.campaign-page,[data-reward-game]) nav .arcade-player-button,nav #voice{box-sizing:border-box;display:inline-flex;justify-content:center;align-items:center;border-radius:13px;min-height:44px;padding:.5rem .8rem;font:600 .86rem/1.2 Lexend,system-ui,sans-serif;box-shadow:none;border:1px solid #ffffff40;background:#30274a;color:#f5eeff}
+body nav .arcade-controls button.arcade-player-button[aria-pressed=true],nav #voice[aria-pressed=true]{background:#363254;color:#a6f7e1;border-color:#7edfc586}
+body nav .arcade-controls button.arcade-player-button:hover{background:#514278}
+body nav .arcade-player-status:not(:empty){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:1080px){
+ body:is(.campaign-page,[data-reward-game]) nav .arcade-player-button[data-arcade-control]{width:44px;padding:.45rem}
+ body nav .arcade-player-button[data-arcade-control] span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+}
+@media(max-width:730px){
+ body:is(.campaign-page,[data-reward-game])>nav:first-of-type{gap:.55rem .35rem;padding:.6rem .8rem}
+ body.campaign-page nav .spark-balance-playing:not([hidden]),nav #coins{padding:.46rem .56rem;font-size:.8rem;gap:.35rem}
+ body.campaign-page nav .arcade-controls{flex:1 0 100%}
+ body[data-reward-game="present-rail"] nav #voice{margin-left:auto}
+ body[data-reward-game="present-rail"] nav .arcade-controls{margin-right:auto}
+ body nav .spark-balance-playing>div+div{padding-left:.36rem;font-size:.77rem}
+}
+@media(max-width:370px){body:is(.campaign-page,[data-reward-game])>nav:first-of-type{justify-content:center}body nav .spark-balance-playing>div+div span[lang]{display:none}}
+
+body.campaign-page #campaign{width:min(94%,82rem);padding:clamp(1rem,2.2vw,2.1rem) 0 2.5rem}
+.campaign-page #campaign[data-screen=play] .campaign-intro{display:flex;align-items:center;gap:.65rem 1.2rem;flex-wrap:wrap;margin:0 0 1rem}
+#campaign[data-screen=play] .campaign-intro h1{font-size:clamp(1.55rem,3vw,2.35rem);margin:0}
+#campaign[data-screen=play] .campaign-counter{margin:0 auto 0 0;font-size:.92rem}
+#campaign[data-screen=play] .campaign-kicker{display:none}
+#campaign .campaign-intro button.campaign-back{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:44px;margin:0 0 0 auto;padding:.6rem .88rem;border-radius:13px;background:#13102588;border:1px solid #ffffff54;color:#fff;font:600 .92rem/1.3 Lexend,system-ui;box-shadow:none}
+#campaign .campaign-back::before{content:"";width:7px;height:7px;box-shadow:9px 0,0 9px,9px 9px;border-radius:2px;color:#ffdd74;background:currentColor;margin:0 10px 9px 0}
+#campaign .campaign-back .arcade-es-note{display:none}
+#campaign .campaign-panel{border-radius:24px}
+#campaign .campaign-actions{gap:.85rem}
+#campaign .campaign-actions>a{padding:.7rem 1rem;border:1px solid #fff5;border-radius:14px;min-height:48px;background:#100b2840;color:white;text-decoration:none;font-weight:600}
+#campaign .campaign-actions>a:hover{background:#ffffff23}
+#campaign .campaign-actions button.primary{background:#ffda59;border-color:#ffe696;color:#271844;box-shadow:0 4px #c38623;border-radius:15px;padding:.75rem 1.4rem}
+#campaign .campaign-actions .primary .arcade-es-note{color:#42275e}
+#campaign .campaign-status:empty{min-height:0;margin:0}
+#campaign .campaign-panel .mission h2{font-size:clamp(1.32rem,2.2vw,2.05rem);line-height:1.12}
+#campaign .campaign-panel .mission{align-items:center}
+#campaign .campaign-map li{min-width:0}
+#campaign .campaign-map li[data-state=active]{outline:2px solid #ffd76b;outline-offset:2px}
+body[data-reward-game="verb-express"]{background:radial-gradient(ellipse at 82% 0,#48378a,transparent 58%),linear-gradient(#241e48,#141128);--accent:#baf4ff;--panel:#292248;--line:#75689a}
+#campaign[data-screen=map]:has(.pip-art) .campaign-intro{display:grid;grid-template-columns:1.06fr 1fr;column-gap:clamp(1rem,3vw,3rem);align-items:center;padding:clamp(1.25rem,2.7vw,2.6rem);border:1px solid #d6c3ff40;border-radius:28px;background:linear-gradient(120deg,#30244f,#242049);box-shadow:0 8px 0 #150f2a66;margin-bottom:1.5rem}
+.pip-art{grid-column:2;grid-row:1/5;align-self:stretch;display:grid;align-items:center;background:#25174f;border:1px solid #9278d0;border-radius:22px;overflow:hidden;box-shadow:0 8px 24px #0d062a50}
+.pip-art svg{width:100%;display:block}
+body[data-reward-game=verb-express] .campaign-intro h1{font-size:clamp(2.1rem,4.3vw,4.25rem);letter-spacing:-.03em;color:#fff}
+body[data-reward-game=verb-express] .campaign-kicker{color:#ffdc75;letter-spacing:.06em}
+body[data-reward-game=verb-express] .campaign-english{font-size:clamp(1rem,1.34vw,1.15rem);line-height:1.5}
+body[data-reward-game=verb-express] .campaign-subtitle{color:#ded5f4;background:#16132e80;border-color:#aa8bf7;font-size:.92rem}
+body[data-reward-game=verb-express] .campaign-narration{margin:.6rem 0}
+body[data-reward-game=verb-express] .campaign-narration-controls button{display:flex;align-items:center;gap:.55rem;background:transparent;color:#c5efff;border:none;padding:.35rem .25rem;font-size:.94rem}
+body[data-reward-game=verb-express] .campaign-narration-controls button:before{content:"▶";color:#ffda59}
+body[data-reward-game=verb-express] .campaign-narration-controls .arcade-es-note{margin:0}
+body[data-reward-game=verb-express] .campaign-map{grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;counter-reset:station}
+body[data-reward-game=verb-express] .campaign-map li{counter-increment:station;grid-template-rows:auto 1fr auto;padding:.9rem;border:1px solid #ffffff26;border-radius:18px;background:#1e1937}
+body[data-reward-game=verb-express] .campaign-map li:before{content:counter(station,decimal-leading-zero);font:800 1.25rem "Baloo 2",system-ui;color:#baaeeb}
+body[data-reward-game=verb-express] .campaign-map li[data-state=active]:before{color:#ffdb64}
+body[data-reward-game=verb-express] .campaign-map button{width:100%;background:#393060}
+body[data-reward-game=verb-express] .campaign-map button:disabled{opacity:.8}
+body[data-reward-game=verb-express] .campaign-map li[data-state=active] button{background:#7042bb}
+body[data-reward-game=verb-express] #campaign:is([data-screen=brief],[data-screen=summary]){max-width:56rem}
+body[data-reward-game=verb-express] .campaign-tray{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.4rem),1fr));padding:1rem;gap:.7rem}
+body[data-reward-game=verb-express] .campaign-tray li>*{width:100%;min-height:54px;border-radius:12px}
+body[data-reward-game=verb-express] .campaign-empty{outline:2px dashed #998cc4;background:#40346369}
+body[data-reward-game=verb-express] .campaign-tray button{background:#6240b0}
+body[data-reward-game=verb-express] .campaign-pool button{background:#eee8ff;color:#30225b;box-shadow:0 3px #9878cf}
+@media(max-width:820px){
+ #campaign[data-screen=map]:has(.pip-art) .campaign-intro{display:flex;flex-direction:column;align-items:stretch}
+ .pip-art{order:-1;margin-bottom:1.1rem}
+ .pip-art svg{max-height:210px}
+ body[data-reward-game=verb-express] .campaign-map{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #campaign[data-screen=play] .campaign-counter{order:3;width:100%}
+ #campaign .campaign-actions{gap:.7rem}
+}
+@media(max-width:480px){
+ body[data-reward-game=verb-express] .campaign-map{grid-template-columns:1fr}
+ #campaign .campaign-actions>*{flex:1 1 auto;justify-content:center}
+ #campaign .campaign-intro button.campaign-back{font-size:.8rem;padding:.5rem .65rem}
+ #campaign .campaign-panel{border-radius:18px}
+}</style></head>
 <body class="campaign-page">
   <nav class="campaign-nav" aria-label="Arcade">
-    <a href="./">← Chispas Arcade</a>
+    <a class="return-link" href="./">Arcade</a>
+    <section class="spark-balance spark-balance-playing" aria-label="Chispitas" hidden data-arcade-ledger>
+      <div title="Total · Saldo total"><span aria-hidden="true">✦</span> <strong><b data-arcade-balance>…</b> Chispitas</strong></div>
+      <div title="Earned in this game · Ganadas en este juego"><strong>+<b data-arcade-game-earned>0</b></strong> <span lang="es">aquí</span><span data-arcade-recent aria-live="polite" hidden></span></div>
+    </section>
     <div data-arcade-controls></div>
   </nav>
-  <section class="spark-balance spark-balance-playing" aria-label="Arcade Chispitas" hidden data-arcade-ledger>
-    <div><span class="spark-coin" aria-hidden="true">✦</span><span>Arcade balance<small lang="es">Saldo total</small></span><strong><b data-arcade-balance>0</b> Chispitas</strong></div>
-    <div><span>Earned in this game<small lang="es">Ganadas aquí</small></span><strong>+<b data-arcade-game-earned>0</b></strong><span data-arcade-recent aria-live="polite" hidden></span></div>
-  </section>
+  <template id="pip-art"><div class="pip-art" aria-hidden="true"><svg viewBox="0 0 330 176" aria-hidden="true" focusable="false">
+          <defs><pattern id="pip-grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0v26" fill="none" stroke="#a693ff" opacity=".22"/></pattern></defs>
+          <path fill="#25174f" d="M0 0h330v176H0z"/><path fill="url(#pip-grid)" d="M0 0h330v176H0z"/>
+          <path fill="#fff1a6" d="M36 24h6v6h6v6h-6v6h-6v-6h-6v-6h6zm218 15h5v5h5v5h-5v5h-5v-5h-5v-5h5zM101 32h5v5h-5zM282 65h7v7h-7zM308 27h4v4h-4z"/>
+          <path fill="#503997" d="M0 120h24v-12h24V97h25v13h23v13h31v-15h27V91h28v15h26v13h38v-14h27V92h29v15h28v69H0Z"/>
+          <path fill="#190f38" d="M0 136h330v40H0z"/><path d="M0 153h330m-316 13h302" stroke="#7d64c7" stroke-width="4"/>
+          <path d="M18 161h16m16 0h16m16 0h16m16 0h16m16 0h16m16 0h16m16 0h16m16 0h16m16 0h16m16 0h16" stroke="#b6a3ff" stroke-width="4"/>
+          <path fill="#9de9ff" d="M75 59h16v8H75zm-17-12h15v8H58z"/><path fill="#17102d" d="M70 82h24v-9h22v9h34v62H61v-45h9zm94 16h51v46h-51zm65 0h53v46h-53z"/>
+          <path fill="#7cebff" d="M75 89h37v11h32v34H66v-28h9z"/><path fill="#fed969" d="M105 104h20v17h-20z"/><path fill="#ff7db3" d="M169 103h40v31h-40z"/><path fill="#ffe270" d="M234 103h42v31h-42z"/>
+          <path d="M143 124h22m43 0h25" stroke="#d7caff" stroke-width="5"/>
+          <path fill="#170f32" d="M76 134h20v18H76zm43 0h20v18h-20zm58 0h24v18h-24zm65 0h24v18h-24z"/>
+          <path fill="#bca9ff" d="M81 138h10v9H81zm43 0h10v9h-10zm59 0h12v9h-12zm65 0h12v9h-12z"/>
+          </svg></div></template>
   <main id="campaign" class="campaign">
     <h1>Arcade adventures</h1>
     <noscript>Turn on JavaScript to play. <span lang="es">Activa JavaScript para jugar.</span></noscript>
