@@ -16,7 +16,7 @@
     for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);
     return "legacy-"+(h>>>0).toString(36);
   };
-  const arcadeChapters={"picture-puzzle":9,"verb-express":8,"memoria-del-bosque":6,"reef-routes":4,
+  const arcadeChapters={"picture-puzzle":9,"present-rail":6,"verb-express":8,"memoria-del-bosque":6,"reef-routes":4,
     "ritmo-de-luciernagas":6,"detectives-de-palabras":6,"sky-courier":4,"story-steps":6,
     "word-puzzle-expedition":6,"radio-rescue":6};
   function arcadeAwardValue(key) {
