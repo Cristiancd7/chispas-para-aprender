@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arcade Chispas · Chispas para aprender</title>
-<meta name="description" content="Diez aventuras interactivas para practicar lectura, inglés y memoria. Incluyen ideas para seguir jugando en casa o en clase.">
+<meta name="description" content="Once aventuras interactivas para practicar lectura, inglés y memoria. Incluyen ideas para seguir jugando en casa o en clase.">
 <link rel="icon" href="../assets/marca-chispas-estrella.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="arcade.css?v=4">
 <link rel="stylesheet" href="campaign-cards.css?v=4">
 <link rel="stylesheet" href="rewards.css?v=2">
-<script defer src="arcade-rewards.js?v=2"></script>
+<script defer src="arcade-rewards.js?v=3"></script>
 <script defer src="wallet-client.js?v=1"></script>
 <script defer src="rewards-ui.js?v=2"></script>
 <script src="arcade-catalog.js?v=2" defer></script>
@@ -49,13 +49,23 @@
     <small>One reward per milestone. Your Chispitas match the balance on the main site. Sign in to sync across devices.<span lang="es" class="hub-es">Cada premio se gana una vez. El saldo es el mismo que en la página principal. Inicia sesión para sincronizar entre dispositivos.</span></small>
   </details>
   <section aria-labelledby="games-title" class="shelf">
-    <div class="section-head"><h2 id="games-title">Choose a game</h2><span id="arcade-count" role="status">10 games available</span></div>
+    <div class="section-head"><h2 id="games-title">Choose a game</h2><span id="arcade-count" role="status">11 games available</span></div>
     <div class="language-tabs" role="group" aria-label="Game categories" hidden>
       <button type="button" data-arcade-lang="all" aria-pressed="true">All games</button>
       <button type="button" data-arcade-lang="es" aria-pressed="false">Originally in Spanish</button>
       <button type="button" data-arcade-lang="en" aria-pressed="false">Originally in English</button>
     </div>
     <div class="grid">
+      <article class="game present-rail" data-language="en">
+        <div class="art cover-art" aria-hidden="true"><img src="covers/present-rail.svg" width="640" height="390" alt="" decoding="async"><span>SENTENCE BUILDER</span></div>
+        <div class="game-body">
+          <div class="tags"><span>English</span><span>24 challenges</span></div>
+          <h3>Present Simple Express</h3>
+          <p>Listen and connect the word wagons. Help Chispita light up six stations!<span lang="es" class="hub-es">El tren del presente. Escucha y ordena los vagones para encender seis estaciones con Chispita.</span></p>
+          <p class="skill"><strong>Practice:</strong> Present simple statements, negatives and questions.<span lang="es" class="hub-es">Afirmaciones, negativas y preguntas en presente simple.</span></p>
+          <a class="play" href="present-rail.html" aria-label="Play Present Simple Express">▶ Play <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
       <article class="game picture-puzzle" data-language="en">
         <div class="art cover-art" aria-hidden="true"><img src="covers/picture-puzzle.svg" width="640" height="390" alt="" decoding="async"><span>JIGSAW PUZZLE</span></div>
         <div class="game-body">
