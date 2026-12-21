@@ -31,9 +31,26 @@ button:focus-visible{outline:4px solid var(--org);outline-offset:2px}
  box-shadow:0 3px #160e32;transition:background .18s,transform .18s;white-space:nowrap}
 :is(a.return-link,.top a.back)::before{content:"";width:.54rem;height:.54rem;margin-left:.35rem;border:solid #ffe08a;border-width:0 0 3px 3px;transform:rotate(45deg)}
 body :is(a.return-link,.top a.back):is(:hover,:focus-visible){background:#603fbb;transform:translateY(-1px);outline:2px solid #ffdc72;outline-offset:2px}
-@media(max-width:550px){body nav>a.return-link,.chis-arcade-hub .top a.back{font-size:.88rem;min-height:43px;padding:.5rem .75rem;gap:.4rem}}</style></head>
+@media(max-width:550px){body nav>a.return-link,.chis-arcade-hub .top a.back{font-size:.88rem;min-height:43px;padding:.5rem .75rem;gap:.4rem}}</style><style>
+body.bilingual-arcade:is(.campaign-page,[data-reward-game])>nav:first-of-type,body.chis-arcade-hub .top .bar{
+ display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.5rem;padding:.58rem clamp(.65rem,2.6vw,2.5rem);width:100%;box-sizing:border-box;min-height:0}
+body.bilingual-arcade nav .return-link,body.chis-arcade-hub .top .bar .back{justify-self:start;grid-column:1;grid-row:1;margin:0;box-sizing:border-box}
+body.bilingual-arcade nav #coins,body.bilingual-arcade nav .spark-balance-playing,body.bilingual-arcade .top .hub-coins{grid-column:2;grid-row:1;white-space:nowrap;margin:0}
+body.bilingual-arcade .hub-coins{display:inline-block;color:#ffe499;background:#302345;border:1px solid #ffdc8455;border-radius:14px;padding:.6rem .85rem;font:600 .92rem/1.35 Lexend,system-ui}
+body.bilingual-arcade nav [data-arcade-controls],body.chis-arcade-hub .top .bar [data-arcade-controls]{grid-column:3;grid-row:1;justify-self:end;margin:0;padding:0;justify-content:flex-end;width:auto;max-width:100%}
+body.bilingual-arcade nav [data-arcade-controls]>button:not([data-arcade-control=view]),body.bilingual-arcade #snd{display:none!important}
+body.bilingual-arcade nav .voice-notice:not(:empty){position:absolute;right:0;top:100%;background:#291e43;color:white;padding:4px}
+@media(max-width:760px){
+ body.bilingual-arcade nav [data-arcade-control=view] span{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ body.bilingual-arcade nav [data-arcade-control=view]{min-width:43px;width:43px;padding:.4rem;justify-content:center}
+ body.bilingual-arcade:is(.campaign-page,[data-reward-game])>nav:first-of-type,body.chis-arcade-hub .top .bar{grid-template-columns:auto minmax(0,1fr) auto;gap:.28rem;padding:.48rem .5rem}
+ body.bilingual-arcade nav #coins,body.bilingual-arcade nav .spark-balance-playing:not([hidden]),body.bilingual-arcade .top .hub-coins{justify-self:center;font-size:.78rem;padding:.42rem .43rem}
+ body.bilingual-arcade nav .return-link,body.chis-arcade-hub .top .bar .back{padding:.45rem .55rem;font:600 .83rem Lexend,system-ui}
+}
+@media(max-width:360px){body.bilingual-arcade nav #coins .here,body.bilingual-arcade nav .spark-balance-playing>div+div span[lang]{display:none}}
+</style></head>
 <body class="bilingual-arcade" data-arcade-theme="train" data-reward-game="verb-express" data-arcade-own-effects>
-<a class="arcade-back return-link" href="../campaign.html?juego=verb-express" aria-label="Back to Verb Express">Verb Express</a>
+<nav><a class="arcade-back return-link" href="../campaign.html?juego=verb-express" aria-label="Back to Verb Express">Volver</a><span class="hub-coins">✦ <b data-arcade-balance>…</b> Chispitas · +<b data-arcade-game-earned>0</b></span><div class="train-player" data-arcade-controls></div></nav>
 <style>
 .arcade-back{display:inline-flex;align-items:center;min-height:44px;margin:8px 12px 0;color:#fff1e8;font:700 14px system-ui,sans-serif;text-underline-offset:4px}
 .arcade-back:focus-visible{outline:3px solid #ffec27;outline-offset:3px}
@@ -50,7 +67,7 @@ body :is(a.return-link,.top a.back):is(:hover,:focus-visible){background:#603fbb
 .bar button{background:var(--gray);padding:8px 12px;min-height:44px;color:var(--ink)}
 #pad{color:var(--gray)}#pad.on{color:#00e436}
 </style>
-<div class="bar"><span id="pad">🎮 NO CONTROLLER</span><span><button id="lang">SPANISH SUBTITLES: ON</button> <button id="snd">SOUND: ON</button></span></div>
+<div class="bar" style="display:none"><span id="pad">🎮 NO CONTROLLER</span><span><button id="lang">SPANISH SUBTITLES: ON</button> <button id="snd">SOUND: ON</button></span></div>
 
 <style>
 .screen{position:relative;max-width:1200px;margin:0 auto;min-height:min(88vh,760px);background:var(--night) radial-gradient(#fff1e8 1px,transparent 1.6px) 0 0/64px 64px;border:6px solid #c2c3c7;overflow:hidden;display:flex;flex-direction:column;padding:18px clamp(10px,2.5vw,28px) 64px;user-select:none}
@@ -68,12 +85,7 @@ body :is(a.return-link,.top a.back):is(:hover,:focus-visible){background:#603fbb
 .key i{font-style:normal;width:28px;height:28px;border-radius:50%;background:#000;display:grid;place-items:center;font-family:system-ui,sans-serif;font-size:16px;font-weight:900}
 .k-ok{color:#7fb8ff}.k-back{color:#ff5a6e}.k-listen{color:#3fe0a0}.k-hint{color:#ff9bd2}.k-start i{border-radius:4px;width:auto;padding:0 6px;font-size:11px;color:#fff}
 </style>
-<div class="train-player" data-arcade-controls></div>
-<link rel="stylesheet" href="../rewards.css?v=2">
-<section class="spark-balance spark-balance-playing" aria-label="Arcade Chispitas">
-  <div><span class="spark-coin" aria-hidden="true">✦</span><span>Arcade balance<small lang="es">Saldo total</small></span><strong><b data-arcade-balance>0</b> Chispitas</strong></div>
-  <div><span>Main adventure rewards<small lang="es">Ganadas en la aventura principal</small></span><strong>+<b data-arcade-game-earned>0</b></strong></div>
-</section>
+
 <script defer src="../arcade-rewards.js?v=2"></script>
 <script defer src="../wallet-client.js?v=1"></script><script defer src="../rewards-ui.js?v=2"></script>
 <style>
@@ -165,7 +177,7 @@ body :is(a.return-link,.top a.back):is(:hover,:focus-visible){background:#603fbb
   </details>
 </section>
 
-<script src="../arcade-english.js?v=2"></script><script src="../narrator.js?v=1"></script><script src="../arcade-player.js?v=6" defer></script><script src="verb-express.js?v=3"></script>
+<script src="../arcade-english.js?v=2"></script><script src="../narrator.js?v=1"></script><script src="../arcade-player.js?v=7" defer></script><script src="verb-express.js?v=3"></script>
 </body>
 </html>
 
