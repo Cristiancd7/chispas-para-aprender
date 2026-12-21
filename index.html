@@ -5,7 +5,7 @@
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#5A35B5">
-<title>Chispas para aprender · A limpia · Morado y turquesa</title>
+<title>Chispas para aprender · Juegos y actividades</title>
 <meta name="claude:search" content="Rediseño limpio de un juego infantil para aprender a leer, creado por Steffanny Quintero Rivera: portada con una órbita de letras y tarjetas blancas tranquilas en morado Chispas y turquesa. Incluye vocales, sílabas, lateralidad, números, avatar y taller docente.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/chispas-banners.css?v=1">
@@ -818,7 +818,7 @@ html.contrast :is(.mem-card,.m-item,.chip,.sort-bin,.ws-cell,.spot-cell,.memo,.r
 <link rel="stylesheet" href="assets/chispas-polish.css?v=1">
 <link rel="stylesheet" href="assets/avatar-looks.css?v=2">
 <script src="assets/chispas-polish.js?v=1" defer></script>
-</head>
+<style>@media screen{#collections:not(.all-books) article.collection-card:nth-of-type(n+7){display:none!important}#more-books{margin:1rem 0}#home-suggestions{max-height:min(42dvh,22rem);overflow:auto;overscroll-behavior:contain}}</style></head>
 <body>
 <a class="skip" href="#main-content">Ir al contenido</a>
 <header class="site-head"><div class="wrap head-row"><button class="brand" data-view="home" aria-label="Chispas para aprender, inicio"><span class="logo" aria-hidden="true"><img id="brand-icon" alt=""></span><span class="brand-word"><b>Chispas</b><small>para aprender</small></span></button><nav class="nav" aria-label="Menú principal"><button class="btn current" id="nav-home" data-view="home" aria-current="page"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><span>Inicio</span></button><button class="btn" id="nav-catalog" data-view="catalog"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><circle cx="17" cy="17" r="3.6"/></svg><span>Actividades</span></button><a class="btn" id="nav-arcade" href="arcade/"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 7h9a4 4 0 0 1 4 3l1 4.3a2.4 2.4 0 0 1-4 2.3L15 15H9l-2.5 1.6a2.4 2.4 0 0 1-4-2.3l1-4.3a4 4 0 0 1 4-3Z"/><path d="M7.5 9.5v4m-2-2h4m6-1h.01m3 2h.01"/></svg><span>Arcade</span></a><button class="btn" id="nav-avatar" data-view="avatar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5q3.5 3 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/></svg><span>Mi avatar</span></button><button class="btn profile-nav" id="nav-profile" data-view="profile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/></svg><span id="profile-nav-label">Mi perfil</span></button><button class="btn a11y-button" id="open-support" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M4 8.5l8 1.5 8-1.5"/><path d="M12 10v5l-3.5 6M12 15l3.5 6"/></svg><span>Accesibilidad</span></button></nav></div></header>
@@ -875,7 +875,7 @@ html.contrast :is(.mem-card,.m-item,.chip,.sort-bin,.ws-cell,.spot-cell,.memo,.r
     <div><h1 id="hero-title">Chispas <em>para aprender</em></h1><p>De reconocer palabras a leer frases, a tu ritmo.</p>
       <div data-chispita="home"></div>
       <form class="home-search" id="home-activity-search" role="search" aria-label="Busca un juego">
-        <div class="search-field"><label>Busca una actividad<input id="home-search-input" type="search" placeholder="Prueba: figuras" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="home-suggestions" autocomplete="off"></label><ul id="home-suggestions" class="search-pop" role="listbox" aria-label="Sugerencias" hidden></ul></div>
+        <div class="search-field"><label>Busca una actividad<input id="home-search-input" type="search" placeholder="Prueba: tren o figuras" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="home-suggestions" autocomplete="off"></label><ul id="home-suggestions" class="search-pop" role="listbox" aria-label="Sugerencias" hidden></ul></div>
         <button class="btn primary" type="submit">Buscar</button>
       </form>
       <div class="actions"><button class="btn primary cta" id="hero-play">Empezar con dibujos</button><a class="btn outline" href="ruta-lectura.html">Ver ruta de lectura</a></div>
@@ -902,6 +902,7 @@ html.contrast :is(.mem-card,.m-item,.chip,.sort-bin,.ws-cell,.spot-cell,.memo,.r
   <div class="section-head sh-books"><span class="sh-badge" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="13" height="18" rx="2"/><path d="M8 7h5M8 11h5M20 6v14"/></svg></span><div><h2>Cuadernillos para jugar e imprimir</h2><p class="muted">Cada cuadernillo trae juegos en pantalla y fichas en PDF.</p></div></div>
   <p class="actions"><a class="btn primary" href="sala.html">Entrar a una sala en vivo</a></p>
   <div class="cards" id="collections"><div class="chis-skeleton sk-grid" data-chis-skeleton hidden aria-hidden="true"><div class="sk-card"><i class="sk-shape sk-art"></i><i class="sk-shape sk-line"></i><i class="sk-shape sk-line short"></i><i class="sk-shape sk-button"></i></div><div class="sk-card"><i class="sk-shape sk-art"></i><i class="sk-shape sk-line"></i><i class="sk-shape sk-line short"></i><i class="sk-shape sk-button"></i></div><div class="sk-card"><i class="sk-shape sk-art"></i><i class="sk-shape sk-line"></i><i class="sk-shape sk-line short"></i><i class="sk-shape sk-button"></i></div></div></div>
+  <div class="actions" style="justify-content:center"><button type="button" class="btn outline" id="more-books" aria-controls="collections" aria-expanded="false">Ver todos los cuadernillos</button></div>
   <p class="muted"><a href="referentes-colombia-aprende.html">Referentes pedagógicos de las nuevas colecciones</a></p>
   <section id="saved-section" hidden><div class="section-head sh-saved"><span class="sh-badge" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></span><div><h2 id="profile-activity-focus" tabindex="-1">Mis actividades</h2><p class="muted">Guardadas en este navegador.</p></div></div><div class="cards" id="saved"></div></section>
 </section>
@@ -2579,14 +2580,24 @@ function searchRank(query,name,details){
   return 0;
 }
 function itemDetails(item){const a=item.activity;return [a.topic,activityTopics[item.category].label,item.tags,searchAliases[item.category]].join(" ");}
+function arcadeMatches(query){
+  const words=searchWords(query);
+  if(words.join("").length<3)return [];
+  return [["Present Simple Express","tren del presente presente simple ferrocarril vagones oraciones","arcade/present-rail.html?ui=3"],["Picture Puzzle","rompecabezas imágenes puzle puzzle","arcade/campaign.html?ui=3&juego=picture-puzzle"],["Verb Express","tren de verbos verbos tren pip","arcade/campaign.html?ui=3&juego=verb-express"],["Forest Memory","memoria bosque parejas","arcade/campaign.html?ui=3&juego=memoria-del-bosque&v=12"],["Reef Routes","arrecife rutas tortuga","arcade/campaign.html?ui=3&juego=reef-routes&v=12"],["Firefly Rhythm","ritmo luciérnagas","arcade/campaign.html?ui=3&juego=ritmo-de-luciernagas&v=12"],["Word Detectives","detectives palabras mapa","arcade/campaign.html?ui=3&juego=detectives-de-palabras&v=12"],["Sky Courier","globos cielo correo","arcade/campaign.html?ui=3&juego=sky-courier&v=12"],["Story Steps","historias cuentos","arcade/campaign.html?ui=3&juego=story-steps&v=12"],["Word Puzzle Expedition","palabras letras ortografía","arcade/campaign.html?ui=3&juego=word-puzzle-expedition&modo=letras&v=12"],["Radio Rescue","radio rescate","arcade/campaign.html?ui=3&juego=radio-rescue&v=12"]].filter(([name,tags])=>{
+    const tokens=searchWords(name+" "+tags+" arcade");
+    return words.every(w=>tokens.some(t=>t.startsWith(w)));
+  }).map(([label,tags,url])=>({label,detail:"Juego del Arcade",url}));
+}
 function suggestionsFor(query){
+  const arcade=arcadeMatches(query);
   if(!searchWords(query).length)return [];
   const topics=Object.entries(activityTopics).map(([key,group])=>({label:group.label,detail:"Tema",topic:key,rank:searchRank(query,group.label,searchAliases[key])+3}));
   const items=activityCatalog().map(item=>({label:item.activity.title,detail:activityTopics[item.category].label,key:item.key,rank:searchRank(query,item.activity.title,itemDetails(item))}));
-  return [...topics.filter(a=>a.rank>3),...items.filter(a=>a.rank>0)].sort((a,b)=>b.rank-a.rank).slice(0,7);
+  return [...arcade,...[...topics.filter(a=>a.rank>3),...items.filter(a=>a.rank>0)].sort((a,b)=>b.rank-a.rank)].slice(0,7);
 }
 let activeSuggestionKey="";
 function selectSuggestion(item){
+  if(item.url){location.assign(item.url);return;}
   activeSuggestionKey=item.key||"";
   $("activity-search").value=item.topic?"":item.label;
   $("activity-topic").value=item.topic||"";
@@ -2732,7 +2743,11 @@ $("home-activity-search").addEventListener("submit",event=>{
   $("activity-search").value="";
   $("activity-topic").value="";
   $("activity-level").value="";
-  openCatalog($("home-search-input").value);
+  const query=$("home-search-input").value;
+  const games=arcadeMatches(query);
+  if(games.length===1||["tren","el tren del presente","tren del presente"].includes(searchable(query).trim())){if(games.length){selectSuggestion(games[0]);return;}}
+  if(searchable(query).trim()==="arcade"){location.assign("arcade/");return;}
+  openCatalog(query);
 });
 $("activity-results").addEventListener("click",event=>{
   const button=event.target.closest("[data-catalog-key]");
@@ -4037,6 +4052,15 @@ function renderCollections(){
   const box=$("collections");if(!box)return;
   box.innerHTML=collections.map((c,i)=>`<article class="card collection-card"><div class="card-art ${["","mint","peach"][i%3]}" aria-hidden="true">${c.tokens.map(t=>wordArtMarkup(t)).join("")}</div><div class="card-body"><p class="catalog-topic">${esc(activityTopics[c.category].label)}</p><h3>${esc(c.title)}</h3><p>${esc(c.caption)} · ${collectionActs(c).length} juegos</p></div><div class="actions"><button class="btn primary" data-col="play" data-i="${i}">Jugar</button><button class="btn outline small" data-col="list" data-i="${i}">Ver juegos</button><button class="btn outline small" data-col="pdf" data-i="${i}">Cuadernillo PDF</button></div></article>`).join("");
 }
+$("more-books").addEventListener("click",event=>{
+  const btn=event.currentTarget,open=btn.getAttribute("aria-expanded")==="false";
+  btn.setAttribute("aria-expanded",String(open));
+  btn.textContent=open?"Ver menos cuadernillos":"Ver todos los cuadernillos";
+  $("collections").classList.toggle("all-books",open);
+  const target=open?$("collections").querySelector("article:nth-of-type(7)"):btn;
+  target?.scrollIntoView({block:"center"});
+  if(open)target?.querySelector("button")?.focus({preventScroll:true});
+});
 $("collections").addEventListener("click",event=>{
   const b=event.target.closest("[data-col]");if(!b)return;
   const c=collections[Number(b.dataset.i)];if(!c)return;
