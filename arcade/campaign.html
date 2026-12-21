@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="living-stage.css?v=12">
   <script defer src="living-stage.js?v=12"></script>
   <script defer src="campaign.js?v=14"></script>
-  <script defer src="arcade-player.js?v=6"></script>
+  <script defer src="arcade-player.js?v=7"></script>
 <style>.chis-arcade-hub .top a.back,body nav>a.return-link,body a.arcade-back.return-link{
  display:inline-flex;align-items:center;justify-content:center;gap:.65rem;min-height:46px;padding:.55rem 1.05rem .55rem .72rem;border-radius:15px;
  background:#39266b;color:#fff;border:1px solid #a990f4;text-decoration:none;font:700 1rem/1.15 Lexend,system-ui,sans-serif;
@@ -131,6 +131,23 @@ body[data-reward-game=verb-express] .campaign-target{background:#44306e;color:#f
  body[data-reward-game=verb-express] .campaign-panel>button:not(.primary){display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem;font-size:.88rem}
  body[data-reward-game=verb-express] .campaign-panel>button .arcade-es-note{margin:0}
 }
+</style><style>
+body.bilingual-arcade:is(.campaign-page,[data-reward-game])>nav:first-of-type,body.chis-arcade-hub .top .bar{
+ display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.5rem;padding:.58rem clamp(.65rem,2.6vw,2.5rem);width:100%;box-sizing:border-box;min-height:0}
+body.bilingual-arcade nav .return-link,body.chis-arcade-hub .top .bar .back{justify-self:start;grid-column:1;grid-row:1;margin:0;box-sizing:border-box}
+body.bilingual-arcade nav #coins,body.bilingual-arcade nav .spark-balance-playing,body.bilingual-arcade .top .hub-coins{grid-column:2;grid-row:1;white-space:nowrap;margin:0}
+body.bilingual-arcade .hub-coins{display:inline-block;color:#ffe499;background:#302345;border:1px solid #ffdc8455;border-radius:14px;padding:.6rem .85rem;font:600 .92rem/1.35 Lexend,system-ui}
+body.bilingual-arcade nav [data-arcade-controls],body.chis-arcade-hub .top .bar [data-arcade-controls]{grid-column:3;grid-row:1;justify-self:end;margin:0;padding:0;justify-content:flex-end;width:auto;max-width:100%}
+body.bilingual-arcade nav [data-arcade-controls]>button:not([data-arcade-control=view]),body.bilingual-arcade #snd{display:none!important}
+body.bilingual-arcade nav .voice-notice:not(:empty){position:absolute;right:0;top:100%;background:#291e43;color:white;padding:4px}
+@media(max-width:760px){
+ body.bilingual-arcade nav [data-arcade-control=view] span{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ body.bilingual-arcade nav [data-arcade-control=view]{min-width:43px;width:43px;padding:.4rem;justify-content:center}
+ body.bilingual-arcade:is(.campaign-page,[data-reward-game])>nav:first-of-type,body.chis-arcade-hub .top .bar{grid-template-columns:auto minmax(0,1fr) auto;gap:.28rem;padding:.48rem .5rem}
+ body.bilingual-arcade nav #coins,body.bilingual-arcade nav .spark-balance-playing:not([hidden]),body.bilingual-arcade .top .hub-coins{justify-self:center;font-size:.78rem;padding:.42rem .43rem}
+ body.bilingual-arcade nav .return-link,body.chis-arcade-hub .top .bar .back{padding:.45rem .55rem;font:600 .83rem Lexend,system-ui}
+}
+@media(max-width:360px){body.bilingual-arcade nav #coins .here,body.bilingual-arcade nav .spark-balance-playing>div+div span[lang]{display:none}}
 </style></head>
 <body class="campaign-page">
   <nav class="campaign-nav" aria-label="Arcade">
