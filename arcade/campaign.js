@@ -157,6 +157,7 @@
     if (["order","sequence","memory","rhythm","choice"].includes(game.type)) {
       const quick = node("a","Modo rápido");
       quick.href=id==="verb-express" ? "games/"+id+".html?modo=rapido" : "campaign.html?juego="+id+"&quick=1&v=12";
+      if(locale)spanish(quick,"Juego rápido");
       actions.append(quick);
     }
     if (game.type==="jigsaw") {
@@ -671,6 +672,10 @@
     if (instruction || actionGuide) {
       const help=node("p",instruction || actionGuide,"campaign-instruction");
       if(locale && help.textContent!==(instruction||actionGuide))spanish(help,instruction||actionGuide);
+      if(game.type==="order" && locale){
+        help.textContent="Some tiles are extra.";
+        spanish(help,"Arma la frase en inglés. Algunas piezas sobran.");
+      }
       panel.append(help);
     }
     panel.append(status,actions);
