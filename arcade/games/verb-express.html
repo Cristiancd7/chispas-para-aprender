@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no" class="notranslate">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Verb Express</title>
@@ -24,9 +25,15 @@ button:focus-visible{outline:4px solid var(--org);outline-offset:2px}
 </style>
 <link rel="stylesheet" href="../arcade-player.css?v=1">
 <link rel="stylesheet" href="../../assets/chispas-layout.css?v=1">
-</head>
+<style>.chis-arcade-hub .top a.back,body nav>a.return-link,body a.arcade-back.return-link{
+ display:inline-flex;align-items:center;justify-content:center;gap:.65rem;min-height:46px;padding:.55rem 1.05rem .55rem .72rem;border-radius:15px;
+ background:#39266b;color:#fff;border:1px solid #a990f4;text-decoration:none;font:700 1rem/1.15 Lexend,system-ui,sans-serif;
+ box-shadow:0 3px #160e32;transition:background .18s,transform .18s;white-space:nowrap}
+:is(a.return-link,.top a.back)::before{content:"";width:.54rem;height:.54rem;margin-left:.35rem;border:solid #ffe08a;border-width:0 0 3px 3px;transform:rotate(45deg)}
+body :is(a.return-link,.top a.back):is(:hover,:focus-visible){background:#603fbb;transform:translateY(-1px);outline:2px solid #ffdc72;outline-offset:2px}
+@media(max-width:550px){body nav>a.return-link,.chis-arcade-hub .top a.back{font-size:.88rem;min-height:43px;padding:.5rem .75rem;gap:.4rem}}</style></head>
 <body class="bilingual-arcade" data-arcade-theme="train" data-reward-game="verb-express" data-arcade-own-effects>
-<a class="arcade-back" href="../">← Chispas Arcade</a>
+<a class="arcade-back return-link" href="../campaign.html?juego=verb-express" aria-label="Back to Verb Express">Verb Express</a>
 <style>
 .arcade-back{display:inline-flex;align-items:center;min-height:44px;margin:8px 12px 0;color:#fff1e8;font:700 14px system-ui,sans-serif;text-underline-offset:4px}
 .arcade-back:focus-visible{outline:3px solid #ffec27;outline-offset:3px}
