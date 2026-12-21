@@ -21,10 +21,10 @@
     }
     artwork(body,scene);
     let enabled=true;
-    try {enabled=localStorage.getItem("chispas-arcade-narration")!=="off";}catch{}
+
     const reader=button("",()=>{
       enabled=!enabled;
-      try {localStorage.setItem("chispas-arcade-narration",enabled?"on":"off");}catch{}
+
       update();
       if (enabled) announce(current.text,current.lang);
       else stop();
