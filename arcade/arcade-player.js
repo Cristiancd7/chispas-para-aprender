@@ -51,10 +51,8 @@
   const themeName=document.body.dataset.arcadeTheme;
   const theme=themes[themeName]||themes.forest;
   const Audio=window.AudioContext||window.webkitAudioContext;
-  const effectsKey="chispas-arcade-effects-v2";
-  let preferred=true;
-  try{preferred=localStorage.getItem(effectsKey)!=="off";}catch{}
-  let ctx,musicBus,effectsBus,musicOn=false,effectsOn=!!effectsButton&&preferred,ducked=false,timer=null,nextBeat=0,beat=0;
+  let ctx,musicBus,effectsBus,musicOn=!!Audio,effectsOn=!!Audio&&!!effectsButton,ducked=false,timer=null,nextBeat=0,beat=0;
+  if(musicOn)setButton(musicButton,'Música activada',true);
   if(effectsOn)setButton(effectsButton,'Efectos activados',true);
   const musicNodes=new Set(),effectNodes=new Set();
   let duckTimer=null;
@@ -119,11 +117,11 @@
   if(effectsButton)effectsButton.addEventListener('click',async()=>{
     if(effectsPending)return;
     if(effectsOn){effectsOn=false;stopNodes(effectNodes);setButton(effectsButton,'Efectos',false);say('');
-      try{localStorage.setItem(effectsKey,"off");}catch{}return;}
+      return;}
     effectsPending=true;const ok=await readyAudio();effectsPending=false;
     if(!ok){say('Los efectos no están disponibles en este navegador.');return;}
     effectsOn=true;setButton(effectsButton,'Efectos activados',true);say('');
-    try{localStorage.setItem(effectsKey,"on");}catch{}effect('tap');
+    effect('tap');
   });
   // Short-short steam whistle, accelerating exhaust and paired rail joints.
   let departureBuffer;
@@ -189,10 +187,14 @@
     void readyAudio().then(ok=>{if(ok&&pendingCue===stamp)sound();});
   }
   // First child gesture unlocks local sound. Specific game effects beat the fallback UI tick.
+  function activate(){
+    if(!Audio||document.hidden||(!musicOn&&!effectsOn))return;
+    if(ctx?.state==="running"){startMusic();return;}
+    void readyAudio().then(ok=>{if(ok)startMusic()});
+  }
+  for(const name of ["pointerdown","pointerup","keydown","click"])
+    document.addEventListener(name,activate,{capture:true,passive:true});
   if(effectsButton) {
-    const activate=()=>{if(effectsOn&&ctx?.state!=="running")void readyAudio();};
-    document.addEventListener("pointerdown",activate,{capture:true,passive:true});
-    document.addEventListener("keydown",activate,{capture:true,passive:true});
     let beforeCue=0;
     document.addEventListener("click",()=>{beforeCue=cue;},true);
     document.addEventListener("click",event=>{
@@ -270,4 +272,5 @@
     event.preventDefault();event.stopImmediatePropagation();restoreFallback();
   },true);
   syncView();
+  activate();
 })();
