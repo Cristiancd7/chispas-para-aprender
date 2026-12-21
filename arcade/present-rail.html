@@ -17,7 +17,7 @@
 <script defer src="arcade-rewards.js?v=3"></script>
 <script defer src="wallet-client.js?v=1"></script>
 <script defer src="rewards-ui.js?v=2"></script>
-<script defer src="arcade-player.js?v=5"></script>
+<script defer src="arcade-player.js?v=6"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#211646;color:#fff;font:600 16px Lexend,system-ui,sans-serif;min-height:100dvh;display:flex;flex-direction:column}
@@ -133,6 +133,51 @@ body nav .arcade-player-status:not(:empty){position:absolute;clip-path:inset(50%
  #panel #train>*:not(.end-mark){flex:0 0 calc((100% - 1.4rem)/3)}
 }
 @media(max-width:355px){body[data-reward-game="present-rail"] nav #coins{padding:.35rem;font-size:.74rem}}
+</style><style>
+#convoy>g:first-of-type{animation:puff 2s infinite ease-out}
+#engine>g:first-child{animation:none}
+#scene svg{mask-image:linear-gradient(90deg,transparent,#000 3% 94%,transparent)}
+#convoy{transform:translate(227px,54px) scale(.815)}
+#route{font-size:1rem;gap:.85rem;margin-bottom:.65rem}
+#route progress{width:min(38vw,260px);height:12px;accent-color:#7041d8;border:none;border-radius:20px;background:#e2d7f8;overflow:hidden}
+#route progress::-webkit-progress-bar{background:#e2d7f8}
+#route progress::-webkit-progress-value{background:linear-gradient(90deg,#5127b1,#a755e8);border-radius:20px}
+#fromStart{margin:.7rem}
+#panel #train{display:flex;align-items:center;gap:0;justify-content:center;flex-wrap:wrap;border:0;padding:6px 10px 10px;margin:10px auto;background:linear-gradient(#ddd3ff,#f1edff);overflow:hidden}
+#panel #train>.car{--paint:#7042cb;--roof:#ee5684;--glass:#fffdf4;position:relative;flex:0 0 min(calc(100% / var(--wagons)),192px);min-width:0;height:clamp(76px,11vh,108px);padding:0;border:none;box-shadow:none;border-radius:0;background:none;display:grid;place-items:center;color:#2b194d;animation:none}
+#panel #train>.car:nth-child(even){--paint:#188e9f;--roof:#ffae3c}
+#panel #train>.car:nth-child(3n){--paint:#d24d68;--roof:#a189fb}
+#panel #train>.car.slot{--glass:#ebe5ff;color:#605182}
+#panel #train>.car.active{--glass:#ffec87;--roof:#ffbd23;color:#432b7d}
+#panel #train>.car.good{--paint:#138462;--glass:#c4ffdf;--roof:#5ce4be}
+#panel #train>.car.bad{--paint:#c0224f;--glass:#ffd4dd;--roof:#ff4466;color:#8d1238;animation:shake .32s}
+#panel #train>.car:before{content:"";position:absolute;left:0;right:0;bottom:0;width:100%;height:7px;border-radius:0;background:repeating-linear-gradient(90deg,#684783 0 11px,transparent 11px 19px);border-top:4px solid #443258;box-shadow:none}
+#panel #train>.car:after{content:none}
+.car svg{position:absolute;top:0;left:0;width:100%;height:calc(100% - 8px);overflow:visible}
+.car strong{position:relative;top:-12%;font-size:clamp(1rem,1.55vw,1.35rem);font-weight:700}
+.car strong.long{font-size:clamp(.86rem,1.3vw,1.13rem)}
+#train button strong{animation:enter .24s}
+#panel #train.depart>.car{animation:roll 1.25s ease-in-out}
+@keyframes roll{0%,100%{translate:0}48%{translate:110vw;opacity:1}49%,50%{opacity:0}51%{translate:-110vw;opacity:1}}
+@keyframes shake{25%,75%{translate:-4px}50%{translate:5px}}
+@media(max-width:850px){
+ #panel #train>.car{flex-basis:33.3%;height:76px}
+ #panel #train.wideWord>.car{flex-basis:50%}
+ #panel #train{padding:4px 6px 8px}
+ #panel #train .car strong{font-size:clamp(.82rem,3.65vw,1.08rem)}
+ #panel #train .car strong.long{font-size:clamp(.77rem,3.3vw,1rem)}
+}
+@media(max-width:640px){
+ #scene{min-height:118px;max-height:45vw}
+ #scene svg{width:120%;height:100%}
+ #panel #train>.car{height:70px}
+ #panel{margin-top:-6px}
+ #stage>p{margin:.4rem 0}
+ #panel #bank{gap:7px}
+ #stage h2{font-size:1.38rem}
+ #stage #actions{margin-top:.65rem}
+}
+@media(max-height:500px) and (orientation:landscape){#scene svg{width:125%;height:auto}#panel #train>.car{height:60px}#scene{min-height:200px}}
 </style></head>
 <body class="bilingual-arcade" data-reward-game="present-rail" data-arcade-theme="train">
 <nav><a class="return-link" href="./#game-present-rail" aria-label="Back to Arcade · Volver al Arcade">Arcade</a><span id="coins">✦ <b data-arcade-balance>…</b> Chispitas · +<b data-arcade-game-earned>0</b> <span lang="es">aquí</span></span>
@@ -158,7 +203,9 @@ body nav .arcade-player-status:not(:empty){position:absolute;clip-path:inset(50%
 <path fill="#403781" d="M0 223Q156 193 328 259T707 253T960 229V330H0"/>
 <use xlink:href="#pine" transform="translate(20 306) scale(0.75)"/><use xlink:href="#pine" transform="translate(78 306) scale(1.2)"/><use xlink:href="#pine" transform="translate(111 306) scale(1.65)"/><use xlink:href="#pine" transform="translate(157 306) scale(0.75)"/><use xlink:href="#pine" transform="translate(212 306) scale(1.2)"/><use xlink:href="#pine" transform="translate(775 306) scale(1.65)"/><use xlink:href="#pine" transform="translate(825 306) scale(0.75)"/><use xlink:href="#pine" transform="translate(860 306) scale(1.2)"/><use xlink:href="#pine" transform="translate(921 306) scale(1.65)"/><use xlink:href="#pine" transform="translate(954 306) scale(0.75)"/>
 <path fill="url(#bridge)" d="M0 304h960v56H0Z"/><path stroke="#301949" stroke-width="10" d="M0 303h960"/><path stroke="#ffbc69" stroke-width="4" d="M0 298h960"/>
-<g id="engine">
+<g id="engine"><g id="convoy" transform="translate(227 54) scale(.815)">
+<defs><g id="coach"><rect x="0" y="141" width="207" height="110" rx="14" fill="currentColor" stroke="#301949" stroke-width="7"/><rect x="-7" y="128" width="221" height="25" rx="12" fill="url(#gold)" stroke="#301949" stroke-width="6"/><path d="M4 230H203" stroke="#ffce57" stroke-width="9"/><path d="M-19 244H228" stroke="#301949" stroke-width="11"/><rect x="4" y="243" width="201" height="12" rx="5" fill="#f96892" stroke="#301949" stroke-width="5"/><rect x="17" y="165" width="50" height="48" rx="10" fill="#a6f8ff" stroke="#311950" stroke-width="6"/><path d="M25 192l16-18h12l-25 29Z" fill="white" opacity=".64"/><rect x="78" y="165" width="50" height="48" rx="10" fill="#a6f8ff" stroke="#311950" stroke-width="6"/><path d="M86 192l16-18h12l-25 29Z" fill="white" opacity=".64"/><rect x="139" y="165" width="50" height="48" rx="10" fill="#a6f8ff" stroke="#311950" stroke-width="6"/><path d="M147 192l16-18h12l-25 29Z" fill="white" opacity=".64"/><use xlink:href="#wheel" x="43" y="266"/><use xlink:href="#wheel" x="163" y="266"/></g></defs>
+<use xlink:href="#coach" x="79" color="#8151dd"/><use xlink:href="#coach" x="-148" color="#0ab7ad"/>
 <g fill="#fff7f2"><circle cx="570" cy="84" r="11"/><circle cx="549" cy="64" r="16"/><circle cx="521" cy="51" r="21"/><circle cx="484" cy="43" r="26"/><circle cx="451" cy="47" r="17"/></g>
 <g stroke="#331953" stroke-width="6" stroke-linejoin="round">
 <path fill="url(#gold)" d="M562 184l-10-66h52l-8 66Z"/><rect x="544" y="104" width="68" height="23" rx="8" fill="#ff5779"/>
@@ -176,11 +223,10 @@ body nav .arcade-player-status:not(:empty){position:absolute;clip-path:inset(50%
 </g>
 <use xlink:href="#wheel" transform="translate(379 258) scale(1.24)"/><use xlink:href="#wheel" x="477" y="266"/><use xlink:href="#wheel" x="561" y="266"/>
 <path d="M379 258l98 8h84" stroke="#392055" stroke-width="14" stroke-linecap="round"/><path d="M379 258l98 8h84" stroke="#fff3bc" stroke-width="7" stroke-linecap="round"/>
-</g></svg></div>
+</g></g></svg></div>
 <section id="panel"><div id="route"></div><div id="stage"></div></section></main>
 <script>addEventListener("DOMContentLoaded",()=>{
-const Q=[["I play soccer every day","Juego fútbol todos los días.","con I se usa el verbo normal: play"],["We go to the park","Vamos al parque.","con we se usa go"],["They watch TV at night","Ellos ven televisión por la noche.","con they se usa watch"],["We enjoy our holidays","Disfrutamos nuestras vacaciones.","con we se usa enjoy, sin -s"],["She visits her grandma","Ella visita a su abuela.","con she se agrega -s: visits"],["He eats a red apple","Él come una manzana roja.","con he se agrega -s: eats"],["My dog runs very fast","Mi perro corre muy rápido.","my dog es como it: runs"],["My sister draws beautiful pictures","Mi hermana hace dibujos hermosos.","my sister es como she: draws"],["She teaches mathematics","Ella enseña matemáticas.","con she, teach agrega -es: teaches"],["He washes his hands","Él se lava las manos.","con he, wash agrega -es: washes"],["He fixes computers","Él arregla computadoras.","con he, fix agrega -es: fixes"],["My grandmother grows flowers","Mi abuela cultiva flores.","my grandmother es como she: grows"],["The baby cries at night","El bebé llora por la noche.","cry cambia la y por -ies: cries"],["She carries her backpack","Ella lleva su mochila.","carry cambia la y por -ies: carries"],["I do not like onions","No me gusta la cebolla.","Negativo: do not + verbo"],["They do not eat meat","Ellos no comen carne.","Con they usa do not y el verbo base."],["He does not play tennis","Él no juega tenis.","Después de does not usa play, sin s."],["She does not watch TV","Ella no ve televisión.","Después de does not usa watch."],["We do not work on Sundays","No trabajamos los domingos.","Usa we + do not + work."],["My cat does not like water","A mi gato no le gusta el agua.","My cat equivale a it. Usa does not like."],["Do you ride a bike?","¿Montas en bicicleta?","Empieza con Do, luego you y ride."],["Does she teach English?","¿Ella enseña inglés?","Does va antes de she. Usa teach, sin es."],["Do they visit their grandma?","¿Ellos visitan a su abuela?","Usa Do + they + visit."],["Does he catch the train?","¿Él alcanza el tren?","Usa Does + he + catch."]];
-const stops=[["Sunrise Valley","Valle del Alba"],["Apple Grove","El Manzanal"],["Workshop Hill","Colina de los Talleres"],["Moonlight Lake","Lago de la Luna"],["Cloud Bridge","Puente de las Nubes"],["Star Station","Estación Estrella"]];
+const Q=[["I play soccer every day","Juego fútbol todos los días.","con I se usa el verbo normal: play"],["She visits her grandma","Ella visita a su abuela.","con she se agrega -s: visits"],["We go to the park","Vamos al parque.","con we se usa go"],["He eats a red apple","Él come una manzana roja.","con he se agrega -s: eats"],["They watch TV at night","Ellos ven televisión por la noche.","con they se usa watch"],["I do not like onions","No me gusta la cebolla.","Negativo: do not + verbo"],["My dog runs very fast","Mi perro corre muy rápido.","my dog es como it: runs"],["She teaches mathematics","Ella enseña matemáticas.","con she, teach agrega -es: teaches"],["He washes his hands","Él se lava las manos.","con he, wash agrega -es: washes"],["My sister draws beautiful pictures","Mi hermana hace dibujos hermosos.","my sister es como she: draws"],["The birds sing every morning","Los pájaros cantan todas las mañanas.","the birds es como they: sing, sin -s"],["He fixes computers","Él arregla computadoras.","con he, fix agrega -es: fixes"],["My grandmother grows flowers","Mi abuela cultiva flores.","my grandmother es como she: grows"],["The baby cries at night","El bebé llora por la noche.","cry cambia la y por -ies: cries"],["She carries her backpack","Ella lleva su mochila.","carry cambia la y por -ies: carries"],["We enjoy our holidays","Disfrutamos nuestras vacaciones.","con we se usa enjoy, sin -s"]];
 const $=id=>document.getElementById(id), stage=$("stage"),game="present-rail",wallet=ChisWalletClient;
 const pair=(en,es)=>en+'<small lang="es">'+es+'</small>';
 const fx=k=>ChisArcade.effect(k);
@@ -203,18 +249,23 @@ addEventListener("pagehide",()=>window.speechSynthesis?.cancel());
 document.addEventListener("visibilitychange",()=>{if(document.hidden){clearTimeout(departureTimer);window.speechSynthesis?.cancel()}});
 function route(){
  const c=Math.floor(i/4);
- $("route").innerHTML=stops.map((s,j)=>'<i class="'+(j<c?'past':j===c?'lit':'')+'"></i>').join("")+'<span>'+ (c+1)+'/6 · '+stops[c][0]+' · '+(i%4+1)+'/4<small lang="es">'+stops[c][1]+'</small></span>';
+ $("route").innerHTML='<span lang="es">Oración <b>'+(i+1)+' de '+Q.length+'</b></span><progress aria-label="Oración actual" max="'+Q.length+'" value="'+(i+1)+'"></progress>';
  $("sky").firstElementChild.setAttribute("stop-color",["#6143dd","#168ed0","#166bc0","#373dae","#5d43c6","#271663"][c]);
  $("sky").children[1].setAttribute("stop-color",["#ff97bd","#66e5cf","#ffa06c","#8978e6","#f78aba","#8755ea"][c]);
 }
 function intro(){
+ $("scene").classList.remove("go");clearTimeout(departureTimer);
  playing=false;
  const state=wallet.immediate();
  scope=state.scope||state.mode;
  const keys=new Set(state.arcadeAwards||[]);
  let first=Q.findIndex((_,n)=>!keys.has('round:'+game+':'+(1+Math.floor(n/4))+':'+(n%4+1)));
  i=first<0?0:first;route();
- stage.innerHTML='<h1>Present Simple Express</h1><strong lang="es">El tren del presente</strong><p>'+pair("Help Chispita light up six stations. Listen and tap the words in order.","Enciende seis estaciones con Chispita. Escucha y toca las palabras en orden.")+'</p><button id="start">'+(state.mode==="pending"?pair("Loading…","Cargando saldo…"):first>0?pair("Continue ▶","Continuar · "+(i+1)+"/24"):pair("All aboard! ▶","¡A jugar!"))+'</button>';
+ stage.innerHTML='<h1>Present Simple Express</h1><strong lang="es">El tren del presente</strong><p>'+pair("Build 16 sentences. Listen and put one word in each wagon.","Escucha y coloca una palabra en cada vagón.")+'</p><button id="start">'+(state.mode==="pending"?pair("Loading…","Cargando saldo…"):first>0?pair("Continue ▶","Continuar"):pair("All aboard! ▶","¡A jugar!"))+'</button>';
+ if(first>0&&state.mode!=="pending"){
+  const replay=document.createElement("button");replay.className="light";replay.id="fromStart";
+  replay.innerHTML=pair("From the start","Desde el inicio");replay.onclick=()=>{i=0;$("start").click()};stage.append(replay);
+ }
  $("start").disabled=state.mode==="pending";
  $("start").onclick=()=>{
   if(!document.fullscreenElement&&!document.body.classList.contains("arcade-expanded"))document.querySelector('[data-arcade-control="view"]').click();
@@ -227,7 +278,7 @@ function round(){
  answer=Q[i][0].replace(/[?]$/,"").split(" ");picked=[];bank=answer.slice();
  for(let n=bank.length-1;n>0;n--){const k=Math.floor(Math.random()*(n+1));[bank[n],bank[k]]=[bank[k],bank[n]]}
  if(bank.join(" ")===answer.join(" "))bank.push(bank.shift());
- stage.innerHTML='<h2 lang="es">'+Q[i][1]+'</h2><p>'+pair("Tap words in order. Tap a wagon to undo.","Toca en orden. Toca un vagón para quitarlo.")+'</p><div class="row"><button class="light" id="hear">'+pair("▷ Listen","Escuchar")+'</button><button class="light" id="slow">'+pair("0.7×","Más lento")+'</button><button class="light" id="hint">'+pair("✦ Hint","Pista")+'</button></div><div class="words" id="train"></div><div id="bank" class="words"></div><p id="feedback" role="status"></p><div class="row" id="actions"><button id="reset" class="light">'+pair("↺ Reset","Reiniciar")+'</button><button id="check">'+pair("Check ✓","Comprobar")+'</button></div>';
+ stage.innerHTML='<h2 lang="es">'+Q[i][1]+'</h2><p>'+pair("Tap a word to load it. Tap a wagon to take it back.","Toca una palabra para subirla y el vagón para bajarla.")+'</p><div class="row"><button class="light" id="hear">'+pair("▷ Listen","Escuchar")+'</button><button class="light" id="slow">'+pair("0.7×","Más lento")+'</button><button class="light" id="hint">'+pair("✦ Hint","Pista")+'</button></div><div class="words" id="train"></div><div id="bank" class="words"></div><p id="feedback" role="status"></p><div class="row" id="actions"><button id="reset" class="light">'+pair("↺ Reset","Reiniciar")+'</button><button id="check">'+pair("Check ✓","Comprobar")+'</button></div>';
  $("hear").onclick=()=>speak(Q[i][0]);$("slow").onclick=()=>speak(Q[i][0],true);
  $("reset").onclick=()=>{bank.push(...picked);picked=[];changed();fx("remove")};
  $("hint").onclick=()=>{let k=answer.findIndex((w,j)=>picked[j]!==w);message(pair(k<0?"Ready to check!":"Wagon "+(k+1)+" · "+answer[k],Q[i][2]));speak(k<0?Q[i][0]:answer[k])};
@@ -237,12 +288,21 @@ function round(){
 }
 function message(html,cls=""){$("feedback").className=cls;$("feedback").innerHTML=html}
 function changed(){wrong=-1;message("");paint()}
+function dress(el,label,k){
+ el.classList.add("car");
+ el.innerHTML='<svg viewBox="0 0 160 104" preserveAspectRatio="none" aria-hidden="true"><g stroke="#30204c" stroke-width="4" stroke-linejoin="round"><path d="M-8 71H168" stroke-width="9"/><rect x="8" y="12" width="144" height="65" rx="9" fill="var(--paint)"/><path d="M12 59h136v11H12Z" fill="#fff" opacity=".2" stroke="none"/><rect x="3" y="5" width="154" height="14" rx="7" fill="var(--roof)"/><path d="M15 10H141" stroke="#fff" opacity=".57" stroke-linecap="round"/><rect x="16" y="24" width="128" height="37" rx="7" fill="var(--glass)" stroke-width="3"/><path d="M18 67h124" stroke="#ffdd78"/><rect x="4" y="74" width="152" height="8" rx="3" fill="#615485"/>'+[35,125].map(x=>'<g transform="translate('+x+' 88)"><circle r="13" fill="#423563"/><circle r="8" fill="#ffb15e" stroke-width="2"/><circle r="3" fill="#fff8cd" stroke="none"/></g>').join("")+'</g></svg>';
+ const name=document.createElement("strong");name.textContent=label;
+ if(String(label).length>=9)name.className="long";el.append(name);
+}
 function paint(){
  for(const [id,list,other] of [["train",picked,bank],["bank",bank,picked]]){
   const box=$(id);box.replaceChildren();
   list.forEach((w,k)=>{
    const b=document.createElement("button");b.textContent=w;b.disabled=locked;
-   if(id==="train")b.className=locked||k<wrong?"good":k===wrong?"bad":"";
+   if(id==="train"){
+    b.className=locked||k<wrong?"good":k===wrong?"bad":"";
+    dress(b,w,k);b.setAttribute("aria-label","Vagón "+(k+1)+", "+w+(locked?"":". Toca para quitar"));
+   }
    b.onclick=()=>{
     other.push(list.splice(k,1)[0]);fx(id==="bank"?"place":"remove");speak(w);changed();
     (box.querySelectorAll("button")[k]||box.querySelector("button")||$("check"))?.focus({preventScroll:true});
@@ -250,10 +310,12 @@ function paint(){
   });
  }
  for(let j=picked.length;j<answer.length;j++){
-  const el=document.createElement("span");el.className="slot"+(j===picked.length?" active":"");el.textContent=j+1;$("train").append(el);
+  const el=document.createElement("span");el.className="slot"+(j===picked.length?" active":"");dress(el,j+1,j);$("train").append(el);
  }
  $("train").style.setProperty("--wagons",answer.length);
- if(i>=20){const mark=document.createElement("span");mark.className="end-mark";mark.textContent="?";$("train").append(mark)}
+ $("train").classList.toggle("depart",locked);
+ $("train").classList.toggle("wideWord",answer.some(w=>w.length>=9));
+ 
  $("check").disabled=!!bank.length||locked;$("check").style.opacity=bank.length?".48":"1";
  $("reset").disabled=!picked.length||locked;
  if(!bank.length&&!locked&&wrong<0)$("bank").innerHTML=pair("Ready?","Pulsa Comprobar");
@@ -267,7 +329,7 @@ async function check(){
   $("repair").onclick=()=>{bank.push(...picked.splice(wrong));changed();speak(Q[i][0],true)};return;
  }
  locked=true;paint();$("hint").disabled=true;
- const end=i===23,chapter=i%4===3,c=Math.floor(i/4)+1;
+ const end=i===Q.length-1,chapter=i%4===3,c=Math.floor(i/4)+1;
  $("scene").classList.add("go");window.speechSynthesis?.cancel();
  fx("departure");
  const solved=i;
@@ -290,8 +352,8 @@ async function check(){
  }
  document.dispatchEvent(new CustomEvent("chis-arcade-award",{detail:{...receipt,game}}));
  const bonus=receipt.amount?" ✦ +"+receipt.amount+" Chispitas":"";
- message(pair((end?"All six stations lit!":chapter?"Station lit!":"Great work!")+bonus,end?"¡Encendiste las seis estaciones!":chapter?"¡Estación encendida!":"¡Muy bien!"),"success");
- $("actions").innerHTML='<button id="next">'+(end?pair("Play again","Volver a jugar"):pair("Next →",chapter?stops[c][1]:"Siguiente"))+'</button>';
+ message(pair((end?"All aboard! You did it!":"Great work!")+bonus,end?"¡Completaste las 16 oraciones!":"¡Muy bien!"),"success");
+ $("actions").innerHTML='<button id="next">'+(end?pair("Play again","Volver a jugar"):pair("Next →","Siguiente"))+'</button>';
  $("next").onclick=()=>{if(end)intro();else{i++;round()}};
  $("next").focus({preventScroll:true});
 }
