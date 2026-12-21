@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" translate="no" class="notranslate">
 <head>
   <meta charset="utf-8">
+<meta name="google" content="notranslate">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#19132b">
   <title>Present Simple Express · Chispas Arcade</title>
@@ -75,9 +76,55 @@ small{display:block;font-size:.81em;font-weight:500;margin-top:3px;line-height:1
 @media(max-width:600px),(max-height:720px){#scene{min-height:clamp(105px,22dvh,170px)}#panel{padding:14px 10px;border-radius:22px}body{font-size:14px}#panel>p{margin:8px auto}button{padding:9px 11px}.words{gap:9px}.words button,.slot{padding:8px 9px;min-width:37px;font-size:17px}#train{row-gap:18px;margin:10px auto 6px}#route{font-size:12px;gap:4px}#bank{min-height:49px}#check,#next{padding-inline:15px}}
 @media(max-height:500px) and (orientation:landscape){main#ride{flex-direction:row;gap:8px;padding:8px}#scene{width:24%;min-height:100%;border-radius:20px}#scene svg{height:48%}#scene:after{display:none}#panel{margin:0;width:75%}#panel>p{margin:6px auto}#route{margin-bottom:5px}#panel small{margin:0}#feedback{min-height:32px}nav{padding:3px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><style>
+.chis-arcade-hub .top a.back,body nav>a.return-link,body a.arcade-back.return-link{
+ display:inline-flex;align-items:center;justify-content:center;gap:.65rem;min-height:46px;padding:.55rem 1.05rem .55rem .72rem;border-radius:15px;
+ background:#39266b;color:#fff;border:1px solid #a990f4;text-decoration:none;font:700 1rem/1.15 Lexend,system-ui,sans-serif;
+ box-shadow:0 3px #160e32;transition:background .18s,transform .18s;white-space:nowrap}
+:is(a.return-link,.top a.back)::before{content:"";width:.54rem;height:.54rem;margin-left:.35rem;border:solid #ffe08a;border-width:0 0 3px 3px;transform:rotate(45deg)}
+body :is(a.return-link,.top a.back):is(:hover,:focus-visible){background:#603fbb;transform:translateY(-1px);outline:2px solid #ffdc72;outline-offset:2px}
+@media(max-width:550px){body nav>a.return-link,.chis-arcade-hub .top a.back{font-size:.88rem;min-height:43px;padding:.5rem .75rem;gap:.4rem}}
+body:is(.campaign-page,[data-reward-game])>nav:first-of-type{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem .95rem;padding:.72rem clamp(.8rem,3vw,3.5rem);background:#19132eea;border-bottom:1px solid #ffffff2b;box-shadow:0 4px 20px #0e062828;position:relative;z-index:13}
+body.campaign-page nav .spark-balance-playing:not([hidden]),nav #coins{display:flex;position:relative;align-items:center;justify-content:center;top:auto;width:auto;gap:.5rem;margin:0;padding:.54rem .86rem;overflow:visible;background:#302345;color:#ffde87;border:1px solid #ffdc8442;border-radius:14px;box-shadow:none;font:600 .93rem/1.4 Lexend,system-ui,sans-serif}
+nav #coins{display:inline-block}
+body nav .spark-balance-playing>div{background:none;padding:0;gap:.32rem}
+body nav .spark-balance-playing>div+div{border-left:1px solid #fff3;padding-left:.65rem;color:#f9efff;font-size:.86rem}
+body nav .spark-balance-playing [data-arcade-recent]:not([hidden]){position:absolute;top:100%;right:0}
+body:is(.campaign-page,[data-reward-game]) nav .arcade-controls{flex:0 1 auto;margin:0;width:auto;gap:.45rem;justify-content:center}
+body:is(.campaign-page,[data-reward-game]) nav .arcade-player-button,nav #voice{box-sizing:border-box;display:inline-flex;justify-content:center;align-items:center;border-radius:13px;min-height:44px;padding:.5rem .8rem;font:600 .86rem/1.2 Lexend,system-ui,sans-serif;box-shadow:none;border:1px solid #ffffff40;background:#30274a;color:#f5eeff}
+body nav .arcade-controls button.arcade-player-button[aria-pressed=true],nav #voice[aria-pressed=true]{background:#363254;color:#a6f7e1;border-color:#7edfc586}
+body nav .arcade-controls button.arcade-player-button:hover{background:#514278}
+body nav .arcade-player-status:not(:empty){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:1080px){
+ body:is(.campaign-page,[data-reward-game]) nav .arcade-player-button[data-arcade-control]{width:44px;padding:.45rem}
+ body nav .arcade-player-button[data-arcade-control] span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+}
+@media(max-width:730px){
+ body:is(.campaign-page,[data-reward-game])>nav:first-of-type{gap:.55rem .35rem;padding:.6rem .8rem}
+ body.campaign-page nav .spark-balance-playing:not([hidden]),nav #coins{padding:.46rem .56rem;font-size:.8rem;gap:.35rem}
+ body.campaign-page nav .arcade-controls{flex:1 0 100%}
+ body[data-reward-game="present-rail"] nav #voice{margin-left:auto}
+ body[data-reward-game="present-rail"] nav .arcade-controls{margin-right:auto}
+ body nav .spark-balance-playing>div+div{padding-left:.36rem;font-size:.77rem}
+}
+@media(max-width:370px){body:is(.campaign-page,[data-reward-game])>nav:first-of-type{justify-content:center}body nav .spark-balance-playing>div+div span[lang]{display:none}}
+
+#panel #train{display:grid;grid-template-columns:repeat(var(--wagons),minmax(0,1fr));padding:1rem .85rem 1.35rem;gap:1.3rem .65rem}
+#train button,#train .slot{width:100%;min-width:0;min-height:50px;display:grid;place-items:center;padding:.45rem .2rem;font-size:clamp(1rem,1.7vw,1.3rem);overflow-wrap:anywhere}
+#train .slot.active{box-shadow:0 0 0 3px #b699ff66}
+#train .end-mark{position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:1.5rem}
+#train:has(.end-mark){position:relative;padding-right:1.6rem}
+#bank button{min-height:46px}
+#feedback:empty{min-height:0}
+#panel #actions{margin-top:1rem}
+#panel #actions button{min-width:8rem}
+#panel .row:has(#hear){gap:.55rem}
+#panel .row:has(#hear) button{min-width:6.5rem}
+@media(max-width:850px){#panel #train{grid-template-columns:repeat(min(3,var(--wagons)),minmax(0,1fr))}}
+@media(max-width:490px){#panel .row:has(#hear) button{min-width:0;flex:1;padding:.55rem .25rem}#panel #train{gap:1rem .4rem;padding-inline:.45rem}#panel #train:has(.end-mark){padding-right:1.35rem}#train button,#train .slot{font-size:.97rem;min-height:43px}}
 </style></head>
 <body class="bilingual-arcade" data-reward-game="present-rail" data-arcade-theme="train">
-<nav><a href="./">← Arcade</a><span id="coins">✦ <b data-arcade-balance>…</b> Chispitas · +<b data-arcade-game-earned>0</b> <span lang="es">aquí</span></span>
+<nav><a class="return-link" href="./#game-present-rail" aria-label="Back to Arcade · Volver al Arcade">Arcade</a><span id="coins">✦ <b data-arcade-balance>…</b> Chispitas · +<b data-arcade-game-earned>0</b> <span lang="es">aquí</span></span>
 <button id="voice" aria-pressed="true">Voice ✓</button><div data-arcade-controls></div></nav>
 <main id="ride"><div id="scene" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" xmlns:xlink="http://www.w3.org/1999/xlink">
 <defs>
@@ -194,7 +241,8 @@ function paint(){
  for(let j=picked.length;j<answer.length;j++){
   const el=document.createElement("span");el.className="slot"+(j===picked.length?" active":"");el.textContent=j+1;$("train").append(el);
  }
- if(i>=20)$("train").append("?");
+ $("train").style.setProperty("--wagons",answer.length);
+ if(i>=20){const mark=document.createElement("span");mark.className="end-mark";mark.textContent="?";$("train").append(mark)}
  $("check").disabled=!!bank.length||locked;$("check").style.opacity=bank.length?".48":"1";
  $("reset").disabled=!picked.length||locked;
  if(!bank.length&&!locked&&wrong<0)$("bank").innerHTML=pair("Ready?","Pulsa Comprobar");
