@@ -125,7 +125,43 @@
     effectsOn=true;setButton(effectsButton,'Efectos activados',true);say('');
     try{localStorage.setItem(effectsKey,"on");}catch{}effect('tap');
   });
+  // Short-short steam whistle, accelerating exhaust and paired rail joints.
+  let departureBuffer;
+  function trainDeparture(){
+    if(!departureBuffer){
+      const rate=ctx.sampleRate;
+      departureBuffer=ctx.createBuffer(1,Math.ceil(rate*1.25),rate);
+      const samples=departureBuffer.getChannelData(0);
+      const tau=2*Math.PI;
+      let phase=0,air=0,bass=0;
+      const beats=[.19,.435,.643,.82,.97,1.098];
+      for(let n=0;n<samples.length;n++){
+        const t=n/rate,noise=Math.random()*2-1;
+        air+=.19*(noise-air);bass+=.044*(noise-bass);
+        const u=t<.275?t:t-.275,len=t<.275?.205:.455;
+        const env=Math.max(0,Math.min(1,u/.033,(len-u)/.088));
+        phase+=tau*(368-35*Math.exp(-u*85)+3*Math.sin(tau*5*t)-17*u)/rate;
+        let v=env*(.38*Math.sin(phase)+.245*Math.sin(phase*1.197)+.17*Math.sin(phase*1.503)+.075*Math.sin(phase*2.01)+.2*air);
+        for(const beat of beats){
+          const d=t-beat;
+          if(d<0||d>.27)continue;
+          const puff=Math.min(1,d/.018)*Math.exp(-d*19);
+          v+=puff*(1.7*air+2.9*bass+.23*Math.sin(tau*88*d));
+          for(const x of [d,d-.052]){
+            if(x>=0)v+=Math.exp(-x*77)*(.32*Math.sin(tau*154*x)+.22*noise);
+          }
+        }
+        samples[n]=Math.tanh(v*1.4)*Math.min(1,(1.25-t)/.14);
+      }
+    }
+    const source=ctx.createBufferSource();
+    source.buffer=departureBuffer;
+    source.connect(effectsBus);effectNodes.add(source);
+    source.onended=()=>{effectNodes.delete(source);source.disconnect()};
+    source.start();
+  }
   const motifs={
+    departure:[],
     tap:[[67],.07,'triangle'],grab:[[72,76],.075,'sine'],flip:[[76,71],.09,'triangle'],
     place:[[67,74],.10,'sine'],remove:[[72,64],.09,'triangle'],
     snap:[[79,84],.12,'triangle'],step:[[65],.085,'sine'],
@@ -143,6 +179,7 @@
       if(elapsed<95 && key==="tap")return;
       if(elapsed<260 && key==="reward" && /^(win|correct)$/.test(lastEffect))return;
       lastPlayed=performance.now();lastEffect=key;
+      if(key==="departure"){trainDeparture();return;}
       const [notes,duration,wave]=motifs[key],now=ctx.currentTime+.014;
       const shift=({forest:0,fireflies:2,train:5,detective:-3,story:3})[themeName]??0;
       notes.forEach((note,i)=>tone(effectsBus,note+shift,now+i*Math.min(.115,duration*.85),duration,key==="tap"?.17:.30,wave));
