@@ -1059,6 +1059,23 @@ html:not(.calm,.simple) .play-sound.sounding i{animation:wave-study .38s ease-in
 #profile .workshop-panel .book-scene{height:115px;min-height:115px}
 #profile .profile-hero{border-radius:28px;box-shadow:0 7px #38237925}
 @media(max-width:750px){#main-content #game .answers:not(:has(.pict-answer)){grid-template-columns:1fr}#main-content #game .answers:has(.pict-answer){grid-template-columns:repeat(var(--answer-count,2),minmax(0,1fr))}}
+#game .spark-path{background:none;gap:7px}
+#game .spark-path span{position:relative}
+#game .spark-path span+span:before{content:"";width:7px;height:4px;background:var(--line-soft);position:absolute;right:calc(100% + 2px)}
+#phonics-tour [data-hunt]{background:#ffde75;color:#2c1958;display:flex;margin:14px 0 0;box-shadow:0 4px #f08f3f;border:none}
+#sound-hunt{padding:clamp(16px,4vw,38px);width:min(810px,94vw);max-height:94dvh;overflow:auto;border-radius:30px;background:radial-gradient(circle at 50% 110%,#2f967e 0 27%,transparent 27.5%),radial-gradient(ellipse at 95% 106%,#378bbc 0 35%,transparent 35.5%),linear-gradient(147deg,#251b68,#7437ac);border:3px solid #c1a5fa;color:white;text-align:center}
+#sound-hunt::backdrop{background:#130530bf;backdrop-filter:blur(6px)}
+#sound-hunt .hunt-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#sound-hunt h2{font-size:clamp(1.9rem,5vw,3.4rem);color:#ffdf72;margin:8px 0}
+#sound-hunt .actions,#hunt-field{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+#hunt-field{margin:32px 0;min-height:150px}
+#hunt-field button{width:29%;aspect-ratio:1;border-radius:50%;padding:5%;cursor:pointer;background:radial-gradient(circle at 25% 17%,white 0 5%,transparent 6%),radial-gradient(circle at 45% 36%,#fff,#cdefff 72%,#b398ff 76%);border:3px solid white;box-shadow:0 10px 0 #210c5e66,0 0 28px #9cdeff59}
+#hunt-field button:disabled{opacity:.35}#hunt-field button.caught{opacity:1;outline:6px solid #83ffd8;background:#c3ffe0}
+#hunt-field button img{width:100%;height:auto}
+#hunt-field span{display:grid;justify-items:center;gap:10px;background:#30186986;border-radius:20px;padding:10px}
+#sound-hunt .btn{background:white;color:#362462}#sound-hunt .primary{background:#ffe376}
+@media(prefers-reduced-motion:no-preference){html:not(.calm,.simple) #hunt-field button:enabled{animation:hunt-float 3.2s ease-in-out infinite;animation-delay:calc(var(--j) * -.92s)}@keyframes hunt-float{50%{translate:0 -12px;rotate:5deg}}}
+@media(max-width:480px){#topic-rail button{padding-inline:2px;font-size:clamp(.69rem,3.08vw,.85rem)}#hunt-field{gap:6px}#sound-hunt .btn{font-size:.95rem;padding:9px}}
 </style>
 </head>
 <body>
@@ -1153,7 +1170,7 @@ html:not(.calm,.simple) .play-sound.sounding i{animation:wave-study .38s ease-in
     <div><h1>Busca y juega</h1><p>Elige un tema. Juega en la pantalla o imprime tu ficha.</p></div>
     <div id="catalog-hero-art" class="catalog-hero-art" aria-hidden="true"></div>
   </div>
-<nav id="topic-rail" aria-label="Explora por tema"></nav><section id="phonics-tour" hidden aria-label="Ruta de sonidos"></section>
+<nav id="topic-rail" aria-label="Explora por tema"></nav><section id="phonics-tour" hidden aria-label="Ruta de sonidos"></section><dialog id="sound-hunt" data-chispita-host="off" aria-labelledby="hunt-title"><div class="hunt-head"><strong id="hunt-num"></strong><button class="btn small" id="hunt-close">Cerrar</button></div><h2 id="hunt-title">Atrapa el sonido</h2><p id="hunt-note" role="status"></p><div id="hunt-field"></div><div class="actions"><button type="button" id="hunt-audio" class="btn primary">Repetir palabra</button><button id="hunt-help" class="btn outline">Ver palabra</button><button type="button" class="btn primary" id="hunt-next">Siguiente palabra</button></div></dialog>
   <section class="catalog-new" id="catalog-new" aria-labelledby="catalog-new-title" hidden>
     <h2 id="catalog-new-title">Lo más nuevo</h2>
     <div class="catalog-new-grid" id="catalog-new-grid"></div>
@@ -5528,6 +5545,39 @@ $("book-preview").addEventListener("click",()=>{
  const c=collections[$("book-filter").value];
  if(c)previewSheets(c.title,filename(c.title)+"-cuadernillo.pdf",()=>collectionBook(c));
 });
+function soundHunt(){
+ const deck=shuffle(["mano","pato","sol","luna","taza","dado","nube","flor","casa","gato","oso","uva"]).slice(0,5);
+ const dialog=$("sound-hunt"),body=$("hunt-field"),note=$("hunt-note"),play=$("hunt-audio"),next=$("hunt-next");
+ let i=0,missed=false,stars=0,finished=false;
+ function hear(){speak(deck[i]);play.classList.remove("sounding");void play.offsetWidth;play.classList.add("sounding");}
+ function round(){
+ const word=deck[i],picks=shuffle([word,...shuffle(deck.filter(w=>w!==word)).slice(0,2)]);
+ $("hunt-num").textContent="Ronda "+(i+1)+" de 5 · "+stars+" estrellas";
+ next.hidden=true;missed=false;note.textContent="Escucha la palabra y atrapa el dibujo.";
+ body.innerHTML=picks.map((p,j)=>'<button type="button" aria-label="'+p+'" data-item="'+p+'" style="--j:'+j+'">'+wordArtMarkup(p)+'</button>').join("");
+ play.hidden=false;$("hunt-help").hidden=false;play.focus({preventScroll:true});hear();
+ }
+ body.onclick=e=>{
+ const b=e.target.closest("[data-item]");if(!b||b.disabled||finished)return;
+ if(b.dataset.item!==deck[i]){missed=true;b.disabled=true;note.textContent="Inténtalo de nuevo. Empieza con "+deck[i][0]+".";document.dispatchEvent(new CustomEvent("spark-expression",{detail:"retry"}));return}
+ stopSound();if(!missed)stars++;playSuccess();b.classList.add("caught");body.querySelectorAll("button").forEach(el=>el.disabled=true);
+ note.textContent="¡Lo encontraste! "+deck[i][0].toUpperCase()+" de "+deck[i]+".";
+ $("hunt-num").textContent="Ronda "+(i+1)+" de 5 · "+stars+" estrellas";
+ next.hidden=false;next.textContent=i===4?"Ver resultado":"Siguiente palabra";next.focus({preventScroll:true});
+ };
+ play.onclick=hear;$("hunt-help").onclick=()=>{if(!finished){missed=true;note.textContent="Encuentra el dibujo de "+deck[i]+"."}};
+ next.onclick=()=>{
+ if(finished){dialog.close();soundHunt();return}
+ if(++i<deck.length){round();return}
+ finished=true;stopSound();playSuccess(true);play.hidden=true;$("hunt-help").hidden=true;
+ $("hunt-num").textContent="¡Completaste las cinco rondas!";
+ note.textContent="Encontraste "+stars+" de 5 al primer intento.";
+ body.innerHTML=deck.map(t=>'<span>'+wordArtMarkup(t)+'<b>'+t+'</b></span>').join("");next.textContent="Otra partida";
+ };
+ dialog.onclose=()=>{if(!dialog.open)stopSound()};
+ dialog.showModal();round();
+}
+$("hunt-close").onclick=()=>$("sound-hunt").close();
 const labThemes=[
  ['fonetico','Sonidos y letras','avión'],['silabas','Sílabas','pato'],['numeros','Números','dado'],['comprension','Historias','libro'],['naturaleza','Naturaleza','flor'],['ingles','English','pelota'],['memoria','Memoria','luna'],['secuencias','Secuencias','mochila']
 ];
@@ -5539,7 +5589,7 @@ function renderTopicRail(){
  phonics.hidden=current!=="fonetico"||!!$("activity-level").value||!!$("activity-search").value;
  if(!phonics.hidden){
  const steps=extraActivities.filter(a=>a.id.startsWith("fon-"));
- phonics.innerHTML='<div><strong>La isla de los sonidos</strong><span>Escucha, combina y descubre palabras</span></div><div class="island-track">'+steps.map((a,i)=>'<button type="button" data-journey="'+a.id+'" aria-label="'+esc(a.title)+'" title="'+esc(a.title)+'" class="'+(progress.done.includes(a.id)?"visited":"")+'">'+(progress.done.includes(a.id)?"✓":i+1)+'</button>').join("")+'</div>';
+ phonics.innerHTML='<div><strong>La isla de los sonidos</strong><span>Escucha, combina y descubre palabras</span><button type="button" class="btn" data-hunt>Atrapa el sonido · Jugar</button></div><div class="island-track">'+steps.map((a,i)=>'<button type="button" data-journey="'+a.id+'" aria-label="'+esc(a.title)+'" title="'+esc(a.title)+'" class="'+(progress.done.includes(a.id)?"visited":"")+'">'+(progress.done.includes(a.id)?"✓":i+1)+'</button>').join("")+'</div>';
  }
 }
 $("topic-rail").onclick=e=>{
@@ -5548,7 +5598,7 @@ $("topic-rail").onclick=e=>{
  selectBook("");$("activity-topic").value=id;renderCatalog();$("topic-rail").scrollIntoView({block:"start"});
 };
 $("phonics-tour").onclick=e=>{
- const b=e.target.closest("[data-journey]");if(!b)return;
+ if(e.target.closest("[data-hunt]")){soundHunt();return}const b=e.target.closest("[data-journey]");if(!b)return;
  const a=extraActivities.find(a=>a.id===b.dataset.journey);if(a)play(a,"catalog",!!prefs.simple);
 };
 function gameScene(q){
@@ -5582,7 +5632,7 @@ function gameScene(q){
  const line=document.createElement("div");line.className="letter-well";line.setAttribute("aria-live","polite");
  line.innerHTML='<span>Tu respuesta</span><b>?</b>';blank?.after(line);
  }
- if(q.kind==="choice"&&q.options.length<=5&&!q.memorize&&!q.pict){
+ if(q.kind==="choice"&&q.options.length<=5&&!q.memorize&&!q.pict&&q.options.every(opt=>opt.length>3)){
  for(const [i,el] of root.querySelectorAll(".answer").entries())el.dataset.key=String.fromCharCode(65+i);
  }
 }
@@ -5653,7 +5703,7 @@ renderResume();
 setupClassShare();
 const initialAddress=new URLSearchParams(location.search);
 if(!initialAddress.has("actividad")){
-  if(initialAddress.get("tema")==="ingles"){
+  if(initialAddress.get("tema")==="fonetico"){$("activity-topic").value="fonetico";show("catalog");}else   if(initialAddress.get("tema")==="ingles"){
     if(activityTopics.ingles)$("activity-topic").value="ingles";
     show("catalog");
   }else if(initialAddress.get("vista")==="actividades")show("catalog");
