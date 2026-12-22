@@ -2788,12 +2788,12 @@ function autocomplete(inputId,popId){
  // later additions come first, while lessons in the same release keep their teaching sequence.
 function newestCatalogFirst(items){
   const positions=new Map(extraActivities.map((activity,index)=>[activity.id,index]));
-  const labRelease=Math.min(...extraActivities.filter(a=>a.lab==="letters"||a.lab==="syllables").map(a=>positions.get(a.id)));
+  const labRelease=Math.min(...extraActivities.filter(a=>a.lab==="letters"||a.lab==="direct"||a.lab==="inverse").map(a=>positions.get(a.id)));
   const publication=a=>Date.parse(a.publishedAt||"")||0;
-  const batch=a=>(a.lab==="letters"||a.lab==="syllables")?labRelease:positions.get(a.id)??-1;
+  const batch=a=>(a.lab==="letters"||a.lab==="direct"||a.lab==="inverse")?labRelease:positions.get(a.id)??-1;
   return items.sort((x,y)=>{
     const a=x.activity,b=y.activity;
-    return publication(b)-publication(a)||batch(b)-batch(a)||(batch(a)===labRelease?(a.step??0)-(b.step??0):0);
+    return publication(b)-publication(a)||batch(b)-batch(a)||(batch(a)===labRelease?(["letters","direct","inverse"].indexOf(a.lab)-["letters","direct","inverse"].indexOf(b.lab))||(a.step??0)-(b.step??0):0);
   });
 }
 function catalogMatches(){
@@ -2840,7 +2840,7 @@ function activityCard(item){
   const status=locked?" · Bloqueada":progress.done.includes(a.id)?" · Hecha":"";
   const visual=a.questions.find(q=>q.visual)?.visual;
   const tokens=visual?.items || visual?.rows?.flat().filter(Boolean) || a.tokens || subject.tokens;
-  return `<article class="card catalog-card"><div class="catalog-art" style="--activity-tint:${subject.palette[0]}" aria-hidden="true">${illustratedBand(a.tokens||tokens,item.category,a.lab==="letters"?"Aa":a.lab==="syllables"?familiesLab[a.step]+"a / a"+familiesLab[a.step]:"",a.questions.length+" retos")}</div><div class="card-body"><p class="catalog-topic">${esc(subject.label)}${item.level?" · "+levels[item.level-1]:""}${status}</p><h2>${esc(a.title)}</h2><p>${esc(a.topic)}</p></div><div class="actions"><button class="btn primary" data-catalog-action="play" data-catalog-key="${esc(item.key)}" aria-label="Jugar: ${esc(a.title)}"${locked?" disabled":""}>${locked?"Bloqueada":"Jugar"}</button><button class="btn outline" data-catalog-action="pdf" data-catalog-key="${esc(item.key)}" aria-label="Abrir PDF: ${esc(a.title)}">Abrir PDF</button>${catalogShareId(item)?classShareButton(catalogShareId(item),a.title):""}</div></article>`;
+  return `<article class="card catalog-card"><div class="catalog-art" style="--activity-tint:${subject.palette[0]}" aria-hidden="true">${illustratedBand(a.tokens||tokens,item.category,a.lab==="letters"?"Aa":a.lab==="direct"?familiesLab[a.step]+"a":a.lab==="inverse"?"a"+inverseFamiliesLab[a.step]:"",a.questions.length+" retos")}</div><div class="card-body"><p class="catalog-topic">${esc(subject.label)}${item.level?" · "+levels[item.level-1]:""}${status}</p><h2>${esc(a.title)}</h2><p>${esc(a.topic)}</p></div><div class="actions"><button class="btn primary" data-catalog-action="play" data-catalog-key="${esc(item.key)}" aria-label="Jugar: ${esc(a.title)}"${locked?" disabled":""}>${locked?"Bloqueada":"Jugar"}</button><button class="btn outline" data-catalog-action="pdf" data-catalog-key="${esc(item.key)}" aria-label="Abrir PDF: ${esc(a.title)}">Abrir PDF</button>${catalogShareId(item)?classShareButton(catalogShareId(item),a.title):""}</div></article>`;
 }
 const catalogPageSize=12;
 let currentCatalogPage=1,lastCatalogFilter="";
@@ -4071,12 +4071,12 @@ const extraActivities=[
   act("sil-unir","silabas",2,"Une el dibujo y su palabra","Lee y busca su dibujo","unir relacionar palabra dibujo leer","Escribe el nombre de cada dibujo debajo de él.",["casa","sol","pato"],[
     qr("match","Une cada dibujo con su palabra.",["pato = ~pato","luna = ~luna","casa = ~casa","sol = ~sol"]),
     qr("match","Une cada dibujo con su palabra.",["mesa = ~mesa","taza = ~taza","nube = ~nube","flor = ~flor","pez = ~pez"])]),
-  act("sil-inversas","silabas",3,"Sílabas al revés","La vocal va primero: ar, es, al","sílabas inversas ar es al is en","Di cinco palabras que empiecen con «es» y dibuja una.",["árbol","estrella","sol"],[
-    qc("¿Qué sílaba oyes al empezar «árbol»?",["ar","ra","al"],"ar"),
-    qc("¿Qué sílaba oyes al empezar «escoba»?",["se","es","el"],"es"),
-    qc("¿Qué sílaba oyes al empezar «isla»?",["si","il","is"],"is"),
-    qc("¿Qué sílaba oyes al empezar «alto»?",["la","al","ar"],"al"),
-    qr("sort","Pon cada palabra con su sílaba.",["es: escoba, espejo, estrella","al: alto, alma, alfombra","ar: árbol, arco, arena"])]),
+  act("sil-inversas","silabas",3,"Sílabas al revés","La vocal va primero: ar, es, al","sílabas inversas ar es al is en","Piensa en dos palabras que empiecen con «es» y dibuja una.",["árbol","estrella","sol"],[
+    qc("¿Qué sílaba oyes al empezar «árbol»?",["ar","as","al"],"ar"),
+    qc("¿Qué sílaba oyes al empezar «escoba»?",["en","es","el"],"es"),
+    qc("¿Qué sílaba oyes al empezar «isla»?",["in","il","is"],"is"),
+    qc("¿Qué sílaba oyes al empezar «alto»?",["an","al","ar"],"al"),
+    qr("sort","Pon cada palabra con su sílaba.",["es: escoba, espejo, estrella","al: alto, alma, alfombra","ar: árbol, arco, arte"])]),
   /* Cuentos */
   story("cuento-m",1,"La mora de Mimí","m","Mimí tiene una mora. Mamá mira la mora. Mimí le da la mora a mamá.","¿Qué tiene Mimí?",["una mora","un mango","una mesa"],"una mora",["mano","corazón","libro"]),
   story("cuento-p",1,"El pato Pepe","p","Pepe es un pato. Pepe pisa la pila de papel. El papel se pega en su pata.","¿Qué pisa Pepe?",["la pila de papel","una piedra","la pelota"],"la pila de papel",["pato","libro","pelota"]),
@@ -4200,7 +4200,7 @@ const extraActivities=[
     qr("wheel","Gira y cuenta una historia con un inicio, un problema y un final.",["Un pato que quería volar muy alto","Una luna que se quedó dormida","Un oso que perdió su mochila","Una flor que cantaba","Un carro que hablaba"])])
 ];
 const collections=[
-  {title:"Sílabas en juego",category:"silabas",caption:"Arma, busca y lee sílabas",ids:["sil-arma","sil-inicio","sil-falta","sil-memoria","sil-caza","sil-sopa","sil-unir","sil-inversas"],tokens:["pato","mesa","luna"]},
+  {title:"Sílabas en juego",category:"silabas",caption:"Arma, busca y lee sílabas",ids:["sil-arma","sil-inicio","sil-falta","sil-memoria","sil-caza","sil-sopa","sil-unir"],tokens:["pato","mesa","luna"]},
   {title:"Cuentos para leer",category:"lectura",caption:"Seis cuentos cortos con su pregunta",ids:["cuento-m","cuento-p","cuento-s","cuento-l","cuento-t","cuento-d"],tokens:["libro","pato","luna"]},
   {title:"Lectura en pirámide",category:"lectura",caption:"Tarjetas para leer con ritmo",ids:["fluidez-1","fluidez-2"],tokens:["sapo","pez","flor"]},
   {title:"Mente atenta",category:"atencion",caption:"Buscar, comparar y enfocarse",ids:["atencion-caza","atencion-letras","atencion-colores","atencion-patron","atencion-numeros"],tokens:["estrella","corazón","círculo"]},
@@ -5142,7 +5142,8 @@ for(const [id,[prompt,options,tip,why,more]] of Object.entries(bookChallenges)){
  if(a)a.questions.push(qc(prompt,[options[1],options[0],options[2]],options[0],{tip,why,challenge:true,...more}));
 }
 
-const vowelsLab=[..."aeiou"],familiesLab=[..."mplsdftn"];
+const vowelsLab=[..."aeiou"],familiesLab=[..."mplsdftn"],inverseFamiliesLab=[..."lsnr"];
+const labLabel={letters:"El orden de las letras",direct:"Sílabas directas",inverse:"Sílabas inversas"};
 const letterSteps=[
  ["Vocales","a:avión e:estrella i:iguana o:oso u:uva"],
  ["Primeras consonantes","m:mano p:pato l:luna s:sol t:taza d:dado n:nube"],
@@ -5167,23 +5168,33 @@ function buildLabBooks(){
  if(i===4)qs.push(qc("Un solo sonido, dos letras. ¿Qué falta en mo__ila?",["ch","ll","rr"],"ch",{sample:"mochila",mask:"mo__ila",tip:"Escucha la parte del medio de mochila.",why:"Mo · chi · la lleva ch."}));
  return {...act("ruta-letras-"+(i+1),"fonetico",1+Math.floor(i/2),title,"Etapa "+(i+1)+" de 6 · "+(i===5?"Lee y escribe":pairs.map(p=>p[0]).join("  ")),"abecedario alfabeto orden de las letras consonantes vocales aprender a leer","Busca dos palabras de esta etapa en casa. Escríbelas y rodea las letras que practicaste.",[["avión","oso","uva"],["mano","pato","luna"],["flor","casa","gato"],["libro","estrella"],["mochila","perro"],["luna","pato","pelota"]][i],qs),lab:"letters",step:i};
  });
- const syllables=familiesLab.map((c,i)=>{
+ const syllables=(kind)=>{
+ const inverse=kind==="inverse",families=inverse?inverseFamiliesLab:familiesLab;
+ const form=(c,v)=>inverse?v+c:c+v;
+ return families.map((c,i)=>{
  const qs=vowelsLab.map((v,j)=>{
- const inv=(i+j)%2===0,answer=inv?v+c:c+v,opposite=inv?c+v:v+c;
- return qc("¿Qué sílaba empieza con «"+answer[0]+"» y termina con «"+answer[1]+"»?",[opposite,answer,inv?vowelsLab[(j+1)%5]+c:c+vowelsLab[(j+1)%5]],answer,{mask:answer[0]+"  →  "+answer[1],tip:"Lee de izquierda a derecha. ¿Cuál de las dos letras va delante?",why:answer+" es "+(inv?"inversa. Va la vocal antes de la consonante.":"directa. Va la consonante antes de la vocal.")});
+ const answer=form(c,v),first=answer[0],last=answer[1];
+ const next=vowelsLab[(j+1)%5],other=vowelsLab[(j+2)%5];
+ return qc("¿Qué sílaba empieza con «"+first+"» y termina con «"+last+"»?",[form(c,next),answer,form(c,other)],answer,{mask:first+"  →  "+last,tip:inverse?"Di primero la vocal. Después, añade el sonido de la consonante.":"Di primero el sonido de la consonante. Después, añade la vocal.",why:(inverse?"La vocal":"La consonante")+" va primero: "+first+" + "+last+" = "+answer+"."});
  });
- for(const v of ["e","u"])qs.push({kind:"write",prompt:"Invierte «"+c+v+"». Escribe la sílaba que resulta.",options:[],answer:v+c,mask:c+v+"  →  ?",tip:"Cambia las letras de lugar. Pon la vocal al principio.",why:c+v+" al revés se escribe "+v+c+"."});
- return {...act("silabario-"+c,"silabas",1+Math.floor(i/3),"Sílabas con "+c,"Directas e inversas · "+c+"a / a"+c,"silabario vocal consonante sílabas directas inversas","Recorta cinco vocales y una "+c+". Coloca la consonante a cada lado de una vocal y lee las dos combinaciones.",[["mano"],["pato"],["luna"],["sol"],["dado"],["flor"],["taza"],["nube"]][i],qs),lab:"syllables",step:i};
+ for(const v of ["e","u"]){const answer=form(c,v);qs.push({kind:"write",prompt:"Junta los sonidos en el orden indicado. Escribe la sílaba.",options:[],answer,mask:answer[0]+" + "+answer[1]+"  →  ?",tip:"Lee de izquierda a derecha y une los sonidos.",why:answer[0]+" + "+answer[1]+" = "+answer+"."});}
+ const tokens=(inverse?[["árbol","sol"],["estrella"],["nube"],["arco","árbol"]]:[["mano"],["pato"],["luna"],["sol"],["dado"],["flor"],["taza"],["nube"]])[i];
+ return {...act((inverse?"silabario-inversas-":"silabario-")+c,"silabas",1+Math.floor(i/3),(inverse?"Inversas con ":"Directas con ")+c,form(c,"a")+", "+form(c,"e")+", "+form(c,"i")+", "+form(c,"o")+" y "+form(c,"u"),"silabario vocal consonante "+labLabel[kind].toLowerCase(),inverse?"Recorta cinco vocales y una "+c+". Pon cada vocal antes de la consonante y lee lo que formaste.":"Recorta cinco vocales y una "+c+". Cambia la vocal que va después de la consonante y lee cada combinación.",tokens,qs),lab:kind,step:i};
  });
- extraActivities.push(...path,...syllables);
- collections.unshift({title:"El orden de las letras",category:"fonetico",caption:"De las vocales a las palabras",ids:path.map(a=>a.id),tokens:["estrella","manzana","libro"],lab:"letters"},{title:"Silabario",category:"silabas",caption:"Sílabas directas e inversas",ids:syllables.map(a=>a.id),tokens:["mano","pato","luna"],lab:"syllables"});
+ };
+ const direct=syllables("direct"),inverse=syllables("inverse");
+ extraActivities.push(...path,...direct,...inverse);
+ collections.unshift(
+ {title:labLabel.letters,category:"fonetico",caption:"De las vocales a las palabras",ids:path.map(a=>a.id),tokens:["estrella","manzana","libro"],lab:"letters"},
+ {title:labLabel.direct,category:"silabas",caption:"Consonante + vocal · ma, pe, ti",ids:direct.map(a=>a.id),tokens:["mano","pato","luna"],lab:"direct"},
+ {title:labLabel.inverse,category:"silabas",caption:"Vocal + consonante · al, es, ar",ids:[...inverse.map(a=>a.id),"sil-inversas"],tokens:["árbol","estrella","sol"],lab:"inverse"});
 }
 function labTable(a){
- const letters=a.lab==="letters",list=letters?letterSteps:familiesLab;
+ const letters=a.lab==="letters",inverse=a.lab==="inverse",list=letters?letterSteps:inverse?inverseFamiliesLab:familiesLab;
  const nav=list.map((item,i)=>'<button type="button" data-lab="'+i+'" '+(a.step===i?'aria-current="step"':'')+' aria-label="'+(letters?"Etapa "+(i+1)+" · "+item.title:"Sílabas con "+item)+'">'+(letters?i+1:item)+'</button>').join("");
- const row=i=>{const c=familiesLab[i];return [false,true].map(inv=>'<div class="lab-row"><b>'+(inv?"Inversa":"Directa")+'</b>'+vowelsLab.map(v=>{const s=inv?v+c:c+v;return speaker(s,s,"lab-key")}).join("")+'</div>').join("")};
+ const row=i=>{const c=list[i];return '<div class="lab-row"><b>'+c+'</b>'+vowelsLab.map(v=>{const t=inverse?v+c:c+v;return speaker(t,t,"lab-key")}).join("")+'</div>'};
  const buttons=letters?'<div class="pair-bank">'+list[a.step].pairs.map(([k,w])=>'<button type="button" data-hear="'+w+'"><b>'+k+'</b> '+w+'</button>').join("")+'</div>':row(a.step);
- return '<div class="lab-panel"><strong>'+(letters?"El orden de las letras":"Silabario")+'</strong><div class="lab-nav">'+nav+'</div><p>Toca para escuchar los ejemplos.</p>'+buttons+'<details><summary>'+(letters?"Ver las seis etapas":"Ver el silabario completo")+'</summary>'+list.map((e,i)=>letters?'<p><b>'+(i+1)+' · '+e.title+'</b><br>'+e.pairs.map(p=>p[0]).join(" · ")+'</p>':'<p><b>Letra '+e+'</b></p>'+row(i)).join("")+'</details></div>';
+ return '<div class="lab-panel"><strong>'+labLabel[a.lab]+'</strong><div class="lab-nav">'+nav+'</div><p>Toca para escuchar los ejemplos.</p>'+buttons+'<details><summary>'+(letters?"Ver las seis etapas":"Ver todas las sílabas de este cuadernillo")+'</summary>'+list.map((e,i)=>letters?'<p><b>'+(i+1)+' · '+e.title+'</b><br>'+e.pairs.map(p=>p[0]).join(" · ")+'</p>':row(i)).join("")+'</details></div>';
 }
 buildLabBooks();
 
@@ -5199,7 +5210,7 @@ function illustratedBand(tokens,category,label="",stamp=""){
  return '<div class="book-scene" style="background:'+sky[id]+'">'+bg+'<div class="book-objects">'+list.map(t=>wordArtMarkup(t)).join("")+'</div>'+(label?'<b class="cover-type">'+esc(label)+'</b>':'')+(stamp?'<small>'+esc(stamp)+'</small>':'')+'</div>';
 }
 function bookCardArt(c,i){
- const tags=["Aa","ma · am","ABC","3 + 2","", "", "Hello!","pa · to","al · ar","ma","s · o · l","Aa","Leo","","","","2 + 3","","","",""];
+ const tags=["Aa","ma · pe","al · es","ABC","3 + 2","", "", "Hello!","pa · to","al · ar","ma","s · o · l","Aa","Leo","","","","2 + 3","","","",""];
  return illustratedBand(c.tokens,c.category,tags[i],String(i+1).padStart(2,"0"));
 }
 const timelineLabels=["Al principio","Luego","Al final"];
@@ -5230,7 +5241,7 @@ function drawTimeline(){
 
 function labReference(c){
  const {canvas,ctx}=newSheet(),letters=c.lab==="letters",x=sheetMargin,w=sheetWidth-2*x;
- workbookHeader(ctx,c.category,letters?"El orden de las letras":"Silabario",letters?"De las vocales a la escritura · Sigue tu ritmo":"Lee en parejas. Arriba va la directa y abajo, la inversa.");
+ workbookHeader(ctx,c.category,labLabel[c.lab],letters?"De las vocales a la escritura · Sigue tu ritmo":c.caption);
  const colors=["#fce4ef","#ffe2c7","#fff2b7","#dff4cd","#d4effd","#e9e2ff"];
  if(letters){
  letterSteps.forEach(({title,pairs},i)=>{
@@ -5244,13 +5255,13 @@ function labReference(c){
  }else{
  const cw=w/6;ctx.save();ctx.textAlign="center";
  vowelsLab.forEach((v,i)=>sheetText(ctx,v,x+(i+1.5)*cw,184,22,"bold","#573193"));
- familiesLab.forEach((c,r)=>{
- const y=196+r*68;sheetBox(ctx,x,y,w,64,colors[r%6]);sheetBox(ctx,x+cw,y+32,w-cw,31,"#faf8ff","#ddd4f2");
- sheetText(ctx,c,x+cw/2,y+41,25,"bold","#442768");
- vowelsLab.forEach((v,i)=>{const mid=x+(i+1.5)*cw;sheetText(ctx,c+v,mid,y+23,20,"bold");sheetText(ctx,v+c,mid,y+55,20,"bold","#5a3296");});
+ (c.lab==="inverse"?inverseFamiliesLab:familiesLab).forEach((letter,r)=>{
+ const y=196+r*68;sheetBox(ctx,x,y,w,64,colors[r%6]);
+ sheetText(ctx,letter,x+cw/2,y+41,25,"bold","#442768");
+ vowelsLab.forEach((v,i)=>{const mid=x+(i+1.5)*cw;sheetText(ctx,c.lab==="inverse"?v+letter:letter+v,mid,y+41,23,"bold","#5a3296");});
  });ctx.restore();
  }
- sheetText(ctx,letters?"Rodea las letras que reconoces y escribe una palabra nueva.":"Elige un par. Léelo, tápalo y vuelve a escribirlo de memoria.",x,765,14,"bold","#573193");
+ sheetText(ctx,letters?"Rodea las letras que reconoces y escribe una palabra nueva.":"Elige una sílaba. Léela, tápala y vuelve a escribirla de memoria.",x,765,14,"bold","#573193");
  return canvas;
 }
 function solutionPages(c,acts){
@@ -5391,7 +5402,7 @@ function selectBook(value){
  activeSuggestionKey="";$("search-form").reset();$("book-filter").value=value;
 }
 // New cuadernillos are registered at the front of collections.
-const recentBooks=collections.slice(0,2);
+const recentBooks=collections.slice(0,3);
 $("catalog-new-grid").innerHTML=recentBooks.map((c,i)=>
  '<article class="catalog-new-card"><h3>'+esc(c.title)+'</h3><p>'+esc(c.caption)+'</p>'+
  '<div class="actions"><button type="button" class="btn primary" data-new-book="'+i+'">Ver actividades</button>'+
