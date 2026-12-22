@@ -3133,7 +3133,7 @@ function printedBook(c,acts){
  for(const [px,py,r,color] of [[110,283,122,"#8de1c3"],[460,301,160,"#8de1c3"],[290,478,279,"#cef29f"]]){
  ctx.beginPath();ctx.arc(px,py,r,0,7);ctx.fillStyle=color;ctx.fill();
  }
- for(const [px,py] of [[67,65],[495,76],[182,150],[422,145],[134,124]])drawActivityToken(ctx,"estrella",px,py,20);
+ for(const [px,py] of [[67,65],[495,76],[182,150],[422,145],[89,145]])drawActivityToken(ctx,"estrella",px,py,20);
  typeFit(ctx,"CHISPAS PARA APRENDER",297,72,300,13,"#5e3796","center");
  typeFit(ctx,c.title,297,111,403,34,"#402171","center");
  typeFit(ctx,c.caption,297,134,409,15,"#323360","center");
@@ -3365,7 +3365,7 @@ function worksheet(a){
   }
   function dotAt(cx,cy){ctx.beginPath();ctx.arc(cx,cy,5,0,Math.PI*2);ctx.fillStyle="#2b2340";ctx.fill();}
   function richRow(q){
-    if(q.visual){const h=q.visual.rows?Math.min(170,q.visual.rows.length*58):84;reserve(h+12);drawScene(ctx,q.visual,x,y,w,h,"#f4effb");y+=h+12;}
+    if(q.visual){const h=q.visual.rows?Math.min(150,q.visual.rows.length*47):84;reserve(h+12);drawScene(ctx,q.visual,x,y,w,h,"#f4effb");y+=h+12;}
     if(q.big){reserve(76);sheetText(ctx,q.big.text,x+12,y+56,52,"bold",paintHex(q.big.color)||"#252044");y+=76;}
     if(q.memorize){
       const it=q.memorize.items||[];
@@ -3494,7 +3494,7 @@ q.options.forEach((line,j)=>{const [fill,ink]=paperColors[j%6];sheetBox(ctx,x,y,
     ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}ctx.strokeStyle="#6b5a8a";ctx.lineWidth=1.3;ctx.stroke();ctx.restore();
   }
  function tiles(q,idx,start,width,height,options){
- const len=options.length,cols=Math.min(q.pict?4:5,len),gap=8;
+ const len=options.length,cols=Math.min(5,len),gap=8;
  ctx.font="bold 15px Arial";
  let count=cols;
  if(!q.pict&&!q.mask)while(count>1&&options.some(s=>ctx.measureText(plainText(s)).width>(width+gap)/count-25))count--;
@@ -3532,7 +3532,7 @@ q.options.forEach((line,j)=>{const [fill,ink]=paperColors[j%6];sheetBox(ctx,x,y,
  else {sheetBox(ctx,x+230,7,w-242,54,"#fff");pencilLine(ctx,x+244,47,w-270);pencilLine(ctx,x+244,28,w-270,true);}
  y=70;return;
  }
- let wording=prompt;
+ let wording=steps&&!allSteps?prompt+" Numera del 1 al 3.":prompt;
  if(!allChoice&&q.kind==="choice"&&!/rodea/i.test(prompt))wording+=" Rodea la respuesta.";
  const lines=sheetLines(ctx,wording,w-53,16,"bold");
  const h=17+lines.length*20;
@@ -3541,6 +3541,10 @@ q.options.forEach((line,j)=>{const [fill,ink]=paperColors[j%6];sheetBox(ctx,x,y,
  y=h+7;
  if(q.hint&&!common){paragraph(q.hint,15,"normal",6,20);y+=5;}
  model(q);
+ if(q.visual?.rows?.length===2&&q.kind==="choice"&&q.pict&&q.options.length<=3&&q.visual.rows[0].length<=4){
+ const begin=y;
+ drawScene(ctx,q.visual,x,y,218,117,tint);y+=25;tiles(q,i,x+232,w-232,67,seededShuffle(q.options,q.prompt));y=begin+121;return;
+ }
  if(richRow(q))return;
  if(steps){
  q.options.forEach((v,j)=>{
@@ -3556,7 +3560,7 @@ q.options.forEach((line,j)=>{const [fill,ink]=paperColors[j%6];sheetBox(ctx,x,y,
  let opts=q.options.slice();
  if(q.kind==="order"&&split(q.answer).join("|")===opts.join("|"))opts.push(opts.shift());
  if(q.kind==="choice"&&a.lab!=="letters"&&opts.length>1){const offset=(i+1)%opts.length;opts.push(...opts.splice(0,offset));}
- tiles(q,i,x,w,q.pict?61:39,opts);
+ tiles(q,i,x,w,q.pict?(q.visual?.rows?53:61):39,opts);
  if(q.kind==="choice")return;
  }
  for(let j=0;j<(q.free?3:1);j++){pencilLine(ctx,x,y+13,w,true);pencilLine(ctx,x,y+33,w);y+=43;}
@@ -3581,21 +3585,27 @@ q.options.forEach((line,j)=>{const [fill,ink]=paperColors[j%6];sheetBox(ctx,x,y,
  if(headerLines.length){sheetBox(ctx,x,147,w,start-156,"#fff4d7");headerLines.forEach((s,i)=>sheetText(ctx,s,x+12,165+i*19,15));}
  const total=list.reduce((s,r)=>s+r.h,0);
  const scale=Math.min(1,(space-(list.length-1)*10)/total);
- const gap=Math.min(30,(space-total*scale)/Math.max(1,list.length-1));
+ const gap=Math.min(allSteps?10:24,(space-total*scale)/Math.max(1,list.length-1));
  let top=start;
  for(const row of list){
  ctx.save();ctx.translate((1-scale)*sheetWidth/2,top);ctx.scale(scale,scale);
  render(row.q,row.i);ctx.restore();top+=row.h*scale+gap;
  }
  const left=774-top;
- if(left>80){
+ if(allSteps&&left>=96){
+ typeFit(ctx,a.id==="serie-dia"?"Dibuja tu mañana en tres pasos.":"Dibuja otra historia en tres pasos.",x,top+16,w,16);
+ ["Al principio","Luego","Al final"].forEach((caption,i)=>{
+ const bx=x+i*167;sheetBox(ctx,bx,top+25,159,left-25,"#fff","#a494c9");
+ sheetBox(ctx,bx,top+25,159,23,paperColors[i][0]);typeFit(ctx,caption,bx+79,top+41,146,13,paperColors[i][1],"center");
+ });
+ }else if(left>80){
  const hint=a.extra&&list===groups.at(-1)?a.extra:"Dibuja una pista para recordar lo que aprendiste.";
  const ls=sheetLines(ctx,hint,w-86,14,"normal");
  sheetBox(ctx,x,top,w,left,"#fff","#af96d5");
  sheetBox(ctx,x,top,w,33,"#f0eaff");
  typeFit(ctx,"Ahora tú",x+12,top+22,113,16,"#563191");
  if(left>105)drawActivityToken(ctx,"estrella",x+10,top+40,50);
- if(ls.length*18+42<left)ls.forEach((s,i)=>typeFit(ctx,s,x+71,top+55+i*18,w-86,14));
+ if(ls.length*18+42<left-(left>150?39:0))ls.forEach((s,i)=>typeFit(ctx,s,x+71,top+55+i*18,w-86,14));
  else typeFit(ctx,"Dibuja tu parte favorita.",x+120,top+22,w-133,14);
  if(left>150){pencilLine(ctx,x+19,746,w-38,true);pencilLine(ctx,x+19,764,w-38);}
  }
@@ -3671,8 +3681,54 @@ function imagePdf(canvases){
 function cutoutSheet(activity,opts){
   const create=globalThis.ChispasPrint;
   if(!create)return null;
-  return create({newSheet,sheetBox,sheetText,sheetLines,sheetFooter,drawActivityToken,artKey,split,width:sheetWidth,margin:sheetMargin})
-    .make(activity,{fallback:subjectIllustrations[activity.category]||[],...opts});
+  const print=create({newSheet,sheetBox,sheetText,sheetLines,sheetFooter,drawActivityToken,artKey,split,width:sheetWidth,margin:sheetMargin});
+ const safe={...activity,questions:activity.questions.map(q=>({...q,prompt:String(q.prompt||"").replace(/\b(Toca|Pulsa|Señala|Selecciona)\b/g,"Elige").replace(/Escucha/g,"Lee en voz alta")}))};
+ if(activity.lab&&activity.questions[0]?.mask){
+ const tasks=activity.questions.filter(q=>q.mask&&q.kind==="choice").slice(0,5);
+ const {ctx,canvas}=newSheet(),letters=activity.lab==="letters";
+ workbookHeader(ctx,activity.category,"Recorta y pega",letters?"Pega cada letra junto a la palabra que completa.":"Pega la sílaba que forman los dos sonidos.");
+ authorLine(ctx,171);
+ const row=Math.min(114,420/tasks.length);
+ tasks.forEach((q,i)=>{
+ const y=189+i*row,[fill,ink]=paperColors[i];
+ sheetBox(ctx,51,y,493,row-6,fill);badgePrint(ctx,i+1,63,y+row/2-17,ink);
+ const k=artKey(q.sample);
+ if(k)drawActivityToken(ctx,k,103,y+row/2-35,62);
+ else if(letters)typeFit(ctx,q.sample,105,y+row/2+4,81,14,ink);
+ typeFit(ctx,q.mask,195,y+row/2+5,195,25,ink);
+ sheetBox(ctx,425,y+row/2-37,98,68,"#fff","#887cae");
+ });
+ if(tasks.length<4){typeFit(ctx,"Escribe otra palabra con una de estas letras.",51,565,470,16);pencilLine(ctx,51,602,493);}
+ typeFit(ctx,"Recorta por las líneas de puntos.",51,646,470,17);
+ const deck=seededShuffle(tasks.map(q=>q.answer),activity.id);
+ if(deck.every((v,i)=>v===tasks[i].answer))deck.push(deck.shift());
+ deck.forEach((t,i)=>{const bx=(595-99*deck.length)/2+i*99;ctx.save();ctx.strokeStyle="#50356e";ctx.setLineDash([4,4]);ctx.strokeRect(bx,662,94,64);ctx.restore();typeFit(ctx,t,bx+47,705,84,30,"#382061","center");});
+ typeFit(ctx,"Lee en voz alta cada fila que completaste.",51,761,470,15);
+ return canvas;
+ }
+ const config={fallback:subjectIllustrations[activity.category]||[],...opts};
+ const plan=print.choose(safe,config.fallback);
+ const cv=print.make(safe,config),ctx=cv.getContext("2d");
+ if(plan.type==="order"){
+ const q=safe.questions.find(q=>q.kind==="order"&&q.prompt===plan.prompt);
+ const idx=safe.questions.indexOf(q),steps=q&&timeline(safe,q),count=plan.piece.length;
+ const cw=Math.min(155,(493-(count-1)*10)/count),start=(595-(cw*count+10*(count-1)))/2;
+ ctx.fillStyle="#f8f5ff";ctx.fillRect(54,375,487,18);
+ ctx.fillStyle="#e9f8f4";ctx.fillRect(55,721,485,37);
+ typeFit(ctx,steps?"Cuenta qué ocurre al principio, luego y al final.":"Lee lo que formaste. ¿Qué pista te ayudó a ordenarlo?",64,744,460,14);
+ plan.piece.forEach((card,i)=>{
+ const bx=start+i*(cw+10),mid=bx+cw/2;
+ typeFit(ctx,steps?["Al principio","Luego","Al final"][i]:"Pieza "+(i+1),mid,389,cw-7,13,"#503287","center");
+ if(steps||q?.pict&&artKey(card.text)){
+ ctx.fillStyle="#fff";ctx.fillRect(bx+2,566,cw-4,106);
+ if(steps)routineDrawing(ctx,safe,q,idx,card.text,mid,570);
+ else drawActivityToken(ctx,card.text,mid-31,568,62);
+ sheetLines(ctx,card.text,cw-10,13,"bold").forEach((line,r)=>typeFit(ctx,line,mid,646+15*r,cw-10,13,"#322045","center"));
+ }
+ });
+ }
+ return cv;
+
 }
 function pdf(activity){
   previewSheets(activity.title,filename(activity.title)+"-ficha.pdf",()=>{
