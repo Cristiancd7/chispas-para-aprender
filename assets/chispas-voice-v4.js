@@ -35,6 +35,7 @@
   function flush(){
     if(busy||!queue.length)return;
     const job=queue.shift(),token=turn;
+    if(job.character==="chispita"&&window.ChispitaHost?.enabled===false){flush();return;}
     busy=true;
     const current=()=>token===turn;
     const done=(error)=>{
@@ -82,6 +83,7 @@
     }catch{}
   }
   function speak(text,opts={}){
+    if(opts.character==="chispita"&&window.ChispitaHost?.enabled===false)return true;
     const line=String(text??"").trim().replace(/_+/g," blank ");
     if(!line)return false;
     const lang=opts.lang||"en-US",key=language(lang)+"|"+normalize(line),recorded=hasKey(key);
