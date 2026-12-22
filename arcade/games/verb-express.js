@@ -60,7 +60,7 @@ const save=()=>{try{localStorage.setItem('verbexpress-v1',JSON.stringify({...S,s
 
 /* sound and voice */
 let sound=true,ac=null;
-function say(t,queue){if(!sound)return;window.ChisVoice?.speak(t.replace(/✕/g,'X').replace(/\b[A-Z]{2,}\b/g,m=>m.toLowerCase()),{queue,onstart:()=>window.ChisArcade?.duck(Math.min(8000,500+t.length*85))});}
+function say(t,queue){if(!sound)return;window.ChisVoice?.speak(t.replace(/✕/g,'X').replace(/\b[A-Z]{2,}\b/g,m=>m.toLowerCase()),{queue,character:"chispita",onstart:()=>window.ChisArcade?.duck(Math.min(8000,500+t.length*85))});}
 function tone(f,d,t0,type){if(!sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.type=type||'square';o.frequency.value=f;const t=ac.currentTime+(t0||0);g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
 const blip=()=>tone(660,.06),ding=()=>{tone(988,.08);tone(1319,.12,.08)},boo=()=>{tone(196,.12,0,'sawtooth');tone(147,.2,.12,'sawtooth')};
 const yay=()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.12,i*.09));

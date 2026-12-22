@@ -39,8 +39,9 @@ article:hover canvas{transform:scale(1.04)}article h2{font-size:clamp(34px,3.2vw
 @media(max-height:540px){#reading{height:3.7em;font-size:12px}}
 @media(max-height:720px) and (min-width:960px){main{padding:18px 0}main>p{margin:5px 0 16px}article{min-height:220px;padding:22px}}
 </style>
+<script defer src="../assets/chispita-host.js?v=1"></script>
 <body>
-<script src="../assets/chispas-voice.js?v=2" defer></script>
+<script src="../assets/chispas-voice.js?v=3" defer></script>
 <div id="home">
 <header><a class="back" href="../">← Inicio</a><b><span>✦</span> Chispas para aprender</b></header>
 <main><h1>Entorno</h1><p>Elige un lugar para explorar en 3D. Toca lo que te dé curiosidad y escucha su nombre en inglés.</p>
@@ -168,7 +169,7 @@ let comp=null,rp=null,bl=null;
 
 let VW=1,VH=1;function rs(){VW=stage.clientWidth;VH=stage.clientHeight;R.setSize(VW,VH);cam.aspect=VW/VH;cam.updateProjectionMatrix();if(comp)comp.setSize(VW,VH)}
 new ResizeObserver(rs).observe(stage);rs();
-function say(t){read(t);if(!muted)window.ChisVoice?.speak(t,{lang:'en-US',rate:.86});}
+function say(t){read(t);if(!muted)window.ChisVoice?.speak(t,{lang:'en-US',character:'chispita',rate:.86});}
 let AC=null;const ac=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}return AC};
 function thunder(){if(muted)return;const a=ac();if(!a)return;const d=3,b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),c=b.getChannelData(0);let l=0;for(let i=0;i<c.length;i++){l=(l+.02*(Math.random()*2-1))/1.02;c[i]=l*4*Math.pow(1-i/c.length,2)}const s=a.createBufferSource();s.buffer=b;const g=a.createGain();g.gain.value=1.6;s.connect(g).connect(a.destination);s.start()}
 function jingle(){if(muted)return;const a=ac();if(!a)return;const F={C:523.25,D:587.33,E:659.25,F:698.46,G:783.99};let t=a.currentTime+.05;'E1E1E2E1E1E2E1G1C1.5D.5E4F1F1F1.5F.5F1E1E1E.5E.5E1D1D1E1D2G2'.match(/[A-G][\d.]+/g).forEach(n=>{const d=parseFloat(n.slice(1))*.22,o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.value=F[n[0]];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d*.95);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d);t+=d})}

@@ -23,7 +23,10 @@
 <script defer src="assets/studio-action.js?v=1"></script>
 <script defer src="assets/studio-puzzles.js?v=1"></script>
 <script defer src="assets/studio-extras.js?v=1"></script>
-<script defer src="assets/chispas-voice.js?v=2"></script>
+<script defer src="assets/chispas-voice.js?v=3"></script>
+<script defer src="assets/chispita-host.js?v=1"></script>
+<link rel="stylesheet" href="assets/chispas-activity-motion.css?v=1">
+<script defer src="assets/chispas-activity-motion.js?v=1"></script>
 <script defer src="assets/studio-media.js?v=2"></script>
 <link rel="stylesheet" href="assets/studio-art.css?v=1">
 <script defer src="assets/studio-art.js?v=1"></script>
@@ -818,7 +821,7 @@ html.contrast :is(.mem-card,.m-item,.chip,.sort-bin,.ws-cell,.spot-cell,.memo,.r
 <link rel="stylesheet" href="assets/chispas-layout.css?v=1">
 <link rel="stylesheet" href="assets/chispas-polish.css?v=1">
 <link rel="stylesheet" href="assets/avatar-looks.css?v=2">
-<script src="assets/chispas-polish.js?v=5" defer></script>
+<script src="assets/chispas-polish.js?v=6" defer></script>
 <style>@media screen{#collections:not(.all-books) article.collection-card:nth-of-type(n+7){display:none!important}#more-books{margin:1rem 0}#home-suggestions{max-height:min(42dvh,22rem);overflow:auto;overscroll-behavior:contain}}</style><style>
  @media(min-width:921px) and (max-width:1460px){
  .head-row .nav:has(#nav-entorno){display:grid!important;grid-template-columns:repeat(7,auto)!important;gap:2px}
@@ -1612,7 +1615,7 @@ function speak(text,language="es-CO"){
     return true;
   }
   if((prefs.voiceMode||voiceDefaults.mode)==="offline"&&oldClip())return;
-  if(window.ChisVoice?.speak(content,{lang:language,rate:slow?.80:1,onerror:e=>{
+  if(window.ChisVoice?.speak(content,{lang:language,character:"chispita",rate:slow?.80:1,onerror:e=>{
     if(!["canceled","interrupted"].includes(e.error)&&!oldClip())missing();
   }}))return;
   if(!oldClip())missing();
@@ -1792,6 +1795,9 @@ function choicesMarkup(q){
   return `<div class="answers">${session.pieces.map((value,i)=>`<div class="answer-wrap"><button class="answer ${q.pict?"pict-answer":""}" data-game="choice" data-i="${i}" data-say="${esc(value)}" data-say-lang="${session.activity.category==="ingles"?"en-US":"es-CO"}" ${session.activity.category==="ingles"?'lang="en"':""} ${q.pict?`aria-label="${esc(value)}"`:""}>${q.pict?`${wordArtMarkup(value)}<span class="option-word" data-picture-label ${prefs.text?"":"hidden"}>${esc(value)}</span>`:esc(value)}</button>${speaker(value,"Escuchar opción "+(i+1),"btn outline small hear-answer",session.activity.category==="ingles"?"en-US":"es-CO")}</div>`).join("")}</div>`;
 }
 function play(activity, returnView="home", practice=false) {
+  if(activity.id==="present-simple-express"){location.assign("arcade/present-rail.html?from=actividades&v=train-activity");return;}
+  $("game").dataset.chispitaActivity=activity.id||activity.title;
+  $("game").dataset.chispitaLanguage=activity.category==="ingles"?"en":"es";
   session = {activity,returnView,practice,index:0,score:0};
   show("game");
   next();
@@ -2702,7 +2708,7 @@ function itemDetails(item){const a=item.activity;return [a.topic,activityTopics[
 function arcadeMatches(query){
   const words=searchWords(query);
   if(words.join("").length<3)return [];
-  return [["Present Simple Express","el tren del presente presente simple ferrocarril vagones oraciones","arcade/present-rail.html?ui=3"],["Picture Puzzle","rompecabezas imágenes puzle puzzle","arcade/campaign.html?ui=3&juego=picture-puzzle"],["Verb Express","tren de verbos verbos tren pip","arcade/campaign.html?ui=3&juego=verb-express"],["Forest Memory","memoria bosque parejas","arcade/campaign.html?ui=3&juego=memoria-del-bosque&v=12"],["Reef Routes","arrecife rutas tortuga","arcade/campaign.html?ui=3&juego=reef-routes&v=12"],["Firefly Rhythm","ritmo luciérnagas","arcade/campaign.html?ui=3&juego=ritmo-de-luciernagas&v=12"],["Word Detectives","detectives palabras mapa","arcade/campaign.html?ui=3&juego=detectives-de-palabras&v=12"],["Sky Courier","globos cielo correo","arcade/campaign.html?ui=3&juego=sky-courier&v=12"],["Story Steps","historias cuentos","arcade/campaign.html?ui=3&juego=story-steps&v=12"],["Word Puzzle Expedition","palabras letras ortografía","arcade/campaign.html?ui=3&juego=word-puzzle-expedition&modo=letras&v=12"],["Radio Rescue","radio rescate","arcade/campaign.html?ui=3&juego=radio-rescue&v=12"]].filter(([name,tags])=>{
+  return [["Picture Puzzle","rompecabezas imágenes puzle puzzle","arcade/campaign.html?ui=3&juego=picture-puzzle"],["Verb Express","tren de verbos verbos tren pip","arcade/campaign.html?ui=3&juego=verb-express"],["Forest Memory","memoria bosque parejas","arcade/campaign.html?ui=3&juego=memoria-del-bosque&v=12"],["Reef Routes","arrecife rutas tortuga","arcade/campaign.html?ui=3&juego=reef-routes&v=12"],["Firefly Rhythm","ritmo luciérnagas","arcade/campaign.html?ui=3&juego=ritmo-de-luciernagas&v=12"],["Word Detectives","detectives palabras mapa","arcade/campaign.html?ui=3&juego=detectives-de-palabras&v=12"],["Sky Courier","globos cielo correo","arcade/campaign.html?ui=3&juego=sky-courier&v=12"],["Story Steps","historias cuentos","arcade/campaign.html?ui=3&juego=story-steps&v=12"],["Word Puzzle Expedition","palabras letras ortografía","arcade/campaign.html?ui=3&juego=word-puzzle-expedition&modo=letras&v=12"],["Radio Rescue","radio rescate","arcade/campaign.html?ui=3&juego=radio-rescue&v=12"]].filter(([name,tags])=>{
     const tokens=searchWords(name+" "+tags+" arcade");
     return words.every(w=>tokens.some(t=>t.startsWith(w)));
   }).map(([label,tags,url])=>({label,detail:"Juego del Arcade",url}));
@@ -2819,7 +2825,7 @@ function activityCard(item){
   const status=locked?" · Bloqueada":progress.done.includes(a.id)?" · Hecha":"";
   const visual=a.questions.find(q=>q.visual)?.visual;
   const tokens=visual?.items || visual?.rows?.flat().filter(Boolean) || a.tokens || subject.tokens;
-  return `<article class="card catalog-card"><div class="catalog-art" style="--activity-tint:${subject.palette[0]}" aria-hidden="true">${illustratedBand(a.tokens||tokens,item.category,a.lab==="letters"?"Aa":a.lab==="direct"?familiesLab[a.step]+"a":a.lab==="inverse"?"a"+inverseFamiliesLab[a.step]:"",a.questions.length+" retos")}</div><div class="card-body"><p class="catalog-topic">${esc(subject.label)}${item.level?" · "+levels[item.level-1]:""}${status}</p><h2>${esc(a.title)}</h2><p>${esc(a.topic)}</p></div><div class="actions"><button class="btn primary" data-catalog-action="play" data-catalog-key="${esc(item.key)}" aria-label="Jugar: ${esc(a.title)}"${locked?" disabled":""}>${locked?"Bloqueada":"Jugar"}</button><button class="btn outline" data-catalog-action="pdf" data-catalog-key="${esc(item.key)}" aria-label="Abrir PDF: ${esc(a.title)}">Abrir PDF</button>${catalogShareId(item)?classShareButton(catalogShareId(item),a.title):""}</div></article>`;
+  return `<article class="card catalog-card"><div class="catalog-art" style="--activity-tint:${subject.palette[0]}" aria-hidden="true">${a.id==="present-simple-express"?'<img src="arcade/covers/present-rail.svg?v=2" alt="" style="width:100%;height:100%;object-fit:cover">':illustratedBand(a.tokens||tokens,item.category,a.lab==="letters"?"Aa":a.lab==="direct"?familiesLab[a.step]+"a":a.lab==="inverse"?"a"+inverseFamiliesLab[a.step]:"",a.questions.length+" retos")}</div><div class="card-body"><p class="catalog-topic">${esc(subject.label)}${item.level?" · "+levels[item.level-1]:""}${status}</p><h2>${esc(a.title)}</h2><p>${esc(a.topic)}</p></div><div class="actions"><button class="btn primary" data-catalog-action="play" data-catalog-key="${esc(item.key)}" aria-label="Jugar: ${esc(a.title)}"${locked?" disabled":""}>${locked?"Bloqueada":"Jugar"}</button><button class="btn outline" data-catalog-action="pdf" data-catalog-key="${esc(item.key)}" aria-label="Abrir PDF: ${esc(a.title)}">Abrir PDF</button>${catalogShareId(item)?classShareButton(catalogShareId(item),a.title):""}</div></article>`;
 }
 const catalogPageSize=12;
 let currentCatalogPage=1,lastCatalogFilter="";
@@ -2884,7 +2890,7 @@ $("home-activity-search").addEventListener("submit",event=>{
   $("activity-level").value="";
   const query=$("home-search-input").value;
   const games=arcadeMatches(query);
-  if(games.length && (searchable(games[0].label)===searchable(query).trim()||["tren","el tren del presente","tren del presente","present simple","tren de verbos"].includes(searchable(query).trim()))){selectSuggestion(games[0]);return;}
+  if(games.length && (searchable(games[0].label)===searchable(query).trim()||["tren de verbos"].includes(searchable(query).trim()))){selectSuggestion(games[0]);return;}
   if(searchable(query).trim()==="arcade"){location.assign("arcade/");return;}
   openCatalog(query);
 });
@@ -4017,6 +4023,8 @@ const story=(id,level,title,letter,text,question,options,answer,tokens)=>act(id,
   qr("spot","Toca todas las palabras que empiezan con "+letter.toUpperCase()+".",storyWords(text),[...new Set(storyWords(text).filter(w=>normalize(w).startsWith(letter)))].join(" | "),{hint:text})
 ]);
 const extraActivities=[
+  {...act("present-simple-express","ingles",2,"Present Simple Express","El tren del presente: arma 16 oraciones con vagones interactivos.","el tren del presente tren del presente present simple presente simple ferrocarril vagones oraciones do does inglés","Escribe una oración en presente simple, recorta sus palabras y vuelve a armarla.",["estrella","libro"],
+    [["I play soccer every day","Juego fútbol todos los días.","con I se usa el verbo normal: play"],["She visits her grandma","Ella visita a su abuela.","con she se agrega -s: visits"],["We go to the park","Vamos al parque.","con we se usa go"],["He eats a red apple","Él come una manzana roja.","con he se agrega -s: eats"],["They watch TV at night","Ellos ven televisión por la noche.","con they se usa watch"],["I do not like onions","No me gusta la cebolla.","Negativo: do not + verbo"],["My dog runs very fast","Mi perro corre muy rápido.","my dog es como it: runs"],["She teaches mathematics","Ella enseña matemáticas.","con she, teach agrega -es: teaches"],["He washes his hands","Él se lava las manos.","con he, wash agrega -es: washes"],["My sister draws beautiful pictures","Mi hermana hace dibujos hermosos.","my sister es como she: draws"],["The birds sing every morning","Los pájaros cantan todas las mañanas.","the birds es como they: sing, sin -s"],["He fixes computers","Él arregla computadoras.","con he, fix agrega -es: fixes"],["My grandmother grows flowers","Mi abuela cultiva flores.","my grandmother es como she: grows"],["The baby cries at night","El bebé llora por la noche.","cry cambia la y por -ies: cries"],["She carries her backpack","Ella lleva su mochila.","carry cambia la y por -ies: carries"],["We enjoy our holidays","Disfrutamos nuestras vacaciones.","con we se usa enjoy, sin -s"]].map(([en,es,tip])=>{const words=en.split(/\s+/);return qo("Arma en inglés: "+es,[...words.slice(1),words[0]],words,{hint:tip});})),publishedAt:"2026-12-22T01:45:00Z"},
   /* Sílabas */
   act("sil-arma","silabas",1,"Arma la palabra","Ordena las sílabas del dibujo","sílabas ordenar formar palabras pato gato","Recorta tarjetas con sílabas. Arma pato, gato y mesa sobre la mesa.",["pato","gato","mesa"],[
     qo("Ordena las sílabas de pato.",["to","pa"],["pa","to"],{model:{word:"pato"},joined:"pato"}),
@@ -4946,7 +4954,7 @@ function classShareButton(key,title){
 }
 function catalogShareId(item){
   const a=item.activity;
-  if(item.key.startsWith("personal-"))return null;
+  if(item.key.startsWith("personal-")||a.id==="present-simple-express")return null;
   if(roomsById.has(a.id))return "room-"+a.id;
   const sample=samples.indexOf(a);
   return sample>=0?"sample-"+sample:"activity-"+a.id;

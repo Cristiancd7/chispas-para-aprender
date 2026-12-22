@@ -127,3 +127,95 @@ html.spot-tv-scroll-lock,html.spot-tv-scroll-lock body{overflow:hidden;overscrol
 
 .spot-applause .tv-audience,.spot-applause .spot-cast-avatar{animation:spot-cheer .33s ease-in-out 5 alternate}
 @keyframes spot-cheer{from{transform:translateY(1px)}to{transform:translateY(-4px)}}
+
+/* Control room: use the entire display, even once the welcome scene is over. */
+#game:has(.spotlight){width:100%;max-width:none}
+.spotlight:is(:fullscreen,.spot-full-fallback) .spotlight-shell{width:100%;max-width:none;min-height:100%;display:flex;flex-direction:column}
+.spotlight:is(:fullscreen,.spot-full-fallback) .spot-tv-bar{flex-shrink:0}
+.spotlight:is(:fullscreen,.spot-full-fallback) .spot-tv-grid{flex:1}
+.spotlight:is(:fullscreen,.spot-full-fallback) .spot-tv-hero{min-height:clamp(390px,76dvh,980px)}
+.spotlight:is([data-phase=question],[data-phase=locked],[data-phase=correct],[data-phase=wrong]) .spot-live-floor{
+ position:relative;isolation:isolate;overflow:hidden;padding:clamp(9px,1.45cqw,26px);border:1px solid #7a61b3;border-radius:clamp(13px,2vw,23px);
+ background:radial-gradient(ellipse at 50% 44%,#432b98,#150b35 66%);
+ grid-template-columns:minmax(135px,18fr) minmax(355px,60fr) minmax(165px,22fr);grid-template-rows:minmax(0,1fr) auto;
+ gap:clamp(10px,1.4cqw,23px);align-content:stretch}
+.spotlight:is(:fullscreen,.spot-full-fallback) .spot-live-floor{min-height:calc(100dvh - 91px)}
+.spot-live-floor>.spot-tv-set{z-index:-2;opacity:.8}.spot-live-floor>.spot-tv-set::after{position:absolute;content:"";inset:0;background:linear-gradient(0deg,#080624ae,transparent 31%),radial-gradient(ellipse at 50% 50%,transparent,#140d289d);pointer-events:none}
+.spot-live-floor .spot-tv-main{align-self:stretch;align-content:stretch;min-height:0;grid-template-rows:minmax(230px,1fr) minmax(112px,.48fr) auto}
+.spotlight:is([data-phase=correct],[data-phase=wrong]) .spot-live-floor .spot-tv-main{grid-template-rows:auto auto auto auto auto}
+.spot-camera-host{position:relative;display:flex;flex-direction:column;align-self:stretch;min-width:0;min-height:0;isolation:isolate;
+ border:1px solid #8770c9;border-radius:17px;background:radial-gradient(ellipse at 50% 45%,#5833bb 0%,#23164caa 60%,#0e0a28dc 100%);overflow:hidden;box-shadow:inset 0 0 27px #d4a9ff32}
+.spot-camera-id{background:#130d2bd9;color:#f0bcff;border-bottom:1px solid #8e73c3;padding:clamp(7px,1.15cqw,15px);
+ font-weight:900;letter-spacing:.16em;font-size:clamp(.58rem,1.03cqw,.9rem);white-space:nowrap}
+.spot-camera-id .spotlight-es{color:#61e0fc;font-size:.77em;padding-top:3px}
+.spot-host-full{position:relative;flex:1;min-height:160px;isolation:isolate}.spot-host-full::before{content:"";position:absolute;inset:2% 13% 9%;z-index:-1;opacity:.54;background:linear-gradient(170deg,#c8b6ff75,transparent 75%);clip-path:polygon(42% 0,55% 0,100% 100%,0 100%)}
+.spot-host-full svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.spot-nova-body{transform-box:fill-box;transform-origin:center bottom;animation:spot-nova-breathe 3s ease-in-out infinite alternate}
+.spot-nova-hand{transform-box:fill-box;transform-origin:left top;animation:spot-nova-wave 4s ease-in-out infinite}
+.spot-speaking .spot-nova-hand{animation-duration:1.7s}
+.spot-camera-host .spot-tv-presenter{min-height:68px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;border:0;border-top:1px solid #8f71d1;border-radius:0;background:#10092ded;padding:9px}
+.spot-camera-host .spot-tv-presenter>.spot-tv-host{display:none}.spot-camera-host .spot-tv-presenter p{font-size:clamp(.76rem,1.15cqw,1rem)}.spot-camera-host .spot-tv-presenter b{font-size:clamp(.66rem,1.03cqw,.89rem)}.spot-camera-host .spot-tv-presenter b>.spotlight-es{display:block;margin-left:0}
+.spot-live-floor .spot-tv-question{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;min-height:0;padding-bottom:clamp(10px,1.2vw,20px);text-align:left;
+ border:1px solid #a48bed;box-shadow:inset 0 0 32px #986bff44,0 12px 26px #07022281;background:radial-gradient(circle at 63% 35%,#412778 0%,#211342 57%,#150f32 100%)}
+.spot-live-floor .spot-tv-newsline{min-height:52px;padding-inline:clamp(10px,1.5cqw,23px);font-size:clamp(.66rem,1.18cqw,1rem);font-variant-numeric:tabular-nums}
+.spot-question-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,.55fr);min-width:0;align-items:center;gap:clamp(7px,1.3cqw,20px);padding:clamp(11px,1.8cqw,29px)}
+.spot-question-copy{min-width:0}.spot-question-copy h1{max-width:25ch;margin:9px 0;color:#fbfaff;font-size:clamp(1.52rem,3.1cqw,4.1rem);font-weight:960;text-wrap:balance}
+.spot-question-copy .spot-tv-translation{padding:0;font-size:clamp(.9rem,1.23cqw,1.25rem);max-width:47ch}.spot-screen-caption{color:#98efff;font-weight:880;font-size:clamp(.61rem,1cqw,.98rem);letter-spacing:.12em}
+.spot-screen-caption .spotlight-es{font-size:.75em;letter-spacing:.03em}
+.spot-scene{width:100%;margin:0;min-width:0;display:grid;position:relative;isolation:isolate;overflow:hidden;align-self:stretch;min-height:100px;
+ border:1px solid #a48ceb;border-radius:14px;background:#47358a;box-shadow:0 7px 17px #100c37ba}
+.spot-scene svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.spot-scene figcaption{position:relative;align-self:end;padding:8px 11px;background:linear-gradient(0deg,#130a2cfd,#130a2c92,transparent);color:#fff;font-weight:880;font-size:clamp(.68rem,.95cqw,.91rem);line-height:1.15}
+.spot-scene figcaption .spotlight-es{color:#d6c8f2}.spot-scene-art{transform-box:fill-box;transform-origin:center center;animation:spot-room-camera 7.8s ease-in-out infinite alternate}
+.spot-submitted-word{background:#ffeea6;color:#2e1634;border-radius:.17em;padding:0 .16em;font:inherit;box-shadow:0 0 20px #ffce7276;animation:spot-word-in .26s ease-out both}
+.spot-live-floor .spot-tv-tools{margin:0 10px;justify-content:flex-start;gap:clamp(5px,1cqw,13px)}.spot-live-floor .spot-tv-tools button{flex:1;min-width:75px}
+.spot-live-floor .spot-tv-answers{gap:clamp(6px,1.02cqw,16px);align-content:stretch}
+.spot-live-floor .spot-tv-option{border:1px solid #8268d0;border-radius:12px;grid-template-columns:clamp(29px,4cqw,57px) minmax(0,1fr) auto;
+ min-height:clamp(55px,9dvh,135px);position:relative;padding:clamp(8px,1.12cqw,18px);overflow:hidden;
+ background:linear-gradient(135deg,#4a3294,#241d55 64%,#1b1745);box-shadow:0 4px 0 #100d32,0 2px 17px #100b38aa;line-height:1.15;
+ font-size:clamp(1rem,2.2cqw,2rem)!important;transition:transform .16s ease,border-color .18s ease,background .23s ease}
+.spot-live-floor .spot-tv-option::before{position:absolute;content:"";inset:0 2%;height:2px;background:linear-gradient(90deg,transparent,#b698ff,transparent);opacity:.65}
+.spot-live-floor .spot-tv-option b{height:clamp(26px,3.8cqw,49px);width:clamp(26px,3.8cqw,49px);border-radius:9px;
+ box-shadow:inset 0 0 11px #b89aff4c;background:#30285e;font-size:clamp(.87rem,1.45cqw,1.25rem)}
+.spot-option-led{color:#a9a6e8;font-size:.78em;opacity:.8}
+.spot-live-floor .spot-tv-option:hover:not(:disabled){transform:translateY(-2px);border-color:#8ff3ff;background:linear-gradient(135deg,#513eb5,#271f61 66%)}
+.spot-live-floor .spot-tv-option[aria-pressed=true]{border-color:#ffe08b;background:linear-gradient(132deg,#744e66,#3b2757);box-shadow:0 0 21px #ffc86562}
+.spot-live-floor .spot-tv-option[aria-pressed=true] .spot-option-led{color:#ffe08b;animation:spot-live 1.2s ease-in-out infinite}
+.spot-live-floor .spot-tv-option[data-result=right]{border-color:#98f5c8;background:linear-gradient(145deg,#1f6c51,#124740)}
+.spot-live-floor .spot-tv-option[data-result=wrong]{border-color:#ff9caa;background:linear-gradient(145deg,#832948,#4c1940)}
+.spot-live-floor .spot-tv-option[data-result] b{background:#19162f}
+.spot-final-panel{flex:1;background:#1c1441;color:#ffefac;border:1px solid #8a72c6;border-radius:10px;padding:8px 13px;min-width:0;display:grid;gap:2px}
+.spot-final-panel small{font-weight:900;font-size:clamp(.6rem,.88cqw,.78rem);letter-spacing:.08em;color:#c9b4ff}.spot-final-panel b{font-size:clamp(.95rem,1.6cqw,1.44rem);line-height:1.12;overflow-wrap:anywhere}
+.spot-live-floor .spot-tv-foot{gap:8px}.spot-live-floor .spot-tv-foot .spot-tv-primary{height:100%;min-width:clamp(108px,12cqw,202px)}
+.spot-live-floor .spot-tv-side{align-self:stretch}.spot-live-floor .spot-tv-ladder{align-self:stretch;display:flex;flex-direction:column;min-height:100%;padding:clamp(9px,1.3cqw,17px);box-shadow:0 8px 18px #09052d65}
+.spot-live-floor .spot-tv-ladder h2{font-size:clamp(.93rem,1.5cqw,1.36rem);text-transform:uppercase}
+.spot-live-floor .spot-tv-ladder ol{flex:1;grid-template-rows:repeat(10,minmax(26px,1fr))}
+.spot-live-floor .spot-tv-ladder li{font-size:clamp(.8rem,1.34cqw,1.27rem);padding:clamp(4px,.7cqw,9px) 8px}
+.spot-live-floor .spot-tv-ladder li[data-rung=active]{animation:spot-rung 2.2s ease-in-out infinite alternate}
+.spot-cast-floor{grid-column:1/-1;background:#150d35ec;border-color:#8a71bf;padding:clamp(6px,1.1cqw,14px);display:grid;align-items:center;grid-template-columns:minmax(124px,.55fr) minmax(0,3fr);gap:clamp(7px,1.25cqw,15px)}
+.spot-cast-floor h2{margin:0;font-size:clamp(.82rem,1.35cqw,1.21rem);letter-spacing:.04em}.spot-cast-floor ol{grid-template-columns:repeat(4,minmax(0,1fr))}
+.spot-cast-floor li{padding:clamp(5px,.75cqw,12px);background:linear-gradient(140deg,#3d2d6f,#1f1841);border-color:#8069b9}.spot-cast-floor li[data-state=ready]{border-color:#75d6c0;background:linear-gradient(140deg,#266957,#201e48)}
+.spot-cast-floor li[data-state=out]{border-color:#a16a92;background:linear-gradient(140deg,#512b54,#201c43)}
+.spot-cast-floor li[data-state=thinking] .spot-cast-avatar{animation:spot-cast-think 1.45s ease-in-out infinite alternate}
+.spot-cast-floor .spot-cast-avatar{height:clamp(32px,4.2cqw,62px);flex-basis:clamp(32px,4.15cqw,62px)}.spot-cast-floor :is(strong,b){font-size:clamp(.7rem,1.02cqw,1rem)}
+.spot-cast-floor small,.spot-tv-ranked small{display:block;color:#e5d5ff;line-height:1.12;font-size:clamp(.58rem,.82cqw,.77rem);margin-top:2px}
+@keyframes spot-nova-breathe{to{transform:translateY(-3px) rotate(-.9deg)}}@keyframes spot-nova-wave{0%,49%,100%{transform:rotate(0)}59%,78%{transform:rotate(-10deg)}69%,89%{transform:rotate(2deg)}}@keyframes spot-room-camera{to{transform:scale(1.06) translateY(-1px)}}@keyframes spot-word-in{from{opacity:.3;box-shadow:0 0 27px #ffde85}to{opacity:1}}@keyframes spot-rung{to{box-shadow:0 0 15px #ffe3909a}}@keyframes spot-cast-think{to{transform:translateY(-2px);box-shadow:0 0 12px #997afc90}}
+@container (max-width:965px){
+  .spotlight:is([data-phase=question],[data-phase=locked],[data-phase=correct],[data-phase=wrong]) .spot-live-floor{grid-template-columns:minmax(110px,16fr) minmax(275px,62fr) minmax(128px,22fr)}
+  .spot-live-floor .spot-tv-newsline{min-height:42px}
+}
+@container (max-width:710px){
+  .spotlight:is([data-phase=question],[data-phase=locked],[data-phase=correct],[data-phase=wrong]) .spot-live-floor{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;padding:8px;gap:8px}
+  .spot-camera-host{display:grid;grid-template-columns:minmax(0,1fr) 75px;border-radius:12px;min-height:65px}
+  .spot-camera-id{display:none}.spot-camera-host .spot-host-full{order:2;min-height:62px}.spot-camera-host .spot-tv-presenter{grid-template-columns:minmax(0,1fr) 34px;border:0;align-self:center;padding-left:12px;background:none}
+  .spot-camera-host .spot-tv-presenter b>.spotlight-es{display:inline;margin-left:5px}.spot-live-floor .spot-tv-main{grid-template-rows:auto auto auto}
+  .spot-question-layout{grid-template-columns:minmax(0,1fr) minmax(76px,.46fr);padding:10px;gap:7px}.spot-scene{min-height:88px;border-radius:9px}.spot-scene figcaption{padding:6px}.spot-screen-caption{font-size:.61rem}
+  .spot-question-copy h1{font-size:clamp(1.13rem,5.5cqw,1.8rem);margin-top:5px}.spot-question-copy .spot-tv-translation{font-size:.78rem}
+  .spot-live-floor .spot-tv-side{grid-row:4}.spot-live-floor .spot-tv-ladder ol{grid-template-rows:auto}.spot-live-floor .spot-tv-ladder li{font-size:.72rem;min-height:28px;padding:4px 5px}
+  .spot-live-floor .spot-tv-ladder{padding:8px}.spot-cast-floor{grid-row:3;grid-template-columns:1fr;padding:7px;gap:5px}
+  .spot-cast-floor ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .spot-live-floor .spot-tv-tools button{min-width:64px;padding-inline:6px}
+  .spot-live-floor .spot-tv-foot{flex-direction:row;justify-content:stretch}.spot-live-floor .spot-tv-foot .spot-tv-primary{min-width:102px;margin-left:auto}
+  .spotlight:is(:fullscreen,.spot-full-fallback) .spot-tv-bar{margin-bottom:6px}
+  .spotlight:is([data-phase=correct],[data-phase=wrong]) .spot-live-floor .spot-tv-main{grid-template-rows:auto auto auto auto auto}
+}
+@container (max-width:340px){.spot-question-layout{grid-template-columns:minmax(0,1fr)}.spot-scene{min-height:64px}.spot-live-floor .spot-tv-answers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+

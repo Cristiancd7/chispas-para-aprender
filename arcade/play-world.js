@@ -55,7 +55,7 @@
       const unavailable=()=>{
         end();error.textContent=tr("La voz no está disponible. Puedes leer el texto.");fallback?.();
       };
-      if(!window.ChisVoice?.speak(message,{lang,onstart:()=>{
+      if(!window.ChisVoice?.speak(message,{lang,character:"chispita",onstart:()=>{
         body.classList.add("speaking");window.ChisArcade?.duck(650+message.length*100);
       },onend:end,onerror:e=>{
         end();if(e.error==="not-allowed")error.textContent=tr("Pulsa Escuchar para oír la lectura.");

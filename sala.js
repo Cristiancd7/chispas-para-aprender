@@ -364,8 +364,8 @@
       const intro=[state.question?.hint,state.question?.prompt].filter(Boolean);
       const options=state.question?.options||[];
       window.ChisVoice?.stop();
-      const start=window.ChisVoice?.speak((english?intro:[...intro,...options]).join(". "),{lang:"es-CO",rate:.88});
-      const end=english&&options.length&&window.ChisVoice?.speak(options.join(" … "),{lang:"en-US",rate:.84,queue:true});
+      const start=window.ChisVoice?.speak((english?intro:[...intro,...options]).join(". "),{lang:"es-CO",character:"chispita",rate:.88});
+      const end=english&&options.length&&window.ChisVoice?.speak(options.join(" … "),{lang:"en-US",character:"chispita",rate:.84,queue:true});
       if(!start&&!end)notice("La voz no está disponible. Puedes leer la pregunta en pantalla.");
       return;
     }

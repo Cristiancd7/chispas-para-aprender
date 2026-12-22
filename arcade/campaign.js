@@ -92,7 +92,7 @@
     stopSpeech();
     const token = renderToken;
     const fail=e=>{if(token===renderToken && !["canceled","interrupted"].includes(e?.error))fallback();};
-    if(!window.ChisVoice?.speak(text,{onstart:()=>window.ChisArcade?.duck(Math.min(9000,600+text.length*125)),onerror:fail}))fail();
+    if(!window.ChisVoice?.speak(text,{character:"chispita",onstart:()=>window.ChisArcade?.duck(Math.min(9000,600+text.length*125)),onerror:fail}))fail();
   }
   function bilingual(english, spanish, voice=true) {
     const block = node("div",undefined,"campaign-narration");

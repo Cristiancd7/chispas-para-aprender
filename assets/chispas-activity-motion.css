@@ -1,0 +1,11 @@
+/* Supplemental theme cue; does not replace the question's illustration. */
+#game .chis-motion-symbol{display:inline-grid;place-items:center;width:2.5rem;height:2.5rem;color:var(--ink,#2d2248);background:var(--c1-soft,#ece4ff);border:1px solid currentColor;border-radius:.65rem;margin-block-end:.4rem;vertical-align:middle}
+html.simple #game .chis-motion-symbol,html.calm #game .chis-motion-symbol{display:none}
+
+#game .study-board:not(:has(.lab-panel)) {isolation:isolate;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 40%,var(--surface),var(--c1-soft) 75%);}
+#game :is(.study-board .word-art,.study-board .step-art) {filter:drop-shadow(0 3px 3px #3d27632f);}
+@media (prefers-reduced-motion:no-preference) {
+ html:not(.calm):not(.simple):not(.contrast) #game .study-board :is(.solo-visual,.book-objects,.step-art,.study-copy .chis-motion-symbol){animation:chis-illustration-bob 2.8s ease-in-out 2 alternate both;}
+ html:not(.calm):not(.simple):not(.contrast) #game .answers .pict-answer:hover .word-art{animation:chis-illustration-bob .45s ease-in-out 2 alternate both;}
+ @keyframes chis-illustration-bob{from{translate:0 0;rotate:0deg;}to{translate:0 -3px;rotate:1.2deg;}}
+}

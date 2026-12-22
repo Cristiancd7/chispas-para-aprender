@@ -107,7 +107,9 @@ body.bilingual-arcade nav .voice-notice:not(:empty){position:absolute;right:0;to
  body.bilingual-arcade nav .return-link,body.chis-arcade-hub .top .bar .back{padding:.45rem .55rem;font:600 .83rem Lexend,system-ui}
 }
 @media(max-width:360px){body.bilingual-arcade nav #coins .here,body.bilingual-arcade nav .spark-balance-playing>div+div span[lang]{display:none}}
-</style><style>.spark-balance.spark-balance-hub{grid-template-columns:1fr}.spark-balance-hub progress{flex:1;width:auto}.spark-balance-hub>div>strong{margin:0}</style></head>
+</style><style>.spark-balance.spark-balance-hub{grid-template-columns:1fr}.spark-balance-hub progress{flex:1;width:auto}.spark-balance-hub>div>strong{margin:0}</style><script defer src="../assets/chispas-voice.js?v=3"></script>
+<script defer src="../assets/chispita-host.js?v=1"></script>
+</head>
 <body class="chis-arcade-hub bilingual-arcade" data-arcade-theme="forest">
 <header class="top"><div class="wrap bar">
   <span class="hub-coins">✦ <b data-arcade-balance>…</b> Chispitas</span>
@@ -126,24 +128,13 @@ body.bilingual-arcade nav .voice-notice:not(:empty){position:absolute;right:0;to
   <p class="spark-wallet-import" hidden data-arcade-import><a href="../?perfil=1">Bring this browser’s old Arcade rewards into your account</a><span class="hub-es" lang="es">Si las Chispitas anteriores son tuyas, abre tu perfil y pasa el avance de invitado a tu cuenta.</span></p>
   
   <section aria-labelledby="games-title" class="shelf">
-    <div class="section-head"><h2 id="games-title">Choose a game</h2><input type="search" id="find-game" aria-label="Search games · Buscar juegos" placeholder="Search · Busca un juego" autocomplete="off"><span id="arcade-count" role="status">11 games available</span></div>
+    <div class="section-head"><h2 id="games-title">Choose a game</h2><input type="search" id="find-game" aria-label="Search games · Buscar juegos" placeholder="Search · Busca un juego" autocomplete="off"><span id="arcade-count" role="status">10 games available</span></div>
     <div class="language-tabs" role="group" aria-label="Game categories" hidden>
       <button type="button" data-arcade-lang="all" aria-pressed="true">All games</button>
       <button type="button" data-arcade-lang="es" aria-pressed="false">Original ES</button>
       <button type="button" data-arcade-lang="en" aria-pressed="false">Original EN</button>
     </div>
     <div id="no-games" hidden><p>No matches · No hay coincidencias</p><button type="button">Show all · Ver todos</button></div><div class="grid">
-      <article data-alias="el tren del presente presente simple ferrocarril vagones oraciones" id="game-present-rail" tabindex="-1" class="game present-rail" data-language="en">
-        <div class="art cover-art" aria-hidden="true"><img src="covers/present-rail.svg?v=2" width="640" height="390" alt="" decoding="async"><span>SENTENCE BUILDER</span></div>
-        <div class="game-body">
-          <div class="tags"><span>English</span><span>16 sentences</span></div>
-          <h3>Present Simple Express</h3>
-          <p>Listen and link the words to move the train.<span lang="es" class="hub-es">Escucha y une las palabras para que avance el tren.</span></p>
-          
-          <a class="play" href="present-rail.html?ui=4" aria-label="Play Present Simple Express"><span aria-hidden="true">▶</span> Play <small lang="es">Jugar</small></a>
-          <details class="transfer"><summary>Practice ideas <span lang="es">Para practicar</span></summary><p class="skill"><strong>Practice:</strong> Present simple statements, negatives and questions.<span lang="es" class="hub-es">Afirmaciones, negativas y preguntas en presente simple.</span></p><p>Write a sentence on paper, cut it into words and ask a friend to rebuild it.<span class="hub-es" lang="es">Escribe una oración, recorta cada palabra y pídele a alguien que la vuelva a armar.</span></p></details>
-        </div>
-      </article>
       <article data-alias="rompecabezas imágenes puzle puzzle" id="game-picture-puzzle" tabindex="-1" class="game picture-puzzle" data-language="en">
         <div class="art cover-art" aria-hidden="true"><img src="covers/picture-puzzle.svg" width="640" height="390" alt="" decoding="async"><span>JIGSAW PUZZLE</span></div>
         <div class="game-body">
