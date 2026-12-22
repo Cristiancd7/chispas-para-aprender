@@ -130,7 +130,6 @@ if(typeof window!=="undefined"){
 /* Past Simple Spotlight. Original questions and prize ladder; there is no wagering. */
 (() => {
   "use strict";
-  const levels=[100,200,350,500,750,1000,1500,2200,3500,5000];
   const slots=[
     [
       ["Yesterday, I ___ football after school.","Ayer jugué fútbol después de clase.","played|play|plays|playing",0,"Yesterday tells you the action is finished.","Yesterday indica un momento que ya pasó.","Play is a regular verb: play + -ed = played.","Play es regular: se añade -ed."],
@@ -165,71 +164,74 @@ if(typeof window!=="undefined"){
     ]
   ];
   const bank=slots.map(pair=>pair.map(([en,es,options,answer,hint,hintEs,explain,explainEs])=>({en,es,options:options.split("|"),answer,hint,hintEs,explain,explainEs})));
-  function setup(random=Math.random){
-    let index=0,correct=0,check=0,fifty=true,clue=true,result=null,ended=false;
-    const picked=bank.map(pair=>pair[Math.floor(random()*pair.length)]);
-    const orders=picked.map(q=>{
-      const order=q.options.map((_,i)=>i);
-      for(let i=order.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
-      return order;
-    });
-    let hidden=[],showClue=false;
-    const view=()=>({index,correct,check,fifty,clue,result,ended,hidden:[...hidden],showClue,q:picked[index],order:orders[index]});
-    function choose(i){
-      if(ended||result!==null||hidden.includes(i)||!orders[index].includes(i))return false;
-      const right=i===picked[index].answer;
-      result={i,right};
-      if(right){correct++;if(correct===3||correct===7)check=correct;}
-      return true;
-    }
-    function use(name){
-      if(ended||result!==null)return false;
-      if(name==="fifty"&&fifty){fifty=false;hidden=orders[index].filter(i=>i!==picked[index].answer).slice(0,2);return true;}
-      if(name==="clue"&&clue){clue=false;showClue=true;return true;}
-      return false;
-    }
-    function advance(){
-      if(!result||ended)return false;
-      if(!result.right||correct===levels.length){ended=true;return true;}
-      index++;result=null;hidden=[];showClue=false;return true;
-    }
-    function expire(){
-      if(ended||result!==null)return false;
-      result={i:null,right:false,timeout:true};return true;
-    }
-    return {view,choose,use,advance,expire};
-  }
-  const api={levels,bank,setup};
-  if(typeof module!=="undefined"&&module.exports){module.exports=api;return;}
-  if(typeof extraActivities==="undefined"||typeof play==="undefined")return;
-  const id="past-simple-spotlight";
-  const activity={
-    id,title:"Past Simple Spotlight",level:1,category:"ingles",rich:true,
-    topic:"10 preguntas en inglés, dos comodines y una escalera de puntos.",
-    tags:"past simple pasado simple verbos inglés concurso preguntas quiz irregular regular did didn't was were millonario",
-    extra:"En casa: describe tres cosas que hiciste ayer. Convierte una en pregunta y otra en negativa.",
-    tokens:["estrella","libro","reloj"],
-    questions:bank.map(([q])=>({kind:"choice",prompt:q.en,options:q.options,answer:q.options[q.answer],hint:q.hint}))
-  };
-  if(extraActivities.some(a=>a.id===id))return;
-  extraActivities.unshift(activity);
-  if(typeof newCatalog!=="undefined"&&newCatalog?.games)newCatalog.games.push(activity);
-  const originalPlay=play;
-  play=function(a,back="catalog",practice=false){
-    if(a?.id!==id)return originalPlay(a,back,practice);
-    mount(back,practice);
-  };
-  const path=new URL(document.currentScript.src);
-  const css=document.createElement("link");
-  css.rel="stylesheet";css.href=new URL("past-simple-spotlight.css?v=6",path);
-  document.head.append(css);
+  const foods=[
+ ["apple","una manzana","🍎"],["pumpkin","una calabaza","🎃"],["corn","maíz","🌽"],["soup","sopa","🍲"],["pie","pastel","🥧"],["turkey","pavo","🍗"],["sweet potato","batata","🍠"],["cinnamon roll","un rollo de canela","roll"],["apple cider","sidra de manzana","cider"],["hot cocoa","chocolate caliente","cocoa"],["milk","leche","🥛"],["water","agua","💧"],["tea","té","🍵"],["apple juice","jugo de manzana","juice"]
+ ];
+ const subjects=[
+ ["That is Ben. I see ___ every morning.","Ese es Ben. Lo veo cada mañana.","him","Ben"],
+ ["Where is my phone? I can’t find ___.","¿Dónde está mi teléfono? No lo encuentro.","it","my phone"],
+ ["Anna can’t do her homework. Can you help ___?","Anna necesita ayuda con su tarea. ¿Puedes ayudarla?","her","Anna"],
+ ["I see hedgehogs. I like ___.","Veo erizos. Me gustan.","them","hedgehogs"],
+ ["They are your friends. Help ___, please.","Son tus amigos. Ayúdalos, por favor.","them","your friends"],
+ ["I am here! Can you see ___?","¡Estoy aquí! ¿Puedes verme?","me","I"],
+ ["We are your friends. Can you help ___?","Somos tus amigos. ¿Puedes ayudarnos?","us","we"],
+ ["The children are here. Look at ___!","Los niños están aquí. ¡Míralos!","them","the children"],
+ ["Jake is not here. Please call ___.","Jake no está aquí. Llámalo, por favor.","him","Jake"],
+ ["I see a squirrel. Let’s feed ___.","Veo una ardilla. Démosle de comer.","it","a squirrel"],
+ ["Kate is a nice girl. I like ___.","Kate es muy amable. Me cae bien.","her","Kate"],
+ ["My parents aren’t home. I can’t see ___.","Mis padres no están en casa. No los veo.","them","my parents"],
+ ["This is my book. I read ___ every day.","Este es mi libro. Lo leo todos los días.","it","my book"],
+ ["Please listen to ___. I have an idea.","Escúchame, por favor. Tengo una idea.","me","I"],
+ ["This is my pen. Can you give ___ to me?","Este es mi bolígrafo. ¿Puedes dármelo?","it","my pen"],
+ ["I am hungry. Can you give ___ some food?","Tengo hambre. ¿Puedes darme algo de comer?","me","I"],
+ ["You are my friend. I can help ___.","Eres mi amigo. Puedo ayudarte.","you","you"],
+ ["I can see Tom. Can you see ___?","Veo a Tom. ¿Puedes verlo?","him","Tom"]
+ ];
+ const foodBank=foods.map(([word,es,art],i)=>{
+ const drink=i>=8,verb=drink?"drink":"eat",options=[word];
+ for(const j of [i+3,i+7,i+10,i+1,i+2]){
+ const candidate=foods[j%14][0];
+ if(options.length<4&&!options.includes(candidate)&&!([8,13].includes(i)&&[8,13].includes(j%14)))options.push(candidate);
+ }
+ const article=[0,7].includes(i)?(i===0?"an ":"a "):"";
+ return {en:"I "+verb+" "+article+"___.",es:(drink?"Bebo ":"Como ")+es+".",art,options,answer:0,explainEs:drink?"Drink significa beber.":"Eat significa comer."};
+ });
+ const pronounBank=subjects.map(([en,es,word,subject],i)=>{
+ const others=["me","you","him","her","it","us","them"].filter(t=>t!==word);
+ return {en,es,options:[word,...[0,2,4].map(j=>others[(j+i)%6])],answer:0,explainEs:subject+" → "+word};
+ });
+ const themes=[
+ {id:"past-simple-spotlight",title:"Past Simple Spotlight",label:"Pasado simple",art:"past",sets:bank,tokens:["libro","estrella","sol"],tags:"verbos pasado simple did irregular"},
+ {id:"fall-food-drinks",title:"Fall Food & Drinks",label:"Comidas y bebidas",art:"food",sets:foodBank.map(q=>[q]),tokens:["manzana","taza","pera"],tags:"eat drink alimentos otoño comidas bebidas"},
+ {id:"object-pronouns",title:"Object Pronouns",label:"Pronombres de objeto",art:"people",sets:pronounBank.map(q=>[q]),tokens:["mano","libro","estrella"],tags:"pronombres objeto complemento me you him her it us them"}
+ ];
+ function deck(theme,random=Math.random){
+ const questions=theme.sets.map(pair=>pair[Math.floor(random()*pair.length)]);
+ if(theme!==themes[0])mix(questions,random);
+ return questions.map(q=>({...q,order:mix([0,1,2,3],random)}));
+ }
+ function mix(a,r=Math.random){for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+ if(typeof module!=="undefined"&&module.exports){module.exports={themes,deck,worked};return;}
+ if(typeof extraActivities==="undefined"||typeof play==="undefined")return;
+ const activities=themes.map(t=>({id:t.id,title:t.title,category:"ingles",level:1,rich:true,tokens:t.tokens,topic:"Concurso · "+t.label+" · "+t.sets.length+" preguntas",tags:"concurso quiz inglés spotlight "+t.tags,questions:t.sets.map(([q],i)=>{const order=q.options.slice();order.push(...order.splice(0,(i+1)%4));return {kind:"choice",prompt:q.en,options:order,answer:q.options[q.answer],hint:q.art?q.es:""};})}));
+ if(extraActivities.some(a=>a.id===themes[0].id))return;
+ extraActivities.unshift(...activities);
+ if(typeof newCatalog!=="undefined"&&newCatalog?.games)newCatalog.games.push(...activities);
+ const originalPlay=play;
+ play=function(a,back="catalog",practice=false){
+ const t=themes.find(t=>t.id===a?.id);
+ if(!t)return originalPlay(a,back,practice);
+ mount(back,practice,t);
+ };
+ const id=themes[0].id,activity=activities[0];
+const path=new URL(document.currentScript.src);const css=document.createElement("style");css.textContent="#main-content #game:has(.liteTV){max-width:none;margin:0}\nhtml:has(.liteTV:fullscreen),html:has(.liteTV.spot-full-fallback){overflow:hidden}\n.liteTV{--edge:#9484ee;--gold:#ffdc6e;position:relative;isolation:isolate;color:white;background:radial-gradient(ellipse at 50% 120%,#7241df,transparent 60%),radial-gradient(ellipse at 50% 0,#382a82,transparent 70%),#100d35;min-height:76dvh;border-radius:28px;overflow:auto;font-family:Lexend,sans-serif;color-scheme:dark}\n.liteTV:fullscreen,.liteTV.spot-full-fallback{position:fixed;inset:0;z-index:2147483600;width:100%;height:100dvh;border-radius:0;margin:0}\n.liteTV:before,.liteTV:after{content:\"\";pointer-events:none;position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 9%,#96cfff1f 9.2%,transparent 32%),radial-gradient(ellipse 45% 6% at 50% 97%,transparent 96%,#bc9aff38 98%,transparent);border-radius:inherit}\n.liteTV:after{transform:scaleX(-1)}\n.liteTV .tvFrame{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:76dvh;padding:clamp(20px,4vh,52px) 5%;box-sizing:border-box;position:relative}\n.liteTV:is(:fullscreen,.spot-full-fallback) .tvFrame{min-height:100dvh}\n.liteTV .tvTop{position:absolute;top:14px;left:2%;right:2%;display:flex;justify-content:space-between}\n.liteTV button{cursor:pointer;font:700 1rem Lexend,sans-serif;border:2px solid #ad9dee;background:#2a225b;color:#fff;border-radius:18px;padding:14px;transition:background .17s,box-shadow .17s}\n.liteTV .tvTop button{font-size:.92rem;border:1px solid #ffffff50;padding:11px 16px;border-radius:24px;background:#130f3b88}\n.liteTV :is(h1,h2,p){color:white;margin:0;text-align:center;line-height:1.15;text-wrap:balance;max-width:none}\n.liteTV h1{font:800 clamp(2.1rem,4.6vw,4.8rem)/1.08 \"Baloo 2\",sans-serif}\n.liteTV .tvPage{width:min(1160px,100%);display:grid;justify-items:center;gap:clamp(16px,3vh,36px);padding-block:54px 10px;text-align:center}\n.liteTV .tvPage.live{width:min(1320px,100%);padding:0;gap:clamp(28px,6vh,75px)}\n.liteTV .question{display:flex;align-items:center;justify-content:center;gap:20px;width:100%}\n.liteTV .question h1{font-size:clamp(2.25rem,min(4.5vw,7dvh),5.5rem);max-width:24em}\n.liteTV .question em{display:inline-block;width:2.2em;border-bottom:.09em solid var(--gold);vertical-align:baseline}\n.liteTV .choices,.liteTV .topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.6vh,32px) clamp(18px,2.3vw,42px);width:100%}\n.liteTV .choice{display:grid;grid-template-columns:auto 1fr;align-items:center;text-align:left;gap:clamp(14px,1.7vw,28px);padding:clamp(12px,1.5vw,25px) 5%;font:800 clamp(1.6rem,2.8vw,3.4rem)/1.12 \"Baloo 2\",sans-serif;min-height:clamp(88px,15dvh,170px);background:linear-gradient(160deg,#49338b,#251e60 68%);border-radius:42px;border:2px solid #b8adff;box-shadow:inset 0 3px #ffffff14,0 6px #0a082b99}\n.liteTV .choice b{display:grid;place-items:center;background:#120f40;color:var(--gold);width:1.95em;height:1.95em;border-radius:50%;font:800 .8em Lexend,sans-serif;border:1px solid #9e8bf4}\n.liteTV .long .choice{font-size:clamp(1.2rem,2vw,2.5rem)}\n.liteTV .topics{grid-template-columns:repeat(3,minmax(0,1fr))}\n.liteTV .topics button{display:grid;justify-items:center;align-content:center;gap:8px;min-height:240px;background:linear-gradient(150deg,#574298,#261e60);border-radius:32px;border-color:#ae96ff;box-shadow:0 7px #120938}\n.liteTV .topics button:nth-child(2){background:linear-gradient(150deg,#953c48,#501736);border-color:#ffb46c}\n.liteTV .topics button:nth-child(3){background:linear-gradient(150deg,#146379,#113666);border-color:#6ae8de}\n.liteTV .topics strong,.liteTV .solution{font:800 clamp(1.5rem,2.15vw,2.8rem)/1.14 \"Baloo 2\",sans-serif}\n.liteTV .topics small{font-size:1rem;color:#fff;font-weight:500}\n.liteTV .tvGo{background:var(--gold);color:#24154b;min-width:min(100%,270px);font-size:1.3rem;border-color:#ffecb2;box-shadow:0 5px #c8802c}\n.liteTV .mark{color:#aafbea;font:800 1.3rem Lexend,sans-serif;letter-spacing:.12em}\n.liteTV .example{font-size:clamp(1.1rem,2vw,1.6rem);color:#e2daff;line-height:1.4}\n.liteTV .medal{width:90px;height:90px;border-radius:50%;display:grid;place-items:center;color:#123c37;background:#80f3c9;font:bold 4rem Arial;box-shadow:0 0 40px #3effc338}\n.liteTV .miss{color:#611234;background:#ffadc0}\n.liteTV .rank{list-style:none;margin:0;padding:0;width:min(580px,100%);display:grid;gap:8px}\n.liteTV .rank li{display:flex;align-items:center;justify-content:space-between;border-radius:18px;background:#ffffff15;padding:12px 22px;font-size:1.2rem}\n.liteTV .rank .me{background:var(--gold);color:#21154b}\n.liteTV .foodPic{flex:none;display:grid;place-items:center;width:1.45em;height:1.35em;font-size:clamp(76px,9vw,144px);background:#fff5df;border-radius:36px;box-shadow:0 6px #feaf50}\n.liteTV .foodPic svg,.liteTV .topics svg{height:1em;width:1em;display:block}\n.liteTV .topics svg{width:118px;height:105px}\n.liteTV button:focus-visible{outline:4px solid white;outline-offset:5px}\n.liteTV h1:focus{outline:none}\n@media(hover:hover){.liteTV button:hover{background:#ffdc6e;color:#20144a;border-color:#fff6b2;box-shadow:0 0 30px #ffc14d55}.liteTV .topics button:hover small{color:#281542}}\n.liteTV button:active{background:#fff0ac;color:#170b42}\n@media(prefers-reduced-motion:no-preference){.liteTV .medal,.liteTV .tvPage:not(.live) .solution{animation:tvGlow .34s ease-out}@keyframes tvGlow{from{opacity:0;transform:translateY(12px)}}}\n@media(max-width:720px) and (orientation:portrait){.liteTV .tvPage.live{gap:28px}.liteTV .choices,.liteTV .topics{grid-template-columns:1fr;gap:12px}.liteTV .choice,.liteTV .long .choice{min-height:clamp(60px,9dvh,88px);border-radius:23px;font-size:clamp(1.2rem,5vw,1.7rem);padding:10px 16px}.liteTV .question{flex-direction:column;gap:14px}.liteTV .question h1{font-size:clamp(1.65rem,7vw,2.6rem)}.liteTV .topics button{min-height:106px;grid-template-columns:26% 1fr;text-align:left;justify-items:start;gap:4px 10px;border-radius:24px}.liteTV .topics svg{grid-row:span 2;width:100%;height:76px}.liteTV .topics strong{font-size:1.3rem}.liteTV .topics small{font-size:.9rem}.liteTV .mark{font-size:1rem}.liteTV .tvTop button{font-size:.79rem;padding:11px}.liteTV .tvPage{gap:16px}}\n@media(max-height:520px) and (orientation:landscape){.liteTV .tvFrame{padding:12px 4%}.liteTV .tvPage.live{gap:18px}.liteTV .question h1,.liteTV h1{font-size:1.8rem}.liteTV .choice,.liteTV .long .choice{font-size:1.15rem;min-height:62px;padding:8px 14px}.liteTV .topics button{min-height:119px;padding:7px}.liteTV .topics svg{height:49px;width:66px}.liteTV .topics strong{font-size:1.2rem}.liteTV .topics small{font-size:.8rem}.liteTV .tvPage{gap:10px}.liteTV .medal{width:50px;height:50px;font-size:2rem}.liteTV .foodPic{font-size:60px}}\n.spotlight-feature:not([hidden]){display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;color:#fff;background:linear-gradient(120deg,#22154f,#6235b2);padding:24px 5%;border-radius:24px;margin:20px 0}.spotlight-feature h2,.spotlight-feature p{color:#fff;margin:0}.spotlight-feature small{font-weight:800;color:#ffdb68}.spotlight-feature-play{font-weight:bold;color:#201446!important;background:#ffdc6e;border-radius:22px;padding:16px 26px;text-decoration:none}.spotlight-feature-play:hover{background:white}";document.head.append(css);
   const filters=document.getElementById("search-form");
   if(filters){
     const feature=el("aside",null,"spotlight-feature");
     feature.id="past-simple-feature";
     const copy=el("div");
-    copy.append(el("small","NUEVO · INGLÉS"),el("h2","Past Simple Spotlight"),
-      el("p","Concurso con presentadora, público, cronómetro y ranking de estudio."));
+    copy.append(el("small","NUEVO · INGLÉS"),el("h2","Chispas TV"),
+      el("p","Pasado simple, comidas y bebidas o pronombres. Elige un tema y juega."));
     copy.querySelector("h2").lang="en";
     const link=el("a","Jugar concurso","spotlight-feature-play");
     const url=new URL("../",path);url.searchParams.set("actividad","activity-"+id);
@@ -264,7 +266,6 @@ if(typeof window!=="undefined"){
     const node=duo("button",en,es,cls);
     node.type="button";node.addEventListener("click",action);return node;
   }
-  const showPoints=n=>new Intl.NumberFormat("en").format(n);
   function showAudio(){
     if(window.ChisSpotlightScore)return window.ChisSpotlightScore();
     let ac, timer=0, tick=0, duckUntil=0, playing=new Set();
@@ -294,120 +295,41 @@ if(typeof window!=="undefined"){
     function stop(){clearInterval(timer);timer=0;playing.forEach(o=>{try{o.stop()}catch{}});playing.clear();}
     return {unlock,effect,music,stop,setBed:()=>{},duck:ms=>{duckUntil=performance.now()+ms;}};
   }
-  function wideStudio() {
-    const art=el("div",null,"spot-tv-set");art.setAttribute("aria-hidden","true");
-    const seats=Array.from({length:32},(_,i)=>{
-      const col=i%16,row=Math.floor(i/16),x=14+col*63+(row?22:-5),y=330+row*25+((i*37)%11)-5;
-      return '<g transform="translate('+x+' '+y+')" fill="'+(row?'#100b26':'#221641')+'"><circle cy="-12" r="'+(7+i%3)+'"/><path d="M-17 17v-7q0-23 17-23t17 23v7Z"/></g>';
-    }).join("");
-    art.innerHTML='<svg viewBox="0 0 1000 380" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><linearGradient id="tvWall" x2="0" y2="1"><stop stop-color="#08061d"/><stop offset="1" stop-color="#29145d"/></linearGradient><radialGradient id="tvFloor"><stop stop-color="#413397"/><stop offset=".62" stop-color="#22164b"/><stop offset="1" stop-color="#140c2e"/></radialGradient><linearGradient id="tvBeam" x2=".35" y2="1"><stop stop-color="#d4c3ff" stop-opacity=".55"/><stop offset="1" stop-color="#7742ff" stop-opacity="0"/></linearGradient><linearGradient id="tvLed"><stop stop-color="#5234de"/><stop offset=".5" stop-color="#37dcfa"/><stop offset="1" stop-color="#a65cff"/></linearGradient><filter id="tvBloom" x="-20%" y="-80%" width="140%" height="260%"><feGaussianBlur stdDeviation="6"/></filter></defs><path fill="url(#tvWall)" d="M0 0h1000v380H0z"/><path fill="#190d37" d="M0 35 173 53 173 270 0 303zM1000 35 827 53 827 270 1000 303z"/><g fill="none" stroke="#772eda" opacity=".78"><path stroke-width="3" d="M0 85 167 99m-167 42 167 9M0 210l171-16m829-109-167 14m167 42-167 9m167 60-171-16"/><path stroke-width="1" d="M40 42v242m61-232v216m804-216v216m59-226v242"/></g><path fill="#110d29" stroke="#5031a1" stroke-width="8" d="M191 39h618l50 207H141z"/><path stroke="url(#tvLed)" stroke-width="2" fill="#0e0927" d="M206 53h588l37 176H169z"/><path d="M0 279Q500 225 1000 279v101H0z" fill="url(#tvFloor)"/><g fill="none" stroke="#9562fe" opacity=".46"><ellipse cx="500" cy="294" rx="274" ry="30"/><ellipse cx="500" cy="294" rx="215" ry="24"/><ellipse cx="500" cy="294" rx="160" ry="16"/></g><path fill="none" stroke="#4ddbf8" stroke-width="6" opacity=".65" filter="url(#tvBloom)" d="M30 276q470-57 940 0"/><path fill="none" stroke="url(#tvLed)" stroke-width="2" d="M30 276q470-57 940 0"/><g fill="url(#tvBeam)"><path class="tv-beam tv-beam-a" d="M123 0h30l330 297H266z"/><path class="tv-beam tv-beam-b" d="M849 0h30L735 300H526z"/><path class="tv-beam tv-beam-c" d="M488 0h29l90 287H374z"/></g><g fill="#f6c96b" opacity=".78"><circle cx="62" cy="54" r="3"/><circle cx="94" cy="58" r="3"/><circle cx="125" cy="61" r="3"/><circle cx="875" cy="61" r="3"/><circle cx="906" cy="58" r="3"/><circle cx="938" cy="54" r="3"/></g><g class="tv-audience">'+seats+'</g></svg>';
-    return art;
-  }
-  function hostBadge(){
-    const art=el("span",null,"spot-tv-host");art.setAttribute("aria-hidden","true");
-    art.innerHTML='<svg viewBox="0 0 90 90" focusable="false"><path fill="#342366" d="M0 0h90v90H0z"/><path fill="#ffd879" stroke="#dd9847" stroke-width="2" d="m45 9 11 22 25 4-18 17 4 26-22-12-23 12 4-26L8 35l25-4z"/><ellipse cx="37" cy="43" rx="3" ry="4" fill="#4b2958"/><ellipse cx="53" cy="43" rx="3" ry="4" fill="#4b2958"/><path d="M40 52q6 7 11 0" fill="#633052"/><circle cx="32" cy="50" r="2.5" fill="#f4ab91"/><circle cx="58" cy="50" r="2.5" fill="#f4ab91"/></svg>';
-    return art;
-  }
-  const ruleCards=[
-    ["Finished time","Tiempo terminado","yesterday / last Saturday","Busca cuándo ocurrió la acción. Si ese tiempo ya terminó, el verbo va en pasado."],
-    ["Irregular verbs","Verbos irregulares","go → went  ·  eat → ate","Estos verbos cambian de forma. No se les añade -ed."],
-    ["Was or were","Was o were","I / he / she / it → was  ·  we / you / they → were","Mira quién hace la acción antes de elegir was o were."],
-    ["Negative form","Forma negativa","didn’t + base verb","Didn’t ya marca el pasado. El verbo que sigue vuelve a su forma base."],
-    ["Past questions","Preguntas en pasado","Did + subject + base verb?","Con Did al inicio, no pongas el otro verbo en pasado."],
-    ["Spelling changes","Cambios de escritura","study → studied  ·  stop → stopped","En study, cambia y por i antes de -ed. En stop, duplica la p."],
-    ["Time clues","Pistas de tiempo","every day ≠ yesterday","Distingue un hábito de una acción que ya ocurrió."],
-    ["The right helper","El auxiliar correcto","Did she call? → Yes, she did.  ·  Where were you?","Repite did en la respuesta breve; para una ubicación pasada usa was o were."],
-    ["Two actions","Dos acciones","I pushed it, but it didn’t open.","Una acción afirmativa usa pasado; después de didn’t usa el verbo base."],
-    ["Putting it together","Aplica la regla","saw → Did … see?  ·  use → used","Decide primero si la frase afirma o pregunta. Así sabrás si necesitas el verbo en pasado o en forma base."]
-  ];
   function worked(q) {
     const parts=q.options[q.answer].split(" / ");let i=0;
     return /_/.test(q.en)?q.en.replace(/_+/g,()=>parts[i++]||parts.at(-1)):q.options[q.answer];
-  }
-  function lesson(s){
-    const [en,es,pattern,tip]=ruleCards[s.index];
-    const box=el("aside",null,"spot-tv-lesson");
-    const hostRow=el("header",null,"spot-tv-host-row");
-    hostRow.append(hostBadge(),duo("h2","Instant replay","Así se resuelve"));
-    box.append(hostRow);
-    const title=duo("p",s.result.right?"Correct!":"Not quite.",""+(s.result.right?"¡Correcto!":"Veamos la respuesta."));
-    title.className="spot-tv-result";title.setAttribute("role","status");
-    box.append(title,el("p",worked(s.q),"spot-tv-worked"));
-    const rule=el("div",null,"spot-tv-rule");
-    rule.append(duo("strong",en,es),el("code",pattern),el("p",tip));
-    rule.lastChild.lang="es";box.append(rule);
-    box.append(duo("p",s.q.explain,s.q.explainEs,"spot-tv-explanation"));
-    return box;
   }
   const studioCast=[
     {name:"Maya",tag:"mint",skill:.93,pace:[.23,.45]},
     {name:"Leo",tag:"gold",skill:.84,pace:[.37,.66]},
     {name:"Luna",tag:"rose",skill:.82,pace:[.46,.73]}
   ];
-  const bestKey="chis.tv.spotlight.results.v1";
-  function getBest(){
-    try{const stored=JSON.parse(localStorage.getItem(bestKey)||"[]");return Array.isArray(stored)?stored.filter(x=>x&&Number.isInteger(x.n)&&x.n>=0&&x.n<=10&&Number.isInteger(x.points)&&[0,...levels].includes(x.points)).slice(0,5):[];}catch{return [];}
-  }
-  function personalScore(s){
-    return s.correct===10?levels.at(-1):s.ended?(s.check?levels[s.check-1]:0):(s.correct?levels[s.correct-1]:0);
-  }
-  function saveBest(s){
-    const best=[...getBest(),{n:s.correct,points:personalScore(s)}].sort((a,b)=>b.points-a.points||b.n-a.n).slice(0,5);
-    try{localStorage.setItem(bestKey,JSON.stringify(best));}catch{}
-  }
-  function playerArt(person){
-    const badge=el("span",null,"spot-cast-avatar");
-    badge.dataset.tag=person.tag;badge.setAttribute("aria-hidden","true");
-    badge.innerHTML='<svg viewBox="0 0 48 52" focusable="false"><path class="cast-shirt" d="M5 52V42q0-12 19-12t19 12v10Z"/><path class="cast-hair" d="M10 20C9 1 37 0 38 19l-3 14H12Z"/><path class="cast-skin" d="M20 30h8v9h-8zM14 17q9 2 19-4v10c0 8-4 11-9 11s-10-4-10-11z"/><path fill="none" stroke="#29152e" stroke-width="1.5" stroke-linecap="round" d="M18 23h1m10 0h1m-9 5q3 3 6 0"/><path fill="#fff" opacity=".5" d="M8 41h32v1H8z"/></svg>';
-    return badge;
-  }
-
-  function contextShot(q){
-    const scenes=[
-      [/football|match|park/,"Sports field","Cancha","<path fill='#363077' d='M0 124h340v69H0z'/><path fill='#1ba68b' d='m82 110 168 0 70 68H21z'/><path d='m82 110 168 0 70 68H21z M166 110v68M47 155h242' fill='none' stroke='#94e8c5' stroke-width='2'/><ellipse cx='170' cy='144' rx='25' ry='12' fill='none' stroke='#beffdf' stroke-width='2'/><circle cx='182' cy='142' r='10' fill='#eff7fc'/><path d='m179 137 8 2-2 7-8-1z' fill='#322854'/><path d='M258 105v-30h43v51m-43-46 43 20M275 75v37m13-37v47' fill='none' stroke='#d3edff' stroke-width='2'/>"],
-      [/library|study|class|school|answer|write/,"The classroom","La escuela","<path fill='#493387' d='M24 40h284v134H24z'/><rect x='41' y='55' width='135' height='104' rx='5' fill='#29245a'/><path stroke='#a787ed' stroke-width='6' d='M44 92h126m-126 35h126m-126 31h126'/><g fill='#72edda'><rect x='49' y='66' width='12' height='24' rx='2'/><rect x='79' y='103' width='12' height='21' rx='2'/><rect x='115' y='133' width='16' height='22' rx='2'/></g><g fill='#ffd888'><rect x='69' y='62' width='12' height='29' rx='2'/><rect x='95' y='100' width='14' height='26' rx='2'/><rect x='135' y='131' width='11' height='24' rx='2'/></g><path fill='#8e74da' d='M186 122h110v49H186z'/><ellipse cx='241' cy='123' rx='55' ry='11' fill='#c6a5ff'/><path d='m212 117 29-12 25 8-28 10z' fill='#fff0b8'/><path d='M263 61v38m20-54v54m-44-65h65v65h-65z' fill='#66dafa' opacity='.66'/>"],
-      [/sandwich|eat/,"Snack counter","La merienda","<path fill='#672f70' d='M21 71h299v95H21z'/><path fill='#de7d95' d='M10 133h320v42H10z'/><ellipse cx='173' cy='137' rx='73' ry='16' fill='#a2e4ef'/><path fill='#9c5137' d='m117 117 112 3-17 14h-80z'/><path fill='#63da8d' d='m115 111 117 3-12 11-27-5-19 4-22-5-24 4z'/><path fill='#ffd583' d='M111 112c3-45 112-49 122 1z'/><path d='m142 88 7-3m24 7 7-4m20 7 7-2' stroke='#fff0c4' stroke-width='4' stroke-linecap='round'/>"],
-      [/bus|trip|museum/,"The bus stop","La parada","<path fill='#343372' d='M0 131h340v60H0z'/><path stroke='#a2b8ee' stroke-width='3' stroke-dasharray='14 11' d='M0 163h340'/><rect x='48' y='66' width='219' height='76' rx='17' fill='#ffcb71'/><path fill='#5fddf0' d='M73 75h31v34H73zM114 75h31v34h-31zM157 75h31v34h-31zM199 75h49v34h-49z'/><path d='M55 126h190' stroke='#ce6781' stroke-width='8'/><circle cx='90' cy='144' r='16' fill='#191933'/><circle cx='222' cy='144' r='16' fill='#191933'/><circle cx='90' cy='144' r='7' fill='#d0bae3'/><circle cx='222' cy='144' r='7' fill='#d0bae3'/><path stroke='#97eafd' stroke-width='5' d='M285 66v77'/><circle cx='285' cy='61' r='14' fill='#f487be'/>"],
-      [/comet|night|flashlight|lights|map|key|door/,"The story set","Escena narrativa","<path fill='#242052' d='M0 129h340v62H0z'/><circle cx='236' cy='57' r='32' fill='#bda9ff'/><circle cx='247' cy='48' r='28' fill='#322868'/><path fill='#82cfff' d='m80 40 76 18-13 8z'/><circle cx='150' cy='63' r='8' fill='#dffaff'/><path fill='#503b85' d='m0 159 79-62 46 46 46-29 67 39 54-48 48 58v28H0z'/><path fill='#ffde87' d='m84 150 51-28 33 18 47-24v36l-47 26-33-18-51 28z'/>"],
-      [/.*/,"Everyday life","Una escena cotidiana","<path fill='#433676' d='M0 134h340v59H0z'/><path fill='#7662ac' d='M35 157V70l66-42 68 42v87z'/><path fill='#b79de9' d='m28 79 73-56 78 56-13 10-65-47-66 47z'/><rect x='55' y='85' width='37' height='33' rx='4' fill='#91f4eb'/><rect x='111' y='101' width='34' height='57' rx='3' fill='#f8ba76'/><circle cx='252' cy='101' r='39' fill='#6fe5c0'/><path fill='#56ad9f' d='M212 101q40 38 79 0v29q-44 29-79 0z'/><path stroke='#d7b4f0' stroke-width='7' d='M254 117v43'/><path stroke='#9e93d8' stroke-width='2' d='M0 159h340'/>"]
-    ];
-    const line=q.en.toLowerCase();
-    let [,en,es,art]=scenes.find(x=>x[0].test(line));
-    if(/library/.test(line)){en="The library";es="La biblioteca";}
-    else if(/park/.test(line)){en="The park";es="El parque";}
-    const panel=el("figure",null,"spot-scene");
-    panel.setAttribute("aria-hidden","true");
-    panel.innerHTML='<svg viewBox="0 0 340 193" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><linearGradient id="spotShot" x2="0" y2="1"><stop stop-color="#382082"/><stop offset="1" stop-color="#67499d"/></linearGradient></defs><path fill="url(#spotShot)" d="M0 0h340v193H0z"/><circle cx="277" cy="43" r="33" fill="#8996ee" opacity=".31"/><g class="spot-scene-art">'+art+'</g><path d="M14 34V15h19m274 0h19v19M14 159v19h19m293-19v19h-19" fill="none" stroke="#abedff" stroke-width="2" opacity=".75"/></svg>';
-    panel.append(duo("figcaption",en,es));return panel;
-  }
-  function avatarBig(){
-    const art=el("div",null,"spot-host-full spot-star-anchor");art.setAttribute("aria-hidden","true");
-    art.innerHTML='<svg viewBox="0 0 290 340" preserveAspectRatio="xMidYMax meet"><defs><linearGradient id="spotStarGold" x2=".3" y2="1"><stop stop-color="#fff5b4"/><stop offset=".6" stop-color="#ffd36d"/><stop offset="1" stop-color="#e5a03e"/></linearGradient><linearGradient id="spotStarDesk" x2="0" y2="1"><stop stop-color="#5743bb"/><stop offset=".28" stop-color="#35277b"/><stop offset="1" stop-color="#1e1749"/></linearGradient></defs><ellipse cx="145" cy="318" rx="119" ry="13" fill="#0d082d" opacity=".75"/><g fill="#a9eaff" class="spot-anchor-spark"><path d="M46 103l5 12 13 4-13 4-5 13-4-13-13-4 13-4zM238 71l4 10 11 3-11 4-4 10-3-10-11-4 11-3z"/><circle cx="47" cy="167" r="4"/><circle cx="232" cy="179" r="5"/></g><g class="spot-nova-body"><g class="spot-nova-hand" stroke-linecap="round"><path d="M180 171q36 15 48-20" stroke="#ffdc88" fill="none" stroke-width="10"/><path d="M226 156q-7-12-1-15 4-1 7 6 4-9 8-5 4 3-4 15z" fill="#ffd473"/></g><path d="M146 45q6 0 10 8l22 47 50 8q11 2 12 10 1 6-6 13l-37 37 8 54q2 11-6 14-6 3-13-1l-43-26-53 25q-13 5-16-4-2-6-1-12l11-49-38-38q-8-8-4-16 3-6 12-7l54-8 28-48q3-7 10-7Z" fill="url(#spotStarGold)" stroke="#bf7739" stroke-width="7"/><path d="M145 54l-26 51-63 12" fill="none" stroke="#fff2b3" stroke-width="6" stroke-linecap="round"/><ellipse cx="112" cy="137" rx="8" ry="12" fill="#492853"/><ellipse cx="165" cy="137" rx="8" ry="12" fill="#492853"/><circle cx="114" cy="133" r="2.5" fill="#fff"/><circle cx="167" cy="133" r="2.5" fill="#fff"/><ellipse cx="99" cy="156" rx="8" ry="4" fill="#f29587"/><ellipse cx="178" cy="156" rx="8" ry="4" fill="#f29587"/><path d="M125 156q13 16 27-1" class="spot-nova-mouth" fill="#84425b"/><path d="M128 158q12 6 21-1" fill="none" stroke="#fff5df" stroke-width="3" stroke-linecap="round"/><path d="M188 143q1 26-23 29" fill="none" stroke="#59447a" stroke-width="4"/><rect x="186" y="132" width="12" height="23" rx="6" fill="#7257b7"/><ellipse cx="164" cy="172" rx="6" ry="3" fill="#7257b7"/></g><path fill="url(#spotStarDesk)" stroke="#9676d7" stroke-width="3" d="M18 242q125-34 254 0l-19 83q-106 19-217 0z"/><path d="M18 241q122-35 254 0-129 36-254 0z" fill="#6350c5"/><path stroke="#a1eaff" stroke-width="2" fill="none" d="M22 244q125 35 246 0"/><path d="M95 276h100l-6 25h-89z" fill="#211549"/><path d="m143 277 3 7 8 1-6 5 1 7-6-4-6 4 1-7-6-5 8-1z" fill="#ffdc79"/></svg>';
-    return art;
-  }
-  function promptTitle(q,pick){
-    const h=el("h1");
-    if(pick===null||!q.en.includes("_")){h.textContent=q.en;return h;}
-    const input=q.options[pick].split(" / "),parts=q.en.split(/_+/g);
-    for(let i=0;i<parts.length;i++){h.append(document.createTextNode(parts[i]));if(i<parts.length-1)h.append(el("mark",input[i]||input.at(-1),"spot-submitted-word"));}
-    return h;
-  }
-
-  function mount(back,practice) {
-    let run=setup(),phase="intro",rewarded=false,selected=null,clockId=0,preId=0,deadline=0,paused=0,last=-1,remaining=0,speaking=0,opened=false,cssFull=false,fullWanted=false;
-    // Allow extra thinking time only when the site's reduced/simplified play preference is on.
-    const maxTime=practice?50:35;
-    let rivals=[];
-    function beginCast(){rivals=studioCast.map(r=>({...r,score:0,check:0,active:true,replied:false,plan:null}));}
-    beginCast();
-    function planCast(){for(const p of rivals){p.replied=false;p.plan=p.active?{at:maxTime*(p.pace[0]+Math.random()*(p.pace[1]-p.pace[0])),hit:Math.random()<p.skill}:null;}}
-    function castPulse(){for(const p of rivals){if(p.plan&&!p.replied&&maxTime-remaining>=p.plan.at){p.replied=true;const slot=frame.querySelector('[data-cast="'+p.tag+'"]');if(slot){slot.dataset.state="ready";const line=slot.querySelector('small');if(line)line.textContent="Confirmó";}}}}
-    function settleCast(){for(const p of rivals){if(!p.plan)continue;if(p.plan.hit){p.score=levels[run.view().index];if([2,6].includes(run.view().index))p.check=p.score;}else{p.active=false;p.score=p.check;}p.replied=true;p.plan=null;}}
-    const audio=showAudio(), host=document.getElementById("game"),view=el("section",null,"spotlight"),frame=el("div",null,"spotlight-shell");
-    view.lang="en";view.setAttribute("aria-label","Past Simple Spotlight");view.dataset.chispitaHost="off";
+function art(k){
+ const svg=el("span");
+ const leaf='<path fill="#60c67b" d="M50 28Q47 6 80 8Q76 28 50 28Z"/>';
+ const cup='<path fill="#f7b35c" d="M71 42Q103 29 94 60Q91 72 69 72Z"/><path fill="#fff0ce" d="M14 36H77V67Q74 90 45 90Q16 89 14 65Z"/>';
+ const ice='<path fill="#fff7e2" d="M16 34Q7 24 26 21Q17 13 37 13L45 4Q72 12 65 21Q83 28 73 34Z"/>';
+ const art={
+ past:'<circle fill="#ffc84e" cx="50" cy="50" r="43"/><circle cx="50" cy="50" r="34" fill="#fff9e9"/><path d="M50 27V51L67 62" fill="none" stroke-width="7"/><path d="M18 10L5 32L31 31" fill="#68efd9"/>',
+ food:'<path d="M11 46Q19 31 33 42Q49 31 57 47Q64 68 45 86Q35 90 30 86Q16 90 10 69Z" fill="#ff634b"/><path d="M33 42L28 26M33 37Q34 21 51 23Q51 39 33 37" fill="#90df79"/><g transform="translate(44 1) scale(.6 .9)">'+cup+ice+'</g>',
+ people:'<path d="M8 15H70Q79 15 79 25V50Q79 60 69 60H33L14 75V60Q3 60 3 49V24Q3 15 8 15" fill="#ffca58"/><path d="M46 43H89Q97 43 97 51V74Q97 81 88 81V94L72 81H46Q38 81 38 72V52Q38 43 46 43" fill="#ecfcff"/><path d="M18 32H53M50 61H82" stroke-width="7"/>',
+ roll:'<path d="M10 49Q8 83 22 87Q50 97 80 86Q95 81 90 47" fill="#e3a15d"/><ellipse cx="50" cy="45" rx="41" ry="31" fill="#ffda90"/><path d="M49 45Q59 38 62 46Q62 60 43 57Q22 54 30 37T66 29Q85 40 73 55L68 73" stroke="#994c2e" stroke-width="7" fill="none"/><path d="M13 50Q16 44 21 55T36 58T53 60T72 64T88 49" fill="none" stroke="#fff" stroke-width="6"/>',
+ cider:cup+'<ellipse cx="45" cy="36" rx="32" ry="8" fill="#f59026"/><path d="M54 33L69 7L76 10L63 36Z" fill="#ac552b"/><path d="M34 58Q36 51 45 55Q60 49 58 65Q55 76 45 72Q35 75 34 58Z" fill="#ff5345"/><path d="M45 55L43 48"/>',
+ cocoa:cup+'<ellipse cx="45" cy="36" rx="32" ry="8" fill="#894022"/>'+ice+'<path fill="#8c4631" d="M33 58L53 53L57 72L37 77Z"/><path d="M43 56L47 74M35 67L55 62"/>',
+ juice:'<path d="M56 32V9H82" fill="none" stroke="#419ebe" stroke-width="8"/><path d="M20 28H80V91H20Z" fill="#ffca56"/><path d="M26 28V17H48V28M70 28V91" fill="#ff9231"/><path d="M30 55Q33 43 45 50Q58 43 61 56Q63 78 45 76Q27 79 30 55Z" fill="#f44"/><path d="M45 50Q45 36 58 40Q56 49 45 50Z" fill="#66d386"/>',
+ "🎃":'<path d="M45 34L47 10H57L56 34" fill="#638233"/><ellipse cx="50" cy="58" rx="45" ry="32" fill="#f58023"/><ellipse cx="50" cy="58" rx="31" ry="34" fill="#ffa319"/><ellipse cx="50" cy="58" rx="14" ry="34" fill="#ffbe28"/>',
+ "🍗":'<path fill="#fff" d="M61 36L78 19Q76 6 88 10Q96 11 94 20Q101 31 87 31L73 45"/><ellipse cx="45" cy="61" rx="40" ry="26" fill="#aa4d20"/><path fill="#e48938" d="M27 56Q16 76 40 80Q61 81 62 60L79 43L67 32L48 49Q36 44 27 56"/><path d="M8 75Q52 96 93 74L82 90H19Z" fill="#98e6dc"/>',
+ "🍎":'<path d="M49 30L43 10"/>'+leaf+'<path fill="#f23641" d="M50 31Q8 9 8 53Q13 98 50 87Q85 101 92 53Q94 8 50 31Z"/><path d="M21 49Q22 38 33 38" fill="none" stroke="#fff" stroke-width="6"/>'
+ };
+ if(art[k])svg.innerHTML='<svg aria-hidden="true" viewBox="0 0 100 100"><g stroke="#301c39" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">'+art[k]+'</g></svg>';else svg.textContent=k;
+ return svg;
+}
+function mount(back,practice,initial){
+    let theme=initial,questions=[],index=0,correct=0,rivals=[],state="",rewarded=false,cssFull=false,fullWanted=false,speaking=0;
+    const audio=showAudio(),host=document.getElementById("game"),view=el("section",null,"spotlight liteTV"),frame=el("div",null,"tvFrame");
+    view.lang="es";view.setAttribute("aria-label","Chispas TV");view.dataset.chispitaHost="off";
     view.append(frame);session=null;show("game");host.replaceChildren(view);
-    let applaudId=0;const cue=name=>{audio.effect(name);if(name==='applause'||name==='win'){clearTimeout(applaudId);view.classList.remove('spot-applause');requestAnimationFrame(()=>{if(view.isConnected)view.classList.add('spot-applause');});applaudId=setTimeout(()=>view.classList.remove('spot-applause'),1700);}};
-    const bed=name=>audio.setBed?.(name);
+    const cue=name=>audio.effect(name),bed=name=>audio.setBed?.(name);
     let speechVersion=0;
     function narrate(...lines){
       const version=++speechVersion;speaking=0;view.classList.remove("spot-speaking");window.ChisVoice?.stop();
@@ -416,12 +338,9 @@ if(typeof window!=="undefined"){
         speaking++;view.classList.add("spot-speaking");audio.duck(Math.min(10000,670+line.length*80));
       },onend:()=>{if(version===speechVersion && --speaking<=0){speaking=0;view.classList.remove("spot-speaking");}},onerror:()=>{if(version===speechVersion){speaking=0;view.classList.remove("spot-speaking");}}}));
     }
-    function readQuestion(){const {q,order,hidden}=run.view();narrate(q.en,...order.filter(i=>!hidden.includes(i)).map(i=>q.options[i]));}
-    function readReview(){const s=run.view();narrate(s.result.timeout?"Time is up.":s.result.right?"Correct!":"Not quite.",worked(s.q),s.q.explain);}
     function syncFullButton(){
-      const on=cssFull||document.fullscreenElement===view;
-      const b=frame.querySelector("[data-full-tv]");
-      if(b){b.firstChild.textContent=on?"↙ Exit full screen":"⛶ Full screen";b.lastChild.textContent=on?"Salir de pantalla completa":"Pantalla completa";b.setAttribute("aria-pressed",String(on));}
+     const b=frame.querySelector("[data-full-tv]");
+     if(b)b.textContent=(cssFull||document.fullscreenElement===view)?"Salir de pantalla completa":"Pantalla completa";
     }
     function fallbackFull(enable){
       cssFull=enable;view.classList.toggle("spot-full-fallback",enable);
@@ -441,228 +360,92 @@ if(typeof window!=="undefined"){
       if(document.fullscreenElement===view)document.exitFullscreen?.()?.catch?.(()=>{});
     }
     function toggleFull(){if(cssFull||document.fullscreenElement===view)exitFull();else enterFull();}
-    function keyboard(e){if(e.key==="Escape"&&cssFull){e.preventDefault();exitFull();}}
-    function paintClock(){
-      const target=frame.querySelector("[data-spot-clock]");
-      if(target){
-        target.textContent=String(remaining).padStart(2,"0");
-        const box=target.closest(".spot-tv-clock");
-        box.dataset.urgent=String(remaining<=5);box.setAttribute("aria-label",remaining+" seconds left");
-        box.style.setProperty("--clock-progress",String(remaining/maxTime));
-      }
+    function keyboard(e){
+     if(e.key==="Escape"&&cssFull){exitFull();return;}
+     if(state==="live"&&!e.repeat&&!e.altKey&&!e.metaKey&&!e.ctrlKey){
+       const i="abcd".indexOf(e.key.toLowerCase());
+       if(i>=0)frame.querySelectorAll(".choice")[i]?.click();
+     }
     }
-    function stopClock(){clearInterval(clockId);clockId=0;paused=0;}
-    function refreshClock(){
-      if(!clockId||document.hidden||paused)return;
-      const next=Math.max(0,Math.ceil((deadline-performance.now())/1000));
-      if(next===remaining&&last===next)return;
-      remaining=next;paintClock();castPulse();
-      if(last!==next){last=next;if(next>0&&next<=5){if(next===5)bed("tension");cue("tick");}}
-      if(!next&&run.expire()){stopClock();reveal();}
-    }
-    function startClock(){
-      stopClock();remaining=maxTime;last=-1;deadline=performance.now()+maxTime*1000;planCast();
-      clockId=setInterval(refreshClock,110);paintClock();
-    }
-    function onVisibility(){
-      if(document.hidden){
-        if(clockId&&!paused)paused=performance.now();
-      }else if(paused){deadline+=performance.now()-paused;paused=0;refreshClock();}
-    }
-    document.addEventListener("fullscreenchange",syncFullButton);
-    document.addEventListener("keydown",keyboard);
-    document.addEventListener("visibilitychange",onVisibility);
-    function openEpisode(){
-      audio.unlock();if(!opened){opened=true;enterFull();}
-      bed("lobby");audio.music();cue("start");cue("applause");
-      phase="preflight";draw();narrate("Welcome to Past Simple Spotlight!");
-    }
-    function startRound(){
-      clearInterval(preId);audio.unlock();window.ChisVoice?.stop();selected=null;rewarded=false;run=setup();
-      phase="countdown";beginCast();bed("tension");audio.music();remaining=3;
-      draw();cue("tick");
-      preId=setInterval(()=>{
-        if(document.hidden)return;
-        if(--remaining<=0){clearInterval(preId);preId=0;phase="live";remaining=maxTime;bed("question");startClock();draw();cue("next");readQuestion();}
-        else{cue("tick");const count=frame.querySelector("[data-pre-count]");if(count)count.textContent=remaining;}
-      },1000);
-    }
-    function reveal(){
-      const s=run.view();settleCast();bed("result");cue(s.result.right?"right":s.result.timeout?"timeout":"lose");
-      if(s.result.right)cue("applause");
-      draw();readReview();frame.querySelector(".spot-tv-verdict")?.scrollIntoView({block:"nearest",behavior:"instant"});
-    }
-    function lock(){
-      if(clockId&&performance.now()>=deadline){refreshClock();return;}
-      if(selected===null||!run.choose(selected))return;
-      stopClock();reveal();
-    }
-    function advance(){
-      if(!run.advance())return;selected=null;
-      if(run.view().ended){
-        const won=run.view().correct===10;
-        if(won&&!rewarded)rewarded=finishRoom(activity,practice);
-        if(!practice)saveBest(run.view());bed("result");cue(won?"win":"finish");
-        draw();narrate(won?"You're at the top of the ladder!":"Round complete.");
-      }else{remaining=maxTime;bed("question");startClock();draw();cue("next");readQuestion();}
-    }
+    function stop(){speechVersion++;audio.stop();window.ChisVoice?.stop();}
+    function onVisibility(){if(document.hidden)stop();else if(state!=="intro")audio.music();}
     function release(){
-      stopClock();clearInterval(preId);clearTimeout(applaudId);audio.stop();window.ChisVoice?.stop();exitFull();
-      document.removeEventListener("fullscreenchange",syncFullButton);document.removeEventListener("keydown",keyboard);
-      document.removeEventListener("visibilitychange",onVisibility);
+     stop();exitFull();document.removeEventListener("fullscreenchange",syncFullButton);document.removeEventListener("keydown",keyboard);document.removeEventListener("visibilitychange",onVisibility);
     }
     function leave(){observer.disconnect();release();show(back==="home"?"home":"catalog");}
     const observer=new MutationObserver(()=>{if(!view.isConnected||host.hidden){observer.disconnect();release();}});
     observer.observe(host,{childList:true,attributes:true,attributeFilter:["hidden"]});
-    view.addEventListener("click",()=>audio.unlock(),{capture:true});
-    function displayOptions(){
-      const bar=el("header",null,"spot-tv-bar");
-      bar.append(control("← Activities","Volver",leave,"spot-tv-back"));
-      const brand=el("div",null,"spot-tv-brand");brand.append(el("b","CHISPAS"),el("span","TV / 01"));bar.append(brand);
-      const full=control("⛶ Full screen","Pantalla completa",toggleFull,"spot-tv-back spot-tv-full");
-      full.dataset.fullTv="";bar.append(full);return bar;
-    }
-    function scoreCast(s,leaderboard=false){
-      const cast=[{name:"You",label:"Tú",tag:"you",score:personalScore(s),your:true,active:true,replied:!!s.result},...rivals];
-      if(leaderboard)cast.sort((a,b)=>b.score-a.score||Number(!!b.your)-Number(!!a.your));
-      const panel=el("section",null,leaderboard?"spot-tv-ranked":"spot-tv-cast");
-      panel.append(duo("h2",leaderboard?"Studio ranking":"Tonight’s contestants",leaderboard?"Ranking del estudio":"Participantes del estudio"));
-      const list=el("ol");
-      for(const [i,p] of cast.entries()){
-        const item=el("li");item.dataset.you=String(!!p.your);item.dataset.cast=p.tag;
-        item.dataset.state=!p.active?"out":p.replied?"ready":"thinking";
-        if(leaderboard)item.append(el("i",String(i+1).padStart(2,"0")));
-        const txt=el("div");txt.append(el("strong",p.name),el("b",showPoints(p.score)+" pts"));
-        const status=el("small",p.your?(p.replied?"Confirmaste":"Tú estás al aire"):(!p.active?"Fuera de ronda":p.replied?"Confirmó":phase==="live"?"Pensando…":"Rival simulado"));status.lang="es";txt.append(status);
-        item.append(playerArt(p),txt);list.append(item);
+    document.addEventListener("fullscreenchange",syncFullButton);
+    document.addEventListener("keydown",keyboard);document.addEventListener("visibilitychange",onVisibility);
+    function page(kind){
+      state=kind;view.dataset.phase=kind;frame.replaceChildren();
+      if(kind!=="live"){
+        const nav=el("div",null,"tvTop"),full=control("",null,toggleFull);
+        full.dataset.fullTv="";
+        nav.append(control("← Actividades",null,leave),full);frame.append(nav);syncFullButton();
       }
-      panel.append(list);
-      if(leaderboard)panel.append(duo("p","Practice opponents are simulated. Personal records stay on this device.","Los rivales son simulados. Tus récords se guardan en este dispositivo.","spot-tv-local"));
-      return panel;
+      const area=el("div",null,"tvPage "+kind);frame.append(area);view.scrollTop=0;return area;
     }
-    function personalBoard(){
-      const records=getBest();if(!records.length)return null;
-      const section=el("section",null,"spot-tv-best");section.append(duo("h2","Your best rounds","Tus mejores rondas"));
-      const list=el("ol");records.forEach(e=>list.append(el("li",showPoints(e.points)+" pts · "+e.n+"/10")));section.append(list);return section;
-    }
-    function presenter(text,es){
-      const h=el("div",null,"spot-tv-presenter");const copy=el("div");
-      copy.append(duo("b","CHISPITA · YOUR HOST","Presentadora"),duo("p",text,es));
-      h.append(hostBadge(),copy);
-      const air=el("span",null,"spot-tv-onvoice");air.setAttribute("aria-hidden","true");for(let i=0;i<5;i++)air.append(el("i"));h.append(air);
-      return h;
-    }
-    function draw(focus="h1"){
-      if(!view.isConnected)return;
-      const s=run.view(),stage=el("section",null,"spot-tv-main"),grid=el("div",null,"spot-tv-grid");
-      grid.append(stage);frame.replaceChildren(displayOptions());syncFullButton();
-      const state=phase==="intro"?"standby":phase==="preflight"?"preflight":phase==="countdown"?"countdown":s.ended?(s.correct===levels.length?"victory":"finish"):s.result?(s.result.right?"correct":"wrong"):selected!==null?"locked":"question";
-      view.dataset.phase=state;view.dataset.group=String(Math.floor(s.index/4));
-      if(phase!=="live"||s.ended){
-        const hero=el("section",null,"spot-tv-hero");hero.append(wideStudio());
-        const flag=el("div",null,"spot-tv-flag");flag.append(el("i"),el("span",phase==="intro"?"STANDBY / EN ESPERA":"ON AIR / AL AIRE"));
-        hero.append(flag,el("div","STUDIO 01","spot-tv-channel"));
-        const copy=el("div",null,"spot-tv-intro");
-        if(s.ended){
-          const won=s.correct===levels.length;
-          copy.append(duo("p",won?"TOP OF THE LADDER":"ROUND COMPLETE",won?"En la cima":"Final de la ronda","spot-tv-kicker"),
-            duo("h1",won?"Tonight’s champion!":"Round over",won?"¡Tenemos campeón!":"Fin de la ronda"),
-            duo("p",showPoints(personalScore(s))+" points banked · "+s.correct+"/10", "Puntos asegurados · "+s.correct+" de 10 correctas","spot-tv-introlead"));
-          if(won&&rewarded)copy.append(duo("p","✦ +10 Chispitas","Agregadas a tu saldo","spot-tv-prize"));
-          copy.append(control("Play again","Jugar otra vez",startRound,"spot-tv-primary"));
-        }else if(phase==="countdown"){
-          copy.append(duo("h1","Going live","Salimos al aire"));
-          const count=el("strong",String(remaining),"spot-tv-opening-count");count.dataset.preCount="";count.setAttribute("aria-hidden","true");copy.append(count);
-        }else{
-          copy.append(duo("p","THE ENGLISH QUIZ SHOW","Concurso de inglés","spot-tv-kicker"),el("h1","Past Simple Spotlight"),
-            duo("p","Ten questions. Two lifelines. One spotlight.","Diez preguntas, dos comodines y un escenario.","spot-tv-introlead"));
-          copy.append(control(phase==="intro"?"▶ Enter the studio":"▶ Start the quiz",phase==="intro"?"Entrar al estudio · pantalla completa y sonido":"Empezar el concurso",phase==="intro"?openEpisode:startRound,"spot-tv-primary"));
-        }
-        hero.append(copy);stage.append(hero);
-        if(phase==="preflight"){
-          stage.append(presenter("Welcome to Past Simple Spotlight!","Soy Chispita. Tienes "+maxTime+" segundos por pregunta."));
-          const tips=el("div",null,"spot-tv-preflight");tips.append(hostBadge(),duo("h2","A quick warm-up","Practica antes de salir al aire"));
-          const tr=el("div",null,"spot-tv-tracks");
-          for(const [label,es,sample] of [["01 · Finished time","Busca cuándo pasó","Yesterday, I played."],["02 · The grammar clue","Lee las pistas de la frase","Did she play? → Yes, she did."],["03 · Lock it in","Elige y confirma a tiempo",maxTime+" segundos por pregunta"]]){
-            const x=el("div");x.append(duo("b",label,es),el("p",sample));tr.append(x);
-          }
-          tips.append(tr);stage.append(tips,scoreCast(s));
-        }
-        if(s.ended){stage.append(scoreCast(s,true));const best=personalBoard();if(best)stage.append(best);}
-        frame.append(grid);finishDraw(focus);return;
+    function focusTitle(){const h=frame.querySelector("h1");h.tabIndex=-1;h.focus({preventScroll:true});}
+    function intro(){
+      stop();const area=page("intro"),choices=el("div",null,"topics");
+      area.append(el("div","✦  CHISPAS TV  ✦","mark"),el("h1","Elige tu concurso"),choices);
+      for(const t of [theme,...themes.filter(x=>x!==theme)]){
+        const b=control(null,null,()=>begin(t));b.append(art(t.art),el("strong",t.title),el("small",t.label+" · "+t.sets.length));choices.append(b);
       }
-      grid.classList.add("spot-live-floor");
-      grid.prepend(wideStudio());
-      const side=el("div",null,"spot-tv-side"),camera=el("aside",null,"spot-camera-host");
-      camera.append(duo("p","CAM 01 · LIVE","CHISPITA · AL AIRE","spot-camera-id"),avatarBig(),presenter(
-        s.result?(s.result.right?"Excellent answer!":"Let’s review that one."):selected===null?"Here’s your question.":"Ready to lock it in?",
-        s.result?(s.result.right?"¡Muy bien!":"Repasemos la respuesta."):selected===null?"Esta es tu pregunta.":"¿Confirmas tu respuesta?"));
-      grid.insertBefore(camera,stage);
-      const screen=el("div",null,"spot-tv-question"),banner=el("div",null,"spot-tv-newsline");
-      const counter=el("div",null,"spot-tv-clock"),digits=el("b",String(remaining).padStart(2,"0"));
-      digits.dataset.spotClock="";counter.setAttribute("role","timer");counter.setAttribute("aria-label",remaining+" seconds left");counter.append(digits,el("span","SEC"));
-      banner.append(el("span","● ON AIR"),duo("b","ROUND "+String(s.index+1).padStart(2,"0")+" / 10","Pregunta "+(s.index+1)),counter);
-      const meter=el("div",null,"spot-tv-progress");meter.setAttribute("aria-hidden","true");
-      for(let i=0;i<levels.length;i++){const tick=el("i");tick.dataset.status=i<s.correct?"done":i===s.index?"now":"later";meter.append(tick);}
-      const questionArea=el("div",null,"spot-question-layout"),questionCopy=el("div",null,"spot-question-copy");
-      questionCopy.append(duo("p","QUESTION WALL","Pantalla de la pregunta","spot-screen-caption"),promptTitle(s.q,s.result?null:selected),Object.assign(el("p",s.q.es,"spot-tv-translation"),{lang:"es"}));
-      questionArea.append(questionCopy,contextShot(s.q));
-      screen.append(banner,meter,questionArea);
-      const tools=el("div",null,"spot-tv-tools");
-      const fifty=control("◐ 50:50","Quita dos",()=>{if(run.use("fifty")){if(run.view().hidden.includes(selected))selected=null;draw();cue("help");narrate("Two choices removed.");}},"spot-tv-switch");
-      const clue=control("✦ Clue","Pista",()=>{if(run.use("clue")){bed("tension");cue("help");draw();narrate("Here is your clue.",s.q.hint);}},"spot-tv-switch");
-      const hear=control("♪ Replay voice","Repetir voz",()=>s.result?readReview():readQuestion(),"spot-tv-switch");
-      fifty.disabled=!s.fifty||!!s.result;clue.disabled=!s.clue||!!s.result;tools.append(fifty,clue,hear);screen.append(tools);
-      if(s.showClue)screen.append(duo("p","✦ "+s.q.hint,s.q.hintEs,"spot-tv-clue"));
-      stage.append(screen);
-      const answers=el("div",null,"spot-tv-answers");answers.setAttribute("aria-label","Answer panels / Paneles de respuesta");
-      s.order.forEach((i,idx)=>{
-        if(s.hidden.includes(i))return;
-        const b=control(s.q.options[i],null,()=>{selected=i;bed("tension");draw("[data-choice='"+i+"']");},"spot-tv-option");
-        b.dataset.choice=i;b.prepend(el("b","ABCD"[idx]));b.disabled=!!s.result;b.setAttribute("aria-pressed",String(i===selected));
-        if(!s.result)b.append(el("span",i===selected?"●":"↗","spot-option-led"));
-        if(s.result&&i===s.q.answer){b.dataset.result="right";b.append(el("span","✓","spot-tv-mark"));}
-        else if(s.result&&i===s.result.i){b.dataset.result="wrong";b.append(el("span","×","spot-tv-mark"));}
-        answers.append(b);
+      focusTitle();
+    }
+    function begin(t){
+      theme=t;questions=deck(t);correct=index=0;rewarded=false;
+      rivals=studioCast.map(p=>({...p,n:0}));
+      audio.unlock();enterFull();audio.music();cue("start");ask();
+    }
+    function ask(){
+      const area=page("live"),q=questions[index],head=el("div",null,"question"),title=el("h1");
+      title.lang="en";title.setAttribute("aria-label",q.en.replace(/_+/g,"blank"));
+      q.en.split(/_+/).forEach((part,i)=>{if(i)title.append(el("em"));title.append(part);});
+      if(q.art){const pic=art(q.art);pic.className="foodPic";pic.setAttribute("role","img");pic.setAttribute("aria-label",q.es);head.append(pic);}
+      head.append(title);
+      const list=el("div",null,"choices"+(q.options.some(o=>o.length>16)?" long":""));list.lang="en";
+      q.order.forEach((v,j)=>{
+       const button=control(null,null,()=>{if(state==="live"&&questions[index]===q)review(v);},"choice");
+       button.append(el("b","ABCD"[j]),el("span",q.options[v]));list.append(button);
       });
-      stage.append(answers);
-      const foot=el("div",null,"spot-tv-foot");
-      if(s.result){
-        const verdict=duo("div",s.result.right?"✓  CORRECT!":s.result.timeout?"×  TIME’S UP":"×  ROUND LOST",s.result.right?"¡Respuesta correcta!":s.result.timeout?"Se acabó el tiempo":"Perdiste esta ronda","spot-tv-verdict");
-        verdict.setAttribute("role","status");stage.append(verdict,lesson(s));
-        foot.append(control(s.result.right&&s.correct<10?"Next question":"See results",s.result.right&&s.correct<10?"Siguiente pregunta":"Ver resultado",advance,"spot-tv-primary"));
-      }else{
-        const go=control("Lock it in","Confirmar respuesta",lock,"spot-tv-primary");go.disabled=selected===null;
-        const finalPanel=el("div",null,"spot-final-panel");
-        finalPanel.append(duo("small","YOUR FINAL ANSWER","Tu respuesta en pantalla"),el("b",selected===null?"—":s.q.options[selected]));
-        foot.append(finalPanel,go);
-      }
-      stage.append(foot);
-      const ladder=el("aside",null,"spot-tv-ladder");ladder.append(duo("h2","Prize ladder","Escalera de puntos"));
-      const list=el("ol");for(let i=levels.length-1;i>=0;i--){
-        const li=el("li");li.dataset.rung=s.correct>i?"done":s.index===i?"active":"waiting";
-        if(i===s.index)li.setAttribute("aria-current","step");
-        if([2,6].includes(i)){li.dataset.safe="";li.title="Punto seguro";}
-        li.append(el("span",String(i+1).padStart(2,"0")),el("b",showPoints(levels[i])),el("span",[2,6].includes(i)?"◆":s.correct>i?"✓":""));list.append(li);
-      }
-      ladder.append(list,duo("p","◆ Checkpoints protect your points.","◆ Puntos seguros.","spot-tv-safe"));
-      side.append(ladder);grid.append(side);
-      const castFloor=scoreCast(s);castFloor.classList.add("spot-cast-floor");grid.append(castFloor);
-      frame.append(grid);paintClock();finishDraw(s.result&&focus==="h1"?".spot-tv-lesson h2":focus);
+      area.append(head,list);focusTitle();bed("question");if(index)cue("next");
+      narrate(q.en.replace(/_+/g," blank "),...q.order.map(i=>q.options[i]));
     }
-    function finishDraw(selector){
-      const target=frame.querySelector(selector);
-      if(target){if(/^H[1-6]$/.test(target.tagName))target.tabIndex=-1;target.focus({preventScroll:true});}
+    function review(v){
+      const q=questions[index],right=v===q.answer,last=index===questions.length-1;
+      if(right)correct++;
+      rivals.forEach(p=>{if(Math.random()<p.skill)p.n++;});
+      const area=page("review");
+      bed("result");cue(right?"right":"lose");if(right)cue("applause");
+      const line=el("p",worked(q),"solution");line.lang="en";
+      area.append(el("div",right?"✓":"×",right?"medal":"medal miss"),el("h1",right?"¡Muy bien!":"La respuesta era "+q.options[q.answer]),line,el("p",q.es,"example"));
+      if(!right&&q.explainEs)area.append(el("p",q.explainEs,"example"));
+      const next=control(last?"Ver ranking →":"Siguiente →",null,()=>{
+       if(state!=="review")return;
+       if(last)finish();else{index++;ask();}
+      },"tvGo");
+      area.append(next);focusTitle();narrate(right?"Correct!":"Not quite.",worked(q));
     }
-    draw();
+    function finish(){
+      const area=page("final"),win=correct===questions.length;
+      if(win&&!rewarded)rewarded=finishRoom(activities[themes.indexOf(theme)],practice);
+      const scores=[{name:"Tú",n:correct,me:true},...rivals].sort((a,b)=>b.n-a.n||Number(!!b.me)-Number(!!a.me));
+      const list=el("ol",null,"rank");
+      scores.forEach((p,i)=>{const li=el("li",null,p.me?"me":"");li.append(el("b",(scores.findIndex(x=>x.n===p.n)+1)+" · "+p.name),el("span",p.n+" / "+questions.length));list.append(li);});
+      area.append(el("div",rewarded?"✦ +10 Chispitas":"✦ CHISPAS TV","mark"),el("h1",win?"¡Ronda perfecta!":correct+" de "+questions.length+" aciertos"),el("p","Ranking final · Rivales virtuales","example"),list,control("Volver a jugar",null,()=>begin(theme),"tvGo"),control("Elegir otro tema",null,intro));
+      focusTitle();cue(win?"win":"finish");narrate(win?"Perfect score!":"Round complete.");
+    }
+    intro();
   }
-  if(new URLSearchParams(location.search).get("actividad")==="activity-"+id){
-    const notice=document.getElementById("shared-activity-notice");
-    if(notice)notice.hidden=true;
-    const launch=()=>{if(new URLSearchParams(location.search).get("actividad")==="activity-"+id&&!document.querySelector(".spotlight"))play(activity,"catalog",!!prefs.simple);};
+  const linked=activities.find(a=>new URLSearchParams(location.search).get("actividad")==="activity-"+a.id);
+  if(linked){
+    const notice=document.getElementById("shared-activity-notice");if(notice)notice.hidden=true;
+    const launch=()=>{if(new URLSearchParams(location.search).get("actividad")==="activity-"+linked.id&&!document.querySelector(".liteTV"))play(linked,"catalog",!!prefs.simple);};
     if(typeof account!=="undefined"&&account.checking){
       const start=Date.now(),timer=setInterval(()=>{if(!account.checking||Date.now()-start>2500){clearInterval(timer);launch();}},100);
     }else launch();
   }
 })();
-
