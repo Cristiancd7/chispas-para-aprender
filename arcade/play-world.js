@@ -41,10 +41,8 @@
     error.setAttribute("role","status");
     controls.append(error);
     let current={text:"",lang:"en-US"};
-    let utterance=null;
     function stop() {
-      utterance=null;
-      if(window.speechSynthesis)window.speechSynthesis.cancel();
+      window.ChisVoice?.stop();
       body.classList.remove("speaking");
     }
     function announce(message,lang="en-US",manual=false,fallback) {
@@ -53,26 +51,16 @@
       if(!enabled&&!manual)return;
       stop();
       error.textContent="";
+      const end=()=>body.classList.remove("speaking");
       const unavailable=()=>{
-        body.classList.remove("speaking");
-        error.textContent=tr("La voz no está disponible. Puedes leer el texto.");
-        fallback?.();
+        end();error.textContent=tr("La voz no está disponible. Puedes leer el texto.");fallback?.();
       };
-      if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){unavailable();return;}
-      try{
-        const voice=window.ChispasNarrator.utterance(message);
-        if(!voice){unavailable();return;}
-        utterance=voice;
-        voice.onstart=()=>{if(utterance===voice)body.classList.add("speaking");};
-        voice.onend=()=>{if(utterance===voice)body.classList.remove("speaking");};
-        voice.onerror=event=>{
-          if(utterance!==voice||["canceled","interrupted"].includes(event.error))return;
-          if(event.error==="not-allowed")error.textContent=tr("Pulsa Escuchar para oír la lectura.");
-          else unavailable();
-        };
-        window.ChisArcade?.duck(500+message.length*95);
-        window.speechSynthesis.speak(voice);
-      } catch {unavailable();}
+      if(!window.ChisVoice?.speak(message,{lang,onstart:()=>{
+        body.classList.add("speaking");window.ChisArcade?.duck(650+message.length*100);
+      },onend:end,onerror:e=>{
+        end();if(e.error==="not-allowed")error.textContent=tr("Pulsa Escuchar para oír la lectura.");
+        else if(!["canceled","interrupted"].includes(e.error))unavailable();
+      }}))unavailable();
     }
     function sceneFor(chapter) {
       return game.type==="jigsaw" ? game.chapters[chapter]?.tasks[0].scene??scene : scene;

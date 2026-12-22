@@ -52,23 +52,19 @@ function mount(host, config={}) {
     return stageHeading;
   }
   function stopVoice() {
-    if(utterance){
-      const last=utterance;utterance=null;last.onend=null;last.onerror=null;
-      try{window.speechSynthesis?.cancel();}catch{}
-    }
+    if(utterance){utterance=null;window.ChisVoice?.stop();}
   }
   function speak(line,lang){
     if(!clean(line))return false;
-    try {
-      const voice=localVoice(lang);
-      if(!voice || !window.SpeechSynthesisUtterance)return false;
-      stopVoice();
-      const speech=new SpeechSynthesisUtterance(line);
-      speech.voice=voice;speech.lang=voice.lang;speech.rate=.85;utterance=speech;
-      speech.onend=()=>{if(utterance===speech)utterance=null;};
-      speech.onerror=()=>{if(utterance===speech){utterance=null;announce("No pudimos reproducir la voz. Puedes seguir con la versión escrita.");}};
-      window.speechSynthesis.speak(speech);return true;
-    }catch{return false;}
+    stopVoice();
+    const token={};utterance=token;
+    const result=window.ChisVoice?.speak(line,{lang,rate:.85,onend:()=>{
+      if(utterance===token)utterance=null;
+    },onerror:()=>{
+      if(utterance===token){utterance=null;announce("No pudimos reproducir la voz. Puedes seguir con la versión escrita.");}
+    }});
+    if(!result)utterance=null;
+    return !!result;
   }
   function finish(scored) {
     if (!alive||done) return;

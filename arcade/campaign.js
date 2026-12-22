@@ -85,23 +85,14 @@
   }
   function stopSpeech() {
     if (world) return world.stop();
-    if (game.english) window.speechSynthesis?.cancel();
+    if (game.english) window.ChisVoice?.stop();
   }
   function speak(text, fallback) {
     if (world) return world.announce(text,"en-US",true,fallback);
-    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
-      fallback();
-      return;
-    }
     stopSpeech();
-    const voice = window.ChispasNarrator.utterance(text);
-    if(!voice){fallback();return;}
     const token = renderToken;
-    voice.addEventListener("error",event=>{
-      if (token === renderToken && !["canceled","interrupted"].includes(event.error)) fallback();
-    });
-    window.ChisArcade?.duck(Math.min(9000,600+text.length*125));
-    window.speechSynthesis.speak(voice);
+    const fail=e=>{if(token===renderToken && !["canceled","interrupted"].includes(e?.error))fallback();};
+    if(!window.ChisVoice?.speak(text,{onstart:()=>window.ChisArcade?.duck(Math.min(9000,600+text.length*125)),onerror:fail}))fail();
   }
   function bilingual(english, spanish, voice=true) {
     const block = node("div",undefined,"campaign-narration");

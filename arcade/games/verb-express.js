@@ -60,7 +60,7 @@ const save=()=>{try{localStorage.setItem('verbexpress-v1',JSON.stringify({...S,s
 
 /* sound and voice */
 let sound=true,ac=null;
-function say(t,queue){if(!sound)return;try{if(!queue)speechSynthesis.cancel();const u=window.ChispasNarrator.utterance(t.replace(/✕/g,'X').replace(/\b[A-Z]{2,}\b/g,m=>m.toLowerCase()));if(!u)return;window.ChisArcade?.duck(Math.min(8000,500+t.length*85));speechSynthesis.speak(u)}catch(e){}}
+function say(t,queue){if(!sound)return;window.ChisVoice?.speak(t.replace(/✕/g,'X').replace(/\b[A-Z]{2,}\b/g,m=>m.toLowerCase()),{queue,onstart:()=>window.ChisArcade?.duck(Math.min(8000,500+t.length*85))});}
 function tone(f,d,t0,type){if(!sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.type=type||'square';o.frequency.value=f;const t=ac.currentTime+(t0||0);g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
 const blip=()=>tone(660,.06),ding=()=>{tone(988,.08);tone(1319,.12,.08)},boo=()=>{tone(196,.12,0,'sawtooth');tone(147,.2,.12,'sawtooth')};
 const yay=()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.12,i*.09));
@@ -95,7 +95,7 @@ function story(lines,next){let i=0,tm=null,full=false;
   tm=setInterval(()=>{n++;tx.textContent=t.slice(0,n);if(n%2)tone(880,.02);if(n>=t.length){clearInterval(tm);full=true}},35)},
  input(a){if(a==='start'){clearInterval(tm);next();return}
   if(a!=='ok')return;if(!full){clearInterval(tm);$('#tx').textContent=lines[i][1];full=true;return}
-  i++;blip();if(i<lines.length)o.draw();else{try{speechSynthesis.cancel()}catch(e){}next()}}};
+  i++;blip();if(i<lines.length)o.draw();else{try{window.ChisVoice?.stop()}catch(e){}next()}}};
  return o}
 
 const Map={sel:0,draw(){this.sel=Math.min(this.sel,4);
@@ -197,7 +197,7 @@ addEventListener('gamepadconnected',()=>ding());
 
 const lang=()=>{document.body.classList.toggle('noes',!S.es);$('#lang').textContent='SPANISH SUBTITLES: '+(S.es?'ON':'OFF')};lang();
 $('#lang').onclick=()=>{S.es=!S.es;save();lang()};
-$('#snd').onclick=()=>{sound=!sound;$('#snd').textContent='SOUND: '+(sound?'ON':'OFF');if(!sound)try{speechSynthesis.cancel()}catch(e){}};
+$('#snd').onclick=()=>{sound=!sound;$('#snd').textContent='SOUND: '+(sound?'ON':'OFF');if(!sound)try{window.ChisVoice?.stop()}catch(e){}};
 addEventListener('resize',()=>{if(cur&&cur.cols&&(innerWidth<=560?3:4)!==cur.cols)cur.draw()});
 show(Title);
 }

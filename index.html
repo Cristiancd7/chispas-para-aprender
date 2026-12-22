@@ -23,7 +23,8 @@
 <script defer src="assets/studio-action.js?v=1"></script>
 <script defer src="assets/studio-puzzles.js?v=1"></script>
 <script defer src="assets/studio-extras.js?v=1"></script>
-<script defer src="assets/studio-media.js?v=1"></script>
+<script defer src="assets/chispas-voice.js?v=2"></script>
+<script defer src="assets/studio-media.js?v=2"></script>
 <link rel="stylesheet" href="assets/studio-art.css?v=1">
 <script defer src="assets/studio-art.js?v=1"></script>
 <script defer src="assets/studio-editor.js?v=3"></script>
@@ -817,7 +818,7 @@ html.contrast :is(.mem-card,.m-item,.chip,.sort-bin,.ws-cell,.spot-cell,.memo,.r
 <link rel="stylesheet" href="assets/chispas-layout.css?v=1">
 <link rel="stylesheet" href="assets/chispas-polish.css?v=1">
 <link rel="stylesheet" href="assets/avatar-looks.css?v=2">
-<script src="assets/chispas-polish.js?v=2" defer></script>
+<script src="assets/chispas-polish.js?v=3" defer></script>
 <style>@media screen{#collections:not(.all-books) article.collection-card:nth-of-type(n+7){display:none!important}#more-books{margin:1rem 0}#home-suggestions{max-height:min(42dvh,22rem);overflow:auto;overscroll-behavior:contain}}</style><style>
  @media(min-width:921px) and (max-width:1460px){
  .head-row .nav:has(#nav-entorno){display:grid!important;grid-template-columns:repeat(7,auto)!important;gap:2px}
@@ -973,7 +974,7 @@ html:not(.calm) :is(.story-slot button,.counter[aria-pressed=true],#study-tip){a
   <div id="support-audio" class="support-list" hidden>
     <label class="switch-row"><span><strong>Sonidos del juego</strong><small>Suena al acertar y al terminar.</small></span><input type="checkbox" data-pref="quiet" data-invert><span class="switch-track" aria-hidden="true"></span></label>
     <label class="switch-row"><span><strong>Leer las opciones</strong><small>Lee al pasar el cursor o usar el teclado.</small></span><input type="checkbox" data-pref="hover"><span class="switch-track" aria-hidden="true"></span></label>
-    <label>Voz para leer<select id="voice-mode"><option value="colombia">Colombiana femenina · si está disponible</option><option value="offline">Femenina en español · sin conexión</option></select></label>
+    <label>Voz para leer<select id="voice-mode"><option value="colombia">Narración natural · Español e inglés</option><option value="offline">Sin conexión · respaldo</option></select></label>
     <label>Velocidad<select id="voice-rate"><option value="slow">Despacio</option><option value="regular">Normal</option></select></label>
     <button class="btn outline" id="voice-test" type="button">Probar la voz</button>
     <p class="status" id="voice-status" role="status"></p>
@@ -1585,17 +1586,13 @@ const soundText=text=>String(text??"").trim();
 const voiceKey=text=>soundText(text).normalize("NFC");
 let currentSound=null;
 function stopSound(){
-  if(currentSound) {currentSound.pause();currentSound=null;}
-  window.speechSynthesis?.cancel();
+  if(currentSound){currentSound.pause();currentSound=null;}
+  window.ChisVoice?.stop();
 }
 const voiceDefaults={mode:"colombia",rate:"slow"};
-function femaleColombian(voices){
-  return voices.find(v=>v.lang.replace("_","-").toLowerCase()==="es-co"&&/salom[eé]|female|femenin[ao]|valentina|camila|monica|m[oó]nica/i.test(v.name));
-}
 function voiceStatus(){
   if($("support-audio").hidden)return;
-  const voice=femaleColombian(window.speechSynthesis?.getVoices()||[]);
-  $("voice-status").textContent=$("voice-mode").value==="offline"?"Voz femenina en español sin conexión.":voice?"Voz colombiana disponible: "+voice.name+".":"Este navegador no ofrece una voz femenina colombiana. Se usará la voz en español disponible.";
+  $("voice-status").textContent=$("voice-mode").value==="offline"?"Usa los audios incorporados en español cuando estén disponibles.":"Narración femenina en español e inglés. Si no hay un audio para ese texto, se usa la voz del dispositivo.";
 }
 function speak(text,language="es-CO"){
   const content=soundText(text);
@@ -1603,40 +1600,22 @@ function speak(text,language="es-CO"){
   stopSound();
   const status=$("sound-status");
   if(status)status.textContent="";
-  const synth=window.speechSynthesis, voices=synth?.getVoices()||[];
-  if(language==="en-US"){
-    if(!synth||!window.SpeechSynthesisUtterance){if(status)status.textContent="No hay lectura de inglés en este navegador.";return;}
-    const line=new SpeechSynthesisUtterance(content);
-    const voice=voices.find(v=>v.localService&&/^en[-_]US$/i.test(v.lang))||voices.find(v=>v.localService&&/^en/i.test(v.lang));
-    if(voice)line.voice=voice;
-    line.lang=voice?.lang||"en-US";line.rate=.84;
-    line.onerror=e=>{if(status&&!["interrupted","canceled"].includes(e.error))status.textContent="No hay una voz en inglés disponible.";};
-    synth.speak(line);return;
-  }
-  const useColombia=(prefs.voiceMode||voiceDefaults.mode)==="colombia";
-  const voice=useColombia?femaleColombian(voices):null;
+  const english=/^en/i.test(language);
   const slow=(prefs.voiceRate||voiceDefaults.rate)==="slow";
-  function fallback(){
-    if(voiceClips[voiceKey(content)]){
-      const audio=new Audio("data:audio/mpeg;base64,"+voiceClips[voiceKey(content)]);
-      currentSound=audio;audio.playbackRate=slow?.88:1;
-      audio.play().catch(()=>{if(status)status.textContent="Pulsa Escuchar para iniciar el audio.";});
-      return;
-    }
-    const available=voices.find(v=>v.localService&&v.lang.toLowerCase().startsWith("es")&&/sabina|female|femenin[ao]|paulina|helena|monica|m[oó]nica|laura/i.test(v.name));
-    if(available)synthesize(available,false);
-    else if(status)status.textContent="Puedes leer la instrucción en pantalla.";
+  const missing=()=>{if(status)status.textContent="No se pudo reproducir la voz. La instrucción está escrita en pantalla.";};
+  function oldClip(){
+    const clip=voiceClips[voiceKey(content)];
+    if(english||!clip)return false;
+    const a=new Audio("data:audio/mpeg;base64,"+clip);
+    currentSound=a;a.volume=1;a.playbackRate=slow?.88:1;
+    a.play().catch(()=>{if(currentSound===a)missing();});
+    return true;
   }
-  function synthesize(selected,retry){
-    const line=new SpeechSynthesisUtterance(content);
-    line.voice=selected;line.lang=selected.lang;line.rate=slow?.82:1;
-    line.onerror=event=>{
-      if(["interrupted","canceled"].includes(event.error))return;
-      if(retry)fallback();else if(status)status.textContent="La lectura en voz alta no está disponible.";
-    };
-    synth.speak(line);
-  }
-  if(voice)synthesize(voice,true);else fallback();
+  if((prefs.voiceMode||voiceDefaults.mode)==="offline"&&oldClip())return;
+  if(window.ChisVoice?.speak(content,{lang:language,rate:slow?.80:1,onerror:e=>{
+    if(!["canceled","interrupted"].includes(e.error)&&!oldClip())missing();
+  }}))return;
+  if(!oldClip())missing();
 }
 function setupSoundOptions(){
   for(const [id,key] of [["voice-mode","voiceMode"],["voice-rate","voiceRate"]]){

@@ -1,0 +1,2 @@
+# Narración de Chispas
+Clips sintéticos generados localmente con [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), modelo Apache-2.0. Perfiles femeninos: Dora (español) y Heart (inglés estadounidense). MP3 mono, nivel normalizado con margen antes de saturar. Los archivos se sirven en el mismo origen. La lectura de texto no incluido usa una voz local, sin enviar texto a servicios externos. Chispita conserva sus mensajes sin voz.

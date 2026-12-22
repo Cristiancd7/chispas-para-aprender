@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="arcade-player.css?v=1">
 
-<script defer src="narrator.js?v=1"></script>
+<script defer src="narrator.js?v=2"></script>
 <script defer src="arcade-english.js?v=2"></script>
 <script defer src="arcade-rewards.js?v=3"></script>
 <script defer src="wallet-client.js?v=1"></script>
@@ -257,7 +257,8 @@ main#ride #scene{flex:none;height:clamp(180px,100svh - 579px,44svh);min-height:0
 @keyframes cars-leave{0%{transform:translateX(0)}16%{transform:translateX(-8px)}100%{transform:translateX(var(--travel))}}
 @keyframes cars-return{from{transform:translateX(var(--travel))}87%{transform:translateX(-8px)}to{transform:translateX(0)}}
 @media(prefers-reduced-motion:reduce){#panel #train .coach-body{animation:none!important}}
-</style></head>
+</style><script src="../assets/chispas-voice.js?v=2" defer></script>
+</head>
 <body class="bilingual-arcade" data-reward-game="present-rail" data-arcade-theme="train">
 <nav><a class="return-link" href="./#game-present-rail" aria-label="Back to Arcade · Volver al Arcade">Arcade</a><span id="coins">✦ <b data-arcade-balance>…</b> Chispitas · +<b data-arcade-game-earned>0</b> <span class="here" lang="es">aquí</span></span>
 <div data-arcade-controls></div></nav>
@@ -315,14 +316,12 @@ let departureTimer;
 let i=0,answer,bank,picked,locked=false,wrong=-1,playing=false,scope;
 function speak(t,slow=false){
  clearTimeout(departureTimer);
- if(!window.speechSynthesis)return;
- const u=ChispasNarrator.utterance(t);if(!u)return;
- u.onerror=e=>{if(playing&&["language-unavailable","voice-unavailable","synthesis-unavailable","synthesis-failed"].includes(e.error)&&!locked)message(pair(Q[i][0],Q[i][1]))};
- speechSynthesis.cancel();u.rate=slow?.68:(t.includes(" ")? .88:.8);
- ChisArcade.duck(Math.max(900,t.length*90));speechSynthesis.speak(u);
+ window.ChisVoice?.speak(t,{rate:slow?.73:(t.includes(" ")?.88:.8),
+ onstart:()=>ChisArcade.duck(Math.max(900,t.length*95)),
+ onerror:e=>{if(playing&&!locked&&!["canceled","interrupted"].includes(e.error))message(pair(Q[i][0],Q[i][1]));}});
 }
-addEventListener("pagehide",()=>window.speechSynthesis?.cancel());
-document.addEventListener("visibilitychange",()=>{if(document.hidden){clearTimeout(departureTimer);window.speechSynthesis?.cancel()}});
+addEventListener("pagehide",()=>window.ChisVoice?.stop());
+document.addEventListener("visibilitychange",()=>{if(document.hidden){clearTimeout(departureTimer);window.ChisVoice?.stop();}});
 let movementTimer;
 function notice(txt,ms=1700){
  clearTimeout(movementTimer);
@@ -390,7 +389,7 @@ function round(){
  $("reset").onclick=()=>{bank.push(...picked);picked=[];changed();fx("remove")};
  $("hint").onclick=()=>{let k=answer.findIndex((w,j)=>picked[j]!==w);message(pair(k<0?"Ready to check!":"Wagon "+(k+1)+" · "+answer[k],Q[i][2]));speak(k<0?Q[i][0]:answer[k])};
 
- if(!window.speechSynthesis){$("hear").disabled=$("slow").disabled=true;$("feedback").innerHTML=Q[i][0]}
+ if(!window.ChisVoice){$("hear").disabled=$("slow").disabled=true;$("feedback").innerHTML=Q[i][0]}
  $("check").onclick=check;paint();
  const track=$("train"),pool=$("bank");
  pool.style.setProperty("--bank-height",pool.offsetHeight+"px");
@@ -454,7 +453,7 @@ async function check(){
  $("train").style.setProperty("--travel",($("train").clientWidth+20)+"px");
  locked=true;paint();$("hint").disabled=true;
  const end=i===Q.length-1,chapter=i%4===3,c=Math.floor(i/4)+1;
- $("scene").classList.remove("returning");$("scene").classList.add("go");notice("¡En marcha! →",1200);window.speechSynthesis?.cancel();
+ $("scene").classList.remove("returning");$("scene").classList.add("go");notice("¡En marcha! →",1200);window.ChisVoice?.stop();
  fx("departure");
  const solved=i,startTime=performance.now();
  departureTimer=setTimeout(()=>{

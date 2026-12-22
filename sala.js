@@ -360,13 +360,13 @@
       return;
     }
     if(action==="read"){
-      if(!("speechSynthesis" in window))return;
-      speechSynthesis.cancel();
       const english=String(state.activity||"").startsWith("ca-english-");
       const intro=[state.question?.hint,state.question?.prompt].filter(Boolean);
       const options=state.question?.options||[];
-      const say=new SpeechSynthesisUtterance((english?intro:[...intro,...options]).join(". "));say.lang="es-CO";speechSynthesis.speak(say);
-      if(english&&options.length){const choices=new SpeechSynthesisUtterance(options.join(" … "));choices.lang="en-US";choices.rate=.84;speechSynthesis.speak(choices);}
+      window.ChisVoice?.stop();
+      const start=window.ChisVoice?.speak((english?intro:[...intro,...options]).join(". "),{lang:"es-CO",rate:.88});
+      const end=english&&options.length&&window.ChisVoice?.speak(options.join(" … "),{lang:"en-US",rate:.84,queue:true});
+      if(!start&&!end)notice("La voz no está disponible. Puedes leer la pregunta en pantalla.");
       return;
     }
     if(action==="copy"||action==="copy-code"||action==="share"){
