@@ -23,14 +23,14 @@
 <script defer src="assets/studio-action.js?v=1"></script>
 <script defer src="assets/studio-puzzles.js?v=1"></script>
 <script defer src="assets/studio-extras.js?v=1"></script>
-<script defer src="assets/chispas-voice-v4.js"></script>
-<script defer src="assets/chispita-host-v2.js"></script>
+<script defer src="assets/chispas-voice-v4.js?v=quiet1"></script>
+<script defer src="assets/chispita-host-v2.js?v=star3"></script>
 <link rel="stylesheet" href="assets/chispas-activity-motion.css?v=1">
 <script defer src="assets/chispas-activity-motion.js?v=1"></script>
 <script defer src="assets/studio-media.js?v=2"></script>
 <link rel="stylesheet" href="assets/studio-art.css?v=1">
 <script defer src="assets/studio-art.js?v=1"></script>
-<script defer src="assets/studio-editor.js?v=3"></script>
+<script defer src="assets/studio-editor.js?v=studio4"></script>
 <style>
 :root{color-scheme:light;--font-d:"Baloo 2",system-ui,sans-serif;--font-b:"Lexend",system-ui,sans-serif;
 --c1:#2EC4B6;--c1-ink:#1E1440;--c1-soft:#D6F6F2;--c1-deep:#0B6B63;
@@ -952,6 +952,114 @@ html:not(.calm) :is(.story-slot button,.counter[aria-pressed=true],#study-tip){a
 @media(max-width:530px){#game .study-board .answers:not(:has(.pict-answer)){grid-template-columns:1fr}#game .study-board .answers:not(:has(.pict-answer)) .answer-wrap{grid-template-columns:1fr auto;grid-template-rows:auto}}
 
 </style>
+<style>#topic-rail,.st-quick{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;margin:20px 0;scroll-margin-top:20px}
+#topic-rail button,.st-quick button,#looks-spark button{--tile:#eee2ff;display:grid;justify-items:center;align-content:center;gap:6px;background:var(--tile);color:#251341;min-width:0;border-radius:22px;padding:12px 5px 14px;border:2px solid #37215823;box-shadow:0 4px 0 #33204430;font:700 1rem/1.15 var(--font-d);transition:translate .2s;cursor:pointer}
+:is(#topic-rail,.st-quick,#looks-spark) button:nth-child(4n+2){--tile:#b9f2e5}
+:is(#topic-rail,.st-quick,#looks-spark) button:nth-child(4n+3){--tile:#ffdfb0}
+:is(#topic-rail,.st-quick,#looks-spark) button:nth-child(4n+4){--tile:#ffd9e7}
+#topic-rail button[aria-pressed=true],#looks-spark button[aria-pressed=true]{outline:3px solid var(--c2);outline-offset:2px}
+#topic-rail img,.st-quick img{width:62px;height:62px;filter:drop-shadow(0 4px #3b165224)}
+#phonics-tour{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;padding:24px clamp(16px,3vw,40px);color:white;background:radial-gradient(circle at 90% 4%,#fff5c8 0 5%,transparent 5.1%),linear-gradient(150deg,#38237e,#7543cb 52%,#db7ba2);margin:16px 0}
+#phonics-tour:before,#phonics-tour:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(#8274db,#463482);clip-path:polygon(0 65%,15% 34%,29% 68%,44% 52%,61% 72%,83% 35%,100% 59%,100% 100%,0 100%)}
+#phonics-tour:after{background:#186b75;clip-path:polygon(0 76%,18% 90%,41% 73%,60% 87%,81% 62%,100% 82%,100% 100%,0 100%)}
+#phonics-tour strong{font:800 clamp(1.5rem,3vw,2.4rem)/1.2 var(--font-d);display:block;margin-bottom:4px}
+.island-track{display:flex;gap:14px;align-items:center;justify-content:space-around;padding:32px 8px 22px;overflow-x:auto}
+.island-track button{flex:none;background:#ffe680;color:#362569;border:3px solid white;box-shadow:0 6px #e59538,0 10px #1f124d44;border-radius:50%;width:52px;height:48px;font:800 1.3rem var(--font-d);cursor:pointer}
+.island-track button:nth-child(3n){translate:0 -13px}.island-track button:nth-child(3n+1){translate:0 9px}.island-track button.visited{background:#64f3cc;box-shadow:0 6px #13ac9a}
+.island-track button:hover{background:white}
+#main-content #game{max-width:1220px;--scene-a:#d9c9ff;--scene-b:#bce5ff}
+#game[data-land=fonetico],#game[data-land=silabas]{--scene-a:#ffe4ad;--scene-b:#ffd2db}
+#game[data-land=numeros],#game[data-land=logica],#game[data-land=matematicas-vivas]{--scene-a:#bcf7db;--scene-b:#a4e1ff}
+#game .panel:has(.study-layout){border:2px solid var(--line-soft);box-shadow:0 9px 0 var(--line-soft),0 15px 42px #36266915}
+#game .study-board{background:radial-gradient(circle at 12px 12px,#ffffff59 1.4px,transparent 1.9px) 0 0/22px 22px,linear-gradient(140deg,var(--scene-a),var(--scene-b));box-shadow:inset 0 -5px 0 #34226c15;padding:clamp(14px,1.7vw,24px)}
+.dark #game .study-board{background:linear-gradient(140deg,#47326c,#183f5b)}
+#game .study-board .lesson-teach{background:transparent}
+#game .study-board .lesson-teach img,#game .study-board .solo-visual img{width:clamp(108px,12vw,160px);height:auto;filter:drop-shadow(0 8px 1px #39155a24)}
+#game .study-board .lab-panel{gap:10px}
+#game .lab-panel strong{font:800 1.45rem var(--font-d)}
+#game .lab-nav{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+#game .lab-nav button{flex:1 1 38px;max-width:66px;border-radius:50%;box-shadow:0 4px #44297733;font-size:1.28rem}
+#game .lab-nav:has(:nth-child(8):last-child){display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
+#game .pair-bank button{display:flex;align-items:center;gap:7px;border-radius:15px;padding:6px;min-width:0;font:600 .93rem var(--font-d);box-shadow:0 4px #39225126}
+#game .pair-bank b{color:#342052;background:#d4bdff;border-radius:12px;display:grid;place-items:center;min-width:35px;height:36px;font-size:1.55rem}
+#game .pair-bank button:nth-child(2n) b{background:#8fefdc}
+#game .pair-bank button:nth-child(3n) b{background:#ffda72}
+#game .pair-bank{grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr));gap:9px}
+#game .lab-key{border-radius:14px;box-shadow:0 5px 0 #331e7544;font-size:clamp(1.1rem,2.5vw,1.9rem)}
+#game .lab-key.sounding,#game .pair-bank button.sounding{background:#4c2d96;color:white;outline:3px solid #f8bd36}
+#game .answers .answer-wrap{--key:#d2c1ff}
+#game .answers .answer-wrap:nth-child(2){--key:#83e8cf}
+#game .answers .answer-wrap:nth-child(3){--key:#ffce81}
+#game .answers .answer-wrap:nth-child(4){--key:#ffa6c9}
+#game .answer:not(.good,.try){position:relative;border:2px solid var(--key);box-shadow:0 5px 0 var(--key)}
+#game .answer[data-key]{padding-inline:42px}
+#game .answer[data-key]:before{content:attr(data-key);width:28px;height:28px;line-height:28px;background:var(--key);border-radius:9px;color:#311b55;font-size:1rem;position:absolute;left:10px;top:calc(50% - 14px)}
+#game .answer{position:relative}
+#game .piece[draggable=true]:not(:disabled){cursor:grab}
+#game .ready-drop{outline:3px dashed var(--c2);outline-offset:4px}
+#game .spark-path{display:flex;align-items:center;gap:4px;flex:1;max-width:52%;justify-content:center;background:linear-gradient(var(--line-soft),var(--line-soft)) center/95% 4px no-repeat}
+#game .spark-path span{display:grid;place-items:center;box-sizing:border-box;padding:0;background:var(--surface);color:var(--ink);border:2px solid var(--line-soft);width:32px;height:32px;font-size:1rem}
+#game .spark-path .here{background:#ffdc69;color:#4d268c;scale:1.18;border-color:#e78c26}
+#game .spark-path .crossed{background:#47dabc;color:#17294b}
+.letter-well,.finish-summary,.play-sound{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.letter-well b{min-width:74px;text-align:center;border:2px dashed var(--c2);background:var(--c2-soft);padding:3px 12px;font:800 1.35rem var(--font-d);border-radius:14px}
+.letter-well .lit{background:#97f5cc;color:#124633}
+.finish-summary{margin:18px 0;padding:19px;background:var(--c1-soft);border-radius:15px}
+.play-sound{border:none;background:#5436a9;color:#fff;border-radius:20px;padding:7px 14px;font-weight:bold;cursor:pointer;justify-content:center}
+.play-sound span{height:38px;display:flex;align-items:center;gap:3px}
+.play-sound i{width:4px;border-radius:8px;background:#98ffdc}
+#avatar .avx-pick{padding:clamp(14px,2vw,28px);background:linear-gradient(110deg,#3e247e,#673aca 50%,#8653cf);color:white;border-radius:26px}
+#avatar .avx-pick-copy :is(p,h2,.avx-step){color:white}
+#avatar .avx-base{border-radius:20px;background:#f4edff;color:#2b1b54;min-height:112px}
+#avatar .avx-base:nth-child(2){background:#c2f6e7}
+#avatar .avx-base[aria-pressed=true]{outline:4px solid #ffc65b;border-color:white}
+#avatar .avx-base small{color:#413764}
+#avatar .avx-base-portrait{background:#ffffff7a;border-radius:50%;overflow:hidden}
+#avatar:not(:has(#avx-workspace:not([hidden]))) .avx-pick{display:grid;grid-template-columns:1fr;justify-items:center;text-align:center}
+#avatar #avx-workspace[hidden]{display:none!important}
+#avatar:has(#avx-workspace[hidden]) .avx-bases{width:min(100%,760px);gap:clamp(10px,3vw,30px)}
+#avatar:has(#avx-workspace[hidden]) .avx-base{grid-template-columns:1fr;justify-items:center;text-align:center;padding:16px}
+#avatar:has(#avx-workspace[hidden]) .avx-base-portrait{width:min(100%,220px)}
+#av-landscape,#av-landscape svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+#avx-model svg{filter:drop-shadow(0 8px 3px #28165726)}
+#looks-spark{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:20px}
+#looks-spark button{padding:6px 4px 10px;font-size:.9rem}
+#looks-spark svg{height:108px;width:100%}
+#avatar .avx-closet h3{font-size:1.24rem;margin:10px 0}
+#avatar .avx-closet{padding:clamp(14px,2vw,26px)}
+#chis-studio .st-quick{grid-template-columns:repeat(4,minmax(0,1fr))}
+#chis-studio .st-quick button{display:flex;align-items:center;text-align:left;padding:12px;gap:12px;border-radius:15px}
+#chis-studio .st-quick small{display:block;margin-top:5px;font:500 .82rem/1.35 var(--font-b,system-ui)}
+#chis-studio .st-quick img{width:clamp(38px,4vw,64px);height:auto}
+#chis-studio .st-card-actions{display:flex;flex-wrap:wrap;gap:8px}
+#chis-studio .st-card-actions button:first-child{flex-basis:100%}
+#chis-studio .preview-live{color:white;padding:20px;background:radial-gradient(ellipse at 105% 120%,#249c9e 0 24%,transparent 25%),linear-gradient(145deg,#3e287d,#7755cb);border-radius:18px;overflow-wrap:anywhere;margin:8px 0 18px}
+#chis-studio .preview-live b{font:800 1.4rem/1.25 var(--font-d)}
+.preview-live div{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.preview-live span{background:white;color:#332551;padding:7px 14px;border-radius:12px;font-weight:bold}
+.preview-live .is-key{background:#96f5cf}.preview-live .is-key:before{content:"✓ "}
+@media(prefers-reduced-motion:no-preference){
+html:not(.calm,.simple) :is(#topic-rail,.st-quick,#looks-spark) button:hover{translate:0 -5px}
+html:not(.calm,.simple) :is(#topic-rail,.st-quick,#looks-spark) button:hover :is(img,svg),html:not(.calm,.simple) .island-track button:hover{animation:jump-spark .65s ease}
+html:not(.calm,.simple) #game .study-float,html:not(.calm,.simple) .avx-base-portrait svg,html:not(.calm,.simple) #game .spark-path .here{animation:bob-study 3.3s ease-in-out infinite}
+html:not(.calm,.simple) #game .study-board,html:not(.calm,.simple) #game .answer-wrap,html:not(.calm,.simple) #game .letter-well b.lit,html:not(.calm,.simple) #game .piece:not(:disabled),html:not(.calm,.simple) .st-card{animation:arrive-study .32s ease-out}
+html:not(.calm,.simple) .play-sound.sounding i{animation:wave-study .38s ease-in-out infinite alternate;animation-delay:calc(-.07s * var(--k))}
+@keyframes arrive-study{from{opacity:.5;translate:0 7px}}
+@keyframes jump-spark{30%{transform:translateY(-8px) rotate(-6deg)}60%{transform:rotate(5deg)}}
+@keyframes bob-study{50%{translate:0 -4px;rotate:2deg}}
+@keyframes wave-study{from{scale:1 .2}to{scale:1 1}}
+}
+@media(max-width:1000px){#topic-rail{grid-template-columns:repeat(4,minmax(0,1fr))}#chis-studio .st-quick{grid-template-columns:repeat(3,minmax(0,1fr))}#game .spark-path:has(:nth-child(10)){display:none}}
+@media(max-width:750px){#chis-studio .st-quick{grid-template-columns:repeat(2,minmax(0,1fr))}#topic-rail{gap:7px}#topic-rail img{width:42px;height:42px}#topic-rail button{font-size:.85rem;overflow-wrap:anywhere}#game .spark-path{display:none}#game .study-board:has(.lab-panel){order:0}#game .lab-nav:has(:nth-child(8):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}#game .lab-panel{gap:6px}#game .lab-panel p{margin:0}#game .study-board .pair-bank button{padding:4px}#looks-spark{grid-template-columns:repeat(2,1fr)}#chis-studio .st-quick button{flex-direction:column;text-align:center;overflow-wrap:anywhere}#game .study-copy{gap:9px}.island-track{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px 4px}.island-track button{width:100%;height:38px;translate:0!important}#phonics-tour strong{max-width:80%}#phonics-tour{padding:14px}#game .answer[data-key]{padding-inline:35px 10px}}
+
+#catalog-new-grid .catalog-new-card{display:flex;flex-direction:column;gap:8px}
+#catalog-new-grid .book-scene{height:136px;min-height:136px;border-radius:16px}
+#catalog-new-grid .actions{margin-top:auto}
+#profile .workshop-panel .profile-workshop-icon{width:100%;height:115px;overflow:hidden;background:transparent}
+#profile .workshop-panel .book-scene{height:115px;min-height:115px}
+#profile .profile-hero{border-radius:28px;box-shadow:0 7px #38237925}
+@media(max-width:750px){#main-content #game .answers:not(:has(.pict-answer)){grid-template-columns:1fr}#main-content #game .answers:has(.pict-answer){grid-template-columns:repeat(var(--answer-count,2),minmax(0,1fr))}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main-content">Ir al contenido</a>
@@ -1045,6 +1153,7 @@ html:not(.calm) :is(.story-slot button,.counter[aria-pressed=true],#study-tip){a
     <div><h1>Busca y juega</h1><p>Elige un tema. Juega en la pantalla o imprime tu ficha.</p></div>
     <div id="catalog-hero-art" class="catalog-hero-art" aria-hidden="true"></div>
   </div>
+<nav id="topic-rail" aria-label="Explora por tema"></nav><section id="phonics-tour" hidden aria-label="Ruta de sonidos"></section>
   <section class="catalog-new" id="catalog-new" aria-labelledby="catalog-new-title" hidden>
     <h2 id="catalog-new-title">Lo más nuevo</h2>
     <div class="catalog-new-grid" id="catalog-new-grid"></div>
@@ -1132,7 +1241,7 @@ html:not(.calm) :is(.story-slot button,.counter[aria-pressed=true],#study-tip){a
     <div class="avx-bases" id="avx-bases" role="group" aria-label="Personaje del avatar"></div>
   </div>
   <div class="avx" id="avx-workspace" hidden>
-    <div class="avx-stage" id="avx-stage" data-bg="plaza">
+    <div class="avx-stage" id="avx-stage" data-bg="plaza"><div id="av-landscape" aria-hidden="true"></div>
       <div class="avx-model" id="avx-model" role="img" aria-label="Vista de tu avatar"></div>
       <p class="avatar-caption" id="avx-caption">Así se ve tu avatar</p>
       <div class="avx-preview-tools" role="group" aria-label="Vista previa del avatar">
@@ -1142,7 +1251,7 @@ html:not(.calm) :is(.story-slot button,.counter[aria-pressed=true],#study-tip){a
       <div class="avx-emotes" role="group" aria-label="Poses"><button type="button" class="btn small" data-avx="pose" data-pose="saludar">Saludar</button><button type="button" class="btn small" data-avx="pose" data-pose="saltar">Saltar</button><button type="button" class="btn small" data-avx="pose" data-pose="bailar">Bailar</button><button type="button" class="btn small" data-avx="pose" data-pose="girar">Girar</button></div>
     </div>
     <div class="panel avx-closet">
-      <div class="avx-closet-head"><span class="avx-step">PASO 2</span><h2>Personaliza tu avatar</h2></div>
+      <div class="avx-closet-head"><span class="avx-step">PASO 2</span><h2>Personaliza tu avatar</h2></div><h3>Prueba un conjunto</h3><div id="looks-spark" role="group" aria-label="Conjuntos"></div>
       <div class="avx-cats" id="avx-cats" role="group" aria-label="Partes del avatar"></div>
       <div class="avx-sub" id="avx-sub" role="group" aria-label="Qué quieres cambiar"></div>
       <div class="avx-items" id="avx-items"></div>
@@ -1615,7 +1724,7 @@ function speak(text,language="es-CO"){
     return true;
   }
   if((prefs.voiceMode||voiceDefaults.mode)==="offline"&&oldClip())return;
-  if(window.ChisVoice?.speak(content,{lang:language,character:"chispita",rate:slow?.80:1,onerror:e=>{
+  if(window.ChisVoice?.speak(content,{lang:language,character:"lesson",rate:slow?.80:1,onerror:e=>{
     if(!["canceled","interrupted"].includes(e.error)&&!oldClip())missing();
   }}))return;
   if(!oldClip())missing();
@@ -1798,7 +1907,7 @@ function play(activity, returnView="home", practice=false) {
   if(activity.id==="present-simple-express"){location.assign("arcade/present-rail.html?from=actividades&v=train-activity");return;}
   $("game").dataset.chispitaActivity=activity.id||activity.title;
   $("game").dataset.chispitaLanguage=activity.category==="ingles"?"en":"es";
-  session = {activity,returnView,practice,index:0,score:0};
+  session = {activity,returnView,practice,index:0,score:0,review:new Set(),chain:0};
   show("game");
   next();
 }
@@ -1811,6 +1920,7 @@ function next() {
     const earned=finishRoom(session.activity,session.practice);
     const following=session.activity.category?followingGeneral(session.activity):rooms[roomsById.get(nearbyRoom(session.activity.id,1))];
     $("game").innerHTML=`<div class="panel"><div class="champion-mark" aria-hidden="true">★</div><h1 tabindex="-1">¡Actividad completada!</h1>${earned?`<p class="score reward-line">¡Ganaste 10 Chispitas!${following?" Puedes seguir con "+esc(following.title)+".":""}</p>`:""}<p>Terminaste los ${session.activity.questions.length} retos.</p>${session.activity.extra?`<p class="try-home"><b>Ahora inténtalo en casa</b><br>${esc(session.activity.extra)}</p>`:""}<div class="actions">${following&&(earned||session.activity.category)?`<button class="btn primary" data-game="following">Seguir: ${esc(following.title)}</button>`:""}<button class="btn ${earned&&following?"outline":"primary"}" data-game="exit">${session.returnView==="editor"?"Volver a docentes":session.returnView==="catalog"?"Volver a actividades":"Volver a la casita"}</button><button class="btn outline" data-game="again">Volver a practicar</button></div></div>`;
+    finishPractice();
   } else {
     session.done=false;
     session.picked=[];
@@ -1818,7 +1928,7 @@ function next() {
     const inputs=isRich(q)?richMarkup(q):q.kind==="choice"?choicesMarkup(q):q.kind==="order"?`<div class="ordered" id="ordered" aria-label="Piezas en tu respuesta"></div><div class="piece-row" id="pieces"></div><div class="actions"><button class="btn primary" data-game="check" id="order-check">Revisar</button><button class="btn outline" data-game="hear-word" id="hear-word" ${session.activity.category==="secuencias"||q.slot?"hidden":""} disabled>Escuchar mi palabra</button></div>`:`<form id="answer-form" class="fields"><label>Tu respuesta<input id="written" maxlength="300" required autocomplete="off"></label><div><button class="btn primary">Comprobar</button></div></form>`;
     const spoken=(session.activity.id==="phrases"?[q.hint,q.prompt]:[q.prompt,q.hint]).filter(Boolean).join(" ");
     $("game").innerHTML=`<div class="game-top"><button class="btn outline" data-game="exit">Salir del reto</button><span>Reto ${session.index+1} de ${session.activity.questions.length}</span></div><progress value="${session.index+1}" max="${session.activity.questions.length}" aria-label="Progreso del juego"></progress><div class="panel"><div class="chis-game-caption"><p class="kicker">${esc(session.activity.title)}</p><span id="chis-game-watch"></span></div><h1 tabindex="-1">${esc(q.prompt)}</h1>${session.activity.intro?`<p class="muted">${esc(session.activity.intro)}</p>`:""}${q.hint?`<p class="hint">${esc(q.hint)}</p>`:""}<div class="listen-row">${speaker(spoken,"Escuchar")}</div>${q.teach?teachMarkup(q.teach):q.model?modelMarkup(q.model):""}${q.visual?visualMarkup(q.visual):""}${q.big?bigMarkup(q.big):""}${memoMarkup(q)}<div id="play-area"${q.memorize?" hidden":""}>${inputs}</div><p class="heard-note small" id="sound-status" role="status"></p><p id="feedback" aria-live="polite" hidden></p><div id="after" class="actions"><button class="btn outline" id="reveal" data-game="reveal" hidden>Ver respuesta</button><button id="next" class="btn primary" data-game="next" hidden>${session.index+1===session.activity.questions.length?"Terminar actividad":"Siguiente reto"}</button></div></div>`;
-    enhanceLesson(q);
+    enhanceLesson(q);gameScene(q);
     if(q.kind==="order")renderPieces();if(isRich(q))richMount(q);
   }
   const gameHeading=$("game").querySelector("h1");
@@ -1833,7 +1943,7 @@ function next() {
 }
 function renderPieces() {
   $("ordered").innerHTML=session.picked.length?session.picked.map(i=>`<button class="piece" data-game="undo" data-i="${i}" data-say="${esc(session.pieces[i])}" aria-label="Quitar ${esc(session.pieces[i])}">${pieceFace(session.pieces[i])}</button>`).join(""):`<span class="muted">${esc(session.activity.questions[session.index].slot||(session.activity.category==="secuencias"?"Pon aquí los pasos.":"Pon aquí las sílabas."))}</span>`;
-  $("pieces").innerHTML=session.pieces.map((s,i)=>`<button class="piece" data-game="piece" data-i="${i}" data-say="${esc(s)}" ${session.picked.includes(i)?"disabled":""}>${pieceFace(s)}</button>`).join("");
+  $("pieces").innerHTML=session.pieces.map((s,i)=>`<button class="piece" draggable="true" data-game="piece" data-i="${i}" data-say="${esc(s)}" ${session.picked.includes(i)?"disabled":""}>${pieceFace(s)}</button>`).join("");
   drawTimeline();
   $("order-check").disabled=session.picked.length!==session.pieces.length;
   $("hear-word").disabled=!session.picked.length;
@@ -1874,7 +1984,7 @@ function showFeedback(right,reveal=false){
   feedback.className="feedback "+(right?"good":"try");
   feedback.textContent=right?(q.kind==="order"&&(session.activity.category!=="secuencias"&&!q.slot)?"¡Bien hecho! Formaste: "+answer:"¡Bien hecho!"):reveal?"La respuesta es: "+answer:"Prueba otra vez.";
   const detail=lessonFeedback(q,right,reveal,answer);if(detail)feedback.textContent+=" "+detail;
-  feedback.hidden=false;
+  feedback.hidden=false;finishStep(q,right,reveal);
   $("reveal").hidden=right||reveal;
   const guideLang=session.activity.category==="ingles"?"en":"es";
   if(!reveal)window.ChispitaHost?.reaction(right?"success":"retry",guideLang==="en"?"en-US":"es-CO");
@@ -1891,6 +2001,7 @@ function showFeedback(right,reveal=false){
 }
 function check(value,button){
   if(session.done || !String(value).trim())return;
+  if(button)$("game").querySelectorAll(".answer.try").forEach(b=>b.classList.remove("try"));
   const q=session.activity.questions[session.index];
   const right=q.kind==="order"
     ? Array.isArray(value)&&value.map(normalize).join("|")===split(q.answer).map(normalize).join("|")
@@ -1920,7 +2031,7 @@ $("game").addEventListener("click",event=>{
       session.picked.push(index);
       renderPieces();
       ($("pieces").querySelector(".piece:not(:disabled)")||$("order-check")).focus();
-      if(!prefs.hover && window.matchMedia("(hover: none)").matches)speak(session.pieces[index]);
+      if(window.ChispitaHost?.enabled!==false&&!prefs.hover && window.matchMedia("(hover: none)").matches)speak(session.pieces[index]);
       break;
     case "undo":
       session.picked=session.picked.filter(i=>i!==index);
@@ -1933,9 +2044,10 @@ $("game").addEventListener("click",event=>{
 let hoverTimer=0;
 let lastAudition={value:"",time:0};
 function scheduleVoice(element){
-  if(!prefs.hover || element.disabled)return;
+  if(window.ChispitaHost?.enabled===false||!prefs.hover || element.disabled)return;
   window.clearTimeout(hoverTimer);
   hoverTimer=window.setTimeout(()=>{
+    if(window.ChispitaHost?.enabled===false||!element.isConnected)return;
     const value=element.dataset.say;
     if(lastAudition.value===value && Date.now()-lastAudition.time<700)return;
     lastAudition={value,time:Date.now()};
@@ -2663,7 +2775,7 @@ const activitySort=(a,b)=>a.level-b.level;
 function followingGeneral(a){
   const group=collections.find(c=>c.ids.includes(a.id));if(group)return collectionActs(group)[group.ids.indexOf(a.id)+1];
   const path=[...generalActivities,...extraActivities].filter(item=>item.category===a.category).sort(activitySort);
-  return path[path.indexOf(a)+1];
+  const idx=path.findIndex(b=>b.id===a.id);return idx<0?undefined:path[idx+1];
 }
 function searchable(value){
   return String(value??"").normalize("NFD").replace(/\p{Diacritic}/gu,"").toLocaleLowerCase("es");
@@ -2833,6 +2945,7 @@ function activityCard(item){
 const catalogPageSize=12;
 let currentCatalogPage=1,lastCatalogFilter="";
 function renderCatalog(){
+  renderTopicRail();
   const bookValue=$("book-filter").value;$("book-preview").hidden=!bookValue;document.querySelector(".catalog-download").hidden=!!bookValue;
   const filters=[bookValue,$("activity-search").value.trim(),$("activity-topic").value,$("activity-level").value,activeSuggestionKey];
   $("catalog-new").hidden=filters.some(Boolean);
@@ -3432,6 +3545,7 @@ function clearWorkshop(){
   updateCards();
 }
 function updateAccountUser(user){
+  const initialPublic=account.checking&&!account.user&&user&&session?.activity&&publicGeneralActivities().includes(session.activity);
   account.checking=false;
   const changed=(account.user?.id||null)!==(user?.id||null);
   account.user=user||null;
@@ -3451,7 +3565,7 @@ function updateAccountUser(user){
       $("account-sync-status").textContent="";
     }
     if($("pdf-window").open){$("pdf-window").close();++pdfJob;releasePdf();}
-    if(!$("game").hidden){show("home");session=null;}
+    if(!initialPublic&&!$("game").hidden){show("home");session=null;}
     if(!mayUseWorkshop()&&(!$("editor").hidden||(!$("game").hidden&&session?.returnView==="editor")))show("profile");
     if(!$("catalog").hidden)renderCatalog();
   }
@@ -4841,7 +4955,7 @@ function avRender(){
   avRenderBases(avBase(L.base));
   $("avx-balance").textContent=progress.coins+" Chispitas";
   if(!avBase(L.base))return;
-  stage.dataset.bg=L.bg;
+  stage.dataset.bg=L.bg;stageSet(L.bg);outfitStrip(L);
   $("avx-model").innerHTML=avSVG(L,{uid:"st",view:avState.zoom==="detail"?"12 -10 176 231":undefined});
   $("avx-model").dataset.zoom=avState.zoom;
   for(const button of document.querySelectorAll(".avx-preview-tools button"))button.setAttribute("aria-pressed",String(button.dataset.zoom===avState.zoom));
@@ -4993,7 +5107,7 @@ function setupClassShare(){
   const a=classActivity(key);
   if(!a){const notice=$("shared-activity-notice");notice.hidden=false;notice.textContent="No encontramos ese juego. Puedes buscarlo por su nombre.";return;}
   if(key.startsWith("room-")&&(prefs.simple||isRoomOpen(a.id)||progress.done.includes(nearbyRoom(a.id,-1))))enterRoom(roomsById.get(a.id));
-  else play(a,"home",!!prefs.simple||key.startsWith("room-"));
+  else play(a,a.category?"catalog":"home",!!prefs.simple||key.startsWith("room-"));
 }
 /* Sync applies only to a verified account. Guest play stays on this device. */
 let cloudSync=null;
@@ -5208,12 +5322,12 @@ function timeline(a,q){return q?.kind==="order"&&q.options.length===3&&(a.id==="
 function stepPicture(a,q,v){
  const n=split(q.answer).indexOf(v);
  const tokens={"ca-jardin":["semilla","flor","agua"],"ca-cometa":["árbol","mano","nube"],"ca-biblioteca":["casa","libro","mochila"]};
- const token=a.id==="serie-dia"?[["mano","jabón","mano"],["mandarina","mandarina","mandarina"],["mochila","libro","mochila"]][session.index][n]:tokens[a.id]?.[n];
+ const token=a.id==="serie-dia"?[["mano","jabón","mano"],["mandarina","mandarina","mandarina"],["mochila","libro","mochila"]][(session.activity.reviewMap?.[session.index]??session.index)][n]:tokens[a.id]?.[n];
  let deco="";
  if(a.id==="serie-dia"){
- if(!session.index)deco=['<path d="M17 4Q0 26 17 26Q34 26 17 4M78 18Q65 36 78 36Q91 36 78 18" fill="#41bbee"/>','<g fill="#e2fdff" stroke="#48aec8" stroke-width="2"><circle cx="18" cy="21" r="10"/><circle cx="33" cy="8" r="5"/><circle cx="78" cy="14" r="8"/></g>','<rect x="4" y="9" width="32" height="63" rx="6" fill="#88d3c5" stroke="#386590" stroke-width="2"/><path d="M4 57h32M4 63h32" stroke="white" stroke-width="3"/>'][n];
- if(session.index===1)deco=['','<path d="M12 43Q-5 72 36 75T84 48" fill="none" stroke="#fc9b1c" stroke-width="9"/>','<g stroke="#df6818" stroke-width="2" fill="#ffc740"><path d="M6 46a18 18 0 0 0 36 0ZM49 52a18 18 0 0 0 36 0ZM29 22a18 18 0 0 0 36 0Z"/></g>'][n];
- if(session.index===2)deco=['<ellipse cx="46" cy="21" rx="24" ry="9" fill="#372753" stroke="#ffc040" stroke-width="3"/>','<path d="M80 10v35m-10-10 10 10 10-10" fill="none" stroke="#157565" stroke-width="6"/>','<circle cx="73" cy="21" r="15" fill="#087a66"/><path d="m65 20 6 6 10-11" fill="none" stroke="white" stroke-width="4"/>'][n];
+ if(!(session.activity.reviewMap?.[session.index]??session.index))deco=['<path d="M17 4Q0 26 17 26Q34 26 17 4M78 18Q65 36 78 36Q91 36 78 18" fill="#41bbee"/>','<g fill="#e2fdff" stroke="#48aec8" stroke-width="2"><circle cx="18" cy="21" r="10"/><circle cx="33" cy="8" r="5"/><circle cx="78" cy="14" r="8"/></g>','<rect x="4" y="9" width="32" height="63" rx="6" fill="#88d3c5" stroke="#386590" stroke-width="2"/><path d="M4 57h32M4 63h32" stroke="white" stroke-width="3"/>'][n];
+ if((session.activity.reviewMap?.[session.index]??session.index)===1)deco=['','<path d="M12 43Q-5 72 36 75T84 48" fill="none" stroke="#fc9b1c" stroke-width="9"/>','<g stroke="#df6818" stroke-width="2" fill="#ffc740"><path d="M6 46a18 18 0 0 0 36 0ZM49 52a18 18 0 0 0 36 0ZM29 22a18 18 0 0 0 36 0Z"/></g>'][n];
+ if((session.activity.reviewMap?.[session.index]??session.index)===2)deco=['<ellipse cx="46" cy="21" rx="24" ry="9" fill="#372753" stroke="#ffc040" stroke-width="3"/>','<path d="M80 10v35m-10-10 10 10 10-10" fill="none" stroke="#157565" stroke-width="6"/>','<circle cx="73" cy="21" r="15" fill="#087a66"/><path d="m65 20 6 6 10-11" fill="none" stroke="white" stroke-width="4"/>'][n];
  }
  return '<span class="step-art" aria-hidden="true">'+(token&&artKey(token)&&v!=="Comer los gajos"?wordArtMarkup(token):"")+'<svg viewBox="0 0 94 80">'+deco+'</svg></span><span>'+esc(v)+'</span>';
 }
@@ -5323,14 +5437,14 @@ function lessonFeedback(q,right,reveal,answer){
  if(q.why)return q.why;
  if(timeline(a,q))return split(q.answer).map((s,i)=>timelineLabels[i]+", "+s[0].toLowerCase()+s.slice(1)).join(". ")+".";
  const notes={"ca-compra":["4 − 1 = 3. Quedan tres manzanas.","2 + 3 = 5. Ahora hay cinco peras.","De 3 a 5 faltan dos. 3 + 2 = 5."],"ca-dos-cestas":["4 + 1 = 5.","3 + 2 = 5.","2 + 4 = 6."],"ca-servir":["Una taza por persona. Para tres personas son tres tazas.","4 − 3 = 1. Falta una taza.","4 − 2 = 2. Sobran dos tazas."]};
- if(notes[a.id]?.[session.index])return notes[a.id][session.index];
+ if(notes[a.id]?.[(session.activity.reviewMap?.[session.index]??session.index)])return notes[a.id][(session.activity.reviewMap?.[session.index]??session.index)];
  if(q.visual?.rows&&["numero-compara","ca-mismo"].includes(a.id))return "Arriba hay "+q.visual.rows[0].filter(Boolean).length+" y abajo hay "+q.visual.rows[1].filter(Boolean).length+".";
  if(a.id==="serie-dos"||a.id==="serie-tres")return "Se repite el grupo "+q.visual.items.slice(0,a.id==="serie-dos"?2:3).join(", ")+".";
  if(q.kind==="choice"&&!reveal)return (q.model?.word?q.model.word+" · ":"")+answer;
  return "";
 }
 function countPanel(a,q){
- const compare=["numero-compara","ca-mismo"].includes(a.id),remove=(a.id==="ca-compra"&&session.index===0)||q.challenge;
+ const compare=["numero-compara","ca-mismo"].includes(a.id),remove=(a.id==="ca-compra"&&(session.activity.reviewMap?.[session.index]??session.index)===0)||q.challenge;
  const rows=q.visual.rows||[q.visual.items];
  return '<div class="count-board '+(remove?"subtract":"")+'"><b>'+(remove?"Toca para apartar o devolver":compare?"Cuenta cada fila por separado":"Toca los dibujos para contar")+'</b>'+rows.map((row,i)=>'<div class="count-line">'+row.map((t,n)=>t?'<button type="button" aria-label="'+esc(t)+' '+(n+1)+' de la fila '+(i+1)+'" class="counter" aria-pressed="false">'+wordArtMarkup(t)+'</button>':'<span></span>').join("")+(compare?'<output>0</output>':'')+'</div>').join("")+(compare?"":'<output>'+(remove?"Quedan "+rows.flat().filter(Boolean).length:"0 marcados")+'</output>')+'</div>';
 }
@@ -5394,7 +5508,7 @@ function selectBook(value){
 // New cuadernillos are registered at the front of collections.
 const recentBooks=collections.slice(0,3);
 $("catalog-new-grid").innerHTML=recentBooks.map((c,i)=>
- '<article class="catalog-new-card"><h3>'+esc(c.title)+'</h3><p>'+esc(c.caption)+'</p>'+
+ '<article class="catalog-new-card"><div aria-hidden="true">'+bookCardArt(c,i)+'</div><h3>'+esc(c.title)+'</h3><p>'+esc(c.caption)+'</p>'+
  '<div class="actions"><button type="button" class="btn primary" data-new-book="'+i+'">Ver actividades</button>'+
  '<button type="button" class="btn outline" data-new-pdf="'+i+'">Abrir PDF</button></div></article>'
 ).join("");
@@ -5414,8 +5528,122 @@ $("book-preview").addEventListener("click",()=>{
  const c=collections[$("book-filter").value];
  if(c)previewSheets(c.title,filename(c.title)+"-cuadernillo.pdf",()=>collectionBook(c));
 });
+const labThemes=[
+ ['fonetico','Sonidos y letras','avión'],['silabas','Sílabas','pato'],['numeros','Números','dado'],['comprension','Historias','libro'],['naturaleza','Naturaleza','flor'],['ingles','English','pelota'],['memoria','Memoria','luna'],['secuencias','Secuencias','mochila']
+];
+function renderTopicRail(){
+ const rail=$("topic-rail"),current=$("activity-topic").value;
+ if(!rail.children.length)rail.innerHTML=labThemes.filter(([k])=>activityTopics[k]).map(([key,name,pic])=>'<button type="button" data-shelf="'+key+'">'+wordArtMarkup(pic)+'<b>'+name+'</b></button>').join("");
+ for(const button of rail.children)button.setAttribute("aria-pressed",String(button.dataset.shelf===current));
+ const phonics=$("phonics-tour");
+ phonics.hidden=current!=="fonetico"||!!$("activity-level").value||!!$("activity-search").value;
+ if(!phonics.hidden){
+ const steps=extraActivities.filter(a=>a.id.startsWith("fon-"));
+ phonics.innerHTML='<div><strong>La isla de los sonidos</strong><span>Escucha, combina y descubre palabras</span></div><div class="island-track">'+steps.map((a,i)=>'<button type="button" data-journey="'+a.id+'" aria-label="'+esc(a.title)+'" title="'+esc(a.title)+'" class="'+(progress.done.includes(a.id)?"visited":"")+'">'+(progress.done.includes(a.id)?"✓":i+1)+'</button>').join("")+'</div>';
+ }
+}
+$("topic-rail").onclick=e=>{
+ const b=e.target.closest("[data-shelf]");if(!b)return;
+ const id=b.getAttribute("aria-pressed")==="true"?"":b.dataset.shelf;
+ selectBook("");$("activity-topic").value=id;renderCatalog();$("topic-rail").scrollIntoView({block:"start"});
+};
+$("phonics-tour").onclick=e=>{
+ const b=e.target.closest("[data-journey]");if(!b)return;
+ const a=extraActivities.find(a=>a.id===b.dataset.journey);if(a)play(a,"catalog",!!prefs.simple);
+};
+function gameScene(q){
+ const a=session.activity,root=$("game"),panel=root.querySelector(".panel"),copy=panel.querySelector(".study-copy");
+ if(!copy)return;
+ root.dataset.land=a.category||"lectura";
+ const total=a.questions.length;
+ const track=document.createElement("div");track.className="spark-path";track.setAttribute("aria-hidden","true");
+ track.innerHTML=a.questions.map((_,i)=>'<span class="'+(i<session.index?"crossed":i===session.index?"here":"")+'">'+(i<session.index?"✓":i===session.index?"★":i+1)+'</span>').join("");
+ if(total<=16)root.querySelector(".game-top span").before(track);
+ const feature=root.querySelector(".model-pair img,.solo-visual>img,.spelling>img");
+ if(feature&&q.kind!=="paint"&&!q.memorize)feature.classList.add("study-float");
+ const art=q.sample||q.model?.word||q.teach?.word;
+ if((a.category==="fonetico"||a.category==="silabas")&&art&&!q.memorize){
+ const sound=document.createElement("button");sound.type="button";sound.className="play-sound";
+ sound.dataset.hear=art;sound.setAttribute("aria-label","Escuchar "+art+" otra vez");
+ sound.innerHTML='<span aria-hidden="true">'+Array.from({length:17},(_,i)=>'<i style="--k:'+i+';height:'+(8+(i*23)%29)+'px"></i>').join("")+'</span>Repetir sonido';
+ const extra=panel.querySelector(".lesson-teach [data-hear]");
+ if(extra&&!q.teach){extra.replaceWith(sound)}else if(!q.teach){const old=copy.querySelector(".listen-row [data-hear]");if(q.sample&&old)old.replaceWith(sound);else copy.append(sound)}
+ }
+ if(q.kind==="order"){
+ const row=$("pieces");let origin=null;
+ const drop=$("ordered");
+ row.addEventListener("dragstart",e=>{const b=e.target.closest(".piece:not(:disabled)");if(!b){e.preventDefault();return}origin=b;e.dataTransfer.setData("text/plain",b.textContent);drop.classList.add("ready-drop")});
+ drop.addEventListener("dragover",e=>{if(origin)e.preventDefault()});
+ drop.addEventListener("drop",e=>{if(origin){e.preventDefault();drop.classList.remove("ready-drop");origin.click();origin=null}});
+ row.addEventListener("dragend",()=>{origin=null;drop.classList.remove("ready-drop")});
+ }
+ if(a.lab&&q.kind==="choice"&&q.mask){
+ const blank=copy.querySelector(".spelling");
+ const line=document.createElement("div");line.className="letter-well";line.setAttribute("aria-live","polite");
+ line.innerHTML='<span>Tu respuesta</span><b>?</b>';blank?.after(line);
+ }
+ if(q.kind==="choice"&&q.options.length<=5&&!q.memorize&&!q.pict){
+ for(const [i,el] of root.querySelectorAll(".answer").entries())el.dataset.key=String.fromCharCode(65+i);
+ }
+}
+function finishStep(q,right,reveal){
+ if(!right)session.review.add(session.index);
+ if(right&&!session.review.has(session.index))session.chain++;else session.chain=0;
+ const line=$("game").querySelector(".letter-well b");
+ if(line){
+ const answer=right||reveal?q.answer:$("game").querySelector(".answer.try:last-of-type")?.dataset.say||"…";
+ line.textContent=(right||reveal)&&q.sample?q.sample:answer;
+ line.className=right?"lit":"think";
+ }
+ if(right||reveal){
+ const badge=$("game").querySelector(".spark-path .here");
+ if(badge){badge.className="crossed";badge.textContent=right?"✓":"↻"}
+ if(session.chain>=2)$("feedback").append(document.createTextNode("  ·  "+session.chain+" seguidos al primer intento"));
+ }
+}
+function finishPractice(){
+ const a=session.activity;
+ const area=$("game").querySelector(".panel .actions");if(!area)return;
+ const n=session.review.size;
+ area.insertAdjacentHTML("beforebegin",'<div class="finish-summary"><b>'+ (a.questions.length-n)+' de '+a.questions.length+' al primer intento</b>'+(n?'<button type="button" class="btn primary" data-review>Practicar '+n+(n===1?' reto':' retos')+'</button>':'')+'</div>');
+}
+$("game").addEventListener("click",e=>{
+ const b=e.target.closest("[data-review]");if(b&&session){
+ const original=session.activity,selection=[...session.review];
+ const qs=selection.map(i=>original.questions[i]);
+ play({...original,questions:qs,reviewMap:selection.map(i=>original.reviewMap?.[i]??i),title:"Repaso · "+(original.originalTitle||original.title),originalTitle:original.originalTitle||original.title},session.returnView,true);
+ }
+ const audio=e.target.closest("[data-hear]");
+ if(audio){$("game").querySelectorAll(".sounding").forEach(el=>el.classList.remove("sounding"));audio.classList.add("sounding");setTimeout(()=>audio.classList.remove("sounding"),1050)}
+});
+const dressLooks=[
+ ["Ritmo pop",{top:"chaqueta",topColor:"#7A4FD0",bottom:"cargo",bottomColor:"#262233",hat:"audifonos",hatColor:"#FFCC33",badge:"chispa",shoes:"altos",shoesColor:"#FFCC33"}],
+ ["Club del cielo",{top:"camiseta",topColor:"#3B6FE0",bottom:"shorts",bottomColor:"#F7F5FB",hat:"ninguno",badge:"planeta",badgeColor:"#FFCC33",glasses:"redondos",shoes:"tenis",shoesColor:"#2EC4B6"}],
+ ["Día de campo",{top:"chaqueta",topColor:"#2FB36B",bottom:"cargo",bottomColor:"#9C6B3F",hat:"ninguno",badge:"corazon",badgeColor:"#E5484D",shoes:"altos",shoesColor:"#FF8A2B"}],
+ ["Luz de coral",{top:"camiseta",topColor:"#FF8FC2",bottom:"pantalon",bottomColor:"#6B3FC8",hat:"pinzas",hatColor:"#FFCC33",badge:"chispa",badgeColor:"#F7F5FB",shoes:"tenis",shoesColor:"#FF8FC2"}]
+];
+function outfitStrip(L){
+ const panel=$("looks-spark");
+ panel.innerHTML=dressLooks.map(([title,style],i)=>'<button type="button" data-outfit="'+i+'" aria-pressed="'+Object.keys(style).every(k=>L[k]===style[k])+'">'+avSVG({...L,...style},{uid:"rack"+i,noPet:true})+'<b>'+title+'</b></button>').join("");
+}
+$("looks-spark").onclick=e=>{
+ const b=e.target.closest("[data-outfit]");if(!b)return;
+ avState.history.push({...avState.look});if(avState.history.length>40)avState.history.shift();
+ Object.assign(avState.look,dressLooks[+b.dataset.outfit][1]);
+ avState.cat="ropa";avState.part="top";avState.all=true;avRender();$("avx-status").textContent="Prueba otro conjunto o guarda el que llevas.";
+ $("looks-spark").children[+b.dataset.outfit].focus({preventScroll:true});
+};
+function stageSet(bg){
+ const sky=bg==="noche"||bg==="espacio",room=bg==="aula";
+ const trees=[-24,35,359,427].map((x,i)=>'<g transform="translate('+x+' '+(232+35*(i%2))+')"><rect x="-8" width="16" height="123" rx="6" fill="#834b59"/><circle r="54" cy="-1" fill="'+(sky?"#283065":i%2?"#1da48d":"#4bc780")+'"/><circle r="32" cy="-40" fill="'+(sky?"#35357c":"#68d68a")+'"/></g>').join("");
+ const clouds='<g fill="white" opacity=".8"><path d="M-36 126q20-39 44-31a34 34 0 0 1 66 0q33 0 38 31zM262 162q14-36 41-25a32 32 0 0 1 59-2q36-3 44 27z"/></g>';
+ const stars=Array.from({length:31},(_,i)=>'<circle cx="'+i*113%400+'" cy="'+i*77%320+'" r="'+(i%3+1)+'" fill="#ffef9a"/>').join("");
+ const roomArt='<rect x="28" y="64" width="344" height="208" rx="16" fill="#196458" stroke="#ad6649" stroke-width="14"/><g fill="white" font-size="22" font-weight="bold"><text x="50" y="123">ABC</text><text x="277" y="219">2 + 3</text></g><circle cx="322" cy="112" r="25" fill="#fff8bf"/><path d="M322 94v18l13 8" stroke="#332547" stroke-width="4" fill="none"/>';
+ $("av-landscape").innerHTML='<svg viewBox="0 0 400 570" preserveAspectRatio="none">'+(room?roomArt:sky?stars:clouds)+(["plaza","bosque","noche"].includes(bg)?trees:'')+'<ellipse cx="200" cy="421" rx="139" ry="27" fill="#291653" opacity=".25"/><ellipse cx="200" cy="412" rx="126" ry="22" fill="#fff" opacity=".65"/></svg>';
+}
 renderCollections();
 setupBrand();setupSoundOptions();setupPdfDialog();
+document.querySelector(".profile-workshop-icon").innerHTML=illustratedBand(["libro","estrella","pato"],"lectura","Aa");
 setupAccount();
 autocomplete("home-search-input","home-suggestions");
 autocomplete("activity-search","catalog-suggestions");
