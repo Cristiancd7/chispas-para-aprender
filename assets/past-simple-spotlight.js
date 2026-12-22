@@ -1,3 +1,116 @@
+if(typeof window!=="undefined"){
+/* Original synthesized television score for Chispas, with no samples.
+   ChisSpotlightScore(): unlock(), music(), effect(name), stop(), duck(ms),
+   setBed(scene): lobby, question, tension, result, off. Off keeps effects enabled.
+   Effect names: start, next, clue/help, tension, reveal, correct/right, wrong,
+   finish/result, win/success. */
+(() => {
+  "use strict";
+  const chords=[[48,60,63,67,74],[44,56,60,63,70],[51,63,67,70,77],[46,58,62,65,72]];
+  const tune={start:[60,67,72,75,79,84],next:[67,72],clue:[72,75,82],
+    tension:[48,55,66],reveal:[55,67,74],correct:[67,72,76,79],wrong:[64,61,49],
+    finish:[65,62,60,67],win:[60,67,72,76,79,84]};
+  const alias={help:"clue",right:"correct",result:"finish",success:"win"};
+  window.ChisSpotlightScore=()=>{
+    let ac,bed,fx,noise,timer=0,beat=0,at=0,scene="lobby",lastScene="lobby",until=0;
+    const musicNodes=new Set(),fxNodes=new Set();
+    const hz=n=>440*2**((n-69)/12);
+    function unlock(){
+      try{
+        if(!ac||ac.state==="closed"){
+          const Context=window.AudioContext||window.webkitAudioContext;if(!Context)return false;
+          ac=new Context();bed=ac.createGain();fx=ac.createGain();
+          const mix=ac.createGain(),lim=ac.createDynamicsCompressor();
+          lim.threshold.value=-14;lim.knee.value=16;lim.ratio.value=3;lim.attack.value=.008;lim.release.value=.20;
+          mix.gain.value=.61;bed.gain.value=.62;fx.gain.value=.80;
+          bed.connect(mix);fx.connect(mix);mix.connect(lim).connect(ac.destination);
+          noise=ac.createBuffer(1,Math.floor(ac.sampleRate*.14),ac.sampleRate);
+          const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+        }
+        if(ac.state!=="running")ac.resume().catch(()=>{});
+        return true;
+      }catch{return false;}
+    }
+    function play(t,d,v,bus,pool,{n,type="sine",snare=false,kick=false}={}){
+      let o,g=ac.createGain(),filter;
+      const p=g.gain;p.setValueAtTime(.0001,t);p.exponentialRampToValueAtTime(v,t+.01);
+      p.exponentialRampToValueAtTime(.0001,t+d);
+      if(n===undefined&&!kick){
+        o=ac.createBufferSource();o.buffer=noise;filter=ac.createBiquadFilter();
+        filter.type=snare?"bandpass":"highpass";filter.frequency.value=snare?1700:6200;
+        o.connect(filter).connect(g);
+      }else{
+        o=ac.createOscillator();o.type=type;o.frequency.setValueAtTime(kick?110:hz(n),t);
+        if(kick)o.frequency.exponentialRampToValueAtTime(47,t+.12);o.connect(g);
+      }
+      g.connect(bus);pool.add(o);
+      o.onended=()=>{pool.delete(o);o.disconnect();g.disconnect();filter?.disconnect();};
+      o.start(t);o.stop(t+d+.016);
+    }
+    const m=(t,d,v,n,type)=>play(t,d,v,bed,musicNodes,{n,type});
+    function step(t,i){
+      const p=i%8,c=chords[Math.floor(i/8)%4],tense=scene==="tension",end=scene==="result";
+      if(p===0||(!end&&p===4)){
+        play(t,.17,.105,bed,musicNodes,{kick:true});m(t,.40,.13,c[0]-(tense?12:0),"sine");
+      }
+      if(p===0||p===4)for(const n of c.slice(1,4))m(t,.87,end?.041:.028,n,"triangle");
+      if(!end&&(p%2||tense))play(t,.047,.018,bed,musicNodes);
+      if(!end&&(p===2||p===6))play(t,.112,.037,bed,musicNodes,{snare:true});
+      const phrase=tense?[2,4,3,4,2,4,3,4]:scene==="lobby"?[2,3,4,1,2,4,3,1]:[2,4,3,1,3,4,2,1];
+      if(!end||p%2===0){
+        const n=c[phrase[p]]+(tense&&p%2?12:0);m(t,.24,.060,n,"triangle");m(t+.05,.18,.019,n+12,"sine");
+      }
+    }
+    function schedule(){
+      if(!ac||ac.state!=="running"||scene==="off"||document.hidden)return;
+      if(at<ac.currentTime)at=ac.currentTime+.026;
+      const bpm={lobby:106,question:114,tension:124,result:88}[scene];
+      while(at<ac.currentTime+.16){step(at,beat++);at+=30/bpm;}
+    }
+    function music(){
+      if(scene==="off")scene=lastScene;
+      if(timer||!unlock())return;
+      schedule();timer=setInterval(schedule,45);
+    }
+    function cancel(set){for(const o of set)try{o.stop();}catch{}set.clear();}
+    function halt(){clearInterval(timer);timer=0;at=0;cancel(musicNodes);}
+    function setBed(next){
+      if(!["lobby","question","tension","result","off"].includes(next)||next===scene)return;
+      if(next==="off"){lastScene=scene;scene=next;halt();return;}
+      const on=!!timer;scene=next;beat=0;
+      if(on){halt();music();}
+    }
+    function duck(ms=1100){
+      if(!ac||!bed)return;
+      const t=ac.currentTime,g=bed.gain;
+      until=Math.max(t+Math.min(16,Math.max(.2,Number(ms)/1000||1.1)),until);
+      g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(.17,t+.07);
+      g.setValueAtTime(.17,until);g.linearRampToValueAtTime(.62,until+.28);
+    }
+    function effect(key){
+      key=alias[key]||key;const notes=tune[key];if(!Array.isArray(notes)||!unlock())return;
+      const t=ac.currentTime+.025;
+      const gap={start:.115,tension:.23,wrong:.15,finish:.17}[key]||.105;
+      notes.forEach((n,i)=>{
+        const begin=t+i*gap,d=i===notes.length-1?.46:.26;
+        play(begin,d,.105,fx,fxNodes,{n,type:"triangle"});
+        if(key!=="wrong")play(begin,d*.8,.027,fx,fxNodes,{n:n+12,type:"sine"});
+      });
+      if(["start","win","correct"].includes(key)){
+        const end=t+(notes.length-1)*gap,root=notes.at(-1)-24;
+        for(const n of [root,root+7,root+12])play(end,.66,.046,fx,fxNodes,{n,type:"triangle"});
+      }
+      if(["start","win","reveal","wrong"].includes(key))play(t+.04,.105,.043,fx,fxNodes,{snare:true});
+    }
+    function stop(){
+      halt();cancel(fxNodes);until=0;
+      if(ac&&bed){const t=ac.currentTime;bed.gain.cancelScheduledValues(t);bed.gain.setValueAtTime(.62,t);}
+    }
+    return Object.freeze({unlock,music,effect,stop,duck,setBed});
+  };
+})();
+
+}
 /* Past Simple Spotlight. Original questions and prize ladder; there is no wagering. */
 (() => {
   "use strict";
@@ -88,7 +201,7 @@
   };
   const path=new URL(document.currentScript.src);
   const css=document.createElement("link");
-  css.rel="stylesheet";css.href=new URL("past-simple-spotlight.css?v=2",path);
+  css.rel="stylesheet";css.href=new URL("past-simple-spotlight.css?v=4",path);
   document.head.append(css);
   const filters=document.getElementById("search-form");
   if(filters){
@@ -96,7 +209,7 @@
     feature.id="past-simple-feature";
     const copy=el("div");
     copy.append(el("small","NUEVO · INGLÉS"),el("h2","Past Simple Spotlight"),
-      el("p","Concurso de 10 preguntas con escalera de puntos y dos comodines."));
+      el("p","Entra al estudio: música, dos comodines y repetición explicada de cada respuesta."));
     copy.querySelector("h2").lang="en";
     const link=el("a","Jugar concurso","spotlight-feature-play");
     const url=new URL("../",path);url.searchParams.set("actividad","activity-"+id);
@@ -133,6 +246,7 @@
   }
   const showPoints=n=>new Intl.NumberFormat("en").format(n);
   function showAudio(){
+    if(window.ChisSpotlightScore)return window.ChisSpotlightScore();
     let ac, timer=0, tick=0, duckUntil=0, playing=new Set();
     const patterns={start:[196,294,392,494,587],right:[392,494,587,784],wrong:[294,220,146],win:[392,494,587,784,698,880,1047],next:[294,392],help:[587,784,698],finish:[392,294,349]};
     function unlock(){
@@ -158,142 +272,193 @@
       beat();timer=setInterval(beat,270);
     }
     function stop(){clearInterval(timer);timer=0;playing.forEach(o=>{try{o.stop()}catch{}});playing.clear();}
-    return {unlock,effect,music,stop,duck:ms=>{duckUntil=performance.now()+ms;}};
+    return {unlock,effect,music,stop,setBed:()=>{},duck:ms=>{duckUntil=performance.now()+ms;}};
   }
-  function stageArt(){
-    const scene=el("div",null,"spotlight-set");scene.setAttribute("aria-hidden","true");
-    scene.innerHTML='<svg viewBox="0 0 620 290" role="presentation"><defs><linearGradient id="spotbeam" x2="0" y2="1"><stop stop-color="#9b7fff" stop-opacity=".68"/><stop offset="1" stop-color="#8148f6" stop-opacity="0"/></linearGradient><linearGradient id="spotgold" x2=".35" y2="1"><stop stop-color="#fff5ac"/><stop offset="1" stop-color="#ed9e31"/></linearGradient></defs><path fill="url(#spotbeam)" d="M80 5h45l125 251H28zM494 5h45l50 250H368z"/><g fill="none" stroke="#8c71ee" stroke-width="1.6" opacity=".55"><ellipse cx="310" cy="249" rx="233" ry="31"/><ellipse cx="310" cy="249" rx="191" ry="24"/><ellipse cx="310" cy="249" rx="152" ry="17"/></g><g class="spotlight-emblem"><path d="M308 205c-43 0-69-31-69-93v-17h138v17c0 62-26 93-69 93z" fill="url(#spotgold)"/><path d="M239 110h-39c0 47 20 62 50 61m126-61h39c0 47-20 62-50 61" fill="none" stroke="#eeb749" stroke-width="11"/><path d="M298 192h22v37h23v12h-70v-12h25z" fill="#e9a63f"/><path d="m308 114 10 20 23 4-16 17 3 22-20-10-20 10 3-22-16-17 23-4z" fill="#8052de"/><path d="M252 104h111" stroke="#fff7cc" stroke-linecap="round" stroke-width="5"/></g><g fill="#ffe7a0"><path d="m163 72 5 15 15 5-15 5-5 15-5-15-15-5 15-5zM451 151l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/><circle cx="213" cy="68" r="3"/><circle cx="440" cy="81" r="4"/><circle cx="149" cy="176" r="3"/></g></svg>';
-    return scene;
+  function wideStudio() {
+    const art=el("div",null,"spot-tv-set");art.setAttribute("aria-hidden","true");
+    const seats=Array.from({length:32},(_,i)=>{
+      const col=i%16,row=Math.floor(i/16),x=14+col*63+(row?22:-5),y=330+row*25+((i*37)%11)-5;
+      return '<g transform="translate('+x+' '+y+')" fill="'+(row?'#100b26':'#221641')+'"><circle cy="-12" r="'+(7+i%3)+'"/><path d="M-17 17v-7q0-23 17-23t17 23v7Z"/></g>';
+    }).join("");
+    art.innerHTML='<svg viewBox="0 0 1000 380" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><linearGradient id="tvWall" x2="0" y2="1"><stop stop-color="#08061d"/><stop offset="1" stop-color="#29145d"/></linearGradient><radialGradient id="tvFloor"><stop stop-color="#413397"/><stop offset=".62" stop-color="#22164b"/><stop offset="1" stop-color="#140c2e"/></radialGradient><linearGradient id="tvBeam" x2=".35" y2="1"><stop stop-color="#d4c3ff" stop-opacity=".55"/><stop offset="1" stop-color="#7742ff" stop-opacity="0"/></linearGradient><linearGradient id="tvLed"><stop stop-color="#5234de"/><stop offset=".5" stop-color="#37dcfa"/><stop offset="1" stop-color="#a65cff"/></linearGradient><filter id="tvBloom" x="-20%" y="-80%" width="140%" height="260%"><feGaussianBlur stdDeviation="6"/></filter></defs><path fill="url(#tvWall)" d="M0 0h1000v380H0z"/><path fill="#190d37" d="M0 35 173 53 173 270 0 303zM1000 35 827 53 827 270 1000 303z"/><g fill="none" stroke="#772eda" opacity=".78"><path stroke-width="3" d="M0 85 167 99m-167 42 167 9M0 210l171-16m829-109-167 14m167 42-167 9m167 60-171-16"/><path stroke-width="1" d="M40 42v242m61-232v216m804-216v216m59-226v242"/></g><path fill="#110d29" stroke="#5031a1" stroke-width="8" d="M191 39h618l50 207H141z"/><path stroke="url(#tvLed)" stroke-width="2" fill="#0e0927" d="M206 53h588l37 176H169z"/><path d="M0 279Q500 225 1000 279v101H0z" fill="url(#tvFloor)"/><g fill="none" stroke="#9562fe" opacity=".46"><ellipse cx="500" cy="294" rx="274" ry="30"/><ellipse cx="500" cy="294" rx="215" ry="24"/><ellipse cx="500" cy="294" rx="160" ry="16"/></g><path fill="none" stroke="#4ddbf8" stroke-width="6" opacity=".65" filter="url(#tvBloom)" d="M30 276q470-57 940 0"/><path fill="none" stroke="url(#tvLed)" stroke-width="2" d="M30 276q470-57 940 0"/><g fill="url(#tvBeam)"><path class="tv-beam tv-beam-a" d="M123 0h30l330 297H266z"/><path class="tv-beam tv-beam-b" d="M849 0h30L735 300H526z"/><path class="tv-beam tv-beam-c" d="M488 0h29l90 287H374z"/></g><g fill="#f6c96b" opacity=".78"><circle cx="62" cy="54" r="3"/><circle cx="94" cy="58" r="3"/><circle cx="125" cy="61" r="3"/><circle cx="875" cy="61" r="3"/><circle cx="906" cy="58" r="3"/><circle cx="938" cy="54" r="3"/></g><g class="tv-audience">'+seats+'</g></svg>';
+    return art;
+  }
+  function hostBadge() {
+    const art=el("span",null,"spot-tv-host");art.setAttribute("aria-hidden","true");
+    art.innerHTML='<svg viewBox="0 0 90 90" focusable="false"><path fill="#2c2258" d="M0 0h90v90H0z"/><circle cx="45" cy="40" r="33" fill="#6a46e7"/><path d="M13 90V78c0-18 12-30 30-30s34 12 34 30v12" fill="#1262ba"/><path d="M28 32c0-16 8-21 18-21 12 0 18 8 18 22v16H25z" fill="#271626"/><path d="M39 51h12v14l-6 5-6-5z" fill="#a65b49"/><path d="M32 29h25v14c0 10-5 16-13 16s-12-7-12-16z" fill="#d58a65"/><path d="M29 33c1-9 10-16 21-15-4 7-11 12-21 15zM54 19c9 7 9 20 7 32l-8 4 4-24z" fill="#271626"/><path d="M37 38h2m10 0h2" stroke="#2d1731" stroke-width="2.3" stroke-linecap="round"/><path d="M40 47q4 5 8 0" fill="#fff"/><path fill="none" stroke="#edeaff" stroke-width="2" d="M30 43c-2-21 30-23 31 0v4q0 7-9 8"/><rect x="28" y="40" width="5" height="11" rx="2" fill="#f0c163"/><rect x="57" y="40" width="5" height="11" rx="2" fill="#f0c163"/><circle cx="51" cy="55" r="2" fill="#f0c163"/></svg>';
+    return art;
+  }
+  const ruleCards=[
+    ["Finished time","Tiempo terminado","yesterday / last Saturday","Busca cuándo ocurrió la acción. Si ese tiempo ya terminó, el verbo va en pasado."],
+    ["Irregular verbs","Verbos irregulares","go → went  ·  eat → ate","Estos verbos cambian de forma. No se les añade -ed."],
+    ["Was or were","Was o were","I / he / she / it → was  ·  we / you / they → were","Mira quién hace la acción antes de elegir was o were."],
+    ["Negative form","Forma negativa","didn’t + base verb","Didn’t ya marca el pasado. El verbo que sigue vuelve a su forma base."],
+    ["Past questions","Preguntas en pasado","Did + subject + base verb?","Con Did al inicio, no pongas el otro verbo en pasado."],
+    ["Spelling changes","Cambios de escritura","study → studied  ·  stop → stopped","En study, cambia y por i antes de -ed. En stop, duplica la p."],
+    ["Time clues","Pistas de tiempo","every day ≠ yesterday","Distingue un hábito de una acción que ya ocurrió."],
+    ["The right helper","El auxiliar correcto","Did she call? → Yes, she did.  ·  Where were you?","Repite did en la respuesta breve; para una ubicación pasada usa was o were."],
+    ["Two actions","Dos acciones","I pushed it, but it didn’t open.","Una acción afirmativa usa pasado; después de didn’t usa el verbo base."],
+    ["Putting it together","Aplica la regla","saw → Did … see?  ·  use → used","Decide primero si la frase afirma o pregunta. Así sabrás si necesitas el verbo en pasado o en forma base."]
+  ];
+  function worked(q) {
+    const parts=q.options[q.answer].split(" / ");let i=0;
+    return /_/.test(q.en)?q.en.replace(/_+/g,()=>parts[i++]||parts.at(-1)):q.options[q.answer];
+  }
+  function lesson(s){
+    const [en,es,pattern,tip]=ruleCards[s.index];
+    const box=el("aside",null,"spot-tv-lesson");
+    const hostRow=el("header",null,"spot-tv-host-row");
+    hostRow.append(hostBadge(),duo("h2","Instant replay","Así se resuelve"));
+    box.append(hostRow);
+    const title=duo("p",s.result.right?"Correct!":"Not quite.",""+(s.result.right?"¡Correcto!":"Veamos la respuesta."));
+    title.className="spot-tv-result";title.setAttribute("role","status");
+    box.append(title,el("p",worked(s.q),"spot-tv-worked"));
+    const rule=el("div",null,"spot-tv-rule");
+    rule.append(duo("strong",en,es),el("code",pattern),el("p",tip));
+    rule.lastChild.lang="es";box.append(rule);
+    box.append(duo("p",s.q.explain,s.q.explainEs,"spot-tv-explanation"));
+    return box;
   }
   function mount(back,practice) {
-    let run=setup(),phase="intro",rewarded=false,music=true,effects=true,voice=true;
-    const audio=showAudio();
-    const narrate=(...lines)=>{
-      if(!voice)return;
-      window.ChisVoice?.stop();
-      lines.filter(Boolean).forEach((line,i)=>window.ChisVoice?.speak(line,{rate:.89,lang:"en-US",queue:i>0,onstart:()=>audio.duck(800+line.length*80)}));
-    };
+    let run=setup(),phase="intro",rewarded=false,music=true,effects=true,voice=true,selected=null;
+    const audio=showAudio(), host=document.getElementById("game"),view=el("section",null,"spotlight"),frame=el("div",null,"spotlight-shell");
+    view.lang="en";view.setAttribute("aria-label","Past Simple Spotlight");
+    view.append(frame);session=null;show("game");host.replaceChildren(view);
     const cue=name=>{if(effects)audio.effect(name);};
-    const host=document.getElementById("game");
-    const view=el("section",null,"spotlight");
-    view.lang="en";
-    view.setAttribute("aria-label","Past Simple Spotlight");
-    const frame=el("div",null,"spotlight-shell");
-    view.append(frame);
-    session=null;
-    show("game");
-    host.replaceChildren(view);
-    function readQuestion(){const {q,order,hidden}=run.view();narrate(q.en,...order.filter(i=>!hidden.includes(i)).map(i=>q.options[i]));}
-    function reset(){audio.unlock();if(music)audio.music();run=setup();phase="play";rewarded=false;draw();cue("start");readQuestion();}
-    const observer=new MutationObserver(()=>{if(!view.isConnected||host.hidden){observer.disconnect();audio.stop();window.ChisVoice?.stop();}});
+    let bedScene="lobby";const bed=name=>{bedScene=name;if(music)audio.setBed?.(name);};
+    function narrate(...lines){
+      window.ChisVoice?.stop();
+      if(!voice)return;
+      lines.filter(Boolean).forEach((line,i)=>window.ChisVoice?.speak(line,{rate:.89,lang:"en-US",queue:i>0,onstart:()=>audio.duck(Math.min(10000,650+line.length*79))}));
+    }
+    function readQuestion(){
+      const {q,order,hidden}=run.view();
+      narrate(q.en,...order.filter(i=>!hidden.includes(i)).map(i=>q.options[i]));
+    }
+    function readReview(){
+      const s=run.view();narrate(s.result.right?"Correct!":"Not quite.",worked(s.q),s.q.explain);
+    }
+    function openEpisode(){
+      audio.unlock();bed("lobby");if(music)audio.music();cue("start");
+      phase="preflight";draw();narrate("Welcome to Past Simple Spotlight!");
+    }
+    function startRound(){
+      audio.unlock();phase="live";selected=null;rewarded=false;run=setup();bed("question");if(music)audio.music();
+      draw();cue("next");readQuestion();
+    }
+    function lock(){
+      if(selected===null||!run.choose(selected))return;
+      const hit=run.view().result.right;bed("result");cue(hit?"right":"wrong");
+      draw();readReview();frame.querySelector(".spot-tv-lesson")?.scrollIntoView({block:"nearest",behavior:"instant"});
+    }
+    function advance(){
+      if(!run.advance())return;selected=null;
+      if(run.view().ended){
+        const won=run.view().correct===10;
+        if(won&&!rewarded)rewarded=finishRoom(activity,practice);
+        bed("result");cue(won?"win":"finish");
+        draw();narrate(won?"You're at the top of the ladder!":"Round complete.");
+      }else{bed("question");draw();cue("next");readQuestion();}
+    }
+    function release(){audio.stop();window.ChisVoice?.stop();}
+    function leave(){observer.disconnect();release();show(back==="home"?"home":"catalog");}
+    const observer=new MutationObserver(()=>{if(!view.isConnected||host.hidden){observer.disconnect();release();}});
     observer.observe(host,{childList:true,attributes:true,attributeFilter:["hidden"]});
     view.addEventListener("click",()=>audio.unlock(),{capture:true});
-    function leave(){
-      audio.stop();observer.disconnect();window.ChisVoice?.stop();
-      show(back==="home"?"home":"catalog");
-    }
-    function draw(){
-      if(!view.isConnected)return;
-      const s=run.view();
-      frame.replaceChildren();
-      const toolbar=el("header",null,"spotlight-bar");
-      toolbar.append(control("← Activities","Actividades",leave,"spotlight-quiet"),
-        duo("p","CHISPAS  /  ENGLISH LAB","Concurso de inglés","spotlight-kicker"),
-        duo("span",showPoints(s.correct?levels[s.correct-1]:0)+" points","Puntos de la partida","spotlight-score"));
-      const switches=el("div",null,"spotlight-switches");
-      for(const [key,label,es,enabled,action] of [
-        ["music","Music","Música",music,()=>{music=!music;if(music)audio.music();else audio.stop();}],
-        ["effects","Effects","Efectos",effects,()=>{effects=!effects;if(effects)cue("next");}],
-        ["voice","Voice","Voz",voice,()=>{voice=!voice;if(!voice)window.ChisVoice?.stop();else if(phase==="intro")narrate("Welcome to Past Simple Spotlight!");else if(!run.view().ended&&!run.view().result)readQuestion();}]
+    function displayOptions(){
+      const bar=el("header",null,"spot-tv-bar");
+      bar.append(control("← Activities","Volver",leave,"spot-tv-back"));
+      const brand=el("div",null,"spot-tv-brand");brand.append(el("b","CHISPAS"),el("span","TV / 01"));bar.append(brand);
+      const switches=el("div",null,"spot-tv-controls");switches.setAttribute("aria-label","Audio / Sonido");
+      for(const [key,symbol,label,es,enabled,action] of [
+        ["music","♫","Music","Música",music,()=>{music=!music;if(music){audio.setBed?.(bedScene);audio.music();}else audio.setBed?.("off");}],
+        ["effects","✦","Effects","Efectos",effects,()=>{effects=!effects;if(effects)cue("help");}],
+        ["voice","◖","Voice","Voz",voice,()=>{voice=!voice;if(!voice)window.ChisVoice?.stop();else if(phase!=="live")narrate("Welcome to Past Simple Spotlight!");else if(run.view().result)readReview();else if(!run.view().ended)readQuestion();}]
       ]){
-        const t=control(label,es,()=>{action();draw();frame.querySelector('[data-toggle="'+key+'"]')?.focus();},"spotlight-switch");
-        t.dataset.toggle=key;t.setAttribute("aria-pressed",String(enabled));switches.append(t);
+        const b=control(symbol+" "+label,es,()=>{action();draw("[data-toggle='"+key+"']");},"spot-tv-switch");
+        b.dataset.toggle=key;b.setAttribute("aria-pressed",String(enabled));switches.append(b);
       }
-      toolbar.append(switches);
-      frame.append(toolbar);
-      const layout=el("div",null,"spotlight-layout");
-      const stage=el("section",null,"spotlight-stage");
-      layout.append(stage);
-      const ladder=el("aside",null,"spotlight-ladder");
-      ladder.append(duo("h2","Prize ladder","Escalera de puntos"));
-      const list=el("ol");
-      for(let i=levels.length-1;i>=0;i--){
-        const line=el("li",null,"spotlight-rung");
-        if(s.correct>i)line.dataset.state="done";
-        if(phase==="play"&&!s.ended&&s.index===i)line.dataset.state="current";
-        if([2,6].includes(i)){line.dataset.checkpoint="";line.title="Checkpoint / Punto seguro";}
-        line.append(el("small",String(i+1).padStart(2,"0")),el("b",showPoints(levels[i])),el("span",[2,6].includes(i)?"◆":s.correct>i?"✓":""));
-        if(phase==="play"&&!s.ended&&s.index===i)line.setAttribute("aria-current","step");
-        list.append(line);
-      }
-      ladder.append(list,duo("p","◆ Checkpoint: keep these points if you miss.","◆ Punto seguro: conservas estos puntos si fallas.","spotlight-legend"));
-      layout.append(ladder);frame.append(layout);
-      stage.dataset.phase=phase==="intro"?"intro":s.ended?(s.correct===10?"victory":"finished"):s.result?(s.result.right?"correct":"wrong"):"question";
-      const status=el("div",null,"spotlight-stage-status");status.append(el("b","ON AIR"),el("span","STUDIO 01"),el("small","✦ ✦ ✦"));stage.append(status);
-      if(phase==="intro"){
-        stage.append(el("p","✦  THE QUIZ STAGE","spotlight-overline"),
-          el("h1","Past Simple Spotlight","spotlight-title"),
-          duo("p","Ten questions. Two lifelines. One climb to the top.","Diez preguntas, dos comodines y una escalera hasta la cima.","spotlight-lead"));
-        stage.append(stageArt());
-        const legend=el("div",null,"spotlight-intro-notes");
-        legend.append(duo("span","50:50 · remove two choices","50:50 · elimina dos opciones"),
-          duo("span","Clue · get a grammar tip","Pista · recibe una ayuda gramatical"),
-          duo("span","No countdown · play at your pace","Sin cronómetro · juega a tu ritmo"));
-        stage.append(legend,control("Start the quiz","Empezar",reset,"spotlight-primary"),control("♪ Listen","Escuchar",()=>narrate("Welcome to Past Simple Spotlight!"),"spotlight-quiet"));
-      }else if(s.ended){
-        const won=s.correct===levels.length;
-        const safe=s.check?levels[s.check-1]:0;
-        stage.append(el("p",won?"✦  TOP OF THE LADDER":"◆  CHECKPOINT","spotlight-overline"),
-          duo("h1",won?"Champion of the Past!":"Good round!",won?"¡Campeón del pasado!":"¡Buena ronda!","spotlight-title"),
-          duo("p",showPoints(won?levels.at(-1):safe)+" points banked",showPoints(won?levels.at(-1):safe)+" puntos asegurados","spotlight-lead"),
-          duo("p",s.correct+" of 10 correct",s.correct+" de 10 correctas"));
-        if(won&&rewarded)stage.append(duo("p","✦ +10 Chispitas added to your balance.","✦ +10 Chispitas en tu saldo.","spotlight-earned"));
-        stage.append(stageArt());
-        stage.append(control("Play again","Volver a jugar",reset,"spotlight-primary"));
-      }else{
-        stage.append(el("p","QUESTION "+(s.index+1)+" / 10","spotlight-overline"));
-        const title=el("h1",s.q.en,"spotlight-question");
-        stage.append(title,el("p",s.q.es,"spotlight-translation"));
-        stage.lastElementChild.lang="es";
-        const assists=el("div",null,"spotlight-assists");
-        const fifty=control("◐ 50:50","Quitar dos",()=>{if(run.use("fifty")){draw();cue("help");narrate("Two choices removed.");}},"spotlight-quiet");
-        const clue=control("✧ Clue","Pista",()=>{if(run.use("clue")){draw();cue("help");narrate("Here is your clue.",s.q.hint);}},"spotlight-quiet");
-        const hear=control("♪ Listen","Escuchar",()=>{if(s.result)narrate(s.result.right?"Correct!":"Not quite.",s.q.explain);else readQuestion();},"spotlight-quiet");
-        hear.disabled=!voice;
-        fifty.disabled=!s.fifty||!!s.result;clue.disabled=!s.clue||!!s.result;
-        assists.append(fifty,clue,hear);stage.append(assists);
-        if(s.showClue)stage.append(duo("p",s.q.hint,s.q.hintEs,"spotlight-hint"));
-        const answers=el("div",null,"spotlight-answers");
-        s.order.forEach((i,idx)=>{
-          if(s.hidden.includes(i))return;
-          const answer=control(s.q.options[i],null,()=>{if(run.choose(i)){const right=run.view().result.right;draw();cue(right?"right":"wrong");narrate(right?"Correct!":"Not quite.",s.q.explain);}},"spotlight-answer");
-          answer.prepend(el("b","ABCD"[idx],"spotlight-letter"));
-          answer.disabled=!!s.result;
-          if(s.result&&i===s.q.answer)answer.dataset.result="correct";
-          else if(s.result&&i===s.result.i)answer.dataset.result="wrong";
-          answers.append(answer);
-        });
-        stage.append(answers);
-        if(s.result){
-          const result=duo("p",(s.result.right?"Correct. ":"Not quite. ")+s.q.explain,
-            (s.result.right?"¡Correcto! ":"Casi. ")+s.q.explainEs,"spotlight-feedback");
-          result.setAttribute("role","status");
-          result.dataset.result=s.result.right?"correct":"wrong";
-          stage.append(result);
-          const next=control(s.result.right&&s.correct<10?"Next question":"See results",
-            s.result.right&&s.correct<10?"Siguiente pregunta":"Ver resultado",()=>{
-              if(!run.advance())return;
-              if(run.view().ended&&run.view().correct===10&&!rewarded)rewarded=finishRoom(activity,practice);
-              draw();
-              if(run.view().ended){const won=run.view().correct===10;cue(won?"win":"finish");narrate(won?"You're at the top of the ladder!":"Round complete.");}
-              else{cue("next");readQuestion();}
-            },"spotlight-primary");
-          stage.append(next);
-          requestAnimationFrame(()=>{if(next.isConnected)next.focus({preventScroll:true});});
+      bar.append(switches);return bar;
+    }
+    function draw(focus="h1"){
+      if(!view.isConnected)return;
+      const s=run.view(),stage=el("section",null,"spot-tv-main"),grid=el("div",null,"spot-tv-grid");
+      grid.append(stage);frame.replaceChildren(displayOptions());
+      const state=phase==="intro"?"standby":phase==="preflight"?"preflight":s.ended?(s.correct===levels.length?"victory":"finish"):s.result?(s.result.right?"correct":"wrong"):selected!==null?"locked":"question";
+      view.dataset.phase=state;view.dataset.group=String(Math.floor(s.index/4));
+      if(phase!=="live"||s.ended){
+        const hero=el("section",null,"spot-tv-hero");
+        hero.append(wideStudio());
+        const flag=el("div",null,"spot-tv-flag");flag.append(el("i"),el("span",phase==="intro"?"STANDBY / EN ESPERA":"ON AIR / AL AIRE"));
+        const ch=el("div","STUDIO 01","spot-tv-channel");hero.append(flag,ch);
+        const copy=el("div",null,"spot-tv-intro");
+        if(s.ended){
+          const won=s.correct===levels.length;
+          copy.append(duo("p",won?"TOP OF THE LADDER":"ROUND COMPLETE",won?"En la cima":"Final de la ronda","spot-tv-kicker"),
+            duo("h1",won?"Tonight’s champion!":"Good round!",won?"¡Tenemos campeón!":"¡Buena ronda!"),
+            duo("p",showPoints(won?levels.at(-1):s.check?levels[s.check-1]:0)+" points banked · "+s.correct+"/10", "Puntos asegurados · "+s.correct+" de 10 correctas","spot-tv-introlead"));
+          if(won&&rewarded)copy.append(duo("p","✦ +10 Chispitas","Agregadas a tu saldo","spot-tv-prize"));
+          copy.append(control("Play again","Jugar otra vez",startRound,"spot-tv-primary"));
+        }else{
+          copy.append(duo("p","THE ENGLISH QUIZ SHOW","Concurso de inglés","spot-tv-kicker"),el("h1","Past Simple Spotlight"),
+            duo("p","Ten questions. Two lifelines. One spotlight.","Diez preguntas, dos comodines y un escenario.","spot-tv-introlead"));
+          if(phase==="intro")copy.append(control("▶ Enter the studio","Entrar al estudio · activa el sonido",openEpisode,"spot-tv-primary"));
+          else copy.append(control("▶ Start the quiz","Empezar el concurso",startRound,"spot-tv-primary"));
         }
+        hero.append(copy);stage.append(hero);
+        if(phase==="preflight"){
+          const tips=el("div",null,"spot-tv-preflight");tips.append(hostBadge(),duo("h2","A quick warm-up","Antes de salir al aire"));
+          const tr=el("div",null,"spot-tv-tracks");
+          for(const [label,es,sample] of [["01 · Finished time","Busca cuándo pasó","Yesterday, I played."],["02 · The grammar clue","Lee las pistas de la frase","Did she play? → Yes, she did."],["03 · Lock it in","Elige y confirma tu respuesta","No hay cronómetro."]]){
+            const x=el("div");x.append(duo("b",label,es),el("p",sample));tr.append(x);
+          }
+          tips.append(tr);stage.append(tips);
+        }
+        frame.append(grid);finishDraw(focus);return;
       }
-      const focus=stage.querySelector("h1");
-      if(focus&&!s.result){focus.tabIndex=-1;focus.focus({preventScroll:true});}
+      const screen=el("div",null,"spot-tv-question");
+      const banner=el("div",null,"spot-tv-newsline");
+      banner.append(el("span","● ON AIR"),duo("b","ROUND "+String(s.index+1).padStart(2,"0")+" / 10","Pregunta "+(s.index+1)),el("span",showPoints(levels[s.index])+" PTS"));
+      const meter=el("div",null,"spot-tv-progress");meter.setAttribute("aria-hidden","true");
+      for(let i=0;i<levels.length;i++){const tick=el("i");tick.dataset.status=i<s.correct?"done":i===s.index?"now":"later";meter.append(tick);}
+      screen.append(banner,meter,el("h1",s.q.en),Object.assign(el("p",s.q.es,"spot-tv-translation"),{lang:"es"}));
+      const tools=el("div",null,"spot-tv-tools");
+      const fifty=control("◐ 50:50","Quita dos",()=>{if(run.use("fifty")){if(run.view().hidden.includes(selected))selected=null;draw();cue("help");narrate("Two choices removed.");}},"spot-tv-switch");
+      const clue=control("✦ Clue","Pista",()=>{if(run.use("clue")){bed("tension");cue("help");draw();narrate("Here is your clue.",s.q.hint);}},"spot-tv-switch");
+      const hear=control("♪ Listen","Escuchar",()=>s.result?readReview():readQuestion(),"spot-tv-switch");
+      fifty.disabled=!s.fifty||!!s.result;clue.disabled=!s.clue||!!s.result;hear.disabled=!voice;tools.append(fifty,clue,hear);screen.append(tools);
+      if(s.showClue)screen.append(duo("p","✦ "+s.q.hint,s.q.hintEs,"spot-tv-clue"));
+      stage.append(screen);
+      const answers=el("div",null,"spot-tv-answers");
+      s.order.forEach((i,idx)=>{
+        if(s.hidden.includes(i))return;
+        const b=control(s.q.options[i],null,()=>{selected=i;bed("tension");cue("tension");draw("[data-choice='"+i+"']");},"spot-tv-option");
+        b.dataset.choice=i;b.prepend(el("b","ABCD"[idx]));b.disabled=!!s.result;b.setAttribute("aria-pressed",String(i===selected));
+        if(s.result&&i===s.q.answer){b.dataset.result="right";b.append(el("span","✓","spot-tv-mark"));}
+        else if(s.result&&i===s.result.i){b.dataset.result="wrong";b.append(el("span","×","spot-tv-mark"));}
+        answers.append(b);
+      });
+      stage.append(answers);
+      const foot=el("div",null,"spot-tv-foot");
+      if(s.result){stage.append(lesson(s));foot.append(control(s.result.right&&s.correct<10?"Next question":"See results",s.result.right&&s.correct<10?"Siguiente pregunta":"Ver resultado",advance,"spot-tv-primary"));}
+      else{
+        const go=control("Lock it in","Confirmar respuesta",lock,"spot-tv-primary");go.disabled=selected===null;
+        foot.append(duo("p",selected===null?"Choose an answer first.":"Ready? Lock in your answer.",""+(selected===null?"Selecciona una opción.":"Puedes cambiarla antes de confirmar.")),go);
+      }
+      stage.append(foot);
+      const ladder=el("aside",null,"spot-tv-ladder");ladder.append(duo("h2","Prize ladder","Escalera de puntos"));
+      const list=el("ol");for(let i=levels.length-1;i>=0;i--){
+        const li=el("li");li.dataset.rung=s.correct>i?"done":s.index===i?"active":"waiting";
+        if(i===s.index)li.setAttribute("aria-current","step");
+        if([2,6].includes(i)){li.dataset.safe="";li.title="Punto seguro";}
+        li.append(el("span",String(i+1).padStart(2,"0")),el("b",showPoints(levels[i])),el("span",[2,6].includes(i)?"◆":s.correct>i?"✓":""));list.append(li);
+      }
+      ladder.append(list,duo("p","◆ Checkpoints protect your points.","◆ Puntos seguros.","spot-tv-safe"));
+      grid.append(ladder);frame.append(grid);finishDraw(s.result&&focus==="h1"?".spot-tv-lesson h2":focus);
+    }
+    function finishDraw(selector){
+      const target=frame.querySelector(selector);
+      if(target){if(/^H[1-6]$/.test(target.tagName))target.tabIndex=-1;target.focus({preventScroll:true});}
     }
     draw();
   }
