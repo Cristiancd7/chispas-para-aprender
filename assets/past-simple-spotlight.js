@@ -324,6 +324,9 @@ function art(k){
  if(art[k])svg.innerHTML='<svg aria-hidden="true" viewBox="0 0 100 100"><g stroke="#301c39" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">'+art[k]+'</g></svg>';else svg.textContent=k;
  return svg;
 }
+function studioHost(){const n=el("div");n.innerHTML='<svg class="hostStar" viewBox="0 0 220 210" aria-hidden="true"><defs><linearGradient id="starGold" x2=".7" y2="1"><stop stop-color="#fff4a1"/><stop offset=".55" stop-color="#ffd454"/><stop offset="1" stop-color="#ef922a"/></linearGradient></defs><path d="M110 12 Q116 10 121 23 L145 70 199 78 Q212 80 203 92 L165 130 174 184 Q176 197 164 191 L110 165 59 191 Q46 198 48 184 L56 130 17 92 Q7 81 22 78 L76 70 101 23 Q105 12 110 12Z" fill="url(#starGold)" stroke="#b97528" stroke-width="5"/><ellipse cx="85" cy="103" rx="8" ry="12" fill="#38224d"/><ellipse cx="135" cy="103" rx="8" ry="12" fill="#38224d"/><circle cx="83" cy="99" r="3" fill="white"/><circle cx="133" cy="99" r="3" fill="white"/><ellipse cx="70" cy="121" rx="11" ry="5" fill="#f59a88"/><ellipse cx="150" cy="121" rx="11" ry="5" fill="#f59a88"/><path class="mouthSmile" d="M98 123 Q110 137 122 123" fill="none" stroke="#532c45" stroke-width="5" stroke-linecap="round"/><ellipse class="mouthOpen" cx="110" cy="127" rx="10" ry="8" fill="#532c45" style="transform-origin:110px 127px"/><path d="M150 99 Q170 94 169 117 Q166 132 143 132" fill="none" stroke="#493278" stroke-width="6" stroke-linecap="round"/><rect x="136" y="127" width="14" height="9" rx="4" fill="#493278"/></svg>';return n;}
+function studioDecor(){const d=el("div",null,"studioDecor");d.setAttribute("aria-hidden","true");d.append(el("i",null,"beam"),el("i",null,"beam"));const a=el("div",null,"audience");for(let i=0;i<20;i++){const p=el("i",null,"spectator");p.style.animationDelay=(i%5)*.12+"s";a.append(p);}d.append(a);return d;}
+
 function mount(back,practice,initial){
     let theme=initial,questions=[],index=0,correct=0,rivals=[],state="",rewarded=false,cssFull=false,fullWanted=false,speaking=0;
     const audio=showAudio(),host=document.getElementById("game"),view=el("section",null,"spotlight liteTV"),frame=el("div",null,"tvFrame");
@@ -378,7 +381,7 @@ function mount(back,practice,initial){
     document.addEventListener("fullscreenchange",syncFullButton);
     document.addEventListener("keydown",keyboard);document.addEventListener("visibilitychange",onVisibility);
     function page(kind){
-      state=kind;view.dataset.phase=kind;frame.replaceChildren();
+      state=kind;view.dataset.phase=kind;frame.replaceChildren(studioDecor());
       if(kind!=="live"){
         const nav=el("div",null,"tvTop"),full=control("",null,toggleFull);
         full.dataset.fullTv="";
@@ -388,13 +391,14 @@ function mount(back,practice,initial){
     }
     function focusTitle(){const h=frame.querySelector("h1");h.tabIndex=-1;h.focus({preventScroll:true});}
     function intro(){
-      stop();const area=page("intro"),choices=el("div",null,"topics");
-      area.append(el("div","✦  CHISPAS TV  ✦","mark"),el("h1","Elige tu concurso"),choices);
+      const area=page("intro"),choices=el("div",null,"topics");
+      area.append(studioHost(),el("div","✦ CHISPAS TV · ON AIR ✦","mark"),el("h1","Elige tu concurso"),choices);
       for(const t of [theme,...themes.filter(x=>x!==theme)]){
         const b=control(null,null,()=>begin(t));b.append(art(t.art),el("strong",t.title),el("small",t.label+" · "+t.sets.length));choices.append(b);
       }
       focusTitle();
     }
+    function welcome(){stop();const area=page("welcome");area.append(el("div","CHISPAS TV · EN DIRECTO","studioSign"),studioHost(),el("h1","¡Bienvenido al gran concurso!"),control("Entrar al estudio",null,()=>{audio.unlock();enterFull();bed("lobby");audio.music();cue("start");cue("applause");intro();narrate("Welcome to Chispas TV! I am Chispita, your host. Choose your challenge!");},"tvGo"));focusTitle();}
     function begin(t){
       theme=t;questions=deck(t);correct=index=0;rewarded=false;
       rivals=studioCast.map(p=>({...p,n:0}));
@@ -421,7 +425,7 @@ function mount(back,practice,initial){
       const area=page("review");
       bed("result");cue(right?"right":"lose");if(right)cue("applause");
       const line=el("p",worked(q),"tvSolution");line.lang="en";
-      area.append(el("div",right?"✓":"×",right?"medal":"medal miss"),el("h1",right?"¡Muy bien!":"La respuesta era "+q.options[q.answer]),line,el("p",q.es,"example"));
+      area.append(studioHost(),el("div",right?"✓":"×",right?"medal":"medal miss"),el("h1",right?"¡Muy bien!":"La respuesta era "+q.options[q.answer]),line,el("p",q.es,"example"));
       if(!right&&q.explainEs)area.append(el("p",q.explainEs,"example"));
       const next=control(last?"Ver ranking →":"Siguiente →",null,()=>{
        if(state!=="review")return;
@@ -435,10 +439,10 @@ function mount(back,practice,initial){
       const scores=[{name:"Tú",n:correct,me:true},...rivals].sort((a,b)=>b.n-a.n||Number(!!b.me)-Number(!!a.me));
       const list=el("ol",null,"rank");
       scores.forEach((p,i)=>{const li=el("li",null,p.me?"me":"");li.append(el("b",(scores.findIndex(x=>x.n===p.n)+1)+" · "+p.name),el("span",p.n+" / "+questions.length));list.append(li);});
-      area.append(el("div",rewarded?"✦ +10 Chispitas":"✦ CHISPAS TV","mark"),el("h1",win?"¡Ronda perfecta!":correct+" de "+questions.length+" aciertos"),el("p","Ranking final · Rivales virtuales","example"),list,control("Volver a jugar",null,()=>begin(theme),"tvGo"),control("Elegir otro tema",null,intro));
+      area.append(studioHost(),el("div",rewarded?"✦ +10 Chispitas":"✦ CHISPAS TV","mark"),el("h1",win?"¡Ronda perfecta!":correct+" de "+questions.length+" aciertos"),el("p","Ranking final · Rivales virtuales","example"),list,control("Volver a jugar",null,()=>begin(theme),"tvGo"),control("Elegir otro tema",null,intro));
       focusTitle();cue(win?"win":"finish");narrate(win?"Perfect score!":"Round complete.");
     }
-    intro();
+    welcome();
   }
   const linked=activities.find(a=>new URLSearchParams(location.search).get("actividad")==="activity-"+a.id);
   if(linked){
@@ -449,3 +453,4 @@ function mount(back,practice,initial){
     }else launch();
   }
 })();
+if(typeof document!=="undefined"){const style=document.createElement('style');style.textContent=".liteTV .studioDecor{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}.liteTV .beam{position:absolute;top:-10%;width:32%;height:95%;background:linear-gradient(#c9aaff55,transparent);clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);transform-origin:50% 0;animation:tvSweep 7s ease-in-out infinite alternate}.liteTV .beam:nth-child(2){right:0;animation-delay:-3s;background:linear-gradient(#65dfff66,transparent)}@keyframes tvSweep{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}.liteTV .audience{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-around;align-items:end;height:65px;opacity:.55}.liteTV .spectator{width:5%;height:34px;background:#0a0826;border-radius:50% 50% 0 0;position:relative}.liteTV .spectator:before{content:'';position:absolute;width:24px;height:24px;left:calc(50% - 12px);top:-19px;border-radius:50%;background:#0a0826}.liteTV[data-phase=review] .spectator,.liteTV[data-phase=final] .spectator{animation:tvBounce .65s alternate infinite}.liteTV .hostStar{width:clamp(85px,15vh,155px);height:auto;filter:drop-shadow(0 8px 18px #ffc94c55);animation:tvFloat 2s ease-in-out infinite}.liteTV .hostStar .mouthOpen{opacity:0}.liteTV.spot-speaking .hostStar .mouthOpen{opacity:1;animation:tvTalk .22s infinite alternate}.liteTV.spot-speaking .hostStar .mouthSmile{opacity:0}@keyframes tvTalk{to{transform:scaleY(.4)}}@keyframes tvFloat{50%{transform:translateY(-9px) rotate(3deg)}}@keyframes tvBounce{to{transform:translateY(-9px)}}.liteTV .tvPage.intro{gap:14px}.liteTV .tvPage.intro .topics button{min-height:160px}.liteTV .tvPage.intro .topics svg{height:78px}.liteTV .tvPage.live{position:relative}.liteTV .tvAnswer{transition:transform .2s,background .2s}.liteTV .tvAnswer:hover{transform:translateY(-3px)}.liteTV .tvPage.review,.liteTV .tvPage.final{padding-bottom:70px}.liteTV .tvPage.review .hostStar{width:85px}.liteTV .tvPage.welcome{gap:20px}.liteTV .tvPage.welcome .hostStar{width:clamp(150px,30vh,290px)}.liteTV .studioSign{color:#ffdc6e;letter-spacing:.2em;font-weight:800}.liteTV .tvFrame{isolation:isolate}@media(prefers-reduced-motion:reduce){.liteTV *{animation:none!important}}";document.head.append(style);}
