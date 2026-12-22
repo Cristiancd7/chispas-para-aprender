@@ -1664,6 +1664,8 @@ function drawWordArt(ctx,word,left,top,size){
       oval(25,50,9,19,"#9C6B3F",.3);oval(75,50,9,19,"#9C6B3F",-.3);oval(50,54,26,25,"#D9A066");eye(41,50);eye(59,50);oval(50,61,5,4,ink);path("M44 68Q50 73 56 68");break;
     case "carro":
       path("M10 66V52Q12 44 22 44L34 28H64L77 44Q90 44 90 54V66Z",coral);path("M38 33H50V44H30Z M55 33H63L71 44H55Z",sky);oval(30,68,9,9,ink);oval(70,68,9,9,ink);break;
+    case "queso":
+      path("M12 47L61 15Q83 19 90 40V74L12 84Z","#ffb630");path("M12 47L61 15Q83 19 90 40Z","#ffea75");oval(54,32,6,3,"#ed9714");oval(38,61,8,8,"#ed9714");oval(69,55,5,5,"#ed9714");oval(60,71,4,4,"#ed9714");break;
     default:
       path("M20 23Q37 19 50 32Q63 19 80 23V75Q63 71 50 83Q37 71 20 75Z",lilac);
       path("M50 32V83 M28 40Q37 40 43 44 M28 53Q37 53 43 57 M57 44Q63 40 72 40 M57 57Q63 53 72 53");break;
@@ -3193,7 +3195,7 @@ function worksheet(a){
  if(!data)return;
  const show=data.onlyWord||q.teach||data.text;
  sheetBox(ctx,x,y,w,68,"#f5f1fe");
- if(!data.onlyWord)drawWordArt(ctx,data.word,show?x+26:x+w/2-31,y+3,62);
+ if(!data.onlyWord)drawActivityToken(ctx,data.word,show?x+26:x+w/2-31,y+3,62);
  if(show)typeFit(ctx,data.label||data.word,x+w/2+25,y+44,322,28,"#452482","center");
  y+=76;
  }
@@ -3540,6 +3542,10 @@ q.options.forEach((line,j)=>{const [fill,ink]=paperColors[j%6];sheetBox(ctx,x,y,
  lines.forEach((line,j)=>typeFit(ctx,line,x+42,24+j*20,w-51,16,ink));
  y=h+7;
  if(q.hint&&!common){paragraph(q.hint,15,"normal",6,20);y+=5;}
+ if(q.kind==="write"&&q.model?.word&&!q.model.onlyWord&&!q.model.text&&!q.free&&!q.visual&&!q.memorize){
+ drawActivityToken(ctx,q.model.word,x+12,y,73);
+ pencilLine(ctx,x+99,y+27,w-105,true);pencilLine(ctx,x+99,y+59,w-105);y+=78;return;
+ }
  model(q);
  if(q.visual?.rows?.length===2&&q.kind==="choice"&&q.pict&&q.options.length<=3&&q.visual.rows[0].length<=4){
  const begin=y;
@@ -3574,6 +3580,10 @@ q.options.forEach((line,j)=>{const [fill,ink]=paperColors[j%6];sheetBox(ctx,x,y,
  group.push(row);height+=row.h;
  }
  if(group.length)groups.push(group);
+ for(let g=groups.length-1;g>0;g--){
+ const prev=groups[g-1],last=groups[g];
+ while(prev.length>last.length+1&&last.reduce((s,r)=>s+r.h+10,0)+prev.at(-1).h<space*1.08)last.unshift(prev.pop());
+ }
  for(const list of groups){
  const page=newSheet();ctx=page.ctx;pages.push(page);
  const stamp=(a.tokens||subjectIllustrations[a.category]||[]).find(t=>artKey(t))||"libro";
@@ -4041,7 +4051,7 @@ let artWordSet=null;
 function artKey(v){
   const s=String(v??"").trim();
   if(!s||s.startsWith("~"))return "";
-  artWordSet ||= new Set(["pera","mariposa","casa","mano","luna","sol","uva","avión","oso","conejo","elefante","iguana","mochila","mandarina","jabón","pelota","libro","izquierda","derecha","arriba","abajo","círculo","cuadrado","triángulo","estrella","pato","gato","pez","flor","nube","árbol","taza","dado","corazón","manzana","sapo","mesa","perro","carro","rojo","azul","verde","amarillo","morado","naranja","rosado"]);
+  artWordSet ||= new Set(["queso","pera","mariposa","casa","mano","luna","sol","uva","avión","oso","conejo","elefante","iguana","mochila","mandarina","jabón","pelota","libro","izquierda","derecha","arriba","abajo","círculo","cuadrado","triángulo","estrella","pato","gato","pez","flor","nube","árbol","taza","dado","corazón","manzana","sapo","mesa","perro","carro","rojo","azul","verde","amarillo","morado","naranja","rosado"]);
   const k=normalize(s);
   const hasArt=key=>artWordSet.has(key)||window.ChisContextArt?.has(key);
   if(k.startsWith("sombra:")&&hasArt(k.slice(7)))return k;
@@ -5657,7 +5667,7 @@ function labReference(c){
  typeFit(ctx,pairs.map(p=>p[0]).join("   "),x+227,y+53,311,23,"#322052","center");
  const key=["oso","mano","flor","queso","mochila","pato"][i];
  drawActivityToken(ctx,artKey(key)?key:"estrella",x+401,y+6,81);
- typeFit(ctx,pairs.slice(0,5).map(p=>p[1]).join("   ·   "),x+62,y+82,334,13);
+ typeFit(ctx,(i===4?["chocolate","carro","mochila"]:pairs.slice(0,5).map(p=>p[1])).join("   ·   "),x+62,y+82,334,13);
  });
  }else{
  const cw=79;
