@@ -1077,6 +1077,24 @@ html:not(.calm,.simple) .play-sound.sounding i{animation:wave-study .38s ease-in
 @media(prefers-reduced-motion:no-preference){html:not(.calm,.simple) #hunt-field button:enabled{animation:hunt-float 3.2s ease-in-out infinite;animation-delay:calc(var(--j) * -.92s)}@keyframes hunt-float{50%{translate:0 -12px;rotate:5deg}}}
 @media(max-width:480px){#topic-rail button{padding-inline:2px;font-size:clamp(.69rem,3.08vw,.85rem)}#hunt-field{gap:6px}#sound-hunt .btn{font-size:.95rem;padding:9px}}
 </style>
+<style>#game .victory{padding:0;display:grid;grid-template-columns:40% minmax(0,1fr);overflow:hidden;border-radius:30px;box-shadow:0 10px var(--line-soft);text-align:left}
+.podium{isolation:isolate;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at center,#ba70ff,#6138c6 50%,#251652)}
+.podium:before{content:"";position:absolute;inset:-80%;background:repeating-conic-gradient(#fff1 0 10deg,transparent 10deg 24deg);animation:glory 60s linear infinite}
+.podium i{position:absolute;width:7px;height:15px;border-radius:3px;animation:sprinkle 2.5s ease-in-out infinite alternate}
+.podium svg{width:90%;height:auto;position:relative;filter:drop-shadow(0 9px 10px #29097760);animation:liftCup .7s ease-out}
+@keyframes glory{to{transform:rotate(360deg)}}@keyframes sprinkle{to{transform:translateY(24px) rotate(170deg)}}@keyframes liftCup{from{opacity:0;transform:translateY(45px)}}
+.victory-copy{padding:clamp(20px,3vw,44px);overflow-wrap:anywhere}.finish-tag{color:#106054;background:#b1f6e2;border-radius:24px;padding:5px 12px;font-size:.8rem;letter-spacing:.06em}
+#game .victory h1{font:800 clamp(2.2rem,4vw,4.4rem)/1.04 var(--font-d);margin:16px 0 4px}.victory-copy>strong{font-size:1.18rem}
+.tally{display:flex;gap:8px;margin:22px 0}.tally div{flex:1;text-align:center;color:#382660;background:#eee6ff;border-radius:18px;padding:14px 4px;font-weight:700;font-size:.91rem;line-height:1.16}.tally div:nth-child(2){background:#d0f6ff}.tally div:last-child{background:#ffeda9}.tally b{display:block;font:800 clamp(1.3rem,2.1vw,2rem)/1.3 var(--font-d)}
+.victory .actions .primary{width:100%}.victory .actions button{flex:auto;white-space:normal}.victory details{margin-top:16px}.victory summary{cursor:pointer;font-weight:bold}
+.calm .podium *,.calm .podium:before{animation:none}.calm .podium i,.victory .chp-activity-dock,html:has(#pdf-window[open],#game:not([hidden]) .victory) :is(#chispita-shared-host,.chispita,.chis-audio-cue),#pdf-window #chispita-shared-host{display:none!important}
+@media(prefers-reduced-motion:reduce){.podium *,.podium:before{animation:none!important}}
+@media(max-width:760px){#game .victory{grid-template-columns:100%}.podium svg{height:clamp(126px,23vh,205px)}.victory-copy{padding:16px}.tally{margin:14px 0}.tally div{font-size:.8rem}}
+#pdf-window[open]{height:96dvh;max-height:96dvh}#pdf-stage{max-height:none;padding:10px;display:block;text-align:center;background:#8175ab29}
+#pdf-stage img{margin:auto;width:auto;max-width:100%;height:100%;object-fit:contain;border-radius:3px;background:none;box-shadow:none;filter:drop-shadow(0 3px 4px #22124433)}
+#pdf-stage.enlarge img{width:100%;height:auto;max-width:none}#pdf-stage iframe{height:100%;min-height:0}
+#pdf-window .pdf-foot{gap:8px;flex-wrap:wrap}#pdf-window .btn,#pdf-jump{font-size:.94rem;min-height:42px;padding:7px 12px}#pdf-jump{width:auto;border:2px solid var(--line-soft);border-radius:14px;color:var(--ink);background:var(--surface);font-weight:bold}
+@media(max-width:680px){#pdf-window .btn,#pdf-jump{padding:6px;font-size:.82rem}#pdf-window-actions:not([hidden]){display:flex;flex-wrap:wrap;gap:5px}#pdf-window-actions .btn{flex:auto}#pdf-window .pdf-pager{gap:4px}#pdf-window .modal-head h2{font-size:1rem}#pdf-window .modal-head p{margin:0}}</style>
 </head>
 <body>
 <a class="skip" href="#main-content">Ir al contenido</a>
@@ -1116,7 +1134,7 @@ html:not(.calm,.simple) .play-sound.sounding i{animation:wave-study .38s ease-in
     <form method="dialog"><button class="btn primary">Listo</button></form>
   </div>
 </dialog>
-<dialog id="pdf-window" class="fresh-dialog pdf-window" aria-labelledby="pdf-window-title">
+<dialog data-chispita-host="off" id="pdf-window" class="fresh-dialog pdf-window" aria-labelledby="pdf-window-title">
   <div class="modal-head"><div><h2 id="pdf-window-title">Ficha PDF</h2><p id="preview-pdf-status" role="status"></p></div><form method="dialog"><button class="btn outline close-round" id="pdf-window-close" aria-label="Cerrar PDF">×</button></form></div>
   <div class="pdf-stage" id="pdf-stage">
     <div class="chis-skeleton sk-page" id="pdf-load" hidden aria-hidden="true"><i class="sk-shape sk-line short"></i><i class="sk-shape sk-line"></i><i class="sk-shape sk-art"></i><i class="sk-shape sk-line"></i><i class="sk-shape sk-line short"></i></div>
@@ -1124,8 +1142,8 @@ html:not(.calm,.simple) .play-sound.sounding i{animation:wave-study .38s ease-in
     <iframe id="pdf-window-frame" title="Vista del archivo PDF" hidden></iframe>
   </div>
   <div class="modal-foot pdf-foot">
-    <div class="actions pdf-pager" id="pdf-window-pager" hidden><button class="btn outline" id="pdf-window-prev">Anterior</button><span id="pdf-window-page" role="status"></span><button class="btn outline" id="pdf-window-next">Siguiente</button></div>
-    <div class="actions" id="pdf-window-actions" hidden><a class="btn outline" id="pdf-window-open" target="_blank" rel="noopener">Abrir en otra pestaña</a><a class="btn primary" id="pdf-window-save">Descargar</a></div>
+    <div class="actions pdf-pager" id="pdf-window-pager" hidden><button class="btn outline" id="pdf-window-prev">Anterior</button><select id="pdf-jump" aria-label="Ir a la página"></select><button class="btn outline" id="pdf-window-next">Siguiente</button></div>
+    <div class="actions" id="pdf-window-actions" hidden><button id="pdf-fit" class="btn outline">Ampliar</button><a class="btn outline" id="pdf-window-open" target="_blank" rel="noopener">Abrir en otra pestaña</a><a class="btn primary" id="pdf-window-save">Descargar</a></div>
   </div>
 </dialog>
 <main class="wrap" id="main-content" tabindex="-1">
@@ -1784,7 +1802,7 @@ function drawPdfWindow(){
     $("pdf-window-image").alt=title+", página "+(page+1)+" de "+images.length;
   }else $("pdf-window-frame").src=blobUrl;
   $("pdf-window-pager").hidden=images.length<2;
-  $("pdf-window-page").textContent=(page+1)+" de "+images.length;
+  $("pdf-jump").value=String(page);$("pdf-stage").scrollLeft=0;
   $("pdf-window-prev").disabled=page===0;
   $("pdf-window-next").disabled=page===images.length-1;
   $("pdf-stage").scrollTop=0;
@@ -1803,7 +1821,7 @@ function releasePdf(){
   $("pdf-window-pager").hidden=$("pdf-window-actions").hidden=true;
 }
 function openPdfDialog(title,name,makePdf){
-  releasePdf();
+  releasePdf(); stopSound();$("pdf-stage").classList.remove("enlarge");$("pdf-fit").textContent="Ampliar";
   const token=++pdfJob;
   $("pdf-window-title").textContent=title;
   $("preview-pdf-status").textContent="Preparando la vista.";
@@ -1815,7 +1833,7 @@ function openPdfDialog(title,name,makePdf){
     try{
       const {blob,images}=makePdf();
       const blobUrl=URL.createObjectURL(blob);
-      livePdf={images,page:0,blobUrl,title,blob,name};
+      livePdf={images,page:0,blobUrl,title,blob,name}; $("pdf-fit").hidden=!images.length;$("pdf-jump").replaceChildren(...images.map((_,i)=>new Option((i+1)+" de "+images.length,String(i))));
       $("pdf-window-open").href=blobUrl;
       $("pdf-window-save").href=blobUrl;$("pdf-window-save").download=name;
       $("pdf-window-actions").hidden=false;
@@ -1831,7 +1849,7 @@ function previewSheets(title,name,createPages){
     return {blob:imagePdf(pages),images:pages.map(page=>page.toDataURL())};
   });
 }
-function setupPdfDialog(){
+function setupPdfDialog(){ $("pdf-jump").onchange=e=>{if(livePdf){livePdf.page=Number(e.target.value);drawPdfWindow();}};$("pdf-fit").onclick=()=>{const big=$("pdf-stage").classList.toggle("enlarge");$("pdf-fit").textContent=big?"Hoja completa":"Ampliar";$("pdf-stage").scrollTop=0;};
   $("pdf-window-prev").addEventListener("click",()=>{if(livePdf&&livePdf.page>0){livePdf.page--;drawPdfWindow();}});
   $("pdf-window-next").addEventListener("click",()=>{if(livePdf&&livePdf.page+1<livePdf.images.length){livePdf.page++;drawPdfWindow();}});
   $("pdf-window").addEventListener("close",()=>{if(!$("pdf-window").open){++pdfJob;releasePdf();}});
@@ -1936,8 +1954,8 @@ function next() {
     if(!session.celebrated){session.celebrated=true;playSuccess(true);}
     const earned=finishRoom(session.activity,session.practice);
     const following=session.activity.category?followingGeneral(session.activity):rooms[roomsById.get(nearbyRoom(session.activity.id,1))];
-    $("game").innerHTML=`<div class="panel"><div class="champion-mark" aria-hidden="true">★</div><h1 tabindex="-1">¡Actividad completada!</h1>${earned?`<p class="score reward-line">¡Ganaste 10 Chispitas!${following?" Puedes seguir con "+esc(following.title)+".":""}</p>`:""}<p>Terminaste los ${session.activity.questions.length} retos.</p>${session.activity.extra?`<p class="try-home"><b>Ahora inténtalo en casa</b><br>${esc(session.activity.extra)}</p>`:""}<div class="actions">${following&&(earned||session.activity.category)?`<button class="btn primary" data-game="following">Seguir: ${esc(following.title)}</button>`:""}<button class="btn ${earned&&following?"outline":"primary"}" data-game="exit">${session.returnView==="editor"?"Volver a docentes":session.returnView==="catalog"?"Volver a actividades":"Volver a la casita"}</button><button class="btn outline" data-game="again">Volver a practicar</button></div></div>`;
-    finishPractice();
+    $("game").innerHTML=victory(earned,following);
+
   } else {
     session.done=false;
     session.picked=[];
@@ -1949,7 +1967,7 @@ function next() {
     if(q.kind==="order")renderPieces();if(isRich(q))richMount(q);
   }
   const gameHeading=$("game").querySelector("h1");
-  if(!q)window.ChisGuide?.put(gameHeading,session.activity.category==="ingles"?"en-done":"es-done",{after:true,live:true});
+  if(!q) $("game").scrollIntoView({block:"start",behavior:"instant"});
   else {
     session.chisMistakes=0;
     const showWatcher=()=>{if(gameHeading.isConnected&&!$("game").hidden)window.ChisGuide?.watch($("chis-game-watch"),$("play-area"));};
@@ -3057,19 +3075,19 @@ function sheetFooter(ctx,page,total){
   ctx.restore();
 }
 const subjectIllustrations={lateralidad:["mano","casa"],secuencias:["mochila","mandarina"],formas:["pelota","casa"],numeros:["luna","sol"],atencion:["oso","conejo"],lectura:["libro","luna"]};
-function workbookHeader(ctx,category,heading,subheading,page,total){
-  const x=sheetMargin,w=sheetWidth-2*x;
-  const subject=activityTopics[category]||activityTopics.lectura;
-  const [fill,ink]=subject.palette;
-  sheetBox(ctx,x,39,35,35,fill);
-  drawChispitas(ctx,"estrella",x+2,41,31);
-  sheetText(ctx,"CHISPAS PARA APRENDER",x+46,61,13,"bold",ink);
-  const pictures=subjectIllustrations[category]||subjectIllustrations.lectura;
-  pictures.forEach((picture,i)=>drawWordArt(ctx,picture,x+w-93+i*49,43,43));
-  sheetText(ctx,heading,x,114,26,"bold");
-  sheetText(ctx,subheading,x,140,15,"normal",ink);
-  if(page)sheetFooter(ctx,page,total);
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
 function printLines(ctx,data,x,y,width,size=14,step=19,weight="normal",color){
   for(const line of sheetLines(ctx,data,width,size,weight)){
     if(line)sheetText(ctx,line,x,y,size,weight,color);
@@ -3077,164 +3095,266 @@ function printLines(ctx,data,x,y,width,size=14,step=19,weight="normal",color){
   }
   return y;
 }
-function generalLessonSheet(a,page=null,total=null){
-  const {canvas,ctx}=newSheet();
-  const x=sheetMargin,w=sheetWidth-2*x,[fill,ink]=activityTopics[a.category].palette;
-  workbookHeader(ctx,a.category,a.title,activityTopics[a.category].label+"  ·  "+levels[a.level-1],page,total);
-  sheetText(ctx,"Nombre",x,166,15,"bold");
-  ctx.strokeStyle="#a49ab6";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+59,169);ctx.lineTo(x+w,169);ctx.stroke();
-  a.questions.forEach((q,i)=>{
-    const y=190+i*155;
-    sheetBox(ctx,x,y,w,146,"#fff","#dcd5e8");
-    sheetBox(ctx,x+11,y+10,24,24,fill);
-    ctx.save();ctx.textAlign="center";sheetText(ctx,String(i+1),x+23,y+27,13,"bold",ink);ctx.restore();
-    const routine=a.id==="serie-dia"?["jabón","mandarina","mochila"][i]:"";
-    if(routine)drawWordArt(ctx,routine,x+w-49,y+3,36);
-    let write=printLines(ctx,q.prompt,x+44,y+25,w-(routine?105:59),17,19,"bold")+2;
-    if(q.visual){
-      const height=q.visual.rows?Math.min(61,y+108-write):Math.min(46,y+100-write);
-      drawScene(ctx,q.visual,x+13,write-6,w-26,height,fill);
-      write+=height+2;
-    }else write+=10;
-    const unit=(w-41)/q.options.length;
-    q.options.forEach((option,j)=>{
-      const left=x+13+j*(unit+7);
-      if(q.kind==="order"){
-        sheetBox(ctx,left,write-9,unit,47,fill);
-        printLines(ctx,["A","B","C"][j]+". "+option,left+7,write+7,unit-14,13,14,"bold");
-      }else if(q.pict){
-        const tileHeight=q.visual?.rows?34:43;
-        sheetBox(ctx,left,write-6,unit,tileHeight,"#ffffff","#d6cde5");
-        sheetBox(ctx,left+8,write+tileHeight*.25,13,13,null,ink);
-        drawActivityToken(ctx,option,left+unit*.53-(tileHeight-3)/2,write-4,tileHeight-3);
-      }else{
-        sheetBox(ctx,left,write-6,unit,28,"#ffffff","#d6cde5");
-        sheetBox(ctx,left+8,write+1,12,12,null,ink);
-        sheetText(ctx,option,left+28,write+13,16,"bold");
-      }
-    });
-    if(q.kind==="order"){
-      const row=y+122;
-      for(let pos=0;pos<3;pos++){
-        const left=x+13+pos*(w-18)/3;
-        sheetText(ctx,timelineLabels[pos],left,row,12,"bold",ink);
-        ctx.strokeStyle="#9e92b0";ctx.beginPath();ctx.moveTo(left+82,row+2);ctx.lineTo(left+(w-40)/3,row+2);ctx.stroke();
-      }
-    }
-  });
-  sheetBox(ctx,x,666,w,103,fill);
-  sheetText(ctx,"Prueba con papel y lápiz",x+14,690,16,"bold",ink);
-  printLines(ctx,a.extra,x+14,714,w-28,15,19);
-  return canvas;
+const paperColors=[["#efe8ff","#6136af"],["#d9f8f2","#087469"],["#ffe5ef","#af255e"],["#fff0c9","#944808"],["#dff2ff","#145888"],["#e8f6ce","#476810"]];
+function typeFit(ctx,s,x,y,w,size,ink="#29204c",align="left"){
+ ctx.save();ctx.textAlign=align;ctx.fillStyle=ink;ctx.font="800 "+size+"px 'Baloo 2',Arial";ctx.fillText(String(s),x,y,w);ctx.restore();
+}
+function pencilLine(ctx,x,y,w,dash=false){
+ ctx.save();ctx.lineWidth=1;ctx.strokeStyle="#8c83a8";if(dash)ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+w,y);ctx.stroke();ctx.restore();
+}
+function badgePrint(ctx,num,x,y,c,size=28){
+ sheetBox(ctx,x,y,size,size,c);typeFit(ctx,num,x+size/2,y+size*.69,size-5,size*.58,"white","center");
+}
+function authorLine(ctx,y){
+ typeFit(ctx,"Nombre",51,y,60,14);pencilLine(ctx,111,y,241);
+ typeFit(ctx,"Fecha",370,y,52,14);pencilLine(ctx,418,y,126);
+}
+function workbookHeader(ctx,category,heading,subheading,page,total){
+ const keys=subjectIllustrations[category]||activityTopics[category]?.tokens||["libro"];
+ sheetBox(ctx,51,43,493,100,"#f3edff");
+ typeFit(ctx,"CHISPAS PARA APRENDER",67,65,310,12,"#6934a8");
+ typeFit(ctx,heading,67,101,374,28);
+ typeFit(ctx,subheading,67,128,454,14,"#473065");
+ drawActivityToken(ctx,keys.find(v=>artKey(v))||"libro",457,44,72);
+ if(page)sheetFooter(ctx,page,total);
+}
+function printedBook(c,acts){
+ const pages=[null],numbers=[];
+ const push=cv=>{bookFooter(cv.getContext("2d"),pages.length+1);pages.push(packSheet(cv));};
+ if(c.lab)push(labReference(c));
+ for(const a of acts){numbers.push(pages.length+1);worksheet({...a,noFooter:true}).forEach(push);}
+ for(const a of [...new Set([acts[0],acts.at(-1)].filter(Boolean))]){
+ const cv=cutoutSheet(a,{footer:false});if(cv)push(cv);
+ }
+ const guide=pages.length+1;
+ solutionPages(c,acts).forEach(push);
+ const {canvas,ctx}=newSheet();
+ ctx.save();sheetBox(ctx,51,44,493,214,"#e1f6ff");ctx.clip();
+ for(const [px,py,r,color] of [[110,283,122,"#8de1c3"],[460,301,160,"#8de1c3"],[290,478,279,"#cef29f"]]){
+ ctx.beginPath();ctx.arc(px,py,r,0,7);ctx.fillStyle=color;ctx.fill();
+ }
+ for(const [px,py] of [[67,65],[495,76],[182,150],[422,145],[134,124]])drawActivityToken(ctx,"estrella",px,py,20);
+ typeFit(ctx,"CHISPAS PARA APRENDER",297,72,300,13,"#5e3796","center");
+ typeFit(ctx,c.title,297,111,403,34,"#402171","center");
+ typeFit(ctx,c.caption,297,134,409,15,"#323360","center");
+ const keys=(c.tokens||[]).filter(t=>artKey(t)).slice(0,3);
+ if(!keys.length)keys.push("libro");
+ keys.forEach((k,i)=>{const s=i===1?103:82;drawActivityToken(ctx,k,297+(i-(keys.length-1)/2)*129-s/2,240-s,s);});ctx.restore();
+ authorLine(ctx,291);
+ typeFit(ctx,"Mi recorrido",51,333,230,23,"#502591");
+ typeFit(ctx,"Marca cada ficha al terminar.",544,332,252,14,"#473065","right");
+ const row=Math.min(62,366/Math.max(1,acts.length));
+ acts.forEach((a,i)=>{
+ const y=349+row*i,[tint,ink]=paperColors[i%6];
+ sheetBox(ctx,51,y,493,row-3,tint);
+ const s=Math.min(42,row-6);
+ const k=(a.tokens||subjectIllustrations[a.category]||[]).find(t=>artKey(t))||"estrella";
+ drawActivityToken(ctx,k,60,y+(row-3-s)/2,s);
+ typeFit(ctx,(i+1)+".  "+a.title,71+s,y+row*.61,348-s,Math.min(17,row*.55),ink);
+ typeFit(ctx,"Pág. "+numbers[i],497,y+row*.61,70,13,ink,"right");
+ sheetBox(ctx,510,y+row/2-10,17,17,"white",ink);
+ });
+ const end=350+acts.length*row;
+ if(end<660){typeFit(ctx,"Dibuja lo que más te gustó.",51,end+24,340,15);sheetBox(ctx,51,end+34,493,680-end,"white","#9482b9");}
+ sheetBox(ctx,51,731,493,36,"#fff0c9");typeFit(ctx,"Para la familia o docente   ·   Guía desde la página "+guide,68,754,459,15);
+ bookFooter(ctx,1);pages[0]=packSheet(canvas);
+ return pages;
 }
 function generalWorkbook(){
-  const total=1+workbookActivities.length+Math.ceil(workbookActivities.length/6)+(globalThis.ChispasPrint?1:0);
-  const cover=newSheet();
-  const x=sheetMargin,w=sheetWidth-2*x,ctx=cover.ctx;
-  workbookHeader(ctx,"lectura",workbookTitle,"12 fichas para imprimir y jugar",1,total);
-  drawScene(ctx,{items:["casa","izquierda","triángulo","sol","estrella"]},x,162,w,83,"#eee7ff");
-  printLines(ctx,"Empieza con una ficha fácil. Cuando quieras, prueba la siguiente.",x,270,w,16,24);
-  sheetText(ctx,"Nombre",x,293,15,"bold");
-  ctx.strokeStyle="#9c8ab6";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+65,296);ctx.lineTo(x+w,296);ctx.stroke();
-  let y=315;
-  levels.forEach((name,i)=>{
-    const list=workbookActivities.filter(a=>a.level===i+1);
-    const tint=["#e3f4eb","#eee7ff","#fff0dc"][i];
-    sheetBox(ctx,x,y,w,35,tint);
-    sheetText(ctx,name,x+14,y+23,17,"bold");
-    y+=55;
-    for(const a of list){
-      sheetText(ctx,a.title,x+7,y,14);
-      ctx.save();ctx.textAlign="right";sheetText(ctx,"Pág. "+(workbookActivities.indexOf(a)+2),x+w-8,y,12,"normal","#504765");ctx.restore();
-      y+=21;
-    }
-    y+=10;
-  });
-  const pages=[packSheet(cover.canvas),...workbookActivities.map((a,i)=>packSheet(generalLessonSheet(a,i+2,total)))];
-  for(let i=0;i<workbookActivities.length;i+=6){
-    const {canvas,ctx}=newSheet();
-    workbookHeader(ctx,"lectura","Respuestas","Para la persona que acompaña",pages.length+1,total);
-    let y=174;
-    for(const a of workbookActivities.slice(i,i+6)){
-      const color=activityTopics[a.category].palette[1];
-      sheetText(ctx,a.title,x,y,16,"bold",color);
-      y+=21;
-      for(const [j,q] of a.questions.entries()){
-        y=printLines(ctx,(j+1)+". "+split(q.answer).join(" · "),x+5,y,w-9,13,17);
-      }
-      y+=16;
-    }
-    pages.push(packSheet(canvas));
-  }
-  const extra=cutoutSheet({title:"Figuras y dibujos del cuaderno",tokens:["círculo","triángulo","cuadrado"],questions:[]},{page:pages.length+1,total});
-  if(extra)pages.push(packSheet(extra));
-  return pages;
+ return printedBook({title:workbookTitle,category:"lectura",tokens:["casa","libro","sol"],caption:"Secuencias, números, formas y mucho más"},workbookActivities);
+}
+function routineDrawing(ctx,a,q,i,v,cx,top){
+ const n=split(q.answer).indexOf(v);
+ const key=a.id==="serie-dia"?[["mano","jabón","mano"],["mandarina","mandarina","mandarina"],["mochila","libro","mochila"]][a.reviewMap?.[i]??i]?.[n]:({"ca-jardin":["semilla","flor","agua"],"ca-cometa":["árbol","mano","nube"],"ca-biblioteca":["casa","libro","mochila"]})[a.id]?.[n]||a.tokens?.[n];
+ ctx.save();ctx.translate(cx-40,top);ctx.lineWidth=2;
+ const shape=(d,fill,stroke)=>{const path=new Path2D(d);ctx.fillStyle=fill;ctx.fill(path);if(stroke){ctx.strokeStyle=stroke;ctx.stroke(path);}};
+ if(v!=="Comer los gajos")drawActivityToken(ctx,artKey(key)?key:"estrella",10,0,60);
+ if(v==="Mojar las manos")shape("M9 3Q-5 25 9 25Q23 25 9 3M71 14Q58 33 71 33Q84 33 71 14","#40bded","#2376ac");
+ if(v==="Usar jabón y enjuagar")for(const [x,y,r] of [[12,11,8],[68,22,10],[76,5,4]]){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle="#dcfbff";ctx.fill();ctx.strokeStyle="#37aece";ctx.stroke();}
+ if(v==="Secar las manos"){sheetBox(ctx,0,25,35,34,"#a9e4df","#08746e");shape("M3 45H32V51H3Z","#fff");}
+ if(v==="Comer los gajos"||v==="Pelar la mandarina"){
+ if(v==="Pelar la mandarina")shape("M20 18Q0 41 40 49T78 36Q80 65 37 58T20 18","#ffae16","#cf5913");
+ else for(const [x,y] of [[18,5],[0,30],[40,34]]){ctx.save();ctx.translate(x,y);shape("M0 0Q17 42 36 0Z","#ffb827","#e36715");shape("M4 3H32L18 6Z","#fff");ctx.restore();}
+ }
+ if(v==="Abrir la mochila"){ctx.beginPath();ctx.ellipse(40,17,17,6,0,0,7);ctx.fillStyle="#31224f";ctx.fill();}
+ if(v==="Meter el libro")shape("M70 5H76V30H82L73 41L63 30H70Z","#158d80");
+ if(v==="Cerrar la mochila")shape("M55 34L62 41L77 22L82 27L62 51L50 39Z","#11af88","#086d58");
+ ctx.restore();
 }
 function worksheet(a){
-  const pages=[];
-  const x=sheetMargin,w=sheetWidth-x*2,bottom=763;
-  let current,ctx,y;
-  function start(first=false){
-    current=newSheet();pages.push(current);ctx=current.ctx;
-    sheetBox(ctx,x,39,38,38,"#eee6ff");
-    drawChispitas(ctx,"estrella",x+3,41,31);
-    const stamp=(a.tokens||subjectIllustrations[a.category]||[]).find(t=>artKey(t))||"libro";
-    drawActivityToken(ctx,stamp,x+w-68,34,62);
-    sheetText(ctx,"CHISPAS PARA APRENDER",x+51,57,12,"bold","#5130a2");
-    sheetText(ctx,a.category&&activityTopics[a.category]?"Ficha de "+activityTopics[a.category].label.toLowerCase():"Ficha de lectura",x+51,74,12);
-    y=115;
-    if(first){
-      paragraph(a.title,27,"bold",0,32);
-      y+=4;
-      sheetText(ctx,"Nombre",x,y+12,14);
-      ctx.strokeStyle="#a8a1b6";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+64,y+15);ctx.lineTo(x+w,y+15);ctx.stroke();
-      y+=47;
-      if(a.category){const tip=studyTip(a,a.questions[0]);const lines=sheetLines(ctx,tip,w-26,13,"normal");sheetBox(ctx,x,y-8,w,lines.length*17+16,"#e3f7f4");lines.forEach(s=>{sheetText(ctx,s,x+12,y+10,13,"normal","#22564e");y+=17;});y+=20;}
-    }else paragraph(a.title,18,"bold",0,24);
-  }
-  function reserve(height){if(y+height>bottom)start();}
-  function paragraph(text,size=17,weight="normal",inside=0,step=26){
-    for(const line of sheetLines(ctx,text,w-inside*2,size,weight)){
-      reserve(step);
-      if(line)sheetText(ctx,line,x+inside,y+size,size,weight);
-      y+=step;
-    }
-  }
-  function model(q){
-    const data=q.teach?{word:q.teach.word,label:q.teach.text+"  ·  "+q.teach.word}:q.model;
-    if(!data)return;
-    reserve(84);
-    sheetBox(ctx,x,y,w,73,"#f4efff");
-    if(!data.onlyWord)drawWordArt(ctx,data.word,x+20,y+5,62);
-    if(data.onlyWord||q.teach||data.text)sheetText(ctx,data.label||data.word,x+(data.onlyWord?28:99),y+46,25,"bold");
-    y+=86;
-  }
-  function optionRow(q){
-    if(q.pict){
-      reserve(88);
-      const columns=Math.min(3,q.options.length),unit=(w-(columns-1)*9)/columns;
-      q.options.forEach((option,index)=>{
-        if(index && index%columns===0){y+=86;reserve(88);}
-        const tileX=x+(index%columns)*(unit+9);
-        sheetBox(ctx,tileX,y,unit,75,"#fff","#d5cde4");
-        sheetBox(ctx,tileX+11,y+29,17,17,null,"#534868");
-        drawActivityToken(ctx,option,tileX+unit*.5-22,y+6,61);
-      });
-      y+=85;
-      return;
-    }
-    q.options.forEach(option=>{
-      const lines=sheetLines(ctx,option,w-43,17,"normal");
-      reserve(Math.min(80,lines.length*23+13));let first=true;
-      for(const line of lines){
-        reserve(23);
-        if(first){sheetBox(ctx,x+5,y+5,16,16,null,"#594b71");first=false;}
-        sheetText(ctx,line,x+33,y+18,17);
-        y+=23;
-      }
-      y+=6;
-    });
-  }
+ const pages=[],x=sheetMargin,w=sheetWidth-x*2;
+ let ctx=document.createElement("canvas").getContext("2d"),y=0;
+ function reserve(){}
+ function paragraph(text,size=16,weight="normal",inside=0,step=22){
+ for(const line of sheetLines(ctx,String(text),w-inside*2,size,weight)){sheetText(ctx,line,x+inside,y+size,size,weight);y+=step;}
+ }
+ function model(q){
+ const data=q.teach?{word:q.teach.word,label:q.teach.text+"   ·   "+q.teach.word}:q.model;
+ if(!data)return;
+ const show=data.onlyWord||q.teach||data.text;
+ sheetBox(ctx,x,y,w,68,"#f5f1fe");
+ if(!data.onlyWord)drawWordArt(ctx,data.word,show?x+26:x+w/2-31,y+3,62);
+ if(show)typeFit(ctx,data.label||data.word,x+w/2+25,y+44,322,28,"#452482","center");
+ y+=76;
+ }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   function sheetItem(v,bx,by,bw,bh){
     const k=artKey(v);
     if(k){const s=Math.min(bw,bh)-8;drawActivityToken(ctx,k,bx+(bw-s)/2,by+(bh-s)/2,s);return;}
@@ -3300,7 +3420,7 @@ function worksheet(a){
     if(k==="cards"){
       const art=artKey(q.options[0]);
       if(art){reserve(92);drawActivityToken(ctx,art,x+w/2-42,y,84);y+=92;}
-      q.options.forEach(line=>paragraph(line,22,"bold",0,34));
+q.options.forEach((line,j)=>{const [fill,ink]=paperColors[j%6];sheetBox(ctx,x,y,w,39,fill);typeFit(ctx,line,x+w/2,y+27,w-18,21,ink,"center");y+=45;});
       y+=6;return true;
     }
     if(k==="wheel"){
@@ -3373,43 +3493,152 @@ function worksheet(a){
     for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,d=i%2?r*.45:r;const px=cx+Math.cos(a)*d,py=cy+Math.sin(a)*d;if(i)ctx.lineTo(px,py);else ctx.moveTo(px,py);}
     ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}ctx.strokeStyle="#6b5a8a";ctx.lineWidth=1.3;ctx.stroke();ctx.restore();
   }
-  start(true);
-  if(a.intro){paragraph(a.intro);y+=12;}
-  a.questions.forEach((q,index)=>{
-    if(a.id?.startsWith("ca-")||a.lab||q.challenge){
-      const counted=(t,size,weight)=>sheetLines(ctx,t,w,size,weight).length;
-      const promptHeight=counted(q.prompt,19,"bold")*27;
-      const hintHeight=q.hint?counted(q.hint,16,"normal")*24:0;
-      const visualHeight=q.visual?(q.visual.rows?Math.min(170,q.visual.rows.length*58):84)+12:0;
-      const optionsHeight=q.kind==="order" ? sheetLines(ctx,q.options.join("     /     "),w-6,19,"bold").length*28+42 :
-        q.pict?88:q.options.reduce((sum,t)=>sum+sheetLines(ctx,t,w-43,17,"normal").length*23+6,0);
-      reserve(74+(q.model?86:0)+(q.memorize?148:0)+promptHeight+hintHeight+visualHeight+optionsHeight);
-    }else reserve(152);
-    ctx.strokeStyle="#e1d9ed";ctx.lineWidth=1;
-    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+w,y);ctx.stroke();
-    y+=13;
-    sheetBox(ctx,x,y-6,142,23,q.challenge?"#ffe6ad":"#eee7ff");sheetText(ctx,q.challenge?"Reto de aplicación":"Reto "+(index+1)+" de "+a.questions.length,x+10,y+10,12,"bold","#5130a2");
-    y+=22;
-    paragraph(q.prompt,19,"bold",0,27);
-    if(q.hint)paragraph(q.hint,16,"normal",0,24);
-    y+=6;
-    model(q);
-    if(richRow(q)){}
-    else if(q.kind==="choice")optionRow(q);
-    else{
-      if(q.kind==="order"){
-        paragraph((timeline(a,q)?q.options.map((s,i)=>"ABC"[i]+". "+s):q.options).join("     /     "),19,"bold",3,28);
-        y+=4;
-      }
-      if(timeline(a,q)){reserve(48);sheetText(ctx,"Al principio _____          Luego _____          Al final _____",x,y+22,15,"bold");y+=46;}else{      reserve(38);ctx.strokeStyle="#9b8eab";ctx.lineWidth=1;}
-      ctx.beginPath();ctx.moveTo(x,y+20);ctx.lineTo(x+w,y+20);ctx.stroke();y+=38;
-    }
-    y+=18;
-  });
-  if(a.extra&&a.rich){reserve(118);sheetBox(ctx,x,y,w,104,"#f4efff");sheetText(ctx,"Prueba con papel y lápiz",x+14,y+26,15,"bold");printLines(ctx,a.extra,x+14,y+50,w-28,14,19);y+=112;}
-  if(!a.noFooter)pages.forEach(({ctx},i)=>sheetFooter(ctx,i+1,pages.length));
-  return pages.map(page=>page.canvas);
+ function tiles(q,idx,start,width,height,options){
+ const len=options.length,cols=Math.min(q.pict?4:5,len),gap=8;
+ ctx.font="bold 15px Arial";
+ let count=cols;
+ if(!q.pict&&!q.mask)while(count>1&&options.some(s=>ctx.measureText(plainText(s)).width>(width+gap)/count-25))count--;
+ const unit=(width+gap)/count-gap;
+ for(let j=0;j<len;j+=count){
+ const part=options.slice(j,j+count);
+ const lines=part.map(t=>sheetLines(ctx,plainText(t),unit-15,15,"bold"));
+ const h=q.pict?height:Math.max(height,Math.max(...lines.map(l=>l.length))*19+10);
+ part.forEach((t,i)=>{
+ const bx=start+i*(unit+gap);
+ ctx.save();if(q.kind==="order")ctx.setLineDash([4,3]);sheetBox(ctx,bx,y,unit,h,"white","#9f91bb");ctx.restore();
+ if(q.pict){const s=Math.min(unit-9,h-6);drawActivityToken(ctx,t,bx+(unit-s)/2,y+3,s);}
+ else lines[i].forEach((line,r)=>typeFit(ctx,line,bx+unit/2,y+h/2+6+(r-(lines[i].length-1)/2)*19,unit-14,line.length<5?22:16,"#352259","center"));
+ });
+ y+=h+7;
+ }
+ }
+ const common=a.questions.length>1&&a.questions[0].hint&&a.questions.every(q=>q.hint===a.questions[0].hint)?a.questions[0].hint:"";
+ const intro=[a.intro,common].filter(Boolean).join(" ");
+ const allSteps=a.questions.every(q=>timeline(a,q));
+ const allChoice=a.questions.every(q=>q.kind==="choice");
+ const guide=allSteps?"Numera los dibujos.    1   Al principio      2   Luego      3   Al final":a.lab==="letters"&&a.step<5?"Rodea las letras que faltan y completa cada palabra.":a.lab&&a.lab!=="letters"?"Une los sonidos. Rodea la sílaba y luego escribe.":allChoice?"Rodea una respuesta en cada reto.":a.category?activityTopics[a.category]?.label:"Lectura";
+ function render(q,i){
+ y=0;const [tint,ink]=paperColors[i%6];
+ const steps=timeline(a,q);
+ const prompt=(q.mask?(q.sample&&!artKey(q.sample)?"Di «"+q.sample+"». Completa la palabra.":q.kind==="choice"?"Rodea y completa.":"Escribe la sílaba."):(q.prompt||"")).replace(/Gira la ruleta|Gira/gm,m=>q.kind==="wheel"?"Elige una opción":m).replace(/\b(Toca|Pulsa|Haz clic en|Señala|Selecciona)\b/g,"Rodea").replace(/\btoca (la luna|el sol)/g,"rodea $1").replace(/Arrastra/g,"Une").replace(/Escucha/g,"Lee en voz alta").replace(/en la pantalla/g,"en la ficha");
+ const compact=q.mask&&!q.hint;
+ if(compact){
+ sheetBox(ctx,x,0,w,68,tint);badgePrint(ctx,i+1,x+6,20,ink);
+ if(q.sample&&artKey(q.sample))drawActivityToken(ctx,q.sample,x+40,4,60);
+ const offset=q.sample&&artKey(q.sample)?104:44;
+ if(q.sample&&!artKey(q.sample))typeFit(ctx,"Di «"+q.sample+"»",x+offset,22,169,14,ink);
+ typeFit(ctx,q.mask,x+offset,q.sample&&!artKey(q.sample)?51:42,218-offset,24,ink);
+ if(q.kind==="choice"){y=11;tiles(q,i,x+230,w-240,46,seededShuffle(q.options,q.mask+i));}
+ else {sheetBox(ctx,x+230,7,w-242,54,"#fff");pencilLine(ctx,x+244,47,w-270);pencilLine(ctx,x+244,28,w-270,true);}
+ y=70;return;
+ }
+ let wording=prompt;
+ if(!allChoice&&q.kind==="choice"&&!/rodea/i.test(prompt))wording+=" Rodea la respuesta.";
+ const lines=sheetLines(ctx,wording,w-53,16,"bold");
+ const h=17+lines.length*20;
+ sheetBox(ctx,x,0,w,h,tint);badgePrint(ctx,i+1,x+5,(h-28)/2,ink);
+ lines.forEach((line,j)=>typeFit(ctx,line,x+42,24+j*20,w-51,16,ink));
+ y=h+7;
+ if(q.hint&&!common){paragraph(q.hint,15,"normal",6,20);y+=5;}
+ model(q);
+ if(richRow(q))return;
+ if(steps){
+ q.options.forEach((v,j)=>{
+ const bx=x+167*j;
+ sheetBox(ctx,bx,y,159,102,"#fff","#ae9dcc");
+ sheetBox(ctx,bx+7,y+7,24,24,"white",ink);
+ routineDrawing(ctx,a,q,i,v,bx+85,y+3);
+ const lines=sheetLines(ctx,v,147,13,"bold");
+ lines.forEach((line,k)=>typeFit(ctx,line,bx+79,y+(lines.length===1?85:76)+k*16,146,14,"#33244c","center"));
+ });y+=104;return;
+ }
+ if(q.kind==="choice"||q.kind==="order"){
+ let opts=q.options.slice();
+ if(q.kind==="order"&&split(q.answer).join("|")===opts.join("|"))opts.push(opts.shift());
+ if(q.kind==="choice"&&a.lab!=="letters"&&opts.length>1){const offset=(i+1)%opts.length;opts.push(...opts.splice(0,offset));}
+ tiles(q,i,x,w,q.pict?61:39,opts);
+ if(q.kind==="choice")return;
+ }
+ for(let j=0;j<(q.free?3:1);j++){pencilLine(ctx,x,y+13,w,true);pencilLine(ctx,x,y+33,w);y+=43;}
+ }
+ const headerLines=intro?sheetLines(ctx,intro,w-24,15,"normal"):[];
+ const start=153+(headerLines.length?headerLines.length*19+18:0),space=774-start;
+ const rows=a.questions.map((q,i)=>{ctx.save();render(q,i);ctx.restore();return {q,i,h:Math.max(1,y)};});
+ const groups=[];let group=[],height=0;
+ for(const row of rows){
+ if(group.length&&height+row.h+group.length*10>space*1.095){groups.push(group);group=[];height=0;}
+ group.push(row);height+=row.h;
+ }
+ if(group.length)groups.push(group);
+ for(const list of groups){
+ const page=newSheet();ctx=page.ctx;pages.push(page);
+ const stamp=(a.tokens||subjectIllustrations[a.category]||[]).find(t=>artKey(t))||"libro";
+ sheetBox(ctx,x,40,w,68,"#f0eaff");
+ drawActivityToken(ctx,stamp,x+7,43,61);
+ typeFit(ctx,a.title,x+78,72,w-94,26,"#452082");
+ typeFit(ctx,guide||"Sigue cada pista.",x+78,95,w-93,14,"#513776");
+ authorLine(ctx,134);
+ if(headerLines.length){sheetBox(ctx,x,147,w,start-156,"#fff4d7");headerLines.forEach((s,i)=>sheetText(ctx,s,x+12,165+i*19,15));}
+ const total=list.reduce((s,r)=>s+r.h,0);
+ const scale=Math.min(1,(space-(list.length-1)*10)/total);
+ const gap=Math.min(30,(space-total*scale)/Math.max(1,list.length-1));
+ let top=start;
+ for(const row of list){
+ ctx.save();ctx.translate((1-scale)*sheetWidth/2,top);ctx.scale(scale,scale);
+ render(row.q,row.i);ctx.restore();top+=row.h*scale+gap;
+ }
+ const left=774-top;
+ if(left>80){
+ const hint=a.extra&&list===groups.at(-1)?a.extra:"Dibuja una pista para recordar lo que aprendiste.";
+ const ls=sheetLines(ctx,hint,w-86,14,"normal");
+ sheetBox(ctx,x,top,w,left,"#fff","#af96d5");
+ sheetBox(ctx,x,top,w,33,"#f0eaff");
+ typeFit(ctx,"Ahora tú",x+12,top+22,113,16,"#563191");
+ if(left>105)drawActivityToken(ctx,"estrella",x+10,top+40,50);
+ if(ls.length*18+42<left)ls.forEach((s,i)=>typeFit(ctx,s,x+71,top+55+i*18,w-86,14));
+ else typeFit(ctx,"Dibuja tu parte favorita.",x+120,top+22,w-133,14);
+ if(left>150){pencilLine(ctx,x+19,746,w-38,true);pencilLine(ctx,x+19,764,w-38);}
+ }
+ }
+ if(!a.noFooter)pages.forEach(({ctx},i)=>sheetFooter(ctx,i+1,pages.length));
+ return pages.map(page=>page.canvas);
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function imagePdf(canvases){
   const parts=[];
   const offsets=[0];
@@ -3447,7 +3676,7 @@ function cutoutSheet(activity,opts){
 }
 function pdf(activity){
   previewSheets(activity.title,filename(activity.title)+"-ficha.pdf",()=>{
-    const pages=activity.category&&!activity.rich?[generalLessonSheet(activity,null,null)]:worksheet({...activity,noFooter:true});
+    const pages=worksheet({...activity,noFooter:true});
     const extra=cutoutSheet(activity,{footer:false});if(extra)pages.push(extra);
     pages.forEach((cv,i)=>sheetFooter(cv.getContext("2d"),i+1,pages.length));
     return pages;
@@ -4359,34 +4588,34 @@ function bookFooter(ctx,n){
   sheetText(ctx,"· Creada por Steffanny Quintero Rivera",x+ctx.measureText("Chispas para aprender ").width,798,11,"normal","#6b5a8a");
   ctx.save();ctx.textAlign="right";sheetText(ctx,"Página "+n,sheetWidth-x,798,12,"normal","#49306f");ctx.restore();
 }
-function collectionBook(c){
-  const acts=collectionActs(c),pages=[];let n=0;
-  const cover=newSheet();const ctx=cover.ctx,x=sheetMargin,w=sheetWidth-2*x;
-  const [tint]=activityTopics[c.category].palette;
-  workbookHeader(ctx,c.category,c.title,c.caption,null,null);
-  drawScene(ctx,{items:c.tokens},x,160,w,92,tint);
-  let y=290;
-  sheetText(ctx,"Nombre",x,y,15,"bold");
-  ctx.strokeStyle="#9c8ab6";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+65,y+3);ctx.lineTo(x+w,y+3);ctx.stroke();
-  y+=44;sheetText(ctx,"En este cuadernillo",x,y,18,"bold");y+=30;
-  const rowH=acts.length>10?26:34;
-  acts.forEach((a,i)=>{
-    sheetBox(ctx,x,y-19,w,rowH-3,i%2?"#ffffff":tint);
-    sheetText(ctx,(i+1)+". "+a.title,x+32,y+1,13,"bold");sheetBox(ctx,x+9,y-12,14,14,"#fff","#653aa1");
-    ctx.save();ctx.textAlign="right";sheetText(ctx,levels[a.level-1],x+w-12,y+1,12,"normal","#504765");ctx.restore();
-    y+=rowH;
-  });
-  y+=7;printLines(ctx,"Marca cada reto al terminar. Después, explica cómo lo resolviste.",x,y,w,14,20);
-  bookFooter(ctx,++n);pages.push(packSheet(cover.canvas));
-  if(c.lab){const ref=labReference(c);bookFooter(ref.getContext("2d"),++n);pages.push(packSheet(ref));}
-  acts.forEach(a=>{worksheet({...a,noFooter:true}).forEach(cv=>{bookFooter(cv.getContext("2d"),++n);pages.push(packSheet(cv));});});
-  for(const a of [...new Set([acts[0],acts.at(-1)].filter(Boolean))]){
-    const extra=cutoutSheet(a,{footer:false});
-    if(extra){bookFooter(extra.getContext("2d"),++n);pages.push(packSheet(extra));}
-  }
-  for(const cv of solutionPages(c,acts)){bookFooter(cv.getContext("2d"),++n);pages.push(packSheet(cv));}
-  return pages;
-}
+function collectionBook(c){return printedBook(c,collectionActs(c));}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /* ===== Juegos nuevos: subrayar, leer con estrellas, dibujar, laberinto, colorear ===== */
@@ -5361,30 +5590,65 @@ function drawTimeline(){
 }
 
 function labReference(c){
- const {canvas,ctx}=newSheet(),letters=c.lab==="letters",x=sheetMargin,w=sheetWidth-2*x;
- workbookHeader(ctx,c.category,labLabel[c.lab],letters?"De las vocales a la escritura · Sigue tu ritmo":c.caption);
- const colors=["#fce4ef","#ffe2c7","#fff2b7","#dff4cd","#d4effd","#e9e2ff"];
+ const {canvas,ctx}=newSheet(),letters=c.lab==="letters",inverse=c.lab==="inverse",x=51,w=493;
+ workbookHeader(ctx,c.category,labLabel[c.lab],letters?"Lee cada grupo y rodea las letras que conoces.":c.caption);
  if(letters){
  letterSteps.forEach(({title,pairs},i)=>{
- const y=165+i*97;sheetBox(ctx,x,y,w,88,colors[i]);
- sheetText(ctx,(i+1)+"   "+title,x+14,y+22,16,"bold","#442768");
- const token=["manzana","mano","flor","libro","mochila","estrella"][i];
- drawActivityToken(ctx,token,x+w-79,y+10,64);
- sheetText(ctx,pairs.map(p=>p[0]).join("   "),x+14,y+50,21,"bold");
- sheetText(ctx,pairs.slice(0,4).map(p=>p[1]).join("  ·  "),x+14,y+72,14);
+ const y=155+i*98,[fill,ink]=paperColors[[2,3,5,1,4,0][i]];
+ sheetBox(ctx,x,y,w,90,fill);badgePrint(ctx,i+1,x+9,y+24,ink,41);
+ typeFit(ctx,title,x+62,y+22,335,16,ink);
+ sheetBox(ctx,x+60,y+28,334,36,"white");
+ typeFit(ctx,pairs.map(p=>p[0]).join("   "),x+227,y+53,311,23,"#322052","center");
+ const key=["oso","mano","flor","queso","mochila","pato"][i];
+ drawActivityToken(ctx,artKey(key)?key:"estrella",x+401,y+6,81);
+ typeFit(ctx,pairs.slice(0,5).map(p=>p[1]).join("   ·   "),x+62,y+82,334,13);
  });
  }else{
- const cw=w/6;ctx.save();ctx.textAlign="center";
- vowelsLab.forEach((v,i)=>sheetText(ctx,v,x+(i+1.5)*cw,184,22,"bold","#573193"));
- (c.lab==="inverse"?inverseFamiliesLab:familiesLab).forEach((letter,r)=>{
- const y=196+r*68;sheetBox(ctx,x,y,w,64,colors[r%6]);
- sheetText(ctx,letter,x+cw/2,y+41,25,"bold","#442768");
- vowelsLab.forEach((v,i)=>{const mid=x+(i+1.5)*cw;sheetText(ctx,c.lab==="inverse"?v+letter:letter+v,mid,y+41,23,"bold","#5a3296");});
- });ctx.restore();
+ const cw=79;
+ vowelsLab.forEach((v,i)=>{sheetBox(ctx,142+i*cw,155,cw-5,37,"#ffdf71");typeFit(ctx,v,179+i*cw,181,55,24,"#382354","center");});
+ (inverse?inverseFamiliesLab:familiesLab).forEach((letter,r)=>{
+ const y=197+r*68,[fill,ink]=paperColors[r%6];sheetBox(ctx,x,y,w,63,fill);
+ badgePrint(ctx,letter,x+20,y+8,ink,46);
+ vowelsLab.forEach((v,i)=>{sheetBox(ctx,142+i*cw,y+6,cw-5,51,"white");typeFit(ctx,inverse?v+letter:letter+v,179+i*cw,y+40,58,26,"#352452","center");});
+ });
+ if(inverse){
+ typeFit(ctx,"Rodea la primera sílaba y cópiala.",x,500,w,19);
+ ["alto","estrella","insecto","árbol"].forEach((word,i)=>{
+ const bx=x+i%2*250,y=513+Math.floor(i/2)*110;
+ sheetBox(ctx,bx,y,242,102,paperColors[i][0]);
+ drawActivityToken(ctx,["arriba","estrella",artKey("insecto")?"insecto":"mariposa","árbol"][i],bx+7,y+13,72);
+ typeFit(ctx,word,bx+90,y+38,138,22);
+ sheetBox(ctx,bx+86,y+50,144,43,"white");pencilLine(ctx,bx+94,y+83,126);
+ });
  }
- sheetText(ctx,letters?"Rodea las letras que reconoces y escribe una palabra nueva.":"Elige una sílaba. Léela, tápala y vuelve a escribirla de memoria.",x,765,14,"bold","#573193");
+ }
+ typeFit(ctx,letters?"Elige una palabra y escríbela aquí.":"Tapa la tabla y escribe una sílaba.",51,762,283,15,"#573193");pencilLine(ctx,340,763,202);
  return canvas;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 function solutionPages(c,acts){
  const pages=[];let y,ctx;
  function start(){
@@ -5403,7 +5667,7 @@ function solutionPages(c,acts){
  if(tip)body.push(...sheetLines(ctx,tip,sheetWidth-2*sheetMargin-20,14,"normal"));
  if(y+body.length*19+48>776)start();
  sheetBox(ctx,sheetMargin,y,sheetWidth-2*sheetMargin,26,"#eee8fc");
- sheetText(ctx,(i+1)+". "+a.title,sheetMargin+9,y+18,14,"bold","#56369a");
+ typeFit(ctx,(i+1)+". "+a.title,sheetMargin+9,y+18,470,14,"#56369a");
  y+=45;body.forEach(line=>{sheetText(ctx,line,sheetMargin+9,y,14);y+=19;});y+=6;
  });
  return pages;
@@ -5651,12 +5915,16 @@ function finishStep(q,right,reveal){
  if(session.chain>=2)$("feedback").append(document.createTextNode("  ·  "+session.chain+" seguidos al primer intento"));
  }
 }
-function finishPractice(){
- const a=session.activity;
- const area=$("game").querySelector(".panel .actions");if(!area)return;
- const n=session.review.size;
- area.insertAdjacentHTML("beforebegin",'<div class="finish-summary"><b>'+ (a.questions.length-n)+' de '+a.questions.length+' al primer intento</b>'+(n?'<button type="button" class="btn primary" data-review>Practicar '+n+(n===1?' reto':' retos')+'</button>':'')+'</div>');
+function victory(earned,following){
+ const a=session.activity,n=a.questions.length,m=session.review.size,next=following&&(earned||a.category);
+ const confetti=Array.from({length:38},(_,i)=>'<i style="left:'+((i*37)%99)+'%;top:'+((i*23)%89)+'%;background:'+['#fd809f','#70ffe7','#ffdc60','#fff','#a3adff'][i%5]+';animation-delay:-'+(i%9)/4+'s;rotate:'+(i*52)+'deg"></i>').join('');
+ return '<div class="panel victory" data-chispita-host="off"><div class="podium" aria-hidden="true">'+confetti+'<svg viewBox="0 0 400 370"><defs><linearGradient id="cup"><stop stop-color="#fa8707"/><stop offset=".19" stop-color="#ffe152"/><stop offset=".33" stop-color="#fff8a8"/><stop offset=".58" stop-color="#ffcf25"/><stop offset=".87" stop-color="#f39105"/><stop offset="1" stop-color="#ffdf40"/></linearGradient><linearGradient id="plinth" x2="0" y2="1"><stop stop-color="#a082ff"/><stop offset="1" stop-color="#42209a"/></linearGradient></defs><ellipse cx="200" cy="331" rx="152" ry="20" fill="#160643" opacity=".42"/><g stroke="#863b26" stroke-width="4" stroke-linejoin="round" fill="url(#cup)"><path d="M115 89H49Q42 183 149 196L138 173Q77 158 71 110H120ZM285 89H351Q358 183 251 196L262 173Q323 158 329 110H280Z"/><path d="M180 206Q193 260 144 269V285H256V269Q207 260 220 206Z"/><path d="M101 74Q102 225 200 230Q298 225 299 74Z"/><rect x="91" y="60" width="218" height="28" rx="13"/><path d="M126 275H274L289 321H111Z" fill="url(#plinth)" stroke="#210c55"/><rect x="100" y="314" width="200" height="17" rx="8" fill="#351a76" stroke="#210c55"/><rect x="153" y="283" width="94" height="26" rx="8"/></g><path d="M113 68H248M119 103Q121 137 134 157" fill="none" stroke="#ffffcf" stroke-width="7" stroke-linecap="round"/><circle cx="200" cy="151" r="54" fill="#dc6b10"/><circle cx="200" cy="149" r="48" fill="#6636c1"/><path d="M200 106L213 134L244 139L222 161L226 192L200 177L174 192L178 161L156 139L187 134Z" fill="#ffdf44" stroke="#fff4a1" stroke-width="5" stroke-linejoin="round"/><g fill="#392049"><ellipse cx="190" cy="148" rx="3.6" ry="6"/><ellipse cx="210" cy="148" rx="3.6" ry="6"/><path d="M191 157Q200 173 209 157Z"/></g><path fill="#fffacf" d="M82 2Q85 30 110 32Q86 35 82 63Q79 36 55 32Q79 28 82 2M312 173Q318 210 350 213Q315 217 312 250Q308 217 275 213Q309 209 312 173M282 6L287 21L302 26L287 31L282 46L277 31L262 26L277 21Z"/></svg></div><div class="victory-copy"><b class="finish-tag">✓ &nbsp; ACTIVIDAD COMPLETADA</b><h1 tabindex="-1">¡Lo lograste!</h1><strong>'+esc(a.title)+'</strong><div class="tally"><div><b>'+n+' / '+n+'</b>Retos superados</div><div><b>'+ (n-m)+'</b>Al primer intento</div><div><b>✦ '+(earned?'+10':progress.coins)+'</b>'+(earned?'Chispitas ganadas':'Chispitas en total')+'</div></div><div class="actions">'+(m?'<button class="btn primary" data-review>Practicar '+m+(m===1?' reto':' retos')+'</button>':'')+(next?'<button class="btn '+(m?'outline':'primary')+'" data-game="following">Seguir con '+esc(following.title)+' →</button>':'')+'<button class="btn outline" data-game="again">Volver a practicar</button><button class="btn outline" data-game="exit">'+(session.returnView==="editor"?"Volver a docentes":session.returnView==="catalog"?"Volver a actividades":"Volver a la casita")+'</button></div>'+(a.extra?'<details><summary>Otro reto en casa</summary>'+esc(a.extra)+'</details>':'')+'</div></div>';
 }
+
+
+
+
+
 $("game").addEventListener("click",e=>{
  const b=e.target.closest("[data-review]");if(b&&session){
  const original=session.activity,selection=[...session.review];
