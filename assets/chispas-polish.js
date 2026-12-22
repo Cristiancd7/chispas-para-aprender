@@ -88,3 +88,27 @@ if (typeof account !== "undefined" && typeof progress !== "undefined") {
     document.head.append(script);
   }
 }
+
+/* Entorno: acceso independiente del Arcade en la portada. */
+(()=>{
+ const arcade=document.querySelector('nav.nav #nav-arcade');
+ if(!arcade||document.getElementById('nav-entorno'))return;
+ const link=document.createElement('a');
+ link.id='nav-entorno';link.href='entorno/';link.className='btn';
+ link.innerHTML='<svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="12" ry="3.4" transform="rotate(-32 12 12)"/></svg><span>Entorno</span>';
+ arcade.after(link);
+ const foot=document.querySelector('footer a[href="arcade/"]')?.closest('li');
+ if(foot){const item=document.createElement('li');item.innerHTML='<a href="entorno/">Entorno 3D</a>';foot.after(item)}
+ const style=document.createElement('style');
+ style.textContent=`
+ @media(min-width:921px) and (max-width:1460px){
+ .head-row .nav:has(#nav-entorno){display:grid!important;grid-template-columns:repeat(7,auto)!important;gap:2px}
+ .head-row .nav:has(#nav-entorno) .btn{flex-direction:column;font-size:clamp(.72rem,1vw,.92rem);padding:5px .42vw;min-height:60px;gap:4px}
+ }
+ @media(min-width:561px) and (max-width:920px){.head-row .nav:has(#nav-entorno){grid-template-columns:repeat(7,1fr)!important;gap:2px}.head-row .nav:has(#nav-entorno) .btn{font-size:clamp(.62rem,1.6vw,.8rem)!important}}
+ @media(max-width:560px){.head-row .nav:has(#nav-entorno){grid-template-columns:repeat(12,1fr)!important;gap:4px}
+ .head-row .nav:has(#nav-entorno) .btn{grid-column:span 3;flex-direction:column!important;gap:3px!important;min-height:52px;padding:4px 0!important;font-size:clamp(.63rem,2.85vw,.83rem)!important}
+ .head-row .nav:has(#nav-entorno) .btn:nth-child(n+5){grid-column:span 4}}
+ `;
+ document.head.append(style);
+})();
