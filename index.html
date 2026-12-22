@@ -23,8 +23,8 @@
 <script defer src="assets/studio-action.js?v=1"></script>
 <script defer src="assets/studio-puzzles.js?v=1"></script>
 <script defer src="assets/studio-extras.js?v=1"></script>
-<script defer src="assets/chispas-voice.js?v=3"></script>
-<script defer src="assets/chispita-host.js?v=1"></script>
+<script defer src="assets/chispas-voice-v4.js"></script>
+<script defer src="assets/chispita-host-v2.js"></script>
 <link rel="stylesheet" href="assets/chispas-activity-motion.css?v=1">
 <script defer src="assets/chispas-activity-motion.js?v=1"></script>
 <script defer src="assets/studio-media.js?v=2"></script>
@@ -1865,16 +1865,19 @@ function playSuccess(victory=false){
   }catch{ /* La confirmación escrita sigue disponible. */ }
 }
 function showFeedback(right,reveal=false){
-  if(right){stopSound();playSuccess();}
+  if(!reveal)stopSound();
+  if(right)playSuccess();
   const q=session.activity.questions[session.index];
   const answer=q.kind==="order"?((session.activity.category==="secuencias"||q.slot)?split(q.answer).join(" → "):assembled(q,split(q.answer))):q.kind==="write"?split(q.answer)[0]:q.answer;
   const feedback=$("feedback");
+  feedback.dataset.chispitaExplicit="1";
   feedback.className="feedback "+(right?"good":"try");
   feedback.textContent=right?(q.kind==="order"&&(session.activity.category!=="secuencias"&&!q.slot)?"¡Bien hecho! Formaste: "+answer:"¡Bien hecho!"):reveal?"La respuesta es: "+answer:"Prueba otra vez.";
   const detail=lessonFeedback(q,right,reveal,answer);if(detail)feedback.textContent+=" "+detail;
   feedback.hidden=false;
   $("reveal").hidden=right||reveal;
   const guideLang=session.activity.category==="ingles"?"en":"es";
+  if(!reveal)window.ChispitaHost?.reaction(right?"success":"retry",guideLang==="en"?"en-US":"es-CO");
   if(!right&&!reveal){session.chisMistakes=(session.chisMistakes||0)+1;if(session.chisMistakes===2&&!session.chisRetry){session.chisRetry=true;window.ChisGuide?.put(feedback,guideLang+"-retry",{after:true,live:true});}}
   else if(right&&!session.chisGood){session.chisGood=true;window.ChisGuide?.put(feedback,guideLang+"-good",{after:true,live:true});}
   if(!right&&!reveal)return;
