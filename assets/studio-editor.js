@@ -40,6 +40,37 @@ function field(label,name,value,max=220,placeholder="",textarea=false){
  const attr=' data-field="'+name+'" maxlength="'+max+'" placeholder="'+esc(placeholder)+'"';
  return '<label>'+esc(label)+(textarea?'<textarea'+attr+' rows="2">'+esc(value)+'</textarea>':'<input type="text"'+attr+' value="'+esc(value)+'">')+'</label>';
 }
+const starters=[
+ ["Sonidos iniciales","balloons","sol",[["Empieza por m","Mano","Pato","Sol"],["Empieza por l","Luna","Sopa","Mesa"],["Empieza por p","Pato","Gato","Dado"],["Empieza por s","Sol","Flor","Taza"]]],
+ ["Explora el océano","pond","pez",[["¿Qué animal respira por branquias?","Pez","Delfín","Ballena"],["¿Qué necesita una tortuga marina para respirar?","Aire","Arena","Algas"],["¿Qué protege el cuerpo de un cangrejo?","Caparazón","Plumas","Pelo"]]],
+ ["El mercado","quiz-show","manzana",[["Tienes 8 mangos y vendes 3. ¿Cuántos quedan?","5","11","6"],["Hay 3 bolsas de 4 peras cada una. ¿Cuántas peras hay?","12","7","9"],["Reparte 10 uvas por igual entre 2 personas.","5 por persona","4 por persona","6 por persona"]]],
+ ["Acciones en inglés","memory","pelota",[["Jump","Saltar"],["Run","Correr"],["Read","Leer"],["Swim","Nadar"],["Write","Escribir"],["Sing","Cantar"]]],
+ ["La huerta","sequence","flor",[["Ordena los pasos de la siembra.","Hacer un hueco","Poner la semilla","Cubrir con tierra","Regar un poco"],["Ordena el crecimiento.","Semilla","Brote","Planta con flores","Fruto"]]],
+ ["Animales ocultos","word-search","gato",[["Maúlla","GATO"],["Salta en la laguna","SAPO"],["Tiene orejas largas y salta","CONEJO"],["Nada con aletas","PEZ"],["Tiene plumas y dice cuac","PATO"]]],
+ ["Sílabas inversas","moles","árbol",[["¿Cómo empieza árbol?","ar","ra","al"],["¿Cómo empieza isla?","is","si","il"],["¿Cómo empieza alto?","al","la","ar"],["¿Cómo empieza antes?","an","na","en"]]],
+ ["Cuidarnos en clase","maze","corazón",[["Una persona se cae. ¿Cómo ayudas?","Aviso a un adulto","Me río","Me voy"],["¿Qué haces si necesitas un lápiz?","Lo pido prestado","Lo tomo sin permiso","Lo escondo"],["Dos personas quieren hablar. ¿Qué propones?","Turnarnos","Gritar","Interrumpir"]]],
+ ["El cielo","match","luna",[["Sol","Estrella cercana"],["Luna","Satélite de la Tierra"],["Tierra","Planeta donde vivimos"],["Telescopio","Instrumento para mirar objetos lejanos"]]],
+ ["Construye frases","magnets","libro",[["Ordena la pregunta.","¿Dónde","está","mi libro?"],["Ordena la oración.","Las niñas","leen","un cuento."],["Arma la exclamación.","¡Qué","bonita","historia!"]]],
+ ["Formas y pistas","plane","triángulo",[["Tengo tres lados.","Triángulo","Círculo","Cuadrado"],["Mi borde es curvo y no tengo esquinas.","Círculo","Triángulo","Cuadrado"],["Tengo cuatro lados iguales y cuatro ángulos rectos.","Cuadrado","Círculo","Triángulo"]]],
+ ["Palabras del hogar","spell","casa",[["La usas para entrar","PUERTA"],["Por ella entra la luz","VENTANA"],["La usas para dormir","CAMA"],["Tiene patas y sirve para comer sobre ella","MESA"]]]
+];
+function makeStarter([title,template,,rows]){
+ const mode=types[template].mode;
+ return {title,template,items:rows.map(([prompt,...parts],i)=>{
+ const options=mode==="choice"||mode==="order"?parts.slice():[];
+ if(mode==="choice")options.splice((i+1)%options.length,0,options.shift());
+ return {prompt,answer:mode==="order"?"":parts[0],options};
+ })};
+}
+function starterCards(){
+ return '<section class="st-starters"><h3>Listas para adaptar</h3><p>Elige una actividad, cambia las preguntas y prueba cómo se juega.</p><div class="st-quick">'+starters.map(([title,id,art,rows],i)=>'<button type="button" data-act="starter" data-pick="'+i+'">'+(typeof wordArtMarkup==="function"?wordArtMarkup(art):"")+'<span><b>'+title+'</b><small>'+esc(types[id].title)+' · '+rows.length+' retos</small></span></button>').join("")+'</div></section>';
+}
+function draftSlide(q,i){
+ const chips=q.options?.length?q.options:q.answer?[q.answer]:[];
+ return '<div class="preview-live"><b>'+esc(q.prompt||"Aquí aparecerá tu reto")+'</b><div>'+chips.map(t=>'<span class="'+(t===q.answer?'is-key':'')+'">'+esc(t)+'</span>').join("")+'</div></div>';
+}
+function refreshSlide(el,q,i){const node=el.querySelector('.preview-live');if(node)node.outerHTML=draftSlide(q,i);}
+
 function main(root,getSession){
  const $=s=>root.querySelector(s);
  const st={step:"pick",tier:"all",group:"all",search:"",order:"recommended",draft:null,id:null,quota:null,shelf:[],visible:[6,6],identity:null,load:0,dirty:false,gameBack:"pick",busy:false};
@@ -47,7 +78,7 @@ function main(root,getSession){
  const btn=(action,label,main=false,attrs="")=>'<button type="button" class="st-btn'+(main?' st-btn-main':'')+'" data-act="'+action+'" '+attrs+'>'+esc(label)+'</button>';
  root.innerHTML='<section class="st-hero"><div><p class="st-over">Chispas · Taller docente</p><h2 id="st-heading">Estudio de actividades</h2><p>Elige cómo van a jugar, escribe tus retos y pruébalos antes de guardarlos.</p></div><div class="st-plan" id="st-plan" role="status"></div></section>'+
  '<ol class="st-steps" aria-label="Pasos para crear una actividad"><li data-step="pick"><span>1</span> Plantilla</li><li data-step="edit"><span>2</span> Contenido</li><li data-step="play"><span>3</span> Probar</li></ol>'+
- '<div id="st-pick"><div id="st-owned" class="st-section" hidden></div><div class="st-layout"><aside class="st-side" aria-label="Filtros de plantillas"><h3 class="st-sidehead">Busca a tu manera</h3><p class="st-hint st-sidecopy">Filtra por tema o nivel.</p><div class="st-tool-inputs">'+
+ '<div id="st-pick"><div id="st-owned" class="st-section" hidden></div>'+starterCards()+'<div class="st-layout"><aside class="st-side" aria-label="Filtros de plantillas"><h3 class="st-sidehead">Busca a tu manera</h3><p class="st-hint st-sidecopy">Filtra por tema o nivel.</p><div class="st-tool-inputs">'+
  '<label>Busca una plantilla<input id="st-search" type="search" autocomplete="off" placeholder="Ej. memoria, dictado, palabras"></label>'+
  '<label>Familia<select id="st-group"><option value="all">Todas las familias</option>'+Object.entries(groups).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join("")+'</select></label>'+
  '<label>Orden<select id="st-order"><option value="recommended">Recomendadas</option><option value="alpha">A – Z</option></select></label></div>'+
@@ -106,7 +137,7 @@ function main(root,getSession){
    if(st.order==="alpha")list=list.sort((a,b)=>a.title.localeCompare(b.title,"es"));
    $("#st-count").textContent=list.length+" "+(list.length===1?"plantilla":"plantillas");
    root.querySelectorAll("[data-tier]").forEach(el=>{const on=el.dataset.tier===st.tier;el.classList.toggle("st-btn-main",on);el.setAttribute("aria-pressed",String(on));});
-   const card=t=>'<article class="st-card" data-group="'+t.group+'"><div class="st-art st-art-illustrated" aria-hidden="true">'+(window.ChisStudioArt?.render(t.id)||'<span>'+esc(t.glyph)+'</span>')+'</div><div class="st-card-copy"><p class="st-tag">'+esc(groups[t.group])+'</p><h4>'+esc(t.title)+'</h4><p>'+esc(t.description)+'</p></div><div class="st-card-actions">'+btn("choose","Crear",true,'data-template="'+t.id+'" aria-label="Crear: '+esc(t.title)+'"')+btn("example","Ver ejemplo",false,'data-template="'+t.id+'" aria-label="Ver ejemplo: '+esc(t.title)+'"')+'</div></article>';
+   const card=t=>'<article class="st-card" data-group="'+t.group+'"><div class="st-art st-art-illustrated" aria-hidden="true">'+(window.ChisStudioArt?.render(t.id)||'<span>'+esc(t.glyph)+'</span>')+'</div><div class="st-card-copy"><p class="st-tag">'+esc(groups[t.group])+'</p><h4>'+esc(t.title)+'</h4><p>'+esc(t.description)+'</p></div><div class="st-card-actions">'+btn("adapt","Adaptar ejemplo",true,'data-template="'+t.id+'" aria-label="Adaptar ejemplo: '+esc(t.title)+'"')+btn("choose","En blanco",false,'data-template="'+t.id+'" aria-label="Crear: '+esc(t.title)+'"')+btn("example","Ver ejemplo",false,'data-template="'+t.id+'" aria-label="Ver ejemplo: '+esc(t.title)+'"')+'</div></article>';
    $("#st-list").innerHTML=list.length?[0,1].map(i=>{
      const g=list.filter(x=>x.tier===i);const shown=g.slice(0,st.visible[i]);return g.length?'<section class="st-section"><h3>'+ (i?"Avanzadas":"Básicas") +'</h3><div class="st-grid">'+shown.map(card).join("")+"</div>"+(shown.length<g.length?'<div class="st-pager">'+btn("more","Ver más "+(i?"avanzadas":"básicas"),false,'data-more="'+i+'"')+'<small>'+shown.length+' de '+g.length+'</small></div>':"")+"</section>":"";
    }).join(""):'<p class="st-callout">No encontramos plantillas con esa búsqueda. Prueba otra palabra o quita los filtros.</p>';
@@ -147,7 +178,7 @@ function main(root,getSession){
      '<div class="st-actions"><label>X %<input type="number" min="0" max="100" data-field="labelX" value="'+esc(l.x)+'"></label><label>Y %<input type="number" min="0" max="100" data-field="labelY" value="'+esc(l.y)+'"></label>'+btn("remove-pin","Quitar pin")+'</div></div>').join("")+btn("add-pin","Añadir pin");
    }
    if(m==="puzzle"||m==="deck"||m==="math")html=field(m==="deck"?"Pista o nombre de la carta (opcional)":"Consigna (opcional)","prompt",q.prompt)+html;
-   return '<fieldset class="st-row" data-row="'+i+'"><legend>'+({slides:"Diapositiva",dialogue:"Turno",diagram:"Ilustración",deck:"Ficha"}[m]||"Reto")+" "+(i+1)+'</legend>'+html+
+   return '<fieldset class="st-row" data-row="'+i+'"><legend>'+({slides:"Diapositiva",dialogue:"Turno",diagram:"Ilustración",deck:"Ficha"}[m]||"Reto")+" "+(i+1)+'</legend>'+draftSlide(q,i)+html+'<div class="st-actions">'+(i>0?btn("up","↑ Subir"):"")+(i+1<st.draft.items.length?btn("down","↓ Bajar"):"")+'</div>'+
     (st.draft.items.length>1?'<div class="st-actions">'+btn("remove","Quitar",false,'aria-label="Quitar elemento '+(i+1)+'"')+"</div>":"")+"</fieldset>";
  }
  function renderEditor(){
@@ -293,7 +324,7 @@ function main(root,getSession){
      const pin=view.querySelectorAll(".st-pin")[+lbl.dataset.label];
      if(pin&&Number.isFinite(item.x)&&Number.isFinite(item.y)){pin.style.left=item.x+"%";pin.style.top=item.y+"%";}
    } else q[field]=field==="options"?split(e.target.value):e.target.value;
-   st.dirty=true;
+   st.dirty=true;refreshSlide(view,q,+view.dataset.row);
  });
  root.addEventListener("change",async e=>{
    const type=e.target.dataset.file,a=st.draft;if(!type||!a||!e.target.files?.[0])return;
@@ -314,6 +345,12 @@ function main(root,getSession){
    }
    const op=button.dataset.act,t=types[button.dataset.template];
    switch(op){
+     case "adapt":case "starter":{
+       if(st.dirty&&!confirm("¿Abrir la plantilla y descartar los cambios sin guardar?"))return;
+       if(op==="starter")st.draft=makeStarter(starters[+button.dataset.pick]);
+       else{const items=t.mode==="math"?math():clone(t.examples);st.draft={template:t.id,title:t.title,items};if(t.mode==="video")st.draft.video=items[0].video;}
+       st.id=null;st.dirty=true;go("edit");$("#st-title").focus();return;
+     }
      case "more":{
        const section=button.closest(".st-section"),first=section.querySelectorAll(".st-card").length;
        st.visible[+button.dataset.more]+=6;const index=Array.from($("#st-list").children).indexOf(section);
@@ -331,6 +368,10 @@ function main(root,getSession){
    }
    const a=st.draft;if(!a)return;
    const ix=button.closest("[data-row]")?.dataset.row,q=a.items[+ix];
+   if(q&&(op==="up"||op==="down")){
+    const dest=+ix+(op==="up"?-1:1);if(!a.items[dest])return;
+    [a.items[ix],a.items[dest]]=[a.items[dest],q];st.dirty=true;renderEditor();root.querySelector('[data-row="'+dest+'"] input,[data-row="'+dest+'"] textarea')?.focus();return;
+   }
    if(op==="sample"){
      if(st.dirty&&!confirm("¿Reemplazar el contenido actual por un ejemplo?"))return;
      const d=types[a.template];a.items=d.mode==="math"?math():clone(d.examples);a.title ||=d.title;
