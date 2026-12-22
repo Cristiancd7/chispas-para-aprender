@@ -828,6 +828,118 @@ html.contrast :is(.mem-card,.m-item,.chip,.sort-bin,.ws-cell,.spot-cell,.memo,.r
  .head-row .nav:has(#nav-entorno) .btn{grid-column:span 3;flex-direction:column!important;gap:3px!important;min-height:52px;padding:4px 0!important;font-size:clamp(.63rem,2.85vw,.83rem)!important}
  .head-row .nav:has(#nav-entorno) .btn:nth-child(n+5){grid-column:span 4}}
  </style>
+<style>
+#catalog .shelf-tools{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin:18px 0 8px;padding:16px;background:var(--c1-soft);border-radius:20px}
+.shelf-tools label{flex:1 1 270px;min-width:0}.shelf-tools select{display:block;width:100%;margin-top:6px}
+#catalog .catalog-hero{padding-block:18px;min-height:0}#catalog .catalog-hero h1{font-size:clamp(2rem,4vw,3rem);margin:0}
+#catalog .catalog-download{padding:14px 18px;margin:16px 0}
+#catalog .catalog-download::before{width:46px;height:46px;border-radius:12px}
+#catalog .catalog-art,#collections .card-art{padding:0!important;overflow:hidden;height:150px;min-height:150px;isolation:isolate;border-radius:18px}
+.book-scene{position:relative;overflow:hidden;display:grid;place-items:center;width:100%;height:100%;min-height:146px;isolation:isolate;border-radius:inherit}
+.book-scene>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.book-scene .book-objects{display:flex;align-items:end;justify-content:center;gap:2%;width:100%;height:116px;padding-bottom:6px;transition:transform .36s ease}
+.book-scene .book-objects .word-art{width:min(23%,78px)!important;height:auto!important;transform:rotate(-9deg);filter:drop-shadow(0 5px 0 #38275625)}
+.book-scene .book-objects .word-art:nth-child(2),.book-scene .book-objects .word-art:only-child{width:min(30%,105px)!important;transform:rotate(3deg)}
+.book-scene .book-objects .word-art:nth-child(3){transform:rotate(12deg)}
+.book-scene small,.cover-type{position:absolute;top:9px;left:10px;border-radius:12px;color:white;background:#492782;font:bold 1rem var(--font-d);padding:2px 10px}
+.cover-type{left:auto;right:10px;padding:2px 12px;color:#392361;background:#fff;transform:rotate(4deg);font-size:1.18rem;box-shadow:0 3px 0 #49387539}
+#catalog .catalog-card,#collections .collection-card{display:flex;flex-direction:column;min-width:0}
+#catalog .catalog-card .actions,#collections .collection-card .actions{margin-top:auto;gap:9px;padding-top:10px}
+#collections .collection-card .actions button{flex-grow:1}
+#game.game{max-width:1150px}
+#game .game-top{margin:0 0 8px}
+#game progress{height:11px;margin-bottom:14px}
+#game .panel:has(.study-layout){padding:clamp(14px,2.3vw,30px)}
+#game .study-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2vw,30px);align-items:stretch;margin-bottom:18px}
+#game .study-layout.has-task{grid-template-columns:minmax(0,4fr) minmax(0,6fr)}
+.study-copy,.study-board{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow-wrap:anywhere}
+#game .study-layout h1{font-size:clamp(1.55rem,2.55vw,2.25rem);line-height:1.13;margin:0;text-wrap:pretty}
+#game .study-layout .listen-row{display:flex;gap:8px;flex-wrap:wrap;margin:0}
+#game .study-layout .hint,#study-tip,.try-home{max-width:none;margin:0;font-size:1.04rem;line-height:1.55;padding:12px 16px;border-radius:16px;background:var(--c2-soft)}
+#study-tip{border-left:5px solid var(--c2)}
+#game .study-board{position:relative;align-items:center;padding:16px;min-height:166px;border-radius:22px;background:var(--c1-soft);text-align:center}
+#game .study-board>*{max-width:100%;min-width:0;margin:0}
+#game .study-board>.lesson-teach,#game .study-board>.solo-visual{padding:0;background:transparent;justify-items:center}
+#game .study-board .model-pair{justify-content:center}
+#game .study-board .hint{background:var(--surface);text-align:left;white-space:pre-line;width:100%}
+#game .study-board .book-scene{border-radius:15px;height:148px}
+#game .study-board:has(.book-scene:only-child){padding:0}
+#game .study-board .book-scene:only-child{height:100%}
+#game .study-board #play-area{width:100%;overflow-x:auto;padding:6px}
+#game .answers{grid-template-columns:repeat(var(--answer-count,auto-fit),minmax(0,1fr));gap:14px;margin:0}
+#game .answer-wrap{min-width:0;grid-template-rows:1fr auto;justify-items:center;gap:10px}
+#game .answer{display:flex;flex-direction:column;align-items:center;justify-content:center;overflow-wrap:anywhere;font-size:clamp(1.13rem,2vw,1.6rem);padding:12px;min-height:70px}
+#game .pict-answer{min-height:105px}
+#game .pict-answer .word-art{width:82px;height:82px}
+#game .hear-answer{justify-self:center;min-height:40px;font-size:.88rem;padding:6px 14px}
+#game #sound-status:empty,#game #after:not(:has(button:not([hidden]))){display:none}
+#game .story-steps :is(.ordered,.piece-row){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0;background:none;border:0;align-items:stretch;margin-bottom:14px}
+.story-slot{display:grid;grid-template-rows:auto 1fr;text-align:center;gap:5px;min-width:0}
+.story-slot strong,.steps-intro b{color:var(--c1-deep);font:800 1.23rem var(--font-d)}
+.steps-intro p{margin:.4em auto 0;max-width:32ch}
+.story-space{border:2px dashed var(--line);min-height:77px;display:grid;place-items:center;border-radius:16px;color:var(--muted)}
+#game .story-steps .piece{display:flex;align-items:center;justify-content:center;gap:8px;font-size:1.07rem;line-height:1.2;min-width:0;padding:8px;width:100%;overflow-wrap:anywhere}
+#game .story-steps #pieces .piece:disabled{opacity:.38}
+#game .story-slot button{background:var(--c2-soft)}
+.step-art{display:grid;place-items:center;position:relative;flex:0 0 68px;height:60px}
+#game .step-art img{width:58px;height:58px}
+.step-art svg{width:100%;position:absolute;inset:0}
+.count-board{display:grid;gap:12px;width:100%;justify-items:center}
+.count-line{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:100%;max-width:410px;justify-items:center;align-items:center;gap:6px}
+.count-line .counter{border:2px solid transparent;border-radius:14px;padding:4px;background:var(--surface);min-width:0;position:relative;width:100%;max-width:86px;cursor:pointer}
+.counter .word-art{width:100%;height:auto}
+.count-line [aria-pressed=true]{border-color:var(--c2-deep);background:var(--c2-soft)}
+.count-line [aria-pressed=true]::after{content:"✓";position:absolute;top:-6px;right:-4px;border-radius:50%;background:#10785c;color:white;width:24px;height:24px;line-height:24px}
+.subtract [aria-pressed=true]::after{content:"−";background:#b02c58}
+.subtract [aria-pressed=true] img{opacity:.18}
+.count-board output{background:var(--surface);font-weight:800;padding:5px 12px;border-radius:15px}
+.lab-panel{width:100%;display:grid;gap:9px}
+.lab-panel p{margin:4px 0;font-size:.97rem}.lab-panel summary{cursor:pointer;font-weight:bold}
+.lab-nav,.pair-bank,.lab-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(36px,1fr));gap:5px}
+.pair-bank{grid-template-columns:repeat(auto-fit,minmax(106px,1fr))}
+.lab-panel button{background:var(--surface);border:1px solid var(--line-soft);font:700 1.14rem var(--font-d);color:var(--ink);border-radius:11px;padding:4px 2px;min-height:44px;cursor:pointer}
+.lab-panel button[aria-current],.lab-panel button:hover{color:#fff;background:#603ab4}
+.lab-panel button:active{transform:translateY(2px)}
+.pair-bank button{font:600 .93rem var(--font-b,inherit)}
+.pair-bank b{font:800 1.35rem var(--font-d);margin-right:4px}
+.lab-row{grid-template-columns:4.4rem repeat(5,minmax(0,1fr));align-items:center;font-size:.85rem}
+.lab-row+.lab-row button{background:var(--c2-soft);color:var(--ink)}
+.spelling{font:800 2.4rem var(--font-d);display:flex;align-items:center;gap:12px;letter-spacing:.04em}
+.math-bricks{display:grid;grid-template-columns:1fr 1fr;gap:8px}.math-bricks b{background:var(--surface);padding:6px 26px;border-radius:14px;font:800 2rem var(--font-d)}.math-bricks b:first-child{grid-column:1/3;justify-self:center;background:var(--c2-soft)}
+@media(prefers-reduced-motion:no-preference){
+html:not(.calm) .card:hover .book-objects{transform:translateY(-4px) scale(1.06)}
+html:not(.calm) :is(.story-slot button,.counter[aria-pressed=true],#study-tip){animation:study-in .26s ease-out}
+@keyframes study-in{from{transform:translateY(6px);opacity:.55}}
+}
+@media(max-width:800px){
+#game .study-layout,#game .study-layout.has-task{grid-template-columns:minmax(0,1fr);gap:12px}
+#game .study-board{min-height:0;padding:12px}
+#game .study-board .book-scene,#game .study-board .book-scene:only-child{height:112px;min-height:112px}
+#game .story-steps .piece{flex-direction:column;font-size:.98rem;gap:2px}
+#game .story-steps :is(.ordered,.piece-row),#game .answers{gap:7px}
+#game .answers:has(.answer:not(.pict-answer)){grid-template-columns:1fr}
+#game .answers:not(:has(.pict-answer)) .answer-wrap{grid-template-rows:auto;grid-template-columns:1fr auto;gap:6px}
+#game .answer{min-height:52px;padding:8px}
+#game .hear-answer{padding:6px 8px;font-size:.76rem;min-height:44px}
+#game .pict-answer .word-art{width:min(100%,62px);height:auto}
+#game .story-slot strong{font-size:.95rem}
+#game .story-space{font-size:.82rem}
+#game .story-steps .piece{padding:6px 2px}
+#game .step-art{flex-basis:50px;width:58px}
+#game .step-art img{width:48px;height:48px}
+#game .lab-nav{grid-template-columns:repeat(4,1fr)}
+#game .lab-nav:has(:last-child:nth-child(6)){grid-template-columns:repeat(6,1fr)}
+.lab-row{gap:3px;grid-template-columns:3.4rem repeat(5,minmax(0,1fr));font-size:.76rem}
+.lab-panel button{font-size:1rem}
+}
+#game .study-board .answers{grid-template-columns:repeat(var(--answer-count,2),minmax(0,1fr))}
+#game .study-board .answers .hear-answer{font-size:.78rem;padding:6px}
+#game .study-board .answers .answer-wrap{grid-template-columns:1fr;grid-template-rows:auto auto}
+#game .study-board #play-area[hidden],#game .study-board #memo[hidden]{display:none!important}
+#catalog .catalog-download[hidden],#book-preview[hidden]{display:none!important}
+@media(max-width:530px){#game .study-board .answers:not(:has(.pict-answer)){grid-template-columns:1fr}#game .study-board .answers:not(:has(.pict-answer)) .answer-wrap{grid-template-columns:1fr auto;grid-template-rows:auto}}
+
+</style>
 </head>
 <body>
 <a class="skip" href="#main-content">Ir al contenido</a>
@@ -929,6 +1041,7 @@ html.contrast :is(.mem-card,.m-item,.chip,.sort-bin,.ws-cell,.spot-cell,.memo,.r
     <label>Paso<select id="activity-level"><option value="">Todos</option><option value="1">Empieza</option><option value="2">Practica</option><option value="3">Reto</option></select></label>
     <button class="btn outline" id="activity-reset" type="button">Borrar filtros</button>
   </form>
+<div class="shelf-tools"><label>Cuadernillo<select id="book-filter"></select></label><button class="btn primary" id="book-preview" hidden>Abrir cuadernillo PDF</button></div>
   <div id="catalog-chispita" data-chispita="en-catalog" hidden></div>
   <section class="catalog-download" aria-labelledby="workbook-title">
     <h2 id="workbook-title">Cuaderno para imprimir</h2>
@@ -1671,7 +1784,7 @@ function finishRoom(activity,practice){
   progress.done.push(activity.id);
   progress.coins+=10;
   saveLocal(progressKey,progress);
-  renderRooms();
+  renderRooms();renderCollections();
   return true;
 }
 function picture(word){
@@ -1700,7 +1813,7 @@ function next() {
     if(!session.celebrated){session.celebrated=true;playSuccess(true);}
     const earned=finishRoom(session.activity,session.practice);
     const following=session.activity.category?followingGeneral(session.activity):rooms[roomsById.get(nearbyRoom(session.activity.id,1))];
-    $("game").innerHTML=`<div class="panel"><div class="champion-mark" aria-hidden="true">★</div><h1 tabindex="-1">¡Actividad completada!</h1>${earned?`<p class="score reward-line">¡Ganaste 10 Chispitas!${following?" Puedes seguir con "+esc(following.title)+".":""}</p>`:""}<p>Terminaste los ${session.activity.questions.length} retos.</p><div class="actions">${following&&(earned||session.activity.category)?`<button class="btn primary" data-game="following">Seguir: ${esc(following.title)}</button>`:""}<button class="btn ${earned&&following?"outline":"primary"}" data-game="exit">${session.returnView==="editor"?"Volver a docentes":session.returnView==="catalog"?"Volver a actividades":"Volver a la casita"}</button><button class="btn outline" data-game="again">Volver a practicar</button></div></div>`;
+    $("game").innerHTML=`<div class="panel"><div class="champion-mark" aria-hidden="true">★</div><h1 tabindex="-1">¡Actividad completada!</h1>${earned?`<p class="score reward-line">¡Ganaste 10 Chispitas!${following?" Puedes seguir con "+esc(following.title)+".":""}</p>`:""}<p>Terminaste los ${session.activity.questions.length} retos.</p>${session.activity.extra?`<p class="try-home"><b>Ahora inténtalo en casa</b><br>${esc(session.activity.extra)}</p>`:""}<div class="actions">${following&&(earned||session.activity.category)?`<button class="btn primary" data-game="following">Seguir: ${esc(following.title)}</button>`:""}<button class="btn ${earned&&following?"outline":"primary"}" data-game="exit">${session.returnView==="editor"?"Volver a docentes":session.returnView==="catalog"?"Volver a actividades":"Volver a la casita"}</button><button class="btn outline" data-game="again">Volver a practicar</button></div></div>`;
   } else {
     session.done=false;
     session.picked=[];
@@ -1708,6 +1821,7 @@ function next() {
     const inputs=isRich(q)?richMarkup(q):q.kind==="choice"?choicesMarkup(q):q.kind==="order"?`<div class="ordered" id="ordered" aria-label="Piezas en tu respuesta"></div><div class="piece-row" id="pieces"></div><div class="actions"><button class="btn primary" data-game="check" id="order-check">Revisar</button><button class="btn outline" data-game="hear-word" id="hear-word" ${session.activity.category==="secuencias"||q.slot?"hidden":""} disabled>Escuchar mi palabra</button></div>`:`<form id="answer-form" class="fields"><label>Tu respuesta<input id="written" maxlength="300" required autocomplete="off"></label><div><button class="btn primary">Comprobar</button></div></form>`;
     const spoken=(session.activity.id==="phrases"?[q.hint,q.prompt]:[q.prompt,q.hint]).filter(Boolean).join(" ");
     $("game").innerHTML=`<div class="game-top"><button class="btn outline" data-game="exit">Salir del reto</button><span>Reto ${session.index+1} de ${session.activity.questions.length}</span></div><progress value="${session.index+1}" max="${session.activity.questions.length}" aria-label="Progreso del juego"></progress><div class="panel"><div class="chis-game-caption"><p class="kicker">${esc(session.activity.title)}</p><span id="chis-game-watch"></span></div><h1 tabindex="-1">${esc(q.prompt)}</h1>${session.activity.intro?`<p class="muted">${esc(session.activity.intro)}</p>`:""}${q.hint?`<p class="hint">${esc(q.hint)}</p>`:""}<div class="listen-row">${speaker(spoken,"Escuchar")}</div>${q.teach?teachMarkup(q.teach):q.model?modelMarkup(q.model):""}${q.visual?visualMarkup(q.visual):""}${q.big?bigMarkup(q.big):""}${memoMarkup(q)}<div id="play-area"${q.memorize?" hidden":""}>${inputs}</div><p class="heard-note small" id="sound-status" role="status"></p><p id="feedback" aria-live="polite" hidden></p><div id="after" class="actions"><button class="btn outline" id="reveal" data-game="reveal" hidden>Ver respuesta</button><button id="next" class="btn primary" data-game="next" hidden>${session.index+1===session.activity.questions.length?"Terminar actividad":"Siguiente reto"}</button></div></div>`;
+    enhanceLesson(q);
     if(q.kind==="order")renderPieces();if(isRich(q))richMount(q);
   }
   const gameHeading=$("game").querySelector("h1");
@@ -1723,6 +1837,7 @@ function next() {
 function renderPieces() {
   $("ordered").innerHTML=session.picked.length?session.picked.map(i=>`<button class="piece" data-game="undo" data-i="${i}" data-say="${esc(session.pieces[i])}" aria-label="Quitar ${esc(session.pieces[i])}">${pieceFace(session.pieces[i])}</button>`).join(""):`<span class="muted">${esc(session.activity.questions[session.index].slot||(session.activity.category==="secuencias"?"Pon aquí los pasos.":"Pon aquí las sílabas."))}</span>`;
   $("pieces").innerHTML=session.pieces.map((s,i)=>`<button class="piece" data-game="piece" data-i="${i}" data-say="${esc(s)}" ${session.picked.includes(i)?"disabled":""}>${pieceFace(s)}</button>`).join("");
+  drawTimeline();
   $("order-check").disabled=session.picked.length!==session.pieces.length;
   $("hear-word").disabled=!session.picked.length;
 }
@@ -1759,6 +1874,7 @@ function showFeedback(right,reveal=false){
   const feedback=$("feedback");
   feedback.className="feedback "+(right?"good":"try");
   feedback.textContent=right?(q.kind==="order"&&(session.activity.category!=="secuencias"&&!q.slot)?"¡Bien hecho! Formaste: "+answer:"¡Bien hecho!"):reveal?"La respuesta es: "+answer:"Prueba otra vez.";
+  const detail=lessonFeedback(q,right,reveal,answer);if(detail)feedback.textContent+=" "+detail;
   feedback.hidden=false;
   $("reveal").hidden=right||reveal;
   const guideLang=session.activity.category==="ingles"?"en":"es";
@@ -2443,7 +2559,7 @@ const generalActivities=[
     cx("¿Qué figura sigue?",["círculo","triángulo","cuadrado"],"círculo",sq("círculo","triángulo","círculo","triángulo"),{pict:true}),
     cx("¿Qué figura sigue?",["cuadrado","círculo","triángulo"],"cuadrado",sq("cuadrado","círculo","cuadrado","círculo"),{pict:true}),
     cx("¿Qué dibujo sigue?",["luna","sol","oso"],"sol",sq("luna","sol","luna"),{pict:true})]},
-  {id:"serie-dia",category:"secuencias",level:2,title:"Primero, luego y al final",topic:"Ordena acciones de todos los días",tags:"rutinas antes después orden temporal secuencial",extra:"Dibuja tres cosas que haces después de levantarte. Cuenta qué haces primero.",questions:[
+  {id:"serie-dia",category:"secuencias",level:2,title:"Al principio, luego y al final",topic:"Ordena acciones de todos los días",tags:"rutinas antes después orden temporal secuencial",extra:"Dibuja tres cosas que haces después de levantarte. Cuenta qué haces al principio.",questions:[
     ox("Ordena los pasos para lavarte las manos.",["Secar las manos","Mojar las manos","Usar jabón y enjuagar"],["Mojar las manos","Usar jabón y enjuagar","Secar las manos"]),
     ox("Ordena los pasos para comer una mandarina.",["Comer los gajos","Pelar la mandarina","Tomar la mandarina"],["Tomar la mandarina","Pelar la mandarina","Comer los gajos"]),
     ox("Ordena los pasos para guardar un libro.",["Cerrar la mochila","Abrir la mochila","Meter el libro"],["Abrir la mochila","Meter el libro","Cerrar la mochila"])]},
@@ -2545,6 +2661,7 @@ function sceneMarkup(scene,description=sceneLabel(scene)){
 }
 const activitySort=(a,b)=>a.level-b.level;
 function followingGeneral(a){
+  const group=collections.find(c=>c.ids.includes(a.id));if(group)return collectionActs(group)[group.ids.indexOf(a.id)+1];
   const path=[...generalActivities,...extraActivities].filter(item=>item.category===a.category).sort(activitySort);
   return path[path.indexOf(a)+1];
 }
@@ -2609,6 +2726,7 @@ function suggestionsFor(query){
 let activeSuggestionKey="";
 function selectSuggestion(item){
   if(item.url){location.assign(item.url);return;}
+  $("book-filter").value="";
   activeSuggestionKey=item.key||"";
   $("activity-search").value=item.topic?"":item.label;
   $("activity-topic").value=item.topic||"";
@@ -2657,6 +2775,8 @@ function autocomplete(inputId,popId){
 function catalogMatches(){
   const query=$("activity-search").value,topic=$("activity-topic").value,level=$("activity-level").value;
   const raw=activityCatalog();
+  const selected=collections[$("book-filter").value];if(selected)return selected.ids.map(id=>raw.find(a=>a.key===id)).filter(Boolean);
+  if(!query.trim()&&!topic&&!level&&!activeSuggestionKey)return [...extraActivities.filter(a=>a.lab&&a.step===0).map(a=>raw.find(x=>x.key===a.id)),...matchingActivities(raw,query,topic,level).filter(item=>!item.activity.lab||item.activity.step!==0)];
   if(activeSuggestionKey){
     const item=raw.find(a=>a.key===activeSuggestionKey);
     if(item)return [item];
@@ -2697,12 +2817,13 @@ function activityCard(item){
   const status=locked?" · Bloqueada":progress.done.includes(a.id)?" · Hecha":"";
   const visual=a.questions.find(q=>q.visual)?.visual;
   const tokens=visual?.items || visual?.rows?.flat().filter(Boolean) || a.tokens || subject.tokens;
-  return `<article class="card catalog-card"><div class="catalog-art" style="--activity-tint:${subject.palette[0]}" aria-hidden="true">${[...new Set((a.tokens||tokens).filter(t=>artKey(t)))].slice(0,3).map(t=>wordArtMarkup(t)).join("")}</div><div class="card-body"><p class="catalog-topic">${esc(subject.label)}${item.level?" · "+levels[item.level-1]:""}${status}</p><h2>${esc(a.title)}</h2><p>${esc(a.topic)}</p></div><div class="actions"><button class="btn primary" data-catalog-action="play" data-catalog-key="${esc(item.key)}" aria-label="Jugar: ${esc(a.title)}"${locked?" disabled":""}>${locked?"Bloqueada":"Jugar"}</button><button class="btn outline" data-catalog-action="pdf" data-catalog-key="${esc(item.key)}" aria-label="Abrir PDF: ${esc(a.title)}">Abrir PDF</button>${catalogShareId(item)?classShareButton(catalogShareId(item),a.title):""}</div></article>`;
+  return `<article class="card catalog-card"><div class="catalog-art" style="--activity-tint:${subject.palette[0]}" aria-hidden="true">${illustratedBand(a.tokens||tokens,item.category,a.lab==="letters"?"Aa":a.lab==="syllables"?familiesLab[a.step]+"a / a"+familiesLab[a.step]:"",a.questions.length+" retos")}</div><div class="card-body"><p class="catalog-topic">${esc(subject.label)}${item.level?" · "+levels[item.level-1]:""}${status}</p><h2>${esc(a.title)}</h2><p>${esc(a.topic)}</p></div><div class="actions"><button class="btn primary" data-catalog-action="play" data-catalog-key="${esc(item.key)}" aria-label="Jugar: ${esc(a.title)}"${locked?" disabled":""}>${locked?"Bloqueada":"Jugar"}</button><button class="btn outline" data-catalog-action="pdf" data-catalog-key="${esc(item.key)}" aria-label="Abrir PDF: ${esc(a.title)}">Abrir PDF</button>${catalogShareId(item)?classShareButton(catalogShareId(item),a.title):""}</div></article>`;
 }
 const catalogPageSize=12;
 let currentCatalogPage=1,lastCatalogFilter="";
 function renderCatalog(){
-  const filter=JSON.stringify([$("activity-search").value,$("activity-topic").value,$("activity-level").value,activeSuggestionKey]);
+  const bookValue=$("book-filter").value;$("book-preview").hidden=!bookValue;document.querySelector(".catalog-download").hidden=!!bookValue;
+  const filter=JSON.stringify([bookValue,$("activity-search").value,$("activity-topic").value,$("activity-level").value,activeSuggestionKey]);
   if(filter!==lastCatalogFilter){currentCatalogPage=1;lastCatalogFilter=filter;}
   const results=catalogMatches(),total=results.length,pages=Math.max(1,Math.ceil(total/catalogPageSize));
   currentCatalogPage=Math.max(1,Math.min(currentCatalogPage,pages));
@@ -2734,6 +2855,7 @@ for(const id of ["activity-pagination-top","activity-pagination-bottom"]){
   });
 }
 function openCatalog(term=""){
+  $("book-filter").value="";
   if(term){
     $("activity-search").value=term;
     $("activity-topic").value="";
@@ -2743,13 +2865,15 @@ function openCatalog(term=""){
 }
 $("search-form").addEventListener("submit",event=>{event.preventDefault();renderCatalog();});
 for(const id of ["activity-search","activity-topic","activity-level"]){
-  $(id).addEventListener(id==="activity-search"?"input":"change",()=>{activeSuggestionKey="";renderCatalog();});
+  $(id).addEventListener(id==="activity-search"?"input":"change",()=>{$("book-filter").value="";activeSuggestionKey="";renderCatalog();});
 }
 $("activity-reset").addEventListener("click",()=>{
+  $("book-filter").value="";
   activeSuggestionKey="";$("search-form").reset();renderCatalog();$("activity-search").focus();
 });
 $("home-activity-search").addEventListener("submit",event=>{
   event.preventDefault();
+  $("book-filter").value="";
   activeSuggestionKey="";
   $("activity-search").value="";
   $("activity-topic").value="";
@@ -2834,7 +2958,7 @@ function generalLessonSheet(a,page=null,total=null){
       const left=x+13+j*(unit+7);
       if(q.kind==="order"){
         sheetBox(ctx,left,write-9,unit,47,fill);
-        printLines(ctx,option,left+7,write+7,unit-14,14,15,"bold");
+        printLines(ctx,["A","B","C"][j]+". "+option,left+7,write+7,unit-14,13,14,"bold");
       }else if(q.pict){
         const tileHeight=q.visual?.rows?34:43;
         sheetBox(ctx,left,write-6,unit,tileHeight,"#ffffff","#d6cde5");
@@ -2850,8 +2974,8 @@ function generalLessonSheet(a,page=null,total=null){
       const row=y+122;
       for(let pos=0;pos<3;pos++){
         const left=x+13+pos*(w-18)/3;
-        sheetText(ctx,String(pos+1)+".",left,row,14,"bold",ink);
-        ctx.strokeStyle="#9e92b0";ctx.beginPath();ctx.moveTo(left+17,row+2);ctx.lineTo(left+(w-40)/3,row+2);ctx.stroke();
+        sheetText(ctx,timelineLabels[pos],left,row,12,"bold",ink);
+        ctx.strokeStyle="#9e92b0";ctx.beginPath();ctx.moveTo(left+82,row+2);ctx.lineTo(left+(w-40)/3,row+2);ctx.stroke();
       }
     }
   });
@@ -2922,6 +3046,7 @@ function worksheet(a){
       sheetText(ctx,"Nombre",x,y+12,14);
       ctx.strokeStyle="#a8a1b6";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+64,y+15);ctx.lineTo(x+w,y+15);ctx.stroke();
       y+=47;
+      if(a.category){const tip=studyTip(a,a.questions[0]);const lines=sheetLines(ctx,tip,w-26,13,"normal");sheetBox(ctx,x,y-8,w,lines.length*17+16,"#e3f7f4");lines.forEach(s=>{sheetText(ctx,s,x+12,y+10,13,"normal","#22564e");y+=17;});y+=20;}
     }else paragraph(a.title,18,"bold",0,24);
   }
   function reserve(height){if(y+height>bottom)start();}
@@ -2981,6 +3106,7 @@ function worksheet(a){
     if(q.big){reserve(76);sheetText(ctx,q.big.text,x+12,y+56,52,"bold",paintHex(q.big.color)||"#252044");y+=76;}
     if(q.memorize){
       const it=q.memorize.items||[];
+      if(q.memorize.visual){const h=q.memorize.visual.rows?122:80;reserve(h+12);drawScene(ctx,q.memorize.visual,x,y,w,h,"#f4effb");y+=h+12;}
       if(q.memorize.text)paragraph(q.memorize.text,17,"normal",0,25);
       if(it.length){const cw=Math.min(72,(w-(it.length-1)*8)/it.length);reserve(cw+10);it.forEach((v,i)=>{sheetBox(ctx,x+i*(cw+8),y,cw,cw,"#fff","#d5cde4");sheetItem(v,x+i*(cw+8),y,cw,cw);});y+=cw+10;}
       reserve(44);ctx.save();ctx.setLineDash([6,5]);ctx.strokeStyle="#9b8eab";ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x,y+8);ctx.lineTo(x+w,y+8);ctx.stroke();ctx.restore();
@@ -3030,7 +3156,7 @@ function worksheet(a){
     }
     if(k==="cards"){
       const art=artKey(q.options[0]);
-      if(art){reserve(92);drawActivityToken(ctx,art,x+w-90,y,84);}
+      if(art){reserve(92);drawActivityToken(ctx,art,x+w/2-42,y,84);y+=92;}
       q.options.forEach(line=>paragraph(line,22,"bold",0,34));
       y+=6;return true;
     }
@@ -3107,19 +3233,19 @@ function worksheet(a){
   start(true);
   if(a.intro){paragraph(a.intro);y+=12;}
   a.questions.forEach((q,index)=>{
-    if(a.id?.startsWith("ca-")){
+    if(a.id?.startsWith("ca-")||a.lab||q.challenge){
       const counted=(t,size,weight)=>sheetLines(ctx,t,w,size,weight).length;
       const promptHeight=counted(q.prompt,19,"bold")*27;
       const hintHeight=q.hint?counted(q.hint,16,"normal")*24:0;
       const visualHeight=q.visual?(q.visual.rows?Math.min(170,q.visual.rows.length*58):84)+12:0;
       const optionsHeight=q.kind==="order" ? sheetLines(ctx,q.options.join("     /     "),w-6,19,"bold").length*28+42 :
         q.pict?88:q.options.reduce((sum,t)=>sum+sheetLines(ctx,t,w-43,17,"normal").length*23+6,0);
-      reserve(62+promptHeight+hintHeight+visualHeight+optionsHeight);
+      reserve(74+(q.model?86:0)+(q.memorize?148:0)+promptHeight+hintHeight+visualHeight+optionsHeight);
     }else reserve(152);
     ctx.strokeStyle="#e1d9ed";ctx.lineWidth=1;
     ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+w,y);ctx.stroke();
     y+=13;
-    sheetText(ctx,"Actividad "+(index+1),x,y+12,12,"bold","#5130a2");
+    sheetBox(ctx,x,y-6,142,23,q.challenge?"#ffe6ad":"#eee7ff");sheetText(ctx,q.challenge?"Reto de aplicación":"Reto "+(index+1)+" de "+a.questions.length,x+10,y+10,12,"bold","#5130a2");
     y+=22;
     paragraph(q.prompt,19,"bold",0,27);
     if(q.hint)paragraph(q.hint,16,"normal",0,24);
@@ -3129,10 +3255,10 @@ function worksheet(a){
     else if(q.kind==="choice")optionRow(q);
     else{
       if(q.kind==="order"){
-        paragraph(q.options.join("     /     "),19,"bold",3,28);
+        paragraph((timeline(a,q)?q.options.map((s,i)=>"ABC"[i]+". "+s):q.options).join("     /     "),19,"bold",3,28);
         y+=4;
       }
-      reserve(38);ctx.strokeStyle="#9b8eab";ctx.lineWidth=1;
+      if(timeline(a,q)){reserve(48);sheetText(ctx,"Al principio _____          Luego _____          Al final _____",x,y+22,15,"bold");y+=46;}else{      reserve(38);ctx.strokeStyle="#9b8eab";ctx.lineWidth=1;}
       ctx.beginPath();ctx.moveTo(x,y+20);ctx.lineTo(x+w,y+20);ctx.stroke();y+=38;
     }
     y+=18;
@@ -3499,6 +3625,7 @@ function tokenMarkup(v){
 }
 function pieceFace(v){
   const q=session?.activity?.questions?.[session.index];
+  if(timeline(session.activity,q))return stepPicture(session.activity,q,v);
   return q&&q.pict&&artKey(v)?tokenMarkup(v):esc(v);
 }
 function pairParts(s){const t=String(s);const i=t.indexOf("=");return i<0?[t.trim(),t.trim()]:[t.slice(0,i).trim(),t.slice(i+1).trim()];}
@@ -4061,7 +4188,7 @@ const collections=[
 function collectionActs(c){return c.ids.map(id=>extraActivities.find(a=>a.id===id)).filter(Boolean);}
 function renderCollections(){
   const box=$("collections");if(!box)return;
-  box.innerHTML=collections.map((c,i)=>`<article class="card collection-card"><div class="card-art ${["","mint","peach"][i%3]}" aria-hidden="true">${c.tokens.map(t=>wordArtMarkup(t)).join("")}</div><div class="card-body"><p class="catalog-topic">${esc(activityTopics[c.category].label)}</p><h3>${esc(c.title)}</h3><p>${esc(c.caption)} · ${collectionActs(c).length} juegos</p></div><div class="actions"><button class="btn primary" data-col="play" data-i="${i}">Jugar</button><button class="btn outline small" data-col="list" data-i="${i}">Ver juegos</button><button class="btn outline small" data-col="pdf" data-i="${i}">Cuadernillo PDF</button></div></article>`).join("");
+  box.innerHTML=collections.map((c,i)=>`<article class="card collection-card"><div class="card-art ${["","mint","peach"][i%3]}" aria-hidden="true">${bookCardArt(c,i)}</div><div class="card-body"><p class="catalog-topic">${esc(activityTopics[c.category].label)}</p><h3>${esc(c.title)}</h3><p>${esc(c.caption)} · ${c.ids.filter(id=>progress.done.includes(id)).length} de ${c.ids.length} actividades completadas</p></div><div class="actions"><button class="btn primary" data-col="play" data-i="${i}">${c.ids.some(id=>progress.done.includes(id))&&!c.ids.every(id=>progress.done.includes(id))?"Continuar":"Jugar"}</button><button class="btn outline small" data-col="list" data-i="${i}">Ver juegos</button><button class="btn outline small" data-col="pdf" data-i="${i}">Cuadernillo PDF</button></div></article>`).join("");
 }
 $("more-books").addEventListener("click",event=>{
   const btn=event.currentTarget,open=btn.getAttribute("aria-expanded")==="false";
@@ -4075,8 +4202,8 @@ $("more-books").addEventListener("click",event=>{
 $("collections").addEventListener("click",event=>{
   const b=event.target.closest("[data-col]");if(!b)return;
   const c=collections[Number(b.dataset.i)];if(!c)return;
-  if(b.dataset.col==="play"){const first=collectionActs(c)[0];if(first)play(first,"home",!!prefs.simple);}
-  else if(b.dataset.col==="list"){activeSuggestionKey="";$("activity-search").value=c.title.split(" ")[0]==="Cuentos"?"cuento":c.title==="Lectura en pirámide"?"pirámide":"";$("activity-topic").value=c.category;$("activity-level").value="";show("catalog");}
+  if(b.dataset.col==="play"){const acts=collectionActs(c),first=acts.find(a=>!progress.done.includes(a.id))||acts[0];selectBook(b.dataset.i);if(first)play(first,"catalog",!!prefs.simple);}
+  else if(b.dataset.col==="list"){selectBook(b.dataset.i);show("catalog");$("book-filter").scrollIntoView({block:"center"});}
   else previewSheets(c.title,filename(c.title)+"-cuadernillo.pdf",()=>collectionBook(c));
 });
 function bookFooter(ctx,n){
@@ -4096,22 +4223,25 @@ function collectionBook(c){
   sheetText(ctx,"Nombre",x,y,15,"bold");
   ctx.strokeStyle="#9c8ab6";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+65,y+3);ctx.lineTo(x+w,y+3);ctx.stroke();
   y+=44;sheetText(ctx,"En este cuadernillo",x,y,18,"bold");y+=30;
+  const rowH=acts.length>10?26:34;
   acts.forEach((a,i)=>{
-    sheetBox(ctx,x,y-19,w,30,i%2?"#ffffff":tint);
-    sheetText(ctx,(i+1)+". "+a.title,x+12,y+1,14,"bold");
+    sheetBox(ctx,x,y-19,w,rowH-3,i%2?"#ffffff":tint);
+    sheetText(ctx,(i+1)+". "+a.title,x+32,y+1,13,"bold");sheetBox(ctx,x+9,y-12,14,14,"#fff","#653aa1");
     ctx.save();ctx.textAlign="right";sheetText(ctx,levels[a.level-1],x+w-12,y+1,12,"normal","#504765");ctx.restore();
-    y+=34;
+    y+=rowH;
   });
-  y+=12;printLines(ctx,"Juega primero en la pantalla y luego resuelve la ficha con lápiz y colores.",x,y,w,14,20);
+  y+=7;printLines(ctx,"Marca cada reto al terminar. Después, explica cómo lo resolviste.",x,y,w,14,20);
   bookFooter(ctx,++n);pages.push(packSheet(cover.canvas));
+  if(c.lab){const ref=labReference(c);bookFooter(ref.getContext("2d"),++n);pages.push(packSheet(ref));}
   acts.forEach(a=>{worksheet({...a,noFooter:true}).forEach(cv=>{bookFooter(cv.getContext("2d"),++n);pages.push(packSheet(cv));});});
   for(const a of [...new Set([acts[0],acts.at(-1)].filter(Boolean))]){
     const extra=cutoutSheet(a,{footer:false});
     if(extra){bookFooter(extra.getContext("2d"),++n);pages.push(packSheet(extra));}
   }
+  for(const cv of solutionPages(c,acts)){bookFooter(cv.getContext("2d"),++n);pages.push(packSheet(cv));}
   return pages;
 }
-renderCollections();
+
 
 /* ===== Juegos nuevos: subrayar, leer con estrellas, dibujar, laberinto, colorear ===== */
 const paintColors=[["Rojo","#EF4444"],["Naranja","#FF8A2B"],["Amarillo","#FFCC33"],["Verde","#2FB36B"],["Azul","#3B6FE0"],["Morado","#8B5CF6"],["Rosado","#FF8FC2"],["Café","#9C6B3F"]];
@@ -4340,7 +4470,7 @@ collections.splice(1,0,
 collections.push(
   {title:"Pinta y dibuja",category:"trazos",caption:"Colorear, copiar y crear dibujos",ids:["pinta-casa","pinta-flor","pinta-mariposa","crea-mandala","dibuja-completa","dibuja-monstruo","dibuja-copia","trazos-mas","nombre-propio"],tokens:["flor","rojo","casa"]},
   {title:"Laberintos y sombras",category:"atencion",caption:"Caminos, siluetas y atención",ids:["lab-1","lab-2","lab-3","sombras","sombras-2"],tokens:["estrella","casa","sombra:gato"]});
-renderCollections();
+
 
 function visualMarkup(v){
   if(!v.rows&&!v.unknown&&v.items&&v.items.length===1&&artKey(v.items[0]))return `<div class="solo-visual">${wordArtMarkup(artKey(v.items[0]),sceneLabel(v))}</div>`;
@@ -4424,7 +4554,7 @@ extraActivities.push(
     qc("¿De qué color es la tela?",["lila","roja","azul"],"lila",{hint:fonText})])
 );
 collections.splice(3,0,{title:"Método fonético",category:"fonetico",caption:"Del sonido a la letra, paso a paso",ids:["fon-vocales","fon-estira","fon-letra-sonido","fon-inicial","fon-caza","fon-junta","fon-rima","fon-cuenta","fon-separa","fon-final","fon-clasifica","fon-dictado","fon-cambia","fon-decodifica"],tokens:["sol","mano","luna"]});
-renderCollections();
+
 
 /* ===== Editor de avatar ===== */
 const AVX={
@@ -4920,7 +5050,7 @@ function mergeAccountDrafts(remote){
 }
 function applyAccountData(value){
   const old=JSON.stringify(avatar);
-  progress.coins=value.coins; progress.done=[...value.done]; progress.opened=[...value.opened];
+  progress.coins=value.coins; progress.done=[...value.done]; progress.opened=[...value.opened];renderCollections();
   const a=value.avatar||{};
   avatar.owned=[...(Array.isArray(a.owned)?a.owned:[])];
   avatar.equipped={...avatarInitial,...a.equipped};
@@ -4959,9 +5089,289 @@ if(newCatalog){
   $("activity-topic").append(picks);
   extraActivities.push(...newCatalog.games);
   collections.unshift(...newCatalog.groups.map(g=>({title:g.title,category:g.key,caption:g.caption,ids:newCatalog.games.filter(a=>a.category===g.key).map(a=>a.id),tokens:g.tokens})));
-  renderCollections();
+
+}
+const bookChallenges={
+"ca-imaginacion":["Mar protegió su nuevo dibujo con una bolsa antes de salir bajo la lluvia. ¿Qué quería evitar?",["Que se mojara","Que se secara","Que cambiara de tamaño"],"Piensa en lo que le pasó al dibujo anterior.","La bolsa impide que el agua llegue al papel."],
+"ca-dos-cestas":["Hay 3 peras en cada cesta. Si regalas 2, ¿cuántas te quedan?",["4","1","6"],"Junta las dos filas. Toca dos peras para apartarlas.","3 + 3 = 6. Al quitar 2 de las 6 peras, quedan 4.",{visual:{rows:[["pera","pera","pera"],["pera","pera","pera"]]}}],
+"ca-pistas":["Una planta tiene agua y tierra, pero está en un armario oscuro. ¿Qué cambio le ayudaría a crecer?",["Ponerla cerca de la ventana","Taparla con una caja","Quitarle las hojas"],"¿Qué entra por la ventana durante el día?","Las hojas necesitan luz para producir alimento.",{visual:{items:["flor"]}}],
+"ca-acuerdos":["El recreo dura 20 minutos. Dos equipos quieren la cancha. ¿Cómo pueden compartirla por igual?",["10 minutos cada uno","15 para uno y 5 para otro","Todo el recreo para quien llegó antes"],"Busca dos turnos que duren lo mismo.","Dos turnos de 10 minutos suman 20 y dan el mismo tiempo a cada equipo.",{visual:{items:["pelota"]}}],
+"ca-english-sentences":["Hay dos gatos. ¿Cómo lo dices en inglés?",["I see two cats.","I see one cat.","I see two dogs."],"Escucha las frases. Busca el número y el animal.","Two significa dos. Cats es el plural de cat.",{visual:{items:["gato","gato"]}}],
+"sil-inversas":["¿Qué palabra empieza con la misma sílaba que «arco»?",["árbol","rana","ala"],"Separa ar-co con dos palmadas. Escucha el orden de los sonidos.","Ar-co y ár-bol comienzan con el sonido ar."],
+"inv-sr":["En «isla», la i suena antes de la s. ¿En cuál pasa lo mismo?",["historia","si-lla","sa-po"],"Di is y después si. ¿En cuál oyes la vocal al comienzo?","En isla e historia oímos is al inicio. La h no suena."],
+"sil-forma":["Cambia el orden de las dos sílabas de «tapa». ¿Qué palabra aparece?",["pata","pato","tapa"],"Separa las dos partes y cámbialas de lugar.","Ta-pa se convierte en pa-ta. Cambiar el orden cambia el significado."],
+"fon-decodifica":["Di «luna». Cambia solo el sonido de la l por el de la c de «casa». ¿Qué palabra suena?",["cuna","lupa","casa"],"Conserva la parte «una» y cambia el comienzo.","Cuna y luna terminan en «una». Solo cambia el sonido inicial."],
+"cuento-d":["Dani guarda el dado en una caja y la sacude. ¿Qué explica el ruido?",["El dado choca contra la caja","El dado cambia de color","El número dos se borra"],"Imagina el movimiento dentro de la caja.","Al mover la caja, el dado golpea sus paredes y produce sonido.",{visual:{items:["dado"]}}],
+"fluidez-2":["Lee las tres líneas. ¿Qué detalle aparece solo en la última?",["El lugar","El animal","El color"],"Compara lo que se agrega al final de cada renglón.","«En el lago» indica dónde nada el pato.",{hint:"El pato · El pato amarillo · El pato amarillo nada en el lago."}],
+"atencion-numeros":["Mira la fila de izquierda a derecha. ¿Qué número rompe la regla de sumar dos?",["7","4","10"],"Empieza en 2 y avanza de dos en dos.","Después del 4 viene el 6. La serie correcta es 2, 4, 6, 8, 10.",{hint:"2   ·   4   ·   7   ·   8   ·   10"}],
+"memoria-donde":["¿Qué estaba entre la luna y el árbol?",["taza","pez","sol"],"Imagina la fila de izquierda a derecha y repite sus nombres.","La fila era pez, luna, taza y árbol. La taza tenía un vecino a cada lado.",{memorize:{visual:{items:["pez","luna","taza","árbol"]}},pict:true}],
+"frena-si":["Si ves una estrella, di el color contrario entre rojo y verde. Si ves un sol, di el color que ves. ¿Qué dices?",["Verde","Rojo","Azul"],"Mira la figura antes de mirar el color.","La estrella activa la regla de cambiar. El rojo pasa a verde.",{visual:{items:["estrella","rojo"]}}],
+"logica-piramide":["En la base hay un 4 y un número oculto. La suma de arriba es 9. ¿Qué número falta?",["5","13","4"],"Cuenta desde 4 hasta 9. ¿Cuántos pasos diste?","4 + 5 = 9. Puedes comprobarlo restando 4 a 9."],
+"colores-cada-cosa":["Quieres pintar hojas verdes y solo tienes pinturas roja, azul y amarilla. ¿Cuáles mezclas?",["Azul y amarilla","Roja y amarilla","Azul y roja"],"Piensa en el color del cielo y en el del sol.","Al mezclar pintura azul y amarilla puedes obtener verde. Prueba distintas cantidades.",{visual:{items:["rojo","azul","amarillo"]}}],
+"crea-historias":["Un pato quiere cruzar un río, pero le da miedo nadar. ¿Cuál final resuelve el problema?",["Construye una balsa y cruza","Mira las nubes","Encuentra un río más ancho"],"¿Qué quería lograr el pato? Imagina cómo llega al otro lado.","La balsa le permite cruzar sin nadar. Inventa otra solución y cuéntala.",{visual:{items:["pato"]}}],
+"nombre-propio":["Lina quiere firmar su dibujo. ¿En qué firma están sus letras en el orden correcto y con mayúscula inicial?",["Lina","lina","Lani"],"Compara letra por letra, empezando por la izquierda.","Los nombres propios empiezan con mayúscula. L, i, n, a forman Lina."],
+"sombras-2":["¿Qué pista sirve para reconocer este animal por su sombra?",["Las dos orejas largas","El color de sus ojos","Las manchas de su pelo"],"Recorre el borde de la figura con tu dedo.","La silueta conserva el contorno de las orejas del conejo, aunque oculte los colores.",{visual:{items:["sombra:conejo"]}}]
+};
+for(const [id,[prompt,options,tip,why,more]] of Object.entries(bookChallenges)){
+ const a=extraActivities.find(item=>item.id===id);
+ if(a)a.questions.push(qc(prompt,[options[1],options[0],options[2]],options[0],{tip,why,challenge:true,...more}));
 }
 
+const vowelsLab=[..."aeiou"],familiesLab=[..."mplsdftn"];
+const letterSteps=[
+ ["Vocales","a:avión e:estrella i:iguana o:oso u:uva"],
+ ["Primeras consonantes","m:mano p:pato l:luna s:sol t:taza d:dado n:nube"],
+ ["Consonantes intermedias","b:barco f:flor r:rana c:casa g:gato h:hilo j:jabón v:vaso ñ:ñandú y:yoyo ll:llave k:kiwi"],
+ ["Consonantes más complejas","q:queso w:wifi x:xilófono z:zapato"],
+ ["Sonidos especiales","ch:chocolate rr:carro"],
+ ["Repaso y combinaciones","ma:mano lu:luna pa:pato so:sopa pe:perro"]
+].map(([title,pairs])=>({title,pairs:pairs.split(" ").map(p=>p.split(":"))}));
+const spellingNotes={h:"La h de hilo se escribe, aunque no suena.",q:"En queso, la q va junto a la u. Aquí la u no suena.",ll:"La doble ele se escribe con dos letras.",ch:"C y h juntas representan el sonido de ch en chocolate.",rr:"Entre vocales, la doble erre marca el sonido fuerte.",x:"En xilófono la x inicial suena como s.",v:"La v y la b suenan igual. Fíjate en la escritura.",z:"En Colombia, la z de zapato suena como la s.",w:"Wifi es una palabra que viene del inglés."};
+function buildLabBooks(){
+ const wordTasks=[
+ ["mano",["ma","no"]],["pelota",["pe","lo","ta"]],["mochila",["mo","chi","la"]],["mariposa",["ma","ri","po","sa"]]
+ ].map(([word,p])=>({kind:"order",prompt:"Ordena las sílabas para formar la palabra del dibujo.",model:{word},joined:word,options:p.slice().reverse(),answer:p.join(" | "),tip:"Escucha el ejemplo y da una palmada por cada sílaba.",why:p.join(" · ")+" forma "+word+"."}));
+ for(const word of ["pato","luna","estrella"])wordTasks.push({kind:"write",prompt:"Escribe la palabra del dibujo.",model:{word},answer:word,options:[],tip:"Escucha el ejemplo. Di los sonidos lentamente y escríbelos en orden.",why:"Se escribe "+word.split("").join(" · ")+"."});
+ const path=letterSteps.map(({title,pairs},i)=>{
+ const qs=i===5?wordTasks:pairs.map(([letter,word],j)=>{
+ const interior=letter==="rr",rest=word.slice(letter.length);
+ const wrong=i===4?[pairs[1-j][0],"r"]:[pairs[(j+1)%pairs.length][0],pairs[(j+2)%pairs.length][0]];
+ const task=interior?"¿Qué letras faltan en ca__o para escribir carro?":j%2===1?"Escucha «"+word+"». ¿Qué falta al inicio?":"¿Cómo empieza la palabra «"+word+"»?";
+ return qc(task,[wrong[0],letter,wrong[1]],letter,{sample:word,mask:interior?"ca__o":"__"+rest,tip:spellingNotes[letter]||"Di la palabra despacio. Compara su inicio con los ejemplos de esta etapa.",why:spellingNotes[letter]||word+" empieza con "+letter+"."});
+ });
+ if(i===4)qs.push(qc("Un solo sonido, dos letras. ¿Qué falta en mo__ila?",["ch","ll","rr"],"ch",{sample:"mochila",mask:"mo__ila",tip:"Escucha la parte del medio de mochila.",why:"Mo · chi · la lleva ch."}));
+ return {...act("ruta-letras-"+(i+1),"fonetico",1+Math.floor(i/2),title,"Etapa "+(i+1)+" de 6 · "+(i===5?"Lee y escribe":pairs.map(p=>p[0]).join("  ")),"abecedario alfabeto orden de las letras consonantes vocales aprender a leer","Busca dos palabras de esta etapa en casa. Escríbelas y rodea las letras que practicaste.",[["avión","oso","uva"],["mano","pato","luna"],["flor","casa","gato"],["libro","estrella"],["mochila","perro"],["luna","pato","pelota"]][i],qs),lab:"letters",step:i};
+ });
+ const syllables=familiesLab.map((c,i)=>{
+ const qs=vowelsLab.map((v,j)=>{
+ const inv=(i+j)%2===0,answer=inv?v+c:c+v,opposite=inv?c+v:v+c;
+ return qc("¿Qué sílaba empieza con «"+answer[0]+"» y termina con «"+answer[1]+"»?",[opposite,answer,inv?vowelsLab[(j+1)%5]+c:c+vowelsLab[(j+1)%5]],answer,{mask:answer[0]+"  →  "+answer[1],tip:"Lee de izquierda a derecha. ¿Cuál de las dos letras va delante?",why:answer+" es "+(inv?"inversa. Va la vocal antes de la consonante.":"directa. Va la consonante antes de la vocal.")});
+ });
+ for(const v of ["e","u"])qs.push({kind:"write",prompt:"Invierte «"+c+v+"». Escribe la sílaba que resulta.",options:[],answer:v+c,mask:c+v+"  →  ?",tip:"Cambia las letras de lugar. Pon la vocal al principio.",why:c+v+" al revés se escribe "+v+c+"."});
+ return {...act("silabario-"+c,"silabas",1+Math.floor(i/3),"Sílabas con "+c,"Directas e inversas · "+c+"a / a"+c,"silabario vocal consonante sílabas directas inversas","Recorta cinco vocales y una "+c+". Coloca la consonante a cada lado de una vocal y lee las dos combinaciones.",[["mano"],["pato"],["luna"],["sol"],["dado"],["flor"],["taza"],["nube"]][i],qs),lab:"syllables",step:i};
+ });
+ extraActivities.push(...path,...syllables);
+ collections.unshift({title:"El orden de las letras",category:"fonetico",caption:"De las vocales a las palabras",ids:path.map(a=>a.id),tokens:["estrella","manzana","libro"],lab:"letters"},{title:"Silabario",category:"silabas",caption:"Sílabas directas e inversas",ids:syllables.map(a=>a.id),tokens:["mano","pato","luna"],lab:"syllables"});
+}
+function labTable(a){
+ const letters=a.lab==="letters",list=letters?letterSteps:familiesLab;
+ const nav=list.map((item,i)=>'<button type="button" data-lab="'+i+'" '+(a.step===i?'aria-current="step"':'')+' aria-label="'+(letters?"Etapa "+(i+1)+" · "+item.title:"Sílabas con "+item)+'">'+(letters?i+1:item)+'</button>').join("");
+ const row=i=>{const c=familiesLab[i];return [false,true].map(inv=>'<div class="lab-row"><b>'+(inv?"Inversa":"Directa")+'</b>'+vowelsLab.map(v=>{const s=inv?v+c:c+v;return speaker(s,s,"lab-key")}).join("")+'</div>').join("")};
+ const buttons=letters?'<div class="pair-bank">'+list[a.step].pairs.map(([k,w])=>'<button type="button" data-hear="'+w+'"><b>'+k+'</b> '+w+'</button>').join("")+'</div>':row(a.step);
+ return '<div class="lab-panel"><strong>'+(letters?"El orden de las letras":"Silabario")+'</strong><div class="lab-nav">'+nav+'</div><p>Toca para escuchar los ejemplos.</p>'+buttons+'<details><summary>'+(letters?"Ver las seis etapas":"Ver el silabario completo")+'</summary>'+list.map((e,i)=>letters?'<p><b>'+(i+1)+' · '+e.title+'</b><br>'+e.pairs.map(p=>p[0]).join(" · ")+'</p>':'<p><b>Letra '+e+'</b></p>'+row(i)).join("")+'</details></div>';
+}
+buildLabBooks();
+
+function illustratedBand(tokens,category,label="",stamp=""){
+ const list=[...new Set((tokens||[]).filter(t=>artKey(t)))].slice(0,3);
+ if(!list.length)list.push("libro","estrella");
+ const sky=["#cfedff","#ede1ff","#ffebc9","#cefaef","#ffdeed","#dee2ff"];
+ const id=[...(category+list.join(""))].reduce((v,c)=>v+c.codePointAt(0),0)%6;
+ const market=category==="matematicas-vivas",forest=["naturaleza","comprension","secuencias"].includes(category);
+ const bg='<svg aria-hidden="true" viewBox="0 0 440 160" preserveAspectRatio="xMidYMid slice"><path fill="#fff" opacity=".82" d="M-8 62q0-18 19-18a24 24 0 0 1 46-4q25-3 27 22ZM324 45q0-14 14-14a21 21 0 0 1 41 0q17-1 17 14Z"/><circle cx="390" cy="66" r="21" fill="#ffca52"/><path fill="'+(id%2?"#b1a0ed":"#7ad3c7")+'" d="M0 96Q88 57 205 112T440 89V160H0Z"/><path fill="'+(id%2?"#8672d2":"#40ac9f")+'" d="M0 115Q95 163 233 117T440 115V160H0Z"/>'+
+ (forest?[36,75,380,405].map((x,i)=>'<g transform="translate('+x+','+(98+i%2*13)+')"><rect x="-4" y="-20" width="8" height="44" rx="4" fill="#825276"/><path fill="'+(i%2?"#178478":"#53b374")+'" d="M-22 0Q-15-44 0-62Q15-44 22 0Z"/></g>').join(""):market?Array.from({length:11},(_,i)=>'<path fill="'+(i%2?"#fff5df":"#ff8472")+'" d="M'+40*i+' 0h40v21q-20 21-40 0Z"/>').join(""):'<g stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M64 80v16m-8-8h16M302 33v14m-7-7h14M114 19v12m-6-6h12"/></g>')+
+ '<ellipse cx="220" cy="134" rx="119" ry="10" fill="#292056" opacity=".18"/></svg>';
+ return '<div class="book-scene" style="background:'+sky[id]+'">'+bg+'<div class="book-objects">'+list.map(t=>wordArtMarkup(t)).join("")+'</div>'+(label?'<b class="cover-type">'+esc(label)+'</b>':'')+(stamp?'<small>'+esc(stamp)+'</small>':'')+'</div>';
+}
+function bookCardArt(c,i){
+ const tags=["Aa","ma · am","ABC","3 + 2","", "", "Hello!","pa · to","al · ar","ma","s · o · l","Aa","Leo","","","","2 + 3","","","",""];
+ return illustratedBand(c.tokens,c.category,tags[i],String(i+1).padStart(2,"0"));
+}
+const timelineLabels=["Al principio","Luego","Al final"];
+function timeline(a,q){return q?.kind==="order"&&q.options.length===3&&(a.id==="serie-dia"||a.id?.startsWith("ca-"));}
+function stepPicture(a,q,v){
+ const n=split(q.answer).indexOf(v);
+ const tokens={"ca-jardin":["semilla","flor","agua"],"ca-cometa":["árbol","mano","nube"],"ca-biblioteca":["casa","libro","mochila"]};
+ const token=a.id==="serie-dia"?[["mano","jabón","mano"],["mandarina","mandarina","mandarina"],["mochila","libro","mochila"]][session.index][n]:tokens[a.id]?.[n];
+ let deco="";
+ if(a.id==="serie-dia"){
+ if(!session.index)deco=['<path d="M17 4Q0 26 17 26Q34 26 17 4M78 18Q65 36 78 36Q91 36 78 18" fill="#41bbee"/>','<g fill="#e2fdff" stroke="#48aec8" stroke-width="2"><circle cx="18" cy="21" r="10"/><circle cx="33" cy="8" r="5"/><circle cx="78" cy="14" r="8"/></g>','<rect x="4" y="9" width="32" height="63" rx="6" fill="#88d3c5" stroke="#386590" stroke-width="2"/><path d="M4 57h32M4 63h32" stroke="white" stroke-width="3"/>'][n];
+ if(session.index===1)deco=['','<path d="M12 43Q-5 72 36 75T84 48" fill="none" stroke="#fc9b1c" stroke-width="9"/>','<g stroke="#df6818" stroke-width="2" fill="#ffc740"><path d="M6 46a18 18 0 0 0 36 0ZM49 52a18 18 0 0 0 36 0ZM29 22a18 18 0 0 0 36 0Z"/></g>'][n];
+ if(session.index===2)deco=['<ellipse cx="46" cy="21" rx="24" ry="9" fill="#372753" stroke="#ffc040" stroke-width="3"/>','<path d="M80 10v35m-10-10 10 10 10-10" fill="none" stroke="#157565" stroke-width="6"/>','<circle cx="73" cy="21" r="15" fill="#087a66"/><path d="m65 20 6 6 10-11" fill="none" stroke="white" stroke-width="4"/>'][n];
+ }
+ return '<span class="step-art" aria-hidden="true">'+(token&&artKey(token)&&v!=="Comer los gajos"?wordArtMarkup(token):"")+'<svg viewBox="0 0 94 80">'+deco+'</svg></span><span>'+esc(v)+'</span>';
+}
+function drawTimeline(){
+ const q=session.activity.questions[session.index];if(!timeline(session.activity,q))return;
+ $("play-area").classList.add("story-steps");
+ const filled=Array.from($("ordered").querySelectorAll("button"));
+ $("ordered").replaceChildren();
+ timelineLabels.forEach((name,i)=>{
+ const d=document.createElement("div");d.className="story-slot";d.innerHTML='<strong>'+name+'</strong>';
+ if(filled[i])d.append(filled[i]);else d.insertAdjacentHTML("beforeend",'<span class="story-space">'+(i===filled.length?"Elige una tarjeta":"…")+'</span>');
+ $("ordered").append(d);
+ });
+}
+
+function labReference(c){
+ const {canvas,ctx}=newSheet(),letters=c.lab==="letters",x=sheetMargin,w=sheetWidth-2*x;
+ workbookHeader(ctx,c.category,letters?"El orden de las letras":"Silabario",letters?"De las vocales a la escritura · Sigue tu ritmo":"Lee en parejas. Arriba va la directa y abajo, la inversa.");
+ const colors=["#fce4ef","#ffe2c7","#fff2b7","#dff4cd","#d4effd","#e9e2ff"];
+ if(letters){
+ letterSteps.forEach(({title,pairs},i)=>{
+ const y=165+i*97;sheetBox(ctx,x,y,w,88,colors[i]);
+ sheetText(ctx,(i+1)+"   "+title,x+14,y+22,16,"bold","#442768");
+ const token=["manzana","mano","flor","libro","mochila","estrella"][i];
+ drawActivityToken(ctx,token,x+w-79,y+10,64);
+ sheetText(ctx,pairs.map(p=>p[0]).join("   "),x+14,y+50,21,"bold");
+ sheetText(ctx,pairs.slice(0,4).map(p=>p[1]).join("  ·  "),x+14,y+72,14);
+ });
+ }else{
+ const cw=w/6;ctx.save();ctx.textAlign="center";
+ vowelsLab.forEach((v,i)=>sheetText(ctx,v,x+(i+1.5)*cw,184,22,"bold","#573193"));
+ familiesLab.forEach((c,r)=>{
+ const y=196+r*68;sheetBox(ctx,x,y,w,64,colors[r%6]);sheetBox(ctx,x+cw,y+32,w-cw,31,"#faf8ff","#ddd4f2");
+ sheetText(ctx,c,x+cw/2,y+41,25,"bold","#442768");
+ vowelsLab.forEach((v,i)=>{const mid=x+(i+1.5)*cw;sheetText(ctx,c+v,mid,y+23,20,"bold");sheetText(ctx,v+c,mid,y+55,20,"bold","#5a3296");});
+ });ctx.restore();
+ }
+ sheetText(ctx,letters?"Rodea las letras que reconoces y escribe una palabra nueva.":"Elige un par. Léelo, tápalo y vuelve a escribirlo de memoria.",x,765,14,"bold","#573193");
+ return canvas;
+}
+function solutionPages(c,acts){
+ const pages=[];let y,ctx;
+ function start(){
+ const page=newSheet();ctx=page.ctx;pages.push(page.canvas);
+ workbookHeader(ctx,c.category,"Guía de acompañamiento","Pide que explique cómo encontró la respuesta antes de comprobarla.");
+ y=172;
+ }
+ start();
+ acts.forEach((a,i)=>{
+ const lines=a.questions.map((q,j)=>{
+ const ans=q.kind==="order"?split(q.answer).join(q.joined?"":" → "):q.kind==="choice"?q.answer:q.kind==="write"&&!q.free?split(q.answer)[0]:"";
+ return ans?(j+1)+". "+ans:"";
+ }).filter(Boolean);
+ const tip=a.questions.find(q=>q.why&&q.challenge)?.why;
+ const body=sheetLines(ctx,lines.join("     ·     ")||studyTip(a,a.questions[0]),sheetWidth-2*sheetMargin-20,14,"normal");
+ if(tip)body.push(...sheetLines(ctx,tip,sheetWidth-2*sheetMargin-20,14,"normal"));
+ if(y+body.length*19+48>776)start();
+ sheetBox(ctx,sheetMargin,y,sheetWidth-2*sheetMargin,26,"#eee8fc");
+ sheetText(ctx,(i+1)+". "+a.title,sheetMargin+9,y+18,14,"bold","#56369a");
+ y+=45;body.forEach(line=>{sheetText(ctx,line,sheetMargin+9,y,14);y+=19;});y+=6;
+ });
+ return pages;
+}
+const learningTips={
+ lateralidad:"Busca el punto de partida. Desplaza un dedo en la dirección indicada sin girar la pantalla.",
+ secuencias:"Busca un grupo de figuras que se repita. Léelo en voz alta y vuelve a empezar el grupo.",
+ numeros:"Señala cada dibujo una sola vez. Para comparar, empareja uno de cada fila.",
+ formas:"Sigue el borde con un dedo. ¿Tiene esquinas o es una línea curva?",
+ atencion:"Recorre una fila a la vez. Compara la forma, la posición y el color.",
+ silabas:"Pronuncia despacio. Da una palmada por cada parte de la palabra.",
+ fonetico:"Escucha la palabra sin mirar las opciones. Repítela lentamente para distinguir cada sonido.",
+ lectura:"Lee una línea a la vez. Busca en el texto una palabra que te ayude a responder.",
+ comprension:"Vuelve a leer el relato. Busca qué hizo el personaje y por qué lo hizo.",
+ ingles:"Escucha las opciones y repítelas. Relaciona lo que oyes con el dibujo.",
+ naturaleza:"Observa qué cambia y qué necesita cada ser vivo u objeto en esta situación.",
+ convivencia:"Ponte en el lugar de la otra persona. ¿Qué opción cuida a todos?",
+ creatividad:"Imagina dos soluciones distintas. Prueba la que más te guste y cuenta cómo lo hiciste.",
+ logica:"Busca la regla que tienen en común los ejemplos. Comprueba si funciona en todos.",
+ memoria:"Agrupa los elementos de dos en dos. Repite sus nombres en orden antes de ocultarlos.",
+ frena:"Haz una pausa. Repite la regla en voz alta antes de elegir.",
+ trazos:"Sigue el camino con el dedo antes de dibujar. Haz movimientos cortos y lentos.",
+ "matematicas-vivas":"Si llegan más, junta los grupos. Si se van, aparta los que salen y cuenta los que quedan."
+};
+function studyTip(a,q){
+ if(q.tip)return q.tip;
+ if(timeline(a,q))return "Piensa qué tiene que pasar antes de la última acción. Toca una tarjeta colocada para devolverla.";
+ if(q.memorize)return learningTips.memoria;
+ if(a.id==="serie-dia")return "Piensa en lo que haces al principio, luego y al final.";
+ if(q.kind==="order")return q.slot||"Di la palabra despacio. Toca las partes en orden y escucha lo que formaste.";
+ if(q.kind==="maze")return "Sigue el camino con la mirada desde la salida hasta el inicio. Evita las paredes.";
+ if(q.kind==="pairs")return "Recuerda dónde apareció cada imagen para encontrar su pareja.";
+ if(q.kind==="cards")return "Repite la línea anterior y añade solo las palabras nuevas.";
+ if(q.kind==="write"&&q.free)return "Piensa tu respuesta, cuéntala en voz alta y después escríbela con tus palabras.";
+ if(a.id==="ca-servir")return "Da una taza a cada persona. ¿Queda alguien sin taza o sobra alguna?";
+ if(a.id==="ca-mismo")return learningTips.numeros;
+ return learningTips[a.category]||"Escucha la consigna, mira el ejemplo y revisa cada opción antes de elegir.";
+}
+function lessonFeedback(q,right,reveal,answer){
+ const a=session.activity;
+ if(!right&&!reveal){
+ if(q.kind==="order"){
+ const parts=split(q.answer),i=session.picked.findIndex((k,n)=>session.pieces[k]!==parts[n]);
+ if(i>=0)return (timeline(a,q)?"Revisa «"+timelineLabels[i]+"».":"Revisa la pieza "+(i+1)+".")+" Toca la pieza para devolverla y cambia el orden.";
+ }
+ return studyTip(a,q);
+ }
+ if(q.why)return q.why;
+ if(timeline(a,q))return split(q.answer).map((s,i)=>timelineLabels[i]+", "+s[0].toLowerCase()+s.slice(1)).join(". ")+".";
+ const notes={"ca-compra":["4 − 1 = 3. Quedan tres manzanas.","2 + 3 = 5. Ahora hay cinco peras.","De 3 a 5 faltan dos. 3 + 2 = 5."],"ca-dos-cestas":["4 + 1 = 5.","3 + 2 = 5.","2 + 4 = 6."],"ca-servir":["Una taza por persona. Para tres personas son tres tazas.","4 − 3 = 1. Falta una taza.","4 − 2 = 2. Sobran dos tazas."]};
+ if(notes[a.id]?.[session.index])return notes[a.id][session.index];
+ if(q.visual?.rows&&["numero-compara","ca-mismo"].includes(a.id))return "Arriba hay "+q.visual.rows[0].filter(Boolean).length+" y abajo hay "+q.visual.rows[1].filter(Boolean).length+".";
+ if(a.id==="serie-dos"||a.id==="serie-tres")return "Se repite el grupo "+q.visual.items.slice(0,a.id==="serie-dos"?2:3).join(", ")+".";
+ if(q.kind==="choice"&&!reveal)return (q.model?.word?q.model.word+" · ":"")+answer;
+ return "";
+}
+function countPanel(a,q){
+ const compare=["numero-compara","ca-mismo"].includes(a.id),remove=(a.id==="ca-compra"&&session.index===0)||q.challenge;
+ const rows=q.visual.rows||[q.visual.items];
+ return '<div class="count-board '+(remove?"subtract":"")+'"><b>'+(remove?"Toca para apartar o devolver":compare?"Cuenta cada fila por separado":"Toca los dibujos para contar")+'</b>'+rows.map((row,i)=>'<div class="count-line">'+row.map((t,n)=>t?'<button type="button" aria-label="'+esc(t)+' '+(n+1)+' de la fila '+(i+1)+'" class="counter" aria-pressed="false">'+wordArtMarkup(t)+'</button>':'<span></span>').join("")+(compare?'<output>0</output>':'')+'</div>').join("")+(compare?"":'<output>'+(remove?"Quedan "+rows.flat().filter(Boolean).length:"0 marcados")+'</output>')+'</div>';
+}
+function enhanceLesson(q){
+ const a=session.activity,area=$("play-area"),panel=area.parentElement;
+ const container=document.createElement("div");container.className="study-layout";
+ container.innerHTML='<div class="study-copy"></div><div class="study-board"></div>';
+ const [copy,board]=container.children;
+ const listen=panel.querySelector(".listen-row");
+ panel.querySelectorAll(":scope > h1,:scope > .muted,:scope > .hint,:scope > .listen-row").forEach(el=>copy.append(el));
+ const tip=document.createElement("p");tip.id="study-tip";tip.hidden=true;tip.textContent=studyTip(a,q);
+ listen.insertAdjacentHTML("beforeend",'<button type="button" class="btn small outline" data-tip aria-controls="study-tip" aria-expanded="false">Ver pista</button>');
+ copy.append(tip);
+ panel.insertBefore(container,panel.querySelector("#memo")||area);
+ for(const node of panel.querySelectorAll(":scope > .activity-scene,:scope > .lesson-teach,:scope > .solo-visual,:scope > .big-word"))board.append(node);
+ if(q.challenge)panel.querySelector(".kicker").textContent="Reto final · "+a.title;
+ if(q.mask){
+ copy.querySelector("h1").insertAdjacentHTML("afterend",'<div class="spelling">'+(artKey(q.sample||"")?wordArtMarkup(q.sample):"")+esc(q.mask)+'</div>');
+ if(q.sample)listen.insertAdjacentHTML("afterbegin",speaker(q.sample,"Oír palabra"));
+ }
+ if(q.visual&&["numero-cuenta","numero-compara","ca-frutas","ca-compra","ca-mismo","ca-dos-cestas","ca-servir"].includes(a.id))board.innerHTML=countPanel(a,q);
+ if(q.kind==="choice"&&q.memorize)area.style.setProperty("--answer-count",Math.min(3,q.options.length));
+ if(a.lab)board.insertAdjacentHTML("beforeend",labTable(a));
+ if(q.memorize){
+ board.append($("memo"));board.append(area);container.classList.add("has-task");
+ }else if(timeline(a,q)){
+ board.innerHTML='<div class="steps-intro"><b>Al principio → Luego → Al final</b><p>Elige las tarjetas en orden. Si cambias de idea, toca una para quitarla.</p></div>';
+ }else if(!board.children.length&&isRich(q)){
+ container.classList.add("has-task");board.append(area);
+ }else if(!board.children.length){
+ const tokens=a.tokens||activityTopics[a.category]?.tokens||["libro","estrella"];
+ board.innerHTML=illustratedBand(tokens,a.category||"lectura");
+ if(q.hint)board.append(copy.querySelector(".hint"));
+ }
+ if(a.id==="logica-piramide"){
+ const nums=q.prompt.match(/[0-9]+/g)||[];
+ if(nums.length===2)board.innerHTML='<div class="math-bricks"><b>'+(q.challenge?nums[1]:"?")+'</b><b>'+nums[0]+'</b><b>'+(q.challenge?"?":nums[1])+'</b></div>';
+ }
+ if(q.kind==="choice"&&!q.memorize)area.style.setProperty("--answer-count",Math.min(3,q.options.length));
+}
+$("game").addEventListener("click",event=>{
+ const b=event.target.closest("button");if(!b||!session)return;
+ if(b.hasAttribute("data-tip")){
+ const tip=$("study-tip");tip.hidden=!tip.hidden;b.setAttribute("aria-expanded",String(!tip.hidden));b.textContent=tip.hidden?"Ver pista":"Ocultar pista";
+ }
+ if(b.dataset.lab!==undefined){
+ const a=session.activity;if(!a.lab||a.step===+b.dataset.lab)return;
+ const target=extraActivities.find(item=>item.lab===a.lab&&item.step===+b.dataset.lab);
+ if(target)play(target,session.returnView,session.practice);
+ }
+ if(b.classList.contains("counter")){
+ const board=b.closest(".count-board"),group=board.querySelector(":scope > output")?board:b.parentElement;
+ b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));
+ const n=group.querySelectorAll('[aria-pressed="true"]').length;
+ group.querySelector("output").textContent=board.classList.contains("subtract")?"Quedan "+(group.querySelectorAll("button").length-n):group===board?n+(n===1?" marcado":" marcados"):n;
+ }
+});
+function selectBook(value){
+ activeSuggestionKey="";$("search-form").reset();$("book-filter").value=value;
+}
+$("book-filter").innerHTML='<option value="">Todos los cuadernillos y actividades</option>'+collections.map((c,i)=>'<option value="'+i+'">'+esc(c.title)+'</option>').join("");
+$("book-filter").addEventListener("change",e=>{selectBook(e.target.value);renderCatalog();});
+$("book-preview").addEventListener("click",()=>{
+ const c=collections[$("book-filter").value];
+ if(c)previewSheets(c.title,filename(c.title)+"-cuadernillo.pdf",()=>collectionBook(c));
+});
+renderCollections();
 setupBrand();setupSoundOptions();setupPdfDialog();
 setupAccount();
 autocomplete("home-search-input","home-suggestions");
