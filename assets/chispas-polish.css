@@ -113,7 +113,7 @@ input[type=search]::-webkit-search-cancel-button{cursor:pointer}
 .catalog-card .actions .btn{width:auto!important}
 /* colecciones: jugar ancho, luego dos secundarias en fila */
 .collection-card .actions .btn.primary{flex-basis:100%}
-.collection-card .actions .btn.outline{flex:1 1 7rem;padding-inline:8px;font-size:.88rem;gap:6px}
+.collection-card .actions .btn.outline{flex:1 1 auto;padding-inline:8px;font-size:.88rem;gap:6px;white-space:nowrap}
 .card.locked{background:color-mix(in srgb,var(--surface) 55%,transparent);box-shadow:none}
 .card.locked .card-art{opacity:.9}
 .card.locked .card-art::after{filter:drop-shadow(0 4px 6px #1E144033)}

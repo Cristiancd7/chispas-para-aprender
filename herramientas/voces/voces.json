@@ -1,0 +1,15 @@
+{
+  "modelo": "eleven_v4",
+  "ajustes": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "narradora": {
+    "es": "XrExE9yKIg1WjnnlVkGX",
+    "en": "XrExE9yKIg1WjnnlVkGX"
+  },
+  "chispita": {
+    "es": "cgSgspJ2msm6clMCkdW9",
+    "en": "cgSgspJ2msm6clMCkdW9"
+  }
+}

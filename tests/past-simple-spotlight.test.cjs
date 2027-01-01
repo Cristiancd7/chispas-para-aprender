@@ -1,39 +1,36 @@
 const assert=require('node:assert/strict');
 const {test}=require('node:test');
-const {setup,levels,bank}=require('../assets/past-simple-spotlight.js');
+const {themes,deck,worked}=require('../assets/past-simple-spotlight.js');
 const midpoint=()=>.32;
-test('twenty bilingual questions, four distinct options, valid correct option',()=>{
- assert.equal(bank.flat().length,20);
- for(const item of bank.flat()){
-  assert.equal(new Set(item.options).size,4);
-  assert.ok(item.options[item.answer]);
-  assert.ok(item.en&&item.es&&item.hint&&item.hintEs&&item.explain&&item.explainEs);
+const questions=themes.flatMap(t=>t.sets.flat().map(q=>({...q,theme:t.id})));
+test('three themes with their full question banks',()=>{
+ assert.deepEqual(themes.map(t=>[t.id,t.sets.length,t.sets.flat().length]),[['past-simple-spotlight',10,20],['fall-food-drinks',14,14],['object-pronouns',18,18]]);
+});
+test('every question is bilingual, with four distinct options and a valid answer',()=>{
+ for(const q of questions){
+  const where=q.theme+': '+q.en;
+  assert.equal(q.options.length,4,where);
+  assert.equal(new Set(q.options).size,4,where);
+  assert.ok(q.options[q.answer],where);
+  assert.ok(q.en&&q.es&&q.explainEs,where);
  }
 });
-test('each lifeline can be used once and the correct option always remains',()=>{
- const session=setup(midpoint);
- assert.equal(session.use('fifty'),true);
- assert.equal(session.use('fifty'),false);
- assert.equal(session.view().hidden.length,2);
- assert.ok(!session.view().hidden.includes(session.view().q.answer));
- assert.equal(session.use('clue'),true);
- assert.equal(session.use('clue'),false);
- assert.equal(session.choose(session.view().hidden[0]),false);
- assert.equal(session.choose(session.view().q.answer),true);
- assert.equal(session.choose(session.view().q.answer),false);
- session.advance();assert.equal(session.view().showClue,false);
+test('a round asks every set once and shuffles options without losing any',()=>{
+ for(const t of themes){
+  const round=deck(t,midpoint);
+  assert.equal(round.length,t.sets.length);
+  assert.equal(new Set(round.map(q=>q.en+' '+q.options[q.answer])).size,t.sets.length); // Comidas repite la frase y cambia el dibujo.
+  for(const q of round){
+   assert.deepEqual([...q.order].sort(),[0,1,2,3]);
+   assert.ok(q.order.includes(q.answer));
+  }
+ }
 });
-test('a miss keeps the last checkpoint, not the highest unlocked point',()=>{
- const session=setup(midpoint);
- for(let i=0;i<4;i++){session.choose(session.view().q.answer);session.advance();}
- session.choose((session.view().q.answer+1)%4);
- assert.equal(session.view().check,3);
- assert.equal(levels[session.view().check-1],350);
- session.advance();assert.equal(session.view().ended,true);
- assert.equal(session.choose(0),false);
+test('past simple keeps its difficulty order between rounds',()=>{
+ const [past]=themes;
+ for(const random of [()=>0,midpoint,()=>.99])deck(past,random).forEach((q,i)=>assert.ok(past.sets[i].some(s=>s.en===q.en)));
 });
-test('winning requires ten different questions and earns the top rung',()=>{
- const session=setup(midpoint),seen=new Set();
- for(let i=0;i<10;i++){seen.add(session.view().q.en);session.choose(session.view().q.answer);session.advance();}
- assert.equal(seen.size,10);assert.equal(session.view().correct,10);assert.equal(session.view().ended,true);assert.equal(levels.at(-1),5000);
+test('the worked answer fills every blank',()=>{
+ for(const q of questions){const text=worked(q);assert.ok(text&&!text.includes('_'),q.en+' -> '+text);}
+ assert.equal(worked(themes[0].sets[0][0]),'Yesterday, I played football after school.');
 });

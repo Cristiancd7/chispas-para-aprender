@@ -123,7 +123,9 @@
       box.animate([{translate:(before.left-after.left)+"px 0"},{translate:"0 0"}],{duration:480,easing:"cubic-bezier(.24,.88,.33,1)"});
     }
     // Every route starts with a readable welcome. Automatic audio only after consent and a user gesture.
-    shown=true;intro(c,wonGesture);
+    shown=true;
+    // En pantallas angostas el saludo tapaba los botones: queda guardado y se abre al tocar la estrella.
+    if(matchMedia("(max-width:760px)").matches){intro(c,false);collapse(false);}else intro(c,wonGesture);
   }
   function classify(text){
     const t=(text||'').toLowerCase();

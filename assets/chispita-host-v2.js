@@ -372,7 +372,8 @@ html:is(.calm,.simple) :is(.logo,.stage,#chispita-shared-host) *{animation:none!
     // Keep context in the closed card. Voice is reserved for the first welcome or explicit playback.
     shown=true;delete box.dataset.reaction;const [lang,text]=guidance[c.area]||guidance.home;
     lastLang=lang==='en'?'en-US':'es-CO';message.lang=lastLang;message.textContent=text;
-    if(first&&welcome&&enabled)show();else collapse(false);
+    // En pantallas angostas el saludo tapaba los botones: queda guardado y se abre al tocar la estrella.
+    if(first&&welcome&&enabled&&!matchMedia("(max-width:760px)").matches)show();else collapse(false);
   }
   function classify(text){
     const t=(text||'').toLowerCase();
